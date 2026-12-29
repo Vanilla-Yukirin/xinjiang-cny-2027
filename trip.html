@@ -68,6 +68,10 @@ footer{padding:0 0 50px;display:flex;justify-content:space-between;gap:16px}
 :focus-visible{outline:3px solid #ed904b;outline-offset:3px}
 @media(max-width:740px){.peak{opacity:.27;width:104%}header .wrap{padding:25px 0}#leave{margin:8px 0 0;display:block}nav div{gap:20px}main.wrap{padding-top:18px}#plan{display:block}#plan>div{padding:17px 20px}#plot{max-height:235px}#members{grid-template-columns:repeat(2,1fr)}#calc{padding:14px}table{min-width:600px}td,th{padding:10px}article{font-size:15px}h2{font-size:19px}#plan button{padding:5px 9px}footer{display:block}}
 @media print{nav,button,#plot,.peak,#plan{display:none!important}body{background:white;font-size:10pt}header,.kicker,#leave{background:white;color:var(--ink)}header .wrap,main.wrap{padding:8px 0}.wrap{width:100%}article{padding:0;border:0}table,#maps table{font-size:9pt;min-width:0!important}td,th,#maps td:nth-child(4){padding:5px;min-width:0}tr,li,h2,h3{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}a{text-decoration:none}}
+#comparison{margin:22px 0 15px;padding:18px 22px;border-radius:10px;background:var(--frost)}
+#airports{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:10px 0 14px}
+#airports label{font-size:14px}#airports select{display:block;width:100%;font-size:15px}
+#fareTotal{color:var(--brick);font-weight:bold}#flights tbody td{min-width:112px}
 </style>
 </head>
 <body>
@@ -91,7 +95,52 @@ footer{padding:0 0 50px;display:flex;justify-content:space-between;gap:16px}
 <main class="wrap"><section id="home"><div id="plan"><div><div class="hint">三条线选一条　/　点地图地名看高德</div>
 <h2 id="desc"></h2><button type="button" onclick="draw(0)">A 乌鲁木齐</button><button type="button" onclick="draw(1)">B 伊宁</button><button type="button" onclick="draw(2)">C 阿勒泰</button><p id="advice"></p><small>按高德坐标标示相对方位，虚线只连接目的地。<br><a href="#maps">查看 18 段实际驾车路线 →</a></small></div><svg id="plot" viewBox="0 0 510 262" role="group" aria-label="所选路线相对位置"></svg></div><article><h1>五个人的新疆春节自驾</h1>
 <p><strong>先比 2027 年 2 月 8 日飞乌鲁木齐、14 日回的组合。</strong> 七天六晚，请 1 天假。杭州、上海两场和南昌有不经停候选，温州可选同号经停达州。分批到酒店，第二天再取车。江西具体机场和五人分布待定。若 2 月 9 日才走，15 日回来请 2 天。两组都遇到 14 日周日上班。<a href="https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html" rel="noopener noreferrer" target="_blank">国办假期安排</a> · <a href="https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1" rel="noopener noreferrer" target="_blank">农历对照</a> · <a href="#flights">四地航班与查询入口</a></p>
-<p>核对日为 2026 年 12 月 30 日。航班按班表比对，未锁票。选好下方路线，打开<a href="#days">逐日安排</a>看每晚住哪。日期选择只切换日程表，机票页同时保留两组候选。</p>
+<p>核对日为 2026 年 12 月 30 日。乌市四地往返已查携程，价格按 20 公斤托运档估算，未锁票。选好下方路线，打开<a href="#days">逐日安排</a>看每晚住哪。日期选择只切换日程表，机票页同时保留两组候选。</p>
+<h2>去乌鲁木齐，哪天走更合适</h2>
+<p>按普通成人、去回各含 20 公斤托运、优先不换飞机比较。下表是两个单程票面加预计机建燃油 400 元，单位为元/人。查询时各档库存不同，未锁价。<a href="#flights">逐班价格、时间、余票与税费依据</a></p>
+<div id="comparison"><strong>五个人一起算 · 乌市往返</strong><div id="airports"></div><div aria-live="polite" id="fareTotal"></div><small>只按下面的主表估算。没选的人不计入合计，有人换乘或需要额外行李时，请在五人预算页单独填写。切换日期不会重置已选机场。</small></div><div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>出发机场</th>
+<th style="text-align: right;">初三去初九回</th>
+<th style="text-align: right;">初四去初十回</th>
+<th>初四方案的取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>南昌昌北</td>
+<td style="text-align: right;">3,620</td>
+<td style="text-align: right;">3,720</td>
+<td>多 100 元，经停西安。接受次日凌晨抵达，有不经停约 3,140 元的组合</td>
+</tr>
+<tr>
+<td>杭州萧山</td>
+<td style="text-align: right;">4,420</td>
+<td style="text-align: right;">3,780</td>
+<td>省 640 元，返程 08:55 起飞</td>
+</tr>
+<tr>
+<td>温州龙湾</td>
+<td style="text-align: right;">4,590</td>
+<td style="text-align: right;">4,150</td>
+<td>省 440 元，但凌晨到。愿意在太原换飞机，另有约 3,660 元的组合</td>
+</tr>
+<tr>
+<td>上海虹桥</td>
+<td style="text-align: right;">3,960</td>
+<td style="text-align: right;">3,775</td>
+<td>省 185 元，回程落地已是 23:55</td>
+</tr>
+<tr>
+<td>上海浦东</td>
+<td style="text-align: right;">3,880</td>
+<td style="text-align: right;">3,760</td>
+<td>省 120 元，回程落地 22:30</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>如果四地各至少一人</strong>，按上表选同一出发机场，五个人合计初四比初三约省 1,000–1,805 元，代价是每人多请一天假。区间按上海两场任选和第五人分布计算，不含跨城交通、额外托运等费用。具体机场未定前不替大家分配人数。</p>
 <h2>三条线只选一条</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -135,6 +184,7 @@ footer{padding:0 0 50px;display:flex;justify-content:space-between;gap:16px}
 <li>✓　核三条路线的主要交通、景区规则和冬季风险，核对原路书。</li>
 <li>✓　分开查江西、杭州、温州、上海两场的候选航班，保留广州为备选。</li>
 <li>□　<strong>锁定日期前</strong>　确认江西机场、各地人数、两名愿意开雪路的驾驶员和大家是否一定要去赛湖。无合适驾驶员时改有资质的接送。</li>
+<li>✓　对照两组日期，在携程核对四地 16 个方向和日期组合，分别展开 20 公斤托运档位。</li>
 <li>□　<strong>订票时</strong>　同时看五人往返含税价和到家时间。订可取消住宿，向车行核实四驱雪地胎、行李容量和保险，先不付不可退雪课。</li>
 <li>□　<strong>出发前一周</strong>　看场馆节日公告、景区预约和车牌要求。B 线在 2/7 或 2/8 查赛湖自驾名额。<a href="#drive">预约依据</a></li>
 <li>□　<strong>出发前一晚与每天早上</strong>　逐段看天气、交警和景区公告。余下白天不够往返就删点。证件、票号、车牌、订单截图不放仓库。</li>
@@ -165,8 +215,121 @@ footer{padding:0 0 50px;display:flex;justify-content:space-between;gap:16px}
 </tbody>
 </table></div>
 <p><a href="https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1" rel="noopener noreferrer" target="_blank">香港天文台公农历表</a> · <a href="https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html" rel="noopener noreferrer" target="_blank">国办通知</a>。春节休 2/5–13，2/14 周日上班。请假按到家当天已能休息算，若落地后还需跨城或过夜，单独核第二天到岗时间。</p>
+<h2>四地票价实查 · 乌鲁木齐往返</h2>
+<p><strong>初三集合顺，初四部分人更省。</strong> 初三这组最早 21:20、最晚 23:00 到，温州无须换飞机，江西按南昌出发。初四这组杭州省 640 元，温州省 440 元但跨午夜，上海省 120–185 元，南昌如要当天到反而多 100 元。要少请一天假、尽量不换飞机，优先初三。</p>
+<p>2026/12/30 北京时间 00:51–01:00 在 EgoLite 查看携程国内单程列表。四个出发城市、两组来回日期，共 16 个方向与日期组合。上海同一次搜索覆盖虹桥、浦东。表内逐班展开了普通成人经济舱，按 <strong>20 公斤托运行李</strong> 选档，未选年龄限定特惠、接送券包或另加 48 元的服务包。优先不用换飞机、当日抵达和可接受的价格，没有穷尽所有可能组合。</p>
+<p>点航班号可按该日重新查询，页面会变价。除标“经”的同号经停外，表内均为不经停。金额为人民币元/人，往返是两个单程相加。“剩 3 张”是查询时该档位的提示，其他档位未显示数量，不能推断五人有同价票。各地人数未定，未进入提交订单或付款环节。</p>
+<p><strong>加费估算怎么算</strong>　<a href="https://help.ctrip.com/?hotCqId=2" rel="noopener noreferrer" target="_blank">携程价格说明</a>说明价格栏与税费分列。按查询日普通成人国内每程计费一次、航程超过 800 公里估算，每程加 <a href="https://www.mof.gov.cn/gkml/caizhengwengao/2012wg/wg201205/201207/t20120724_668809.htm" rel="noopener noreferrer" target="_blank">民航发展基金 50 元</a>与<a href="https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261204_30883.html" rel="noopener noreferrer" target="_blank">燃油 150 元</a>，往返加 400 元。<a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-12-01/31021.shtml" rel="noopener noreferrer" target="_blank">国航公告</a>可交叉核对。实际看出票日、经停计费和订单明细，若已显示含税不要再加。<strong>最后一列是预算，未核到支付页总额。</strong></p>
+<h3>初三出发 · 2 月 8–14 日</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>出发机场</th>
+<th>去程至乌市</th>
+<th>返程至原机场</th>
+<th style="text-align: right;">往返票面</th>
+<th style="text-align: right;">加费估算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>南昌昌北</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-08" rel="noopener noreferrer" target="_blank">CZ6684</a> 16:30–21:55 · ¥1,690</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-14" rel="noopener noreferrer" target="_blank">CZ6683</a> 10:55–15:40 · ¥1,530</td>
+<td style="text-align: right;">3,220</td>
+<td style="text-align: right;"><strong>3,620</strong></td>
+</tr>
+<tr>
+<td>杭州萧山</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-08" rel="noopener noreferrer" target="_blank">CZ6920</a> 16:50–22:30 · ¥1,340</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14" rel="noopener noreferrer" target="_blank">GS7521</a> 13:50–18:30 · ¥2,680</td>
+<td style="text-align: right;">4,020</td>
+<td style="text-align: right;"><strong>4,420</strong></td>
+</tr>
+<tr>
+<td>温州龙湾</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-08" rel="noopener noreferrer" target="_blank">UQ2544</a> 15:30–23:00 经达州 · ¥1,670</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-14" rel="noopener noreferrer" target="_blank">HU7819</a> 09:30–16:20 经武汉 · ¥2,520</td>
+<td style="text-align: right;">4,190</td>
+<td style="text-align: right;"><strong>4,590</strong></td>
+</tr>
+<tr>
+<td>上海虹桥</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08" rel="noopener noreferrer" target="_blank">FM9221</a> 17:10–22:40 · ¥1,180（剩3张）</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14" rel="noopener noreferrer" target="_blank">9C8748</a> 16:50–21:35 · ¥2,380</td>
+<td style="text-align: right;">3,560</td>
+<td style="text-align: right;"><strong>3,960</strong></td>
+</tr>
+<tr>
+<td>上海浦东</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08" rel="noopener noreferrer" target="_blank">MU5687</a> 15:25–21:20 · ¥1,280（剩3张）</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14" rel="noopener noreferrer" target="_blank">MU7274</a> 10:15–14:40 · ¥2,200（剩3张）</td>
+<td style="text-align: right;">3,480</td>
+<td style="text-align: right;"><strong>3,880</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>初四出发 · 2 月 9–15 日</h3>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>出发机场</th>
+<th>去程至乌市</th>
+<th>返程至原机场</th>
+<th style="text-align: right;">往返票面</th>
+<th style="text-align: right;">加费估算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>南昌昌北</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">RY8939</a> 08:35–15:40 经西安 · ¥1,950</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-15" rel="noopener noreferrer" target="_blank">CZ6683</a> 11:00–15:40 · ¥1,370</td>
+<td style="text-align: right;">3,320</td>
+<td style="text-align: right;"><strong>3,720</strong></td>
+</tr>
+<tr>
+<td>杭州萧山</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">MU9827</a> 13:55–19:25 · ¥1,320</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15" rel="noopener noreferrer" target="_blank">CZ6979</a> 08:55–13:50 · ¥2,060</td>
+<td style="text-align: right;">3,380</td>
+<td style="text-align: right;"><strong>3,780</strong></td>
+</tr>
+<tr>
+<td>温州龙湾</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">UQ2546</a> 17:30–00:30 次日 经汉中 · ¥1,890</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-15" rel="noopener noreferrer" target="_blank">HU7819</a> 09:30–16:20 经武汉 · ¥1,860</td>
+<td style="text-align: right;">3,750</td>
+<td style="text-align: right;"><strong>4,150</strong></td>
+</tr>
+<tr>
+<td>上海虹桥</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">HO1255</a> 09:40–15:25 · ¥1,215</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15" rel="noopener noreferrer" target="_blank">9C6928</a> 19:15–23:55 · ¥2,160</td>
+<td style="text-align: right;">3,375</td>
+<td style="text-align: right;"><strong>3,775</strong></td>
+</tr>
+<tr>
+<td>上海浦东</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">CZ6994</a> 16:15–22:05 · ¥1,180</td>
+<td><a href="https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15" rel="noopener noreferrer" target="_blank">CA8308</a> 17:50–22:30 · ¥2,180</td>
+<td style="text-align: right;">3,360</td>
+<td style="text-align: right;"><strong>3,760</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3>这些差价值得单独看</h3>
+<ul>
+<li><strong>温州想初四当晚到</strong>　<a href="https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">2/9 温州至乌市</a>另有东航 MU9908 + MU2783，11:15 起飞，太原转机 4 小时 20 分，22:10 到。展开的 1,200 元档注明 20 公斤托运、联程值机和行李直挂。比乌航含行李的 1,890 元少 690 元，早到 2 小时 20 分，但需换机。加 <a href="https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-15" rel="noopener noreferrer" target="_blank">2/15 回程</a> 1,860 元，合计票面 3,060 元。按三个长航段各计费一次暂留 3,660 元，出票前复核通程权益和税费。</li>
+<li><strong>只有随身行李时</strong>　温州乌航<a href="https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-08" rel="noopener noreferrer" target="_blank">初三</a>与<a href="https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">初四</a>起价分别 1,510 和 1,730 元，均无免费托运。春秋回虹桥 <a href="https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14" rel="noopener noreferrer" target="_blank">2/14</a> 9C8748 和 <a href="https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15" rel="noopener noreferrer" target="_blank">2/15</a> 9C6928 起价分别 2,200 和 1,980 元，均无免费托运，随身限一件 7 公斤、20 × 30 × 40 厘米。</li>
+<li><strong>南昌的凌晨班</strong>　<a href="https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09" rel="noopener noreferrer" target="_blank">2/9 海南航空 HU7880</a> 19:55 → 次日 01:00，不经停，20 公斤托运档 1,370 元，省 580 元。与上表返程合计票面 2,740 元，按两程约 3,140 元。保留首夜房间，第二天不让晚到的人早起主驾。</li>
+<li><strong>杭州的低价条件</strong>　<a href="https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-08" rel="noopener noreferrer" target="_blank">2/8 杭州去程</a> 970 元是北京中转的通程组合，查询时剩 3 张。<a href="https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14" rel="noopener noreferrer" target="_blank">2/14 回程</a> MU9828 列表价 2,040 元，20:25 → 次日 01:05。两者均未放入主表。</li>
+<li><strong>上海看落地后的交通</strong>　初四组回虹桥 23:55 才落地，浦东是 22:30。两组票面只差 15 元，按回家交通选。若有人从上海附近城市再坐火车，另查当晚末班。</li>
+</ul>
+<h3>班表与实售页有何不同</h3>
+<p>下面保留最初按班表配出的候选，便于价格变动时换班。班表和携程出现分钟级差异时，优先看出票记录。例子是南昌返程 CZ6683，2/14 携程显示 10:55，2/15 为 11:00。虹桥 CZ6996 初四显示 21:15 落地，比初三晚 5 分钟。</p>
 <h2>A 线 · 初三晚集合</h2>
-<p>时间均为北京时间。下表按覆盖 2027 年 2 月的公开周班和航段匹配，点航班号看来源。查到的是计划时刻，未锁座、未取得含税报价。选择“不经停”时还要在航班详情确认途中无其他机场。</p>
+<p>下表为公开班表的备选，按覆盖 2027 年 2 月的周班和航段匹配。点航班号看班表。时间均为北京时间，未锁座。</p>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
@@ -727,7 +890,7 @@ footer{padding:0 0 50px;display:flex;justify-content:space-between;gap:16px}
 </table></div>
 <p>M18 终点在游客中心，未算进村、停车预约和换乘。导航走 S232 方向，与阿禾公路两套条件。详见<a href="#drive">景区与自驾</a>。</p></article></section>
 <section id="budget"><article><h1>五个人的账怎么算</h1>
-<p><strong>机票各自填，住宿和一辆车五人均摊。</strong> 目前没有五人最终报价。下面只按五名全价成人推算，滑雪按实际参加者付。未知项留空，不视为免费。旧版双人的 30,000 元没有沿用。</p><form id="calc" onsubmit="return false"><h2>按手里的报价试算</h2><p>单位为元。共同开销填五人总额，个人交通和自选项目逐人填。确认没有的项目填 0。留空或负数记作待补，刷新页面会清空。</p>
+<p><strong>机票各自填，住宿和一辆车五人均摊。</strong> 可先按<a href="#flights">四地票价实查</a>的加费估算留预算，拿到订单含税金额后用实际总额替换，别再加一次税费。五人按实际出发地分配，滑雪按实际参加者付。未知项留空，不视为免费。旧版双人的 30,000 元没有沿用。</p><form id="calc" onsubmit="return false"><h2>按手里的报价试算</h2><p>单位为元。共同开销填五人总额，个人交通和自选项目逐人填。确认没有的项目填 0。留空或负数记作待补，刷新页面会清空。</p>
 <div class="fields" id="common"></div><div id="members"></div><p id="amount" role="status"></p><button type="reset">清空试算</button></form>
 <h2>有价格依据的项目</h2>
 <div class="scroll" tabindex="0"><table>
@@ -1104,4 +1267,17 @@ function calc(){
 $('calc').addEventListener('input',calc);
 $('calc').addEventListener('reset',()=>setTimeout(calc,0));
 $('date').addEventListener('change',dates);window.addEventListener('hashchange',show);
-draw(0);dates();calc();show();</script></body></html>
+draw(0);dates();calc();show();
+const fareRows=[...document.querySelectorAll('#home table:first-of-type')][0].tBodies[0].rows;
+const cities=[...fareRows].map(row=>[row.cells[0].textContent,...[1,2].map(i=>Number(row.cells[i].textContent.replaceAll(',','')))]);
+$('airports').innerHTML=Array.from({length:5},(_,i)=>'<label>第 '+(i+1)+' 人<select aria-label="第 '+(i+1)+' 人出发机场"><option value="">待定</option>'+cities.map(([name],n)=>'<option value="'+n+'">'+name+'</option>').join('')+'</select></label>').join('');
+function compareFares(){
+ let n=0,early=0,late=0;
+ for(let el of $('airports').querySelectorAll('select')){
+  if(el.value==='')continue;
+  const [,a,b]=cities[Number(el.value)];n++;early+=a;late+=b;
+ }
+ const diff=early-late;
+ $('fareTotal').textContent=n?n+' 人预计往返机票　初三 '+money(early)+'　初四 '+money(late)+(diff===0?'　两者相同':'　'+(diff>0?'初四':'初三')+' 少 '+money(Math.abs(diff))):'依次选择出发机场，比两组日期的往返费用。';
+}
+$('airports').addEventListener('change',compareFares);compareFares();</script></body></html>

@@ -11,9 +11,51 @@
 
 [香港天文台公农历表](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1) · [国办通知](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html)。春节休 2/5–13，2/14 周日上班。请假按到家当天已能休息算，若落地后还需跨城或过夜，单独核第二天到岗时间。
 
+## 四地票价实查 · 乌鲁木齐往返
+
+**初三集合顺，初四部分人更省。** 初三这组最早 21:20、最晚 23:00 到，温州无须换飞机，江西按南昌出发。初四这组杭州省 640 元，温州省 440 元但跨午夜，上海省 120–185 元，南昌如要当天到反而多 100 元。要少请一天假、尽量不换飞机，优先初三。
+
+2026/12/30 北京时间 00:51–01:00 在 EgoLite 查看携程国内单程列表。四个出发城市、两组来回日期，共 16 个方向与日期组合。上海同一次搜索覆盖虹桥、浦东。表内逐班展开了普通成人经济舱，按 **20 公斤托运行李** 选档，未选年龄限定特惠、接送券包或另加 48 元的服务包。优先不用换飞机、当日抵达和可接受的价格，没有穷尽所有可能组合。
+
+点航班号可按该日重新查询，页面会变价。除标“经”的同号经停外，表内均为不经停。金额为人民币元/人，往返是两个单程相加。“剩 3 张”是查询时该档位的提示，其他档位未显示数量，不能推断五人有同价票。各地人数未定，未进入提交订单或付款环节。
+
+**加费估算怎么算**　[携程价格说明](https://help.ctrip.com/?hotCqId=2)说明价格栏与税费分列。按查询日普通成人国内每程计费一次、航程超过 800 公里估算，每程加 [民航发展基金 50 元](https://www.mof.gov.cn/gkml/caizhengwengao/2012wg/wg201205/201207/t20120724_668809.htm)与[燃油 150 元](https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261204_30883.html)，往返加 400 元。[国航公告](https://webresource.airchina.com.cn/zh-CN/content/c/2026-12-01/31021.shtml)可交叉核对。实际看出票日、经停计费和订单明细，若已显示含税不要再加。**最后一列是预算，未核到支付页总额。**
+
+### 初三出发 · 2 月 8–14 日
+
+| 出发机场 | 去程至乌市 | 返程至原机场 | 往返票面 | 加费估算 |
+|---|---|---|---:|---:|
+| 南昌昌北 | [CZ6684](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-08) 16:30–21:55 · ¥1,690 | [CZ6683](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-14) 10:55–15:40 · ¥1,530 | 3,220 | **3,620** |
+| 杭州萧山 | [CZ6920](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-08) 16:50–22:30 · ¥1,340 | [GS7521](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14) 13:50–18:30 · ¥2,680 | 4,020 | **4,420** |
+| 温州龙湾 | [UQ2544](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-08) 15:30–23:00 经达州 · ¥1,670 | [HU7819](https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-14) 09:30–16:20 经武汉 · ¥2,520 | 4,190 | **4,590** |
+| 上海虹桥 | [FM9221](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08) 17:10–22:40 · ¥1,180（剩3张） | [9C8748](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14) 16:50–21:35 · ¥2,380 | 3,560 | **3,960** |
+| 上海浦东 | [MU5687](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08) 15:25–21:20 · ¥1,280（剩3张） | [MU7274](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14) 10:15–14:40 · ¥2,200（剩3张） | 3,480 | **3,880** |
+
+### 初四出发 · 2 月 9–15 日
+
+| 出发机场 | 去程至乌市 | 返程至原机场 | 往返票面 | 加费估算 |
+|---|---|---|---:|---:|
+| 南昌昌北 | [RY8939](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09) 08:35–15:40 经西安 · ¥1,950 | [CZ6683](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-15) 11:00–15:40 · ¥1,370 | 3,320 | **3,720** |
+| 杭州萧山 | [MU9827](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-09) 13:55–19:25 · ¥1,320 | [CZ6979](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15) 08:55–13:50 · ¥2,060 | 3,380 | **3,780** |
+| 温州龙湾 | [UQ2546](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09) 17:30–00:30 次日 经汉中 · ¥1,890 | [HU7819](https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-15) 09:30–16:20 经武汉 · ¥1,860 | 3,750 | **4,150** |
+| 上海虹桥 | [HO1255](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09) 09:40–15:25 · ¥1,215 | [9C6928](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15) 19:15–23:55 · ¥2,160 | 3,375 | **3,775** |
+| 上海浦东 | [CZ6994](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09) 16:15–22:05 · ¥1,180 | [CA8308](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15) 17:50–22:30 · ¥2,180 | 3,360 | **3,760** |
+
+### 这些差价值得单独看
+
+- **温州想初四当晚到**　[2/9 温州至乌市](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09)另有东航 MU9908 + MU2783，11:15 起飞，太原转机 4 小时 20 分，22:10 到。展开的 1,200 元档注明 20 公斤托运、联程值机和行李直挂。比乌航含行李的 1,890 元少 690 元，早到 2 小时 20 分，但需换机。加 [2/15 回程](https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-15) 1,860 元，合计票面 3,060 元。按三个长航段各计费一次暂留 3,660 元，出票前复核通程权益和税费。
+- **只有随身行李时**　温州乌航[初三](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-08)与[初四](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09)起价分别 1,510 和 1,730 元，均无免费托运。春秋回虹桥 [2/14](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14) 9C8748 和 [2/15](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15) 9C6928 起价分别 2,200 和 1,980 元，均无免费托运，随身限一件 7 公斤、20 × 30 × 40 厘米。
+- **南昌的凌晨班**　[2/9 海南航空 HU7880](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09) 19:55 → 次日 01:00，不经停，20 公斤托运档 1,370 元，省 580 元。与上表返程合计票面 2,740 元，按两程约 3,140 元。保留首夜房间，第二天不让晚到的人早起主驾。
+- **杭州的低价条件**　[2/8 杭州去程](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-08) 970 元是北京中转的通程组合，查询时剩 3 张。[2/14 回程](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14) MU9828 列表价 2,040 元，20:25 → 次日 01:05。两者均未放入主表。
+- **上海看落地后的交通**　初四组回虹桥 23:55 才落地，浦东是 22:30。两组票面只差 15 元，按回家交通选。若有人从上海附近城市再坐火车，另查当晚末班。
+
+### 班表与实售页有何不同
+
+下面保留最初按班表配出的候选，便于价格变动时换班。班表和携程出现分钟级差异时，优先看出票记录。例子是南昌返程 CZ6683，2/14 携程显示 10:55，2/15 为 11:00。虹桥 CZ6996 初四显示 21:15 落地，比初三晚 5 分钟。
+
 ## A 线 · 初三晚集合
 
-时间均为北京时间。下表按覆盖 2027 年 2 月的公开周班和航段匹配，点航班号看来源。查到的是计划时刻，未锁座、未取得含税报价。选择“不经停”时还要在航班详情确认途中无其他机场。
+下表为公开班表的备选，按覆盖 2027 年 2 月的周班和航段匹配。点航班号看班表。时间均为北京时间，未锁座。
 
 | 出发地 | 2/8 去程，温州为同号经停 | 2/14 返程候选，除温州外 2/15 也可先查这班 |
 |---|---|---|
