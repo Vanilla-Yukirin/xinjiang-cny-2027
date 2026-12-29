@@ -1,4 +1,5 @@
 *.md text eol=lf
 trip.html text eol=lf
+flights.html text eol=lf
 index.html text eol=lf
 original.html -text

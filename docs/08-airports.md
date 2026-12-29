@@ -2,6 +2,8 @@
 
 **想少请假、控制开支，先看初三飞乌鲁木齐。** 一定要去赛湖和那拉提就直接把目的地设为伊宁，哪怕在乌市转机，也要把飞到伊宁的第二段算进去。想去禾木才选阿勒泰。三地对应[三条不同的七天路线](02-days.md)，表里只比机票。
 
+[打开独立机票对比页](../flights.html)可按出发地切换航班，查看跨日落地日期，再按实际人数合计。
+
 ## 每人往返要花多少
 
 下表为 **当日抵达的样本**。每格先写合计，再写去程和返程的单程起价。直为不经停，经为同一航班号经停，转为换航班。点任一单程可查看携程同日同方向的结果。上海同时比较虹桥和浦东，江西暂用南昌，广州单列为备选。
@@ -25,7 +27,7 @@
 
 ### 相比乌市，多花多少机票钱
 
-按上表每一行相减，单位为元。若南昌、杭州、温州和上海各一人，第五人也从其中一城走，最后一列就是四地差价之和再加最小或最大的一份。未计余票不足时的涨价，尤其温州低价档只有一张时不可按两张下单。
+按上表每一行相减，单位为元。若南昌、杭州、温州和上海各一人，第五人也从其中一城走，最后一列就是四地差价之和再加最小或最大的一份。仅为五人纸面试算。初三温州去伊宁和初四南昌去乌市的样本都只余一张，对应的范围上限重复计入了这些低价票，实际需要换档。
 
 | 日期与目的地 | 南昌 | 杭州 | 温州 | 上海 | 五人差额范围 |
 |---|---:|---:|---:|---:|---:|
@@ -60,8 +62,8 @@
 - **南昌最值得看去程中转**。[初三](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-08)北京换机 950 元，CZ6684 不经停 1,690 元。两种走法都接[初九 CZ6683](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-14)回南昌，票面差 740 元。返程绕成都反倒更贵。
 - [杭州](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-08)、[浦东](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08)和南昌初三的北京中转样本都接 MU9851，20:10 同时到。不同组合的余票不能相加。上海春秋不经停 1,110 元，只比中转贵 160 元，先看托运和税费再决定。
 - [温州初四](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09)经太原换机，1,200 元有 20 公斤托运、联程值机和直挂，22:10 到。UQ2546 经汉中起价 1,730 元，无免费托运，次日 00:30 到。这里换机既省钱也能早到。
-- **上海往返注意机场**。[初四浦东出发](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09)、[初十返回虹桥](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15)是上表的组合。若车停在浦东，可改 CA8308 不经停回浦东，22:30 到，起价 2,180 元，加 200 元能提前 85 分钟落地。
-- **乌市回杭州、上海**。[初九到杭州](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14)的春秋转石家庄 1,720 元，次日 08:55 才到。[初十到杭州](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15)同类组合 1,530 元，次日 09:10 到。[初九到浦东](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14)转石家庄 1,600 元，次日 23:55 才到。列表未展示完整航班号，不计入当日组合。
+- **上海往返注意机场**。[初四浦东出发](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09)、[初十返回虹桥](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15)是上表的组合。若车停在浦东，可改 CA8308 不经停回浦东，22:30 到，起价 2,180 元，比无托运的虹桥起价多 200 元，提前 85 分钟落地。按两班都含 20 公斤托运比较，虹桥 2,160 元，浦东只贵 20 元。[托运档位](01-flights.md)
+- **乌市回杭州、上海**。[2/14 乌市飞杭州](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14)的春秋转石家庄 1,720 元，次日 08:55 才到。[2/15 乌市飞杭州](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15)同类组合 1,530 元，次日 09:10 到。[2/14 乌市飞浦东](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14)转石家庄 1,600 元，次日 23:55 才到。列表未展示完整航班号，不计入当日组合。
 
 ### 伊宁 · 四地可以当晚住到同一家酒店
 

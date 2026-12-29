@@ -1,6 +1,8 @@
 # 五个人的新疆春节自驾
 
-[路书目录](https://vanilla-yukirin.github.io/xinjiang-cny-2027/) · [春节七日路书](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html) · [三地机票比价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#compare)
+[路书目录](https://vanilla-yukirin.github.io/xinjiang-cny-2027/) · [春节七日路书](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html) · [独立机票对比](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html)
+
+**[机票对比页](flights.html)**　选出发城市和日期后，可以分别换去程、返程。下方按各地人数算五人票价。缺价时只列班表和查票链接。去程和返程的起价之和未加税费，另购行李单算。
 
 **先比 2027 年 2 月 8 日飞乌鲁木齐、14 日回的组合。** 七天六晚，请 1 天假。杭州、上海两场和南昌有不经停候选，温州可选同号经停达州。分批到酒店，第二天再取车。江西具体机场和五人分布待定。若 2 月 9 日才走，15 日回来请 2 天。两组都遇到 14 日周日上班。[国办假期安排](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html) · [农历对照](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1) · [四地航班与查询入口](docs/01-flights.md)
 

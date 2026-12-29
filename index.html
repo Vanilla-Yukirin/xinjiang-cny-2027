@@ -26,6 +26,10 @@ h1{font:700 clamp(34px,5.4vw,61px)/1.3 "STSong","SimSun",serif;margin:10px 0 14p
 .primary{display:inline-block;margin-top:32px;background:#ffe1ad;color:#163941;border-radius:8px;font-weight:700;padding:12px 22px;text-decoration:none}
 .primary:hover{background:#ffcf8c}
 .primary span{margin-left:18px}
+.start{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.start a{margin:0}
+.air{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid #b1d5cc;color:#f7fffd;background:#15464d;border-radius:8px;text-decoration:none;font-weight:650}
+.air:hover{color:var(--ink);background:#e2f4ec}
 .title{margin:28px 0 13px}
 h2{font-size:20px;font-weight:650}
 .title small,footer{color:var(--mute);font-size:14px}
@@ -44,6 +48,7 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
  header{padding:18px 0;font-size:15px}.art{height:198px;width:100%}
  .lead{padding:25px 22px 146px;max-width:none}.lead p{font-size:15px}
  .primary{margin-top:20px;font-size:15px;padding:10px 15px}
+ .start{gap:8px;margin-top:20px}.start a{font-size:14px;padding:10px 12px}.start .primary span{margin-left:7px}
  .shortcuts{gap:8px}.shortcuts a{padding:13px}.shortcuts b{font-size:16px}.shortcuts span{font-size:13px}
  .title{margin:22px 0 10px;flex-wrap:wrap;gap:6px}.title small{font-size:12px}.pair{margin:22px 0}
 }
@@ -81,13 +86,16 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
    <div class="year">2027 春节　·　五人自驾</div>
    <h1 id="featured">新疆七日</h1>
    <p>初三或初四出发，七天六晚。<br>从乌鲁木齐、伊宁、阿勒泰三座城市中选一处集合。</p>
-   <a class="primary" href="trip.html">打开春节路书<span aria-hidden="true">→</span></a>
+   <div class="start">
+    <a class="primary" href="trip.html">打开春节路书<span aria-hidden="true">→</span></a>
+    <a class="air" href="flights.html">机票对比<span aria-hidden="true">↗</span></a>
+   </div>
   </div>
  </section>
  <nav aria-label="春节路书章节">
   <div class="title"><h2>直接看这一章</h2><small>2 月 8–14 日　/　2 月 9–15 日</small></div>
   <div class="shortcuts">
-   <a href="trip.html#compare"><b>三地比价</b><span>直飞、经停与换机</span></a>
+   <a href="trip.html#flights"><b>航班与请假</b><span>集合时间与托运预算</span></a>
    <a href="trip.html#days"><b>逐日安排</b><span>三条路线与六晚住宿</span></a>
    <a href="trip.html#maps"><b>自驾地图</b><span>18 段高德路线</span></a>
    <a href="trip.html#budget"><b>五人预算</b><span>个人开销与共同分摊</span></a>
