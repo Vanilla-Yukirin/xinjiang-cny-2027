@@ -110,6 +110,60 @@ footer{flex-wrap:wrap;margin:0 auto 34px!important;padding:8px 0}
  footer{font-size:13px}.footnote{margin-bottom:22px}
 }
 @media print{.filters,nav,#reset,footer{display:none}#cards{grid-template-columns:repeat(3,1fr)}.wrap{width:100%}header{background:white;color:black}.intro svg{display:none}.intro p,.kicker{color:#222}.ticket,#group{break-inside:avoid}}
+
+.filters{align-items:center;margin-bottom:10px}
+#types button{padding-inline:12px}
+.bagbar{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.bagbar label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:15px;color:var(--ink);font-weight:600}
+.bagbar input{margin:0;width:18px;height:18px;accent-color:var(--teal)}
+.bagbar a{margin-left:auto}
+#count{color:var(--teal);font-weight:650}
+#group .head{margin-bottom:4px}
+#group th,#group td{padding-block:7px}
+#group thead th:nth-child(2),#group tbody td:nth-child(2){text-align:left}
+#group table select{width:128px;max-width:100%;padding:5px 8px}
+#group tbody td small{font-size:12px;color:var(--orange)}
+#group .jump{font-weight:500}
+#group button:disabled{color:var(--muted);text-decoration:none;cursor:default}
+#group tbody tr.current th{border-left:3px solid var(--teal);padding-left:11px}
+#group tfoot td strong{font-size:21px}
+#group .breakdown{background:#eaf3ef;color:var(--ink);font-size:14px;font-weight:400}
+#group .breakdown td{font-size:14px;font-weight:500}
+#group .breakdown th{font-weight:500}
+#group .breakdown>*{padding-block:3px}
+#group .breakdown:first-child>*{padding-top:7px}
+#group .breakdown:nth-child(3)>*{padding-bottom:7px}
+#caveat{color:var(--muted)}
+#caveat .warn{color:var(--orange)}
+#detail{scroll-margin-top:15px}
+#peopleNav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}
+#peopleNav button{font-size:14px;padding:6px 12px}
+#detail .head{margin-top:8px}
+.charge{font-size:13px;line-height:1.6;color:#455f61;padding-top:8px;margin-top:9px;border-top:1px solid var(--line)}
+.charge strong{color:var(--teal);font-size:16px;white-space:nowrap}
+.note{color:var(--muted);font-size:13px;margin-top:4px}
+.rate{margin:12px 0;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:14px}
+.rate label{white-space:nowrap}
+.rate input{font:inherit;width:70px;padding:5px;border:1px solid #a2bcb7;border-radius:6px;background:var(--fog);color:var(--ink)}
+.rate button{padding:5px 10px}
+@media(max-width:760px){
+ #types{grid-template-columns:repeat(3,1fr);margin-top:10px}#types button{padding-inline:2px}
+ .bagbar{line-height:1.5;gap:6px}.bagbar a{margin-left:0}
+ #group th,#group td{padding-inline:3px;font-size:clamp(12px,3.5vw,15px)}
+ #group thead th{font-size:12px}#group tbody tr.current th{padding-left:0}
+ #group table select{width:clamp(65px,18vw,103px);padding:5px 2px;font-size:15px}
+ #group tbody td small{font-size:11px}
+ #group tfoot td strong{font-size:clamp(13px,3.7vw,16px)}
+ #group .breakdown td,#group .breakdown th{font-size:12px}
+ #group .head p{font-size:13px}
+ #peopleNav button{padding:5px 9px}
+ .charge{font-size:14px}
+}
+@media(max-width:365px){#group th,#group td{padding-inline:1px}#group tfoot td strong{font-size:12px}#group table select{width:59px;font-size:14px}}
+@media print{.bagbar,#peopleNav,.rate{display:none}}
+@media(max-width:760px){h1{font-size:clamp(23px,7.5vw,33px)}.intro p{max-width:29em}}
+#group{scroll-margin:12px}.return{display:inline-block;margin-top:12px;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -119,7 +173,7 @@ footer{flex-wrap:wrap;margin:0 auto 34px!important;padding:8px 0}
   <div class="intro">
    <div class="kicker">2027 春节　／　五地出发</div>
    <h1>飞往新疆，在哪儿集合？</h1>
-   <p>比较乌鲁木齐、伊宁、阿勒泰的往返机票，按五个人的出发地一起算。</p>
+   <p>每人选出发地，比较乌鲁木齐、伊宁、阿勒泰的含税往返预算。</p>
    <svg viewBox="0 0 460 176" aria-hidden="true">
     <circle cx="354" cy="67" r="43" fill="#ffd69b"/>
     <path fill="#376d74" d="M67 133 149 92 178 110 230 66 267 93 295 62 317 72 346 45 368 75 386 57 460 117 460 154 67 154Z"/>
@@ -135,34 +189,53 @@ footer{flex-wrap:wrap;margin:0 auto 34px!important;padding:8px 0}
 </header>
 <main class="wrap">
  <div class="filters">
-  <div class="field" id="origins" role="group" aria-label="出发城市"><span>出发地</span></div>
   <div class="field" id="dates" role="group" aria-label="去程和返程起飞日"><span>起飞日期</span>
    <button data-date="08">初三 <small>2/8–14</small></button><button data-date="09">初四 <small>2/9–15</small></button>
   </div>
+  <div class="field" id="types" role="group" aria-label="允许的航班类型"><span>航班类型</span>
+   <button data-mode="0">只看直飞</button><button data-mode="1">接受经停</button><button data-mode="2">接受中转</button>
+  </div>
  </div>
- <div class="head">
-  <div><h2 id="caption">每人往返</h2><p>去回票面合计，不含税费。下拉可切换班次和已查到的 20 公斤档。</p></div>
-  <button id="reset">恢复本城默认组合</button>
+ <div class="bagbar">
+  <label><input type="checkbox" id="bag" checked>每人去回各含 20 公斤托运</label>
+  <span id="scope"></span><a href="#rules">计价规则与来源 ↓</a>
  </div>
- <div id="cards" aria-live="polite"></div>
- <p class="footnote">北京时间 · 2026/12/30 00:51–02:54（已核 60/60 组） 携程列表快照。按所选班次计算，不代表当前余票或支付总价。<a href="#rules">票价口径与来源</a></p>
  <section id="group" aria-labelledby="gtitle">
-  <div class="head"><div><h2 id="gtitle">五个人一起算</h2><p>选择各地出发人数。点城市名调整该地航班，切换日期保留人数。</p></div><span class="muted" id="count"></span></div>
+  <div class="head"><div><h2 id="gtitle">五人往返预算</h2><p>每人选一个出发地，可重复。点旅客编号换航班。江西暂按南昌，上海含虹桥和浦东。</p></div><span id="count" aria-live="polite"></span></div>
   <div class="tablebox">
-   <table aria-label="各地每人往返价格和已选人数合计">
-    <thead><tr><th scope="col">出发地</th><th scope="col">人数</th><th scope="col">乌鲁木齐</th><th scope="col">伊宁</th><th scope="col">阿勒泰</th></tr></thead>
-    <tbody id="people"></tbody><tfoot id="sum"></tfoot>
+   <table aria-label="每人的含税往返估价与五人合计">
+    <thead><tr><th scope="col">旅客</th><th scope="col">出发地</th><th scope="col">乌鲁木齐</th><th scope="col">伊宁</th><th scope="col">阿勒泰</th></tr></thead>
+    <tbody id="people"></tbody><tfoot id="sum" aria-live="polite"></tfoot>
    </table>
   </div>
-  <p id="caveat" aria-live="polite"></p>
+  <div id="caveat" aria-live="polite"></div>
  </section>
+ <section id="detail" aria-labelledby="caption" hidden>
+  <div id="peopleNav" role="group" aria-label="切换旅客"></div>
+  <div class="head">
+   <div><h2 id="caption">个人往返</h2><p>分别选择去程和返程。下拉框显示单程含税价，换班只影响这位旅客。</p></div>
+   <button id="reset">恢复这位旅客的默认航班</button>
+  </div>
+  <div id="cards" aria-live="polite"></div>
+  <a class="return" href="#group">↑ 返回五人往返预算</a>
+ </section>
+ <p class="footnote">北京时间 · 2026/12/30 携程查询记录，共 60 组单程。价格随出票日、优惠和库存变化，未核实多人同价余票或支付页总价。</p>
  <details id="rules" open>
-  <summary>票价口径与来源</summary>
+  <summary>票价怎么算？</summary>
+  <p>下方按普通成人每人每航段计费，单位为元。可按出票时的新标准改数，页面会重新计算全部旅客的预算。</p>
+  <div class="rate">
+   <label>机建 <input type="number" id="fund" min="0" max="999" value="50"></label>
+   <label>燃油 ≤800 公里 <input type="number" id="short" min="0" max="999" value="80"></label>
+   <label>燃油 &gt;800 公里 <input type="number" id="long" min="0" max="999" value="150"></label>
+   <button id="defaults">恢复查询日费率</button>
+  </div>
   <ul>
-   <li>初三组 2 月 8 日出发、14 日返程，初四组 2 月 9 日出发、15 日返程。日期均指航班起飞日。江西暂用南昌昌北，上海覆盖虹桥和浦东。<a href="trip.html#flights">请假日历与江西其他机场</a></li>
-   <li>按普通成人单人票价记录，已排除查明的 55 岁以上多人特惠。默认组合优先同日到达、转机间隔至少两小时的样本，部分优先免换航站楼或有通程标记的航班。下拉可选更低价的换楼方案。两小时是本团的选票偏好。经停保留同一航班号，中转要换航班。多机场城市要核实具体机场和航站楼。</li>
-   <li>标注“已减”的价格已计入查询时的优惠，换账号或一次买多人票可能不同，不再重复扣减。“标通程”表示平台展示通程权益，行李直挂需在具体产品上确认。没有标明托运额度的档位尚待核实。<a href="trip.html#flights">乌市含 20 公斤托运的预算</a>另计税费，不能直接和这里相减。</li>
-   <li>点每段的“查票”回到携程原日期、原方向，打开后确认日期和人数。仅有班表时不推算价格，分段班表也不能保证联程。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/08-airports.md">逐班记录及班表出处</a> · <a href="https://help.ctrip.com/?hotCqId=2">携程帮助</a></li>
+   <li>初三组 2 月 8 日出发、14 日返程，初四组 2 月 9 日出发、15 日返程，均指起飞日。日期、筛选条件和托运选项全员共用，每种组合分别保留手选航班，刷新后重置。依次优先当天落地、换机至少留两小时、普通预订，再按含税价和时长排序。两小时是选票偏好，换楼或分开购票需另核衔接。<a href="trip.html#flights">请假日历与集合方案</a></li>
+   <li>每人往返估价为去回两张票的票价加机建和燃油。勾选托运时只用明确含 20 公斤的成人票档，已含的行李不重复收费。若低价档无托运或额度不明，且没有查到含行李档，就不计入。取消勾选后可看全部样本，另购行李费未计。中转要核对两段额度、直挂和提取要求。同价也可能有不同托运权益。</li>
+   <li>直飞不经停。同号经停按起讫地一段估算，换航班按两段分别算，即使其中一段另有经停。实际依客票和订单明细，含税报价勿再加费。<a href="https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202103/t20210315_206814.html">民航局运输规定</a> · <a href="https://m.thepaper.cn/newsDetail_forward_34217649">中转计费说明</a> · <a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-04-20/29105.shtml">国航运输总条件</a></li>
+   <li>普通国内航班的<a href="https://www.mof.gov.cn/gkml/caizhengwengao/2012wg/wg201205/201207/t20120724_668809.htm">民航发展基金</a>按 50 元估算，<a href="https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201904/t20190410_195589.html">部分支线机型免征</a>。燃油按 2026 年 12 月 5 日起成人标准预估，出票时再核。<a href="https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261204_30883.html">东航燃油公告</a> · <a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-12-01/31021.shtml">国航燃油公告</a></li>
+   <li>在乌市转机，往返<a href="https://flyteam.jp/en/airline_route/urc_yin/flight_schedule">伊宁</a>或<a href="https://flyteam.jp/en/airline_route/urc_aat/flight_schedule">阿勒泰</a>的疆内段按短段预估。其余样本按长段预留，含接近分界的<a href="https://flyteam.jp/en/airline_route/hgh_cgo/flight_schedule">郑州至杭州</a>。公开空距仅供参考，实际以出票计费为准。</li>
+   <li>每段的“查票”链接可打开携程对应方向和日期，点击后请核对人数、机场和具体产品。已减金额不再重复扣除，排除查明的学生及长者专享价。“通程”按平台标记记录。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/01-flights.md">乌市托运票档</a> · <a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/08-airports.md">原始票面与班表</a> · <a href="https://help.ctrip.com/?hotCqId=2">携程帮助</a></li>
   </ul>
  </details>
  <noscript>需要启用 JavaScript 才能切换航班。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/08-airports.md">阅读静态比价表</a></noscript>
@@ -170,107 +243,89 @@ footer{flex-wrap:wrap;margin:0 auto 34px!important;padding:8px 0}
 <footer class="wrap"><a href="index.html">返回路书目录</a><a href="trip.html#budget">带着含税价去算全程预算 →</a></footer>
 <script type="application/json" id="fares">
 {
-"aat-can14": {"time":"02:52","rows":[{"num":"CZ5834","type":"直","fare":3990,"start":"13:25","end":"19:00","plus":0,"mins":335,"apt":"","path":["白云T2","托运20kg"],"primary":false,"wait":0},{"num":"9C6620+9C7396","type":"转","fare":2820,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","无免费托运"],"primary":true,"wait":135},{"num":"9C6620+9C7396","type":"转","fare":3150,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","托运20kg","含行李档"],"primary":false,"wait":135}]},
-"aat-can15": {"time":"02:52","rows":[{"num":"CZ5834","type":"直","fare":3990,"start":"18:30","end":"23:35","plus":0,"mins":305,"apt":"","path":["白云T2","托运20kg"],"primary":false,"wait":0},{"num":"9H8380+CZ3208","type":"转","fare":2670,"start":"11:25","end":"20:40","plus":0,"mins":555,"apt":"","path":["转西安 3h15m","白云T2","换楼"],"primary":false,"wait":195},{"num":"CZ6842+CZ6883","type":"转","fare":2890,"start":"08:40","end":"18:00","plus":0,"mins":560,"apt":"","path":["转乌鲁木齐 2h35m","白云T2","托运20kg"],"primary":true,"wait":155}]},
-"aat-hgh14": {"time":"01:12","rows":[{"num":"GJ6100","type":"直","fare":3310,"start":"19:00","end":"00:30","plus":1,"mins":330,"apt":"","path":[],"primary":false,"wait":0},{"num":"GJ8082","type":"经","fare":3680,"start":"15:40","end":"22:15","plus":0,"mins":395,"apt":"","path":["停银川 50m","托运20kg"],"primary":false,"wait":0},{"num":"CZ6842+3U6224","type":"转","fare":3330,"start":"08:40","end":"22:40","plus":0,"mins":840,"apt":"","path":["转乌鲁木齐 5h50m","另停绵阳","托运20kg"],"primary":true,"wait":350}]},
-"aat-hgh15": {"time":"02:46","rows":[{"num":"GJ6100","type":"直","fare":3295,"start":"19:00","end":"00:30","plus":1,"mins":330,"apt":"","path":["托运20kg","已减15元"],"primary":false,"wait":0},{"num":"GJ8082","type":"经","fare":2931,"start":"15:40","end":"22:15","plus":0,"mins":395,"apt":"","path":["停银川 50m","托运20kg","已减9元"],"primary":false,"wait":0},{"num":"9H8380+MU2274","type":"转","fare":2490,"start":"11:25","end":"22:00","plus":0,"mins":635,"apt":"","path":["转西安 5h","换楼"],"primary":false,"wait":300},{"num":"CZ6842+CZ6989","type":"转","fare":2580,"start":"08:40","end":"22:45","plus":0,"mins":845,"apt":"","path":["转乌鲁木齐 7h50m","标通程"],"primary":true,"wait":470},{"num":"CZ6842+3U6224","type":"转","fare":2710,"start":"08:40","end":"22:40","plus":0,"mins":840,"apt":"","path":["转乌鲁木齐 5h50m","另停绵阳","托运20kg","剩2张"],"primary":false,"wait":350},{"num":"9H8380+MU2223","type":"转","fare":2890,"start":"11:25","end":"18:50","plus":0,"mins":445,"apt":"","path":["转西安 2h","换楼"],"primary":false,"wait":120}]},
-"aat-khn14": {"time":"02:49","rows":[{"num":"CA2506+ZH9475","type":"转","fare":2169,"start":"11:55","end":"19:55","plus":0,"mins":480,"apt":"","path":["转成都 2h10m","托运20kg"],"primary":true,"wait":130}]},
-"aat-khn15": {"time":"02:50","rows":[{"num":"9C6686+RY6680","type":"转","fare":1840,"start":"15:00","end":"23:40","plus":0,"mins":520,"apt":"","path":["转成都 2h45m","无免费托运"],"primary":true,"wait":165},{"num":"9C6686+RY6680","type":"转","fare":1980,"start":"15:00","end":"23:40","plus":0,"mins":520,"apt":"","path":["转成都 2h45m","托运20kg","含行李档"],"primary":false,"wait":165}]},
-"aat-sha14": {"time":"02:47","rows":[{"num":"CZ6859","type":"直","fare":2950,"start":"10:00","end":"15:05","plus":0,"mins":305,"apt":"浦东","path":["托运20kg"],"primary":false,"wait":0},{"num":"9C7142","type":"经","fare":2890,"start":"18:40","end":"01:35","plus":1,"mins":415,"apt":"浦东","path":["停兰州 50m"],"primary":false,"wait":0},{"num":"9H8380+9C8676","type":"转","fare":2760,"start":"11:25","end":"23:40","plus":0,"mins":735,"apt":"虹桥","path":["转西安 6h45m","换楼"],"primary":false,"wait":405},{"num":"CZ6842+CZ6997","type":"转","fare":2940,"start":"08:40","end":"20:15","plus":0,"mins":695,"apt":"虹桥","path":["转乌鲁木齐 5h25m","托运20kg","标通程"],"primary":true,"wait":325},{"num":"MU6414+MU5130","type":"转","fare":3619,"start":"13:20","end":"21:40","plus":0,"mins":500,"apt":"浦东","path":["转北京 2h45m","直挂"],"primary":false,"wait":165}]},
-"aat-sha15": {"time":"02:47","rows":[{"num":"CZ8989","type":"直","fare":2950,"start":"10:00","end":"15:05","plus":0,"mins":305,"apt":"浦东","path":["托运20kg","剩2张"],"primary":false,"wait":0},{"num":"MU5526","type":"直","fare":3590,"start":"17:05","end":"21:55","plus":0,"mins":290,"apt":"浦东","path":[],"primary":false,"wait":0},{"num":"9C7142","type":"经","fare":2820,"start":"18:40","end":"01:35","plus":1,"mins":415,"apt":"浦东","path":["停兰州 50m","无免费托运"],"primary":false,"wait":0},{"num":"9C7142","type":"经","fare":2980,"start":"18:40","end":"01:35","plus":1,"mins":415,"apt":"浦东","path":["停兰州 50m","托运20kg","含行李档"],"primary":false,"wait":0},{"num":"9H8380+9C8948","type":"转","fare":2280,"start":"11:25","end":"20:45","plus":0,"mins":560,"apt":"虹桥","path":["转西安 3h45m","换楼"],"primary":false,"wait":225},{"num":"MU6414+MU9192","type":"转","fare":2320,"start":"13:20","end":"21:25","plus":0,"mins":485,"apt":"虹桥","path":["转北京 2h15m","托运20kg","直挂"],"primary":true,"wait":135},{"num":"MU6414+MU5130","type":"转","fare":2335,"start":"13:20","end":"21:40","plus":0,"mins":500,"apt":"浦东","path":["转北京 2h45m","剩3张"],"primary":false,"wait":165}]},
-"aat-wnz14": {"time":"02:48","rows":[{"num":"9H8380+KN5016","type":"转","fare":2780,"start":"11:25","end":"22:40","plus":0,"mins":675,"apt":"","path":["转西安 5h15m","换楼"],"primary":false,"wait":315},{"num":"9H8380+MU2289","type":"转","fare":2856,"start":"11:25","end":"19:50","plus":0,"mins":505,"apt":"","path":["转西安 2h45m","换楼"],"primary":false,"wait":165},{"num":"9H8380+9H8353","type":"转","fare":3010,"start":"11:25","end":"20:50","plus":0,"mins":565,"apt":"","path":["转西安 2h15m","另停宜昌","托运20kg"],"primary":true,"wait":135},{"num":"CA2506+CA9822","type":"转","fare":3100,"start":"11:55","end":"23:05","plus":0,"mins":670,"apt":"","path":["转成都 4h50m"],"primary":false,"wait":290}]},
-"aat-wnz15": {"time":"02:49","rows":[{"num":"9H8380+MU2289","type":"转","fare":2240,"start":"11:25","end":"19:50","plus":0,"mins":505,"apt":"","path":["转西安 2h45m","托运20kg","换楼","剩3张","普通档"],"primary":true,"wait":165},{"num":"9H8380+KN5016","type":"转","fare":2270,"start":"11:25","end":"21:50","plus":0,"mins":625,"apt":"","path":["转西安 4h20m","换楼","剩4张"],"primary":false,"wait":260},{"num":"CA2506+CA9822","type":"转","fare":2890,"start":"11:55","end":"23:05","plus":0,"mins":670,"apt":"","path":["转成都 4h50m"],"primary":false,"wait":290}]},
-"can-aat08": {"time":"02:51","rows":[{"num":"CZ5833","type":"直","fare":3990,"start":"12:15","end":"17:45","plus":0,"mins":330,"apt":"","path":["白云T2","托运20kg"],"primary":false,"wait":0},{"num":"JD5161+9C7119","type":"转","fare":1880,"start":"07:50","end":"21:25","plus":0,"mins":815,"apt":"","path":["转成都 7h10m","白云T3"],"primary":true,"wait":430},{"num":"AQ1115+9C7119","type":"转","fare":1899,"start":"12:35","end":"21:25","plus":0,"mins":530,"apt":"","path":["转成都 2h20m","白云T2","无免费托运"],"primary":false,"wait":140},{"num":"JD5161+3U6573","type":"转","fare":1980,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"","path":["转成都 4h40m","白云T3"],"primary":false,"wait":280},{"num":"3U6710+3U6573","type":"转","fare":2060,"start":"06:30","end":"18:30","plus":0,"mins":720,"apt":"","path":["转成都 5h45m","白云T2","标通程"],"primary":false,"wait":345}]},
-"can-aat09": {"time":"02:52","rows":[{"num":"CZ5833","type":"直","fare":3280,"start":"06:55","end":"12:30","plus":0,"mins":335,"apt":"","path":["白云T2","托运20kg"],"primary":false,"wait":0},{"num":"3U6710+3U6573","type":"转","fare":1710,"start":"06:30","end":"18:30","plus":0,"mins":720,"apt":"","path":["转成都 5h45m","白云T2","标通程","剩2张"],"primary":true,"wait":345},{"num":"JD5161+3U6573","type":"转","fare":1740,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"","path":["转成都 4h40m","白云T3","托运20kg","剩2张"],"primary":false,"wait":280},{"num":"MU6186+3U6573","type":"转","fare":1910,"start":"09:05","end":"18:30","plus":0,"mins":565,"apt":"","path":["转成都 3h15m","白云T3","剩2张"],"primary":false,"wait":195}]},
-"can-urc08": {"time":"02:53","rows":[{"num":"HU6259","type":"直","fare":1460,"start":"07:55","end":"13:25","plus":0,"mins":330,"apt":"","path":["白云T3","托运20kg"],"primary":false,"wait":0},{"num":"CZ6892","type":"直","fare":1580,"start":"15:15","end":"21:00","plus":0,"mins":345,"apt":"","path":["白云T2"],"primary":false,"wait":0},{"num":"CZ6882","type":"直","fare":1950,"start":"10:05","end":"15:40","plus":0,"mins":335,"apt":"","path":["白云T2","剩4张"],"primary":false,"wait":0},{"num":"AQ1165","type":"经","fare":1209,"start":"06:05","end":"13:00","plus":0,"mins":415,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩1张"],"primary":true,"wait":0},{"num":"9C7391+9C6367","type":"转","fare":1420,"start":"07:50","end":"21:00","plus":0,"mins":790,"apt":"","path":["转石家庄 6h5m","白云T3","无免费托运"],"primary":false,"wait":365}]},
-"can-urc09": {"time":"02:53","rows":[{"num":"HU6259","type":"直","fare":1540,"start":"07:55","end":"13:25","plus":0,"mins":330,"apt":"","path":["白云T3","托运20kg"],"primary":false,"wait":0},{"num":"CZ6888","type":"直","fare":1580,"start":"12:05","end":"17:30","plus":0,"mins":325,"apt":"","path":["白云T2","剩3张"],"primary":false,"wait":0},{"num":"AQ1165","type":"经","fare":1289,"start":"06:05","end":"13:05","plus":0,"mins":420,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩3张"],"primary":true,"wait":0},{"num":"9C7391+9C6367","type":"转","fare":1580,"start":"06:55","end":"20:00","plus":0,"mins":785,"apt":"","path":["转石家庄 5h35m","白云T3","无免费托运"],"primary":false,"wait":335}]},
-"can-yin08": {"time":"02:50","rows":[{"num":"CZ2369","type":"经","fare":3490,"start":"07:30","end":"15:35","plus":0,"mins":485,"apt":"","path":["停重庆 1h5m","白云T2","托运20kg"],"primary":false,"wait":0},{"num":"CZ6888+CZ6827","type":"转","fare":1760,"start":"12:05","end":"20:55","plus":0,"mins":530,"apt":"","path":["转乌鲁木齐 2h","白云T2","托运20kg","标通程"],"primary":true,"wait":120},{"num":"CZ8707+CZ6827","type":"转","fare":1760,"start":"10:55","end":"20:55","plus":0,"mins":600,"apt":"","path":["转乌鲁木齐 3h","白云T2"],"primary":false,"wait":180}]},
-"can-yin09": {"time":"02:51","rows":[{"num":"AQ1065+9C6669","type":"转","fare":1909,"start":"06:05","end":"17:55","plus":0,"mins":710,"apt":"","path":["转兰州 4h55m","白云T2"],"primary":true,"wait":295},{"num":"CZ6888+CZ6827","type":"转","fare":1920,"start":"12:05","end":"20:55","plus":0,"mins":530,"apt":"","path":["转乌鲁木齐 2h","白云T2","托运20kg","标通程","剩3张"],"primary":false,"wait":120},{"num":"CZ8707+CZ6827","type":"转","fare":1920,"start":"10:55","end":"20:55","plus":0,"mins":600,"apt":"","path":["转乌鲁木齐 3h","白云T2"],"primary":false,"wait":180}]},
-"hgh-aat08": {"time":"01:12","rows":[{"num":"GJ6099","type":"直","fare":2940,"start":"12:15","end":"18:05","plus":0,"mins":350,"apt":"","path":["托运20kg"],"primary":false,"wait":0},{"num":"GJ8081","type":"经","fare":3310,"start":"07:10","end":"14:35","plus":0,"mins":445,"apt":"","path":["停银川 50m"],"primary":false,"wait":0},{"num":"MF8491+3U6573","type":"转","fare":1900,"start":"07:30","end":"18:30","plus":0,"mins":660,"apt":"","path":["转成都 4h","托运20kg","标通程"],"primary":true,"wait":240}]},
-"hgh-aat09": {"time":"02:43","rows":[{"num":"3U6243","type":"直","fare":1980,"start":"06:30","end":"12:00","plus":0,"mins":330,"apt":"","path":["托运20kg","已减10元"],"primary":false,"wait":0},{"num":"GJ6099","type":"直","fare":2570,"start":"09:40","end":"15:30","plus":0,"mins":350,"apt":"","path":["已减10元"],"primary":false,"wait":0},{"num":"3U6940+3U6573","type":"转","fare":1590,"start":"07:40","end":"18:30","plus":0,"mins":650,"apt":"","path":["转成都 4h","托运20kg","标通程","剩2张"],"primary":true,"wait":240}]},
-"hgh-urc08": {"time":"00:51","rows":[{"num":"CZ6920","type":"直","fare":1340,"start":"16:50","end":"22:30","plus":0,"mins":340,"apt":"","path":["托运20kg"],"primary":false,"wait":0},{"num":"3U6223","type":"经","fare":1280,"start":"07:40","end":"14:50","plus":0,"mins":430,"apt":"","path":["停绵阳 45m"],"primary":false,"wait":0},{"num":"MU5194+MU9851","type":"转","fare":970,"start":"10:40","end":"20:10","plus":0,"mins":570,"apt":"","path":["转北京 2h35m","标通程","剩3张"],"primary":true,"wait":155}]},
-"hgh-urc09": {"time":"00:56","rows":[{"num":"MU9827","type":"直","fare":1320,"start":"13:55","end":"19:25","plus":0,"mins":330,"apt":"","path":["托运20kg"],"primary":false,"wait":0},{"num":"GS7520","type":"经","fare":1150,"start":"11:25","end":"18:15","plus":0,"mins":410,"apt":"","path":["停金昌 45m"],"primary":true,"wait":0}]},
-"hgh-yin08": {"time":"01:05","rows":[{"num":"MU2273","type":"经","fare":3030,"start":"06:25","end":"14:10","plus":0,"mins":465,"apt":"","path":["停西安 1h10m"],"primary":false,"wait":0},{"num":"CZ6990+CZ6827","type":"转","fare":1710,"start":"09:05","end":"20:55","plus":0,"mins":710,"apt":"","path":["转乌鲁木齐 4h45m","托运20kg","标通程"],"primary":true,"wait":285}]},
-"hgh-yin09": {"time":"01:08","rows":[{"num":"MU2273","type":"经","fare":2460,"start":"06:25","end":"14:10","plus":0,"mins":465,"apt":"","path":["停西安 1h10m","剩2张"],"primary":false,"wait":0},{"num":"GS7520+GS7537","type":"转","fare":1650,"start":"11:25","end":"22:20","plus":0,"mins":655,"apt":"","path":["转乌鲁木齐 2h45m","另停金昌"],"primary":true,"wait":165}]},
-"khn-aat08": {"time":"02:49","rows":[{"num":"RY6665+9C7119","type":"转","fare":1910,"start":"08:20","end":"21:25","plus":0,"mins":785,"apt":"","path":["转成都 6h15m"],"primary":true,"wait":375},{"num":"ZH9472+9C7119","type":"转","fare":1940,"start":"12:25","end":"21:25","plus":0,"mins":540,"apt":"","path":["转成都 2h15m","无免费托运"],"primary":false,"wait":135},{"num":"ZH9472+9C7119","type":"转","fare":2100,"start":"12:25","end":"21:25","plus":0,"mins":540,"apt":"","path":["转成都 2h15m","托运20kg","含行李档"],"primary":false,"wait":135},{"num":"MU5551+MU2377","type":"转","fare":2180,"start":"07:40","end":"18:40","plus":0,"mins":660,"apt":"","path":["转西安 4h50m","标通程"],"primary":false,"wait":290}]},
-"khn-aat09": {"time":"02:49","rows":[{"num":"MU6502+3U6573","type":"转","fare":2010,"start":"06:45","end":"18:30","plus":0,"mins":705,"apt":"","path":["转成都 5h50m","剩2张"],"primary":true,"wait":350},{"num":"RY6665+3U6573","type":"转","fare":2112,"start":"08:20","end":"18:30","plus":0,"mins":610,"apt":"","path":["转成都 3h45m","无免费托运"],"primary":false,"wait":225},{"num":"RY6665+3U6573","type":"转","fare":2302,"start":"08:20","end":"18:30","plus":0,"mins":610,"apt":"","path":["转成都 3h45m","托运20kg","含行李档"],"primary":false,"wait":225}]},
-"khn-urc08": {"time":"00:53","rows":[{"num":"CZ6684","type":"直","fare":1690,"start":"16:30","end":"21:55","plus":0,"mins":325,"apt":"","path":["托运20kg"],"primary":false,"wait":0},{"num":"RY8939","type":"经","fare":1630,"start":"08:35","end":"15:40","plus":0,"mins":425,"apt":"","path":["停西安 1h10m"],"primary":false,"wait":0},{"num":"MU5173+MU9851","type":"转","fare":950,"start":"07:35","end":"20:10","plus":0,"mins":755,"apt":"","path":["转北京 5h35m","直挂","剩2张"],"primary":true,"wait":335}]},
-"khn-urc09": {"time":"00:56","rows":[{"num":"HU7880","type":"直","fare":1370,"start":"19:55","end":"01:00","plus":1,"mins":305,"apt":"","path":["托运20kg"],"primary":false,"wait":0},{"num":"RY8939","type":"经","fare":1950,"start":"08:35","end":"15:40","plus":0,"mins":425,"apt":"","path":["停西安 1h10m","托运20kg"],"primary":false,"wait":0},{"num":"MU5173+MU9851","type":"转","fare":1115,"start":"07:35","end":"20:10","plus":0,"mins":755,"apt":"","path":["转北京 5h35m","标通程","剩1张"],"primary":true,"wait":335},{"num":"MU6114+MU9851","type":"转","fare":1287,"start":"09:40","end":"20:10","plus":0,"mins":630,"apt":"","path":["转北京 3h25m"],"primary":false,"wait":205}]},
-"khn-yin08": {"time":"01:11","rows":[{"num":"CA1582+CA1255","type":"转","fare":1730,"start":"07:30","end":"20:25","plus":0,"mins":775,"apt":"","path":["转北京 5h5m","标通程","换楼"],"primary":true,"wait":305}]},
-"khn-yin09": {"time":"01:11","rows":[{"num":"9C7402+9C6669","type":"转","fare":1770,"start":"07:30","end":"17:55","plus":0,"mins":625,"apt":"","path":["转兰州 3h45m","无免费托运"],"primary":true,"wait":225},{"num":"9C7402+9C6669","type":"转","fare":2050,"start":"07:30","end":"17:55","plus":0,"mins":625,"apt":"","path":["转兰州 3h45m","托运20kg","含行李档"],"primary":false,"wait":225}]},
-"sha-aat08": {"time":"02:46","rows":[{"num":"CZ8990","type":"直","fare":2590,"start":"16:15","end":"22:20","plus":0,"mins":365,"apt":"浦东","path":["托运20kg"],"primary":false,"wait":0},{"num":"MU5525","type":"直","fare":3590,"start":"10:00","end":"16:15","plus":0,"mins":375,"apt":"浦东","path":[],"primary":false,"wait":0},{"num":"9C7141","type":"经","fare":3090,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","无免费托运"],"primary":false,"wait":0},{"num":"9C7141","type":"经","fare":3250,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","托运20kg","含行李档"],"primary":false,"wait":0},{"num":"9C8819+9C7119","type":"转","fare":1870,"start":"07:45","end":"21:25","plus":0,"mins":820,"apt":"虹桥","path":["转成都 6h"],"primary":true,"wait":360},{"num":"MU5411+9C7119","type":"转","fare":1910,"start":"11:45","end":"21:25","plus":0,"mins":580,"apt":"浦东","path":["转成都 2h20m","无免费托运","普通档"],"primary":false,"wait":140},{"num":"CZ8233+3U6573","type":"转","fare":2010,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"浦东","path":["转成都 3h20m"],"primary":false,"wait":200},{"num":"MU5411+9C7119","type":"转","fare":2070,"start":"11:45","end":"21:25","plus":0,"mins":580,"apt":"浦东","path":["转成都 2h20m","托运20kg","含行李档"],"primary":false,"wait":140}]},
-"sha-aat09": {"time":"02:47","rows":[{"num":"CZ6860","type":"直","fare":2950,"start":"16:15","end":"22:20","plus":0,"mins":365,"apt":"浦东","path":["托运20kg"],"primary":false,"wait":0},{"num":"MU5525","type":"直","fare":3060,"start":"07:55","end":"13:45","plus":0,"mins":350,"apt":"浦东","path":[],"primary":false,"wait":0},{"num":"9C7141","type":"经","fare":3040,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","无免费托运"],"primary":false,"wait":0},{"num":"9C7141","type":"经","fare":3200,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","托运20kg","含行李档"],"primary":false,"wait":0},{"num":"9C8819+3U6573","type":"转","fare":1812,"start":"07:45","end":"18:30","plus":0,"mins":645,"apt":"虹桥","path":["转成都 3h45m","无免费托运","限最多4人"],"primary":true,"wait":225},{"num":"CZ8233+3U6573","type":"转","fare":1890,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"浦东","path":["转成都 3h20m","剩2张"],"primary":false,"wait":200},{"num":"9C8819+3U6573","type":"转","fare":1932,"start":"07:45","end":"18:30","plus":0,"mins":645,"apt":"虹桥","path":["转成都 3h45m","托运20kg","含行李档","限最多4人"],"primary":false,"wait":225}]},
-"sha-urc08": {"time":"00:59","rows":[{"num":"9C6927","type":"直","fare":1110,"start":"06:35","end":"12:05","plus":0,"mins":330,"apt":"虹桥","path":[],"primary":false,"wait":0},{"num":"FM9221","type":"直","fare":1180,"start":"17:10","end":"22:40","plus":0,"mins":330,"apt":"虹桥","path":["托运20kg","剩3张"],"primary":false,"wait":0},{"num":"MU5687","type":"直","fare":1280,"start":"15:25","end":"21:20","plus":0,"mins":355,"apt":"浦东","path":["托运20kg","剩3张"],"primary":false,"wait":0},{"num":"GS7482","type":"经","fare":1000,"start":"11:20","end":"18:45","plus":0,"mins":445,"apt":"浦东","path":["停宜昌 45m"],"primary":false,"wait":0},{"num":"MU5129+MU9851","type":"转","fare":950,"start":"09:15","end":"20:10","plus":0,"mins":655,"apt":"浦东","path":["转北京 4h","标通程","剩1张"],"primary":true,"wait":240}]},
-"sha-urc09": {"time":"00:58","rows":[{"num":"CZ6994","type":"直","fare":1180,"start":"16:15","end":"22:05","plus":0,"mins":350,"apt":"浦东","path":["托运20kg"],"primary":false,"wait":0},{"num":"HO1255","type":"直","fare":1215,"start":"09:40","end":"15:25","plus":0,"mins":345,"apt":"虹桥","path":["托运20kg"],"primary":false,"wait":0},{"num":"CA8319","type":"经","fare":1100,"start":"07:40","end":"15:25","plus":0,"mins":465,"apt":"浦东","path":["停西宁 1h15m"],"primary":true,"wait":0},{"num":"9C6517+9C6367","type":"转","fare":1120,"start":"07:15","end":"20:00","plus":0,"mins":765,"apt":"虹桥","path":["转石家庄 6h10m","标通程"],"primary":false,"wait":370}]},
-"sha-yin08": {"time":"01:09","rows":[{"num":"GS7482+GS7537","type":"转","fare":1500,"start":"11:20","end":"22:20","plus":0,"mins":660,"apt":"浦东","path":["转乌鲁木齐 2h30m","另停宜昌"],"primary":true,"wait":150},{"num":"CZ6998+CZ6827","type":"转","fare":1580,"start":"08:40","end":"20:55","plus":0,"mins":735,"apt":"虹桥","path":["转乌鲁木齐 5h10m","标通程"],"primary":false,"wait":310}]},
-"sha-yin09": {"time":"01:09","rows":[{"num":"MU6843","type":"直","fare":2810,"start":"06:45","end":"12:55","plus":0,"mins":370,"apt":"浦东","path":["托运20kg"],"primary":false,"wait":0},{"num":"9C6623+9C6669","type":"转","fare":1680,"start":"06:30","end":"17:55","plus":0,"mins":685,"apt":"浦东","path":["转兰州 4h20m","无免费托运","标通程"],"primary":true,"wait":260},{"num":"HO1255+GS7537","type":"转","fare":1703,"start":"09:40","end":"22:20","plus":0,"mins":760,"apt":"虹桥","path":["转乌鲁木齐 5h35m"],"primary":false,"wait":335}]},
-"urc-can14": {"time":"02:53","rows":[{"num":"CZ6891","type":"直","fare":2330,"start":"08:45","end":"14:00","plus":0,"mins":315,"apt":"","path":["白云T2","托运20kg"],"primary":true,"wait":0},{"num":"CZ6883","type":"直","fare":2330,"start":"12:45","end":"18:00","plus":0,"mins":315,"apt":"","path":["白云T2"],"primary":false,"wait":0},{"num":"CZ8708","type":"直","fare":2330,"start":"17:45","end":"22:35","plus":0,"mins":290,"apt":"","path":["白云T2"],"primary":false,"wait":0},{"num":"AQ1166","type":"经","fare":2145,"start":"18:55","end":"01:35","plus":1,"mins":400,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩2张"],"primary":false,"wait":0},{"num":"MU6112+MU6309","type":"转","fare":2473,"start":"10:30","end":"19:50","plus":0,"mins":560,"apt":"","path":["转北京 2h50m","白云T3","托运20kg","直挂"],"primary":false,"wait":170}]},
-"urc-can15": {"time":"02:54","rows":[{"num":"CZ6014","type":"直","fare":2140,"start":"08:45","end":"14:00","plus":0,"mins":315,"apt":"","path":["白云T2","托运20kg"],"primary":true,"wait":0},{"num":"CZ6895","type":"直","fare":2140,"start":"11:10","end":"16:00","plus":0,"mins":290,"apt":"","path":["白云T2"],"primary":false,"wait":0},{"num":"CZ6883","type":"直","fare":2140,"start":"12:40","end":"18:00","plus":0,"mins":320,"apt":"","path":["白云T2"],"primary":false,"wait":0},{"num":"CZ6885","type":"直","fare":2140,"start":"14:45","end":"19:55","plus":0,"mins":310,"apt":"","path":["白云T2"],"primary":false,"wait":0},{"num":"CZ8708","type":"直","fare":2140,"start":"17:45","end":"22:35","plus":0,"mins":290,"apt":"","path":["白云T2"],"primary":false,"wait":0},{"num":"AQ1166","type":"经","fare":1848,"start":"18:55","end":"01:35","plus":1,"mins":400,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩4张"],"primary":false,"wait":0},{"num":"MU6112+MU6309","type":"转","fare":2223,"start":"10:30","end":"19:50","plus":0,"mins":560,"apt":"","path":["转北京 2h50m","白云T3","托运20kg","直挂"],"primary":false,"wait":170}]},
-"urc-hgh14": {"time":"00:59","rows":[{"num":"GS7521","type":"直","fare":2680,"start":"13:50","end":"18:30","plus":0,"mins":280,"apt":"","path":["托运20kg"],"primary":false,"wait":0},{"num":"GS7517","type":"经","fare":2390,"start":"10:50","end":"17:20","plus":0,"mins":390,"apt":"","path":["停万州 45m"],"primary":true,"wait":0}]},
-"urc-hgh15": {"time":"00:56","rows":[{"num":"CZ6979","type":"直","fare":2060,"start":"08:55","end":"13:50","plus":0,"mins":295,"apt":"","path":["托运20kg"],"primary":false,"wait":0},{"num":"GS7517","type":"经","fare":2000,"start":"10:50","end":"17:20","plus":0,"mins":390,"apt":"","path":["停万州 45m"],"primary":true,"wait":0}]},
-"urc-khn14": {"time":"00:59","rows":[{"num":"CZ6683","type":"直","fare":1530,"start":"10:55","end":"15:40","plus":0,"mins":285,"apt":"","path":["托运20kg"],"primary":true,"wait":0},{"num":"RY8940","type":"经","fare":1950,"start":"17:30","end":"23:55","plus":0,"mins":385,"apt":"","path":["停西安 1h5m"],"primary":false,"wait":0},{"num":"FM9546+MU6370","type":"转","fare":1555,"start":"07:55","end":"18:10","plus":0,"mins":615,"apt":"","path":["转成都 4h25m","标通程"],"primary":false,"wait":265}]},
-"urc-khn15": {"time":"00:57","rows":[{"num":"CZ6683","type":"直","fare":1370,"start":"11:00","end":"15:40","plus":0,"mins":280,"apt":"","path":["托运20kg"],"primary":true,"wait":0},{"num":"RY8940","type":"经","fare":1950,"start":"17:30","end":"23:55","plus":0,"mins":385,"apt":"","path":["停西安 1h5m"],"primary":false,"wait":0},{"num":"FM9546+MU6370","type":"转","fare":1480,"start":"07:55","end":"18:10","plus":0,"mins":615,"apt":"","path":["转成都 4h25m","标通程","剩4张"],"primary":false,"wait":265}]},
-"urc-sha14": {"time":"00:55","rows":[{"num":"MU7274","type":"直","fare":2200,"start":"10:15","end":"14:40","plus":0,"mins":265,"apt":"浦东","path":["托运20kg","剩3张"],"primary":false,"wait":0},{"num":"9C8748","type":"直","fare":2200,"start":"16:50","end":"21:35","plus":0,"mins":285,"apt":"虹桥","path":["无免费托运"],"primary":false,"wait":0},{"num":"CA8320","type":"经","fare":2180,"start":"16:25","end":"22:30","plus":0,"mins":365,"apt":"浦东","path":["停西宁 45m"],"primary":true,"wait":0}]},
-"urc-sha15": {"time":"00:58","rows":[{"num":"9C6928","type":"直","fare":1980,"start":"19:15","end":"23:55","plus":0,"mins":280,"apt":"虹桥","path":["无免费托运"],"primary":true,"wait":0},{"num":"CA8308","type":"直","fare":2180,"start":"17:50","end":"22:30","plus":0,"mins":280,"apt":"浦东","path":["托运20kg"],"primary":false,"wait":0},{"num":"GS7481","type":"经","fare":2270,"start":"13:20","end":"19:55","plus":0,"mins":395,"apt":"浦东","path":["停宜昌 45m"],"primary":false,"wait":0}]},
-"urc-wnz14": {"time":"00:55","rows":[{"num":"HU7819","type":"经","fare":2520,"start":"09:30","end":"16:20","plus":0,"mins":410,"apt":"","path":["停武汉 1h","托运20kg"],"primary":false,"wait":0},{"num":"PN6288+ZH8383","type":"转","fare":2000,"start":"12:40","end":"21:00","plus":0,"mins":500,"apt":"","path":["转郑州 2h20m"],"primary":true,"wait":140}]},
-"urc-wnz15": {"time":"00:58","rows":[{"num":"HU7819","type":"经","fare":1860,"start":"09:30","end":"16:20","plus":0,"mins":410,"apt":"","path":["停武汉 1h","托运20kg"],"primary":true,"wait":0},{"num":"PN6288+ZH8383","type":"转","fare":1880,"start":"12:40","end":"21:00","plus":0,"mins":500,"apt":"","path":["转郑州 2h20m"],"primary":false,"wait":140}]},
-"wnz-aat08": {"time":"02:48","rows":[{"num":"3U6902+9C7119","type":"转","fare":1990,"start":"11:10","end":"21:25","plus":0,"mins":615,"apt":"","path":["转成都 3h10m","无免费托运"],"primary":true,"wait":190},{"num":"3U6902+9C7119","type":"转","fare":2150,"start":"11:10","end":"21:25","plus":0,"mins":615,"apt":"","path":["转成都 3h10m","托运20kg","含行李档"],"primary":false,"wait":190},{"num":"CA8523+GS7669","type":"转","fare":2545,"start":"08:30","end":"17:40","plus":0,"mins":550,"apt":"","path":["转西安 2h25m","换楼","剩3张"],"primary":false,"wait":145},{"num":"CA1540+CA1241","type":"转","fare":4660,"start":"08:00","end":"19:40","plus":0,"mins":700,"apt":"","path":["转北京 4h20m","标通程"],"primary":false,"wait":260}]},
-"wnz-aat09": {"time":"02:48","rows":[{"num":"CA8523+MU2377","type":"转","fare":2587,"start":"08:30","end":"18:40","plus":0,"mins":610,"apt":"","path":["转西安 3h5m","托运20kg","换楼"],"primary":true,"wait":185}]},
-"wnz-urc08": {"time":"00:54","rows":[{"num":"UQ2544","type":"经","fare":1510,"start":"15:30","end":"23:00","plus":0,"mins":450,"apt":"","path":["停达州 1h","无免费托运"],"primary":false,"wait":0},{"num":"9C6126+9C6367","type":"转","fare":1080,"start":"11:05","end":"21:00","plus":0,"mins":595,"apt":"","path":["转石家庄 3h"],"primary":true,"wait":180}]},
-"wnz-urc09": {"time":"00:57","rows":[{"num":"UQ2546","type":"经","fare":1730,"start":"17:30","end":"00:30","plus":1,"mins":420,"apt":"","path":["停汉中 45m","无免费托运"],"primary":false,"wait":0},{"num":"MU9908+MU2783","type":"转","fare":1200,"start":"11:15","end":"22:10","plus":0,"mins":655,"apt":"","path":["转太原 4h20m","托运20kg","直挂"],"primary":true,"wait":260}]},
-"wnz-yin08": {"time":"01:10","rows":[{"num":"KN5916+CZ5264","type":"转","fare":2170,"start":"07:10","end":"22:30","plus":0,"mins":920,"apt":"","path":["转北京 5h35m","另停东营","托运20kg","剩1张"],"primary":true,"wait":335},{"num":"CZ8812+CZ5264","type":"转","fare":2700,"start":"08:15","end":"22:30","plus":0,"mins":855,"apt":"","path":["转北京 6h5m"],"primary":false,"wait":365}]},
-"wnz-yin09": {"time":"01:10","rows":[{"num":"KN5916+CZ5264","type":"转","fare":2090,"start":"07:10","end":"22:30","plus":0,"mins":920,"apt":"","path":["转北京 5h35m","另停东营","托运20kg","剩1张"],"primary":true,"wait":335},{"num":"CZ8812+CZ5264","type":"转","fare":2700,"start":"08:15","end":"22:30","plus":0,"mins":855,"apt":"","path":["转北京 6h5m"],"primary":false,"wait":365}]},
-"yin-can14": {"time":"02:50","rows":[{"num":"CZ2370","type":"经","fare":3790,"start":"16:20","end":"23:35","plus":0,"mins":435,"apt":"","path":["停重庆 1h5m","白云T2","托运20kg"],"primary":false,"wait":0},{"num":"9C7126+9C7396","type":"转","fare":2730,"start":"13:35","end":"23:35","plus":0,"mins":600,"apt":"","path":["转兰州 3h20m","白云T3","无免费托运","标通程"],"primary":true,"wait":200},{"num":"CZ6826+CZ6895","type":"转","fare":3240,"start":"08:00","end":"15:55","plus":0,"mins":475,"apt":"","path":["转乌鲁木齐 1h20m","白云T2","标通程"],"primary":false,"wait":80}]},
-"yin-can15": {"time":"02:51","rows":[{"num":"CZ2370","type":"经","fare":3110,"start":"16:20","end":"23:35","plus":0,"mins":435,"apt":"","path":["停重庆 1h5m","白云T2","托运20kg"],"primary":false,"wait":0},{"num":"9C7126+9C7396","type":"转","fare":2550,"start":"13:35","end":"23:35","plus":0,"mins":600,"apt":"","path":["转兰州 3h20m","白云T3","无免费托运","标通程"],"primary":true,"wait":200},{"num":"MU2274+CZ3204","type":"转","fare":2738,"start":"14:55","end":"23:55","plus":0,"mins":540,"apt":"","path":["转西安 2h25m","白云T2"],"primary":false,"wait":145}]},
-"yin-hgh14": {"time":"01:08","rows":[{"num":"MU2274","type":"经","fare":3700,"start":"14:55","end":"22:00","plus":0,"mins":425,"apt":"","path":["停西安 1h10m"],"primary":false,"wait":0},{"num":"9C7152+CZ3939","type":"转","fare":2540,"start":"11:55","end":"20:30","plus":0,"mins":515,"apt":"","path":["转郑州 2h35m","无免费托运"],"primary":true,"wait":155},{"num":"9C7152+CZ3939","type":"转","fare":2720,"start":"11:55","end":"20:30","plus":0,"mins":515,"apt":"","path":["转郑州 2h35m","托运20kg","含行李档"],"primary":false,"wait":155}]},
-"yin-hgh15": {"time":"01:09","rows":[{"num":"MU2274","type":"经","fare":3410,"start":"14:55","end":"22:00","plus":0,"mins":425,"apt":"","path":["停西安 1h10m"],"primary":false,"wait":0},{"num":"CZ6822+CZ6989","type":"转","fare":2560,"start":"09:35","end":"22:45","plus":0,"mins":790,"apt":"","path":["转乌鲁木齐 6h55m","托运20kg","标通程"],"primary":true,"wait":415}]},
-"yin-khn14": {"time":"01:11","rows":[{"num":"3U6592+RY6680","type":"转","fare":2290,"start":"15:20","end":"23:40","plus":0,"mins":500,"apt":"","path":["转成都 2h30m","托运20kg"],"primary":true,"wait":150}]},
-"yin-khn15": {"time":"01:12","rows":[{"num":"MU2364+MU9932","type":"转","fare":2240,"start":"07:30","end":"15:35","plus":0,"mins":485,"apt":"","path":["转西安 2h40m","托运20kg","直挂"],"primary":true,"wait":160}]},
-"yin-sha14": {"time":"01:09","rows":[{"num":"9C7126+9C6624","type":"转","fare":2810,"start":"13:35","end":"22:50","plus":0,"mins":555,"apt":"浦东","path":["转兰州 3h","无免费托运","标通程"],"primary":true,"wait":180},{"num":"MU2274+9C8676","type":"转","fare":2822,"start":"14:55","end":"23:40","plus":0,"mins":525,"apt":"虹桥","path":["转西安 2h55m","剩1张"],"primary":false,"wait":175}]},
-"yin-sha15": {"time":"01:10","rows":[{"num":"9C7126+9C6464","type":"转","fare":2455,"start":"13:35","end":"22:50","plus":0,"mins":555,"apt":"浦东","path":["转兰州 3h","无免费托运","标通程"],"primary":true,"wait":180},{"num":"MU2364+MU2176","type":"转","fare":2580,"start":"07:30","end":"15:45","plus":0,"mins":495,"apt":"浦东","path":["转西安 2h35m","标通程"],"primary":false,"wait":155},{"num":"MU2364+MU2226","type":"转","fare":2780,"start":"07:30","end":"14:55","plus":0,"mins":445,"apt":"虹桥","path":["转西安 2h5m","标通程"],"primary":false,"wait":125}]},
-"yin-wnz14": {"time":"01:10","rows":[{"num":"9C7152+ZH8383","type":"转","fare":2510,"start":"11:55","end":"21:00","plus":0,"mins":545,"apt":"","path":["转郑州 2h45m","无免费托运"],"primary":true,"wait":165},{"num":"9C7152+ZH8383","type":"转","fare":2690,"start":"11:55","end":"21:00","plus":0,"mins":545,"apt":"","path":["转郑州 2h45m","托运20kg","含行李档"],"primary":false,"wait":165}]},
-"yin-wnz15": {"time":"01:11","rows":[{"num":"MU2364+MU2289","type":"转","fare":2330,"start":"07:30","end":"19:50","plus":0,"mins":740,"apt":"","path":["转西安 6h35m","托运20kg","直挂","部分档余3张"],"primary":true,"wait":395}]}
+"aat-can14": {"time":"02:52","rows":[{"num":"CZ5834","type":"直","fare":3990,"start":"13:25","end":"19:00","plus":0,"mins":335,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"9C6620+9C7396","type":"转","fare":2820,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","无免费托运"],"wait":135},{"num":"9C6620+9C7396","type":"转","fare":3150,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","托运20kg","含行李档"],"wait":135}]},
+"aat-can15": {"time":"02:52","rows":[{"num":"CZ5834","type":"直","fare":3990,"start":"18:30","end":"23:35","plus":0,"mins":305,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"9H8380+CZ3208","type":"转","fare":2670,"start":"11:25","end":"20:40","plus":0,"mins":555,"apt":"","path":["转西安 3h15m","白云T2","换楼"],"wait":195},{"num":"CZ6842+CZ6883","type":"转","fare":2890,"start":"08:40","end":"18:00","plus":0,"mins":560,"apt":"","path":["转乌鲁木齐 2h35m","白云T2","托运20kg"],"wait":155}]},
+"aat-hgh14": {"time":"01:12","rows":[{"num":"GJ6100","type":"直","fare":3299,"start":"19:00","end":"00:30","plus":1,"mins":330,"apt":"","path":["托运20kg","已减11元","含旅游券包"],"wait":0,"time":"03:28"},{"num":"GJ8082","type":"经","fare":3680,"start":"15:40","end":"22:15","plus":0,"mins":395,"apt":"","path":["停银川 50m","托运20kg"],"wait":0},{"num":"CZ6842+3U6224","type":"转","fare":3330,"start":"08:40","end":"22:40","plus":0,"mins":840,"apt":"","path":["转乌鲁木齐 5h50m","另停绵阳","托运20kg"],"wait":350}]},
+"aat-hgh15": {"time":"02:46","rows":[{"num":"GJ6100","type":"直","fare":3295,"start":"19:00","end":"00:30","plus":1,"mins":330,"apt":"","path":["托运20kg","已减15元"],"wait":0},{"num":"GJ8082","type":"经","fare":2931,"start":"15:40","end":"22:15","plus":0,"mins":395,"apt":"","path":["停银川 50m","托运20kg","已减9元"],"wait":0},{"num":"9H8380+MU2274","type":"转","fare":2490,"start":"11:25","end":"22:00","plus":0,"mins":635,"apt":"","path":["转西安 5h","换楼"],"wait":300},{"num":"CZ6842+CZ6989","type":"转","fare":2580,"start":"08:40","end":"22:45","plus":0,"mins":845,"apt":"","path":["转乌鲁木齐 7h50m","托运20kg","标通程","限12岁以上"],"wait":470,"time":"03:33"},{"num":"CZ6842+3U6224","type":"转","fare":2710,"start":"08:40","end":"22:40","plus":0,"mins":840,"apt":"","path":["转乌鲁木齐 5h50m","另停绵阳","托运20kg","剩2张","抢订"],"wait":350},{"num":"9H8380+MU2223","type":"转","fare":2890,"start":"11:25","end":"18:50","plus":0,"mins":445,"apt":"","path":["转西安 2h","换楼"],"wait":120}]},
+"aat-khn14": {"time":"02:49","rows":[{"num":"CA2506+ZH9475","type":"转","fare":2169,"start":"11:55","end":"19:55","plus":0,"mins":480,"apt":"","path":["转成都 2h10m","托运20kg"],"wait":130}]},
+"aat-khn15": {"time":"02:50","rows":[{"num":"9C6686+RY6680","type":"转","fare":1840,"start":"15:00","end":"23:40","plus":0,"mins":520,"apt":"","path":["转成都 2h45m","无免费托运"],"wait":165},{"num":"9C6686+RY6680","type":"转","fare":1980,"start":"15:00","end":"23:40","plus":0,"mins":520,"apt":"","path":["转成都 2h45m","托运20kg","含行李档"],"wait":165}]},
+"aat-sha14": {"time":"02:47","rows":[{"num":"CZ6859","type":"直","fare":2950,"start":"10:00","end":"15:05","plus":0,"mins":305,"apt":"浦东","path":["托运20kg"],"wait":0},{"num":"9C7142","type":"经","fare":2890,"start":"18:40","end":"01:35","plus":1,"mins":415,"apt":"浦东","path":["停兰州 50m"],"wait":0},{"num":"9H8380+9C8676","type":"转","fare":2760,"start":"11:25","end":"23:40","plus":0,"mins":735,"apt":"虹桥","path":["转西安 6h45m","换楼"],"wait":405},{"num":"CZ6842+CZ6997","type":"转","fare":2940,"start":"08:40","end":"20:15","plus":0,"mins":695,"apt":"虹桥","path":["转乌鲁木齐 5h25m","托运20kg","标通程"],"wait":325},{"num":"MU6414+MU5130","type":"转","fare":3619,"start":"13:20","end":"21:40","plus":0,"mins":500,"apt":"浦东","path":["转北京 2h45m","直挂"],"wait":165}]},
+"aat-sha15": {"time":"02:47","rows":[{"num":"CZ8989","type":"直","fare":2950,"start":"10:00","end":"15:05","plus":0,"mins":305,"apt":"浦东","path":["托运20kg","剩2张"],"wait":0},{"num":"MU5526","type":"直","fare":3590,"start":"17:05","end":"21:55","plus":0,"mins":290,"apt":"浦东","path":[],"wait":0},{"num":"9C7142","type":"经","fare":2820,"start":"18:40","end":"01:35","plus":1,"mins":415,"apt":"浦东","path":["停兰州 50m","无免费托运"],"wait":0},{"num":"9C7142","type":"经","fare":2980,"start":"18:40","end":"01:35","plus":1,"mins":415,"apt":"浦东","path":["停兰州 50m","托运20kg","含行李档"],"wait":0},{"num":"9H8380+9C8948","type":"转","fare":2280,"start":"11:25","end":"20:45","plus":0,"mins":560,"apt":"虹桥","path":["转西安 3h45m","换楼"],"wait":225},{"num":"MU6414+MU9192","type":"转","fare":2320,"start":"13:20","end":"21:25","plus":0,"mins":485,"apt":"虹桥","path":["转北京 2h15m","托运20kg","直挂"],"wait":135},{"num":"MU6414+MU5130","type":"转","fare":2335,"start":"13:20","end":"21:40","plus":0,"mins":500,"apt":"浦东","path":["转北京 2h45m","剩3张"],"wait":165}]},
+"aat-wnz14": {"time":"02:48","rows":[{"num":"9H8380+KN5016","type":"转","fare":2780,"start":"11:25","end":"22:40","plus":0,"mins":675,"apt":"","path":["转西安 5h15m","换楼"],"wait":315},{"num":"9H8380+MU2289","type":"转","fare":2856,"start":"11:25","end":"19:50","plus":0,"mins":505,"apt":"","path":["转西安 2h45m","换楼"],"wait":165},{"num":"9H8380+9H8353","type":"转","fare":3010,"start":"11:25","end":"20:50","plus":0,"mins":565,"apt":"","path":["转西安 2h15m","另停宜昌","托运20kg"],"wait":135},{"num":"CA2506+CA9822","type":"转","fare":3100,"start":"11:55","end":"23:05","plus":0,"mins":670,"apt":"","path":["转成都 4h50m"],"wait":290}]},
+"aat-wnz15": {"time":"02:49","rows":[{"num":"9H8380+MU2289","type":"转","fare":2240,"start":"11:25","end":"19:50","plus":0,"mins":505,"apt":"","path":["转西安 2h45m","托运20kg","换楼","剩3张","普通档"],"wait":165},{"num":"9H8380+KN5016","type":"转","fare":2270,"start":"11:25","end":"21:50","plus":0,"mins":625,"apt":"","path":["转西安 4h20m","换楼","剩4张"],"wait":260},{"num":"CA2506+CA9822","type":"转","fare":2890,"start":"11:55","end":"23:05","plus":0,"mins":670,"apt":"","path":["转成都 4h50m"],"wait":290}]},
+"can-aat08": {"time":"02:51","rows":[{"num":"CZ5833","type":"直","fare":3990,"start":"12:15","end":"17:45","plus":0,"mins":330,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"JD5161+9C7119","type":"转","fare":1880,"start":"07:50","end":"21:25","plus":0,"mins":815,"apt":"","path":["转成都 7h10m","白云T3","无免费托运"],"wait":430,"time":"03:28"},{"num":"JD5161+9C7119","type":"转","fare":2150,"start":"07:50","end":"21:25","plus":0,"mins":815,"apt":"","path":["转成都 7h10m","白云T3","托运20kg","优选飞","特惠行李","含行李档"],"wait":430,"time":"03:28"},{"num":"AQ1115+9C7119","type":"转","fare":1899,"start":"12:35","end":"21:25","plus":0,"mins":530,"apt":"","path":["转成都 2h20m","白云T2","无免费托运"],"wait":140},{"num":"JD5161+3U6573","type":"转","fare":1980,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"","path":["转成都 4h40m","白云T3","托运20kg"],"wait":280,"time":"03:28"},{"num":"3U6710+3U6573","type":"转","fare":2060,"start":"06:30","end":"18:30","plus":0,"mins":720,"apt":"","path":["转成都 5h45m","白云T2","托运20kg","标通程"],"wait":345,"time":"03:28"}]},
+"can-aat09": {"time":"02:52","rows":[{"num":"CZ5833","type":"直","fare":3280,"start":"06:55","end":"12:30","plus":0,"mins":335,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"3U6710+3U6573","type":"转","fare":1710,"start":"06:30","end":"18:30","plus":0,"mins":720,"apt":"","path":["转成都 5h45m","白云T2","托运20kg","标通程","抢订","剩2张"],"wait":345,"time":"03:33"},{"num":"3U6710+3U6573","type":"转","fare":2140,"start":"06:30","end":"18:30","plus":0,"mins":720,"apt":"","path":["转成都 5h45m","白云T2","托运20kg"],"wait":345,"time":"03:33"},{"num":"JD5161+3U6573","type":"转","fare":1740,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"","path":["转成都 4h40m","白云T3","托运20kg","剩2张","抢订"],"wait":280},{"num":"MU6186+3U6573","type":"转","fare":1910,"start":"09:05","end":"18:30","plus":0,"mins":565,"apt":"","path":["转成都 3h15m","白云T3","托运20kg","抢订","剩2张"],"wait":195,"time":"03:33"},{"num":"MU6186+3U6573","type":"转","fare":2132,"start":"09:05","end":"18:30","plus":0,"mins":565,"apt":"","path":["转成都 3h15m","白云T3","托运20kg","含旅游券包"],"wait":195,"time":"03:33"}]},
+"can-urc08": {"time":"02:53","rows":[{"num":"HU6259","type":"直","fare":1460,"start":"07:55","end":"13:25","plus":0,"mins":330,"apt":"","path":["白云T3","托运20kg"],"wait":0},{"num":"CZ6892","type":"直","fare":1580,"start":"15:15","end":"21:00","plus":0,"mins":345,"apt":"","path":["白云T2"],"wait":0},{"num":"CZ6882","type":"直","fare":1950,"start":"10:05","end":"15:40","plus":0,"mins":335,"apt":"","path":["白云T2","剩4张"],"wait":0},{"num":"AQ1165","type":"经","fare":1209,"start":"06:05","end":"13:00","plus":0,"mins":415,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩1张"],"wait":0,"time":"03:34"},{"num":"AQ1165","type":"经","fare":1409,"start":"06:05","end":"13:00","plus":0,"mins":415,"apt":"","path":["停嘉峪关 45m","白云T2","托运20kg","剩1张","含行李档"],"wait":0,"time":"03:34"},{"num":"9C7391+9C6367","type":"转","fare":1420,"start":"07:50","end":"21:00","plus":0,"mins":790,"apt":"","path":["转石家庄 6h5m","白云T3","无免费托运"],"wait":365}]},
+"can-urc09": {"time":"02:53","rows":[{"num":"HU6259","type":"直","fare":1540,"start":"07:55","end":"13:25","plus":0,"mins":330,"apt":"","path":["白云T3","托运20kg"],"wait":0},{"num":"CZ6888","type":"直","fare":1580,"start":"12:05","end":"17:30","plus":0,"mins":325,"apt":"","path":["白云T2","剩3张"],"wait":0},{"num":"AQ1165","type":"经","fare":1289,"start":"06:05","end":"13:05","plus":0,"mins":420,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩3张"],"wait":0,"time":"03:34"},{"num":"AQ1165","type":"经","fare":1489,"start":"06:05","end":"13:05","plus":0,"mins":420,"apt":"","path":["停嘉峪关 45m","白云T2","托运20kg","剩3张","含行李档"],"wait":0,"time":"03:34"},{"num":"9C7391+9C6367","type":"转","fare":1580,"start":"06:55","end":"20:00","plus":0,"mins":785,"apt":"","path":["转石家庄 5h35m","白云T3","无免费托运"],"wait":335}]},
+"can-yin08": {"time":"02:50","rows":[{"num":"CZ2369","type":"经","fare":3490,"start":"07:30","end":"15:35","plus":0,"mins":485,"apt":"","path":["停重庆 1h5m","白云T2","托运20kg"],"wait":0},{"num":"CZ6888+CZ6827","type":"转","fare":1760,"start":"12:05","end":"20:55","plus":0,"mins":530,"apt":"","path":["转乌鲁木齐 2h","白云T2","托运20kg","标通程"],"wait":120},{"num":"CZ8707+CZ6827","type":"转","fare":1760,"start":"10:55","end":"20:55","plus":0,"mins":600,"apt":"","path":["转乌鲁木齐 3h","白云T2"],"wait":180}]},
+"can-yin09": {"time":"02:51","rows":[{"num":"AQ1065+9C6669","type":"转","fare":1909,"start":"06:05","end":"17:55","plus":0,"mins":710,"apt":"","path":["转兰州 4h55m","白云T2"],"wait":295},{"num":"CZ6888+CZ6827","type":"转","fare":1920,"start":"12:05","end":"20:55","plus":0,"mins":530,"apt":"","path":["转乌鲁木齐 2h","白云T2","托运20kg","标通程","剩3张","抢订"],"wait":120},{"num":"CZ6888+CZ6827","type":"转","fare":2200,"start":"12:05","end":"20:55","plus":0,"mins":530,"apt":"","path":["转乌鲁木齐 2h","白云T2","托运20kg","标通程","限12岁以上","剩4张"],"wait":120},{"num":"CZ8707+CZ6827","type":"转","fare":1920,"start":"10:55","end":"20:55","plus":0,"mins":600,"apt":"","path":["转乌鲁木齐 3h","白云T2"],"wait":180}]},
+"hgh-aat08": {"time":"01:12","rows":[{"num":"GJ6099","type":"直","fare":2940,"start":"12:15","end":"18:05","plus":0,"mins":350,"apt":"","path":["托运20kg"],"wait":0},{"num":"GJ8081","type":"经","fare":3310,"start":"07:10","end":"14:35","plus":0,"mins":445,"apt":"","path":["停银川 50m"],"wait":0},{"num":"MF8491+3U6573","type":"转","fare":1900,"start":"07:30","end":"18:30","plus":0,"mins":660,"apt":"","path":["转成都 4h","托运20kg","标通程"],"wait":240}]},
+"hgh-aat09": {"time":"02:43","rows":[{"num":"3U6243","type":"直","fare":1980,"start":"06:30","end":"12:00","plus":0,"mins":330,"apt":"","path":["托运20kg","已减10元"],"wait":0},{"num":"GJ6099","type":"直","fare":2570,"start":"09:40","end":"15:30","plus":0,"mins":350,"apt":"","path":["已减10元"],"wait":0},{"num":"3U6940+3U6573","type":"转","fare":1590,"start":"07:40","end":"18:30","plus":0,"mins":650,"apt":"","path":["转成都 4h","托运20kg","标通程","剩2张","抢订"],"wait":240},{"num":"3U6940+3U6573","type":"转","fare":1962,"start":"07:40","end":"18:30","plus":0,"mins":650,"apt":"","path":["转成都 4h","托运20kg","含旅游券包"],"wait":240}]},
+"hgh-urc08": {"time":"00:51","rows":[{"num":"CZ6920","type":"直","fare":1340,"start":"16:50","end":"22:30","plus":0,"mins":340,"apt":"","path":["托运20kg"],"wait":0},{"num":"3U6223","type":"经","fare":1280,"start":"07:40","end":"14:50","plus":0,"mins":430,"apt":"","path":["停绵阳 45m","托运20kg"],"wait":0,"time":"03:29"},{"num":"MU5194+MU9851","type":"转","fare":970,"start":"10:40","end":"20:10","plus":0,"mins":570,"apt":"","path":["转北京 2h35m","标通程","剩3张"],"wait":155}]},
+"hgh-urc09": {"time":"00:56","rows":[{"num":"MU9827","type":"直","fare":1320,"start":"13:55","end":"19:25","plus":0,"mins":330,"apt":"","path":["托运20kg"],"wait":0},{"num":"GS7520","type":"经","fare":1150,"start":"11:25","end":"18:15","plus":0,"mins":410,"apt":"","path":["停金昌 45m","托运20kg"],"wait":0,"time":"03:30"}]},
+"hgh-yin08": {"time":"01:05","rows":[{"num":"MU2273","type":"经","fare":3030,"start":"06:25","end":"14:10","plus":0,"mins":465,"apt":"","path":["停西安 1h10m","托运20kg"],"wait":0,"time":"03:24"},{"num":"CZ6990+CZ6827","type":"转","fare":1710,"start":"09:05","end":"20:55","plus":0,"mins":710,"apt":"","path":["转乌鲁木齐 4h45m","托运20kg","标通程"],"wait":285}]},
+"hgh-yin09": {"time":"01:08","rows":[{"num":"MU2273","type":"经","fare":2460,"start":"06:25","end":"14:10","plus":0,"mins":465,"apt":"","path":["停西安 1h10m","托运20kg","剩2张"],"wait":0,"time":"03:24"},{"num":"GS7520+GS7537","type":"转","fare":1650,"start":"11:25","end":"22:20","plus":0,"mins":655,"apt":"","path":["转乌鲁木齐 2h45m","另停金昌","托运20kg","选航变免费退改含托运档"],"wait":165,"time":"03:24"}]},
+"khn-aat08": {"time":"02:49","rows":[{"num":"RY6665+9C7119","type":"转","fare":1910,"start":"08:20","end":"21:25","plus":0,"mins":785,"apt":"","path":["转成都 6h15m"],"wait":375},{"num":"ZH9472+9C7119","type":"转","fare":1940,"start":"12:25","end":"21:25","plus":0,"mins":540,"apt":"","path":["转成都 2h15m","无免费托运"],"wait":135},{"num":"ZH9472+9C7119","type":"转","fare":2100,"start":"12:25","end":"21:25","plus":0,"mins":540,"apt":"","path":["转成都 2h15m","托运20kg","含行李档"],"wait":135},{"num":"MU5551+MU2377","type":"转","fare":2180,"start":"07:40","end":"18:40","plus":0,"mins":660,"apt":"","path":["转西安 4h50m","标通程"],"wait":290}]},
+"khn-aat09": {"time":"02:49","rows":[{"num":"MU6502+3U6573","type":"转","fare":2010,"start":"06:45","end":"18:30","plus":0,"mins":705,"apt":"","path":["转成都 5h50m","托运20kg","抢订","剩2张"],"wait":350,"time":"03:33"},{"num":"RY6665+3U6573","type":"转","fare":2112,"start":"08:20","end":"18:30","plus":0,"mins":610,"apt":"","path":["转成都 3h45m","无免费托运"],"wait":225},{"num":"RY6665+3U6573","type":"转","fare":2302,"start":"08:20","end":"18:30","plus":0,"mins":610,"apt":"","path":["转成都 3h45m","托运20kg","含行李档"],"wait":225}]},
+"khn-urc08": {"time":"00:53","rows":[{"num":"CZ6684","type":"直","fare":1690,"start":"16:30","end":"21:55","plus":0,"mins":325,"apt":"","path":["托运20kg"],"wait":0},{"num":"RY8939","type":"经","fare":1630,"start":"08:35","end":"15:40","plus":0,"mins":425,"apt":"","path":["停西安 1h10m","托运20kg"],"wait":0,"time":"03:29"},{"num":"MU5173+MU9851","type":"转","fare":950,"start":"07:35","end":"20:10","plus":0,"mins":755,"apt":"","path":["转北京 5h35m","托运20kg","标通程","直挂","抢订","剩2张"],"wait":335,"time":"03:29"},{"num":"MU5173+MU9851","type":"转","fare":1220,"start":"07:35","end":"20:10","plus":0,"mins":755,"apt":"","path":["转北京 5h35m","托运20kg"],"wait":335,"time":"03:29"}]},
+"khn-urc09": {"time":"00:56","rows":[{"num":"HU7880","type":"直","fare":1370,"start":"19:55","end":"01:00","plus":1,"mins":305,"apt":"","path":["托运20kg"],"wait":0},{"num":"RY8939","type":"经","fare":1950,"start":"08:35","end":"15:40","plus":0,"mins":425,"apt":"","path":["停西安 1h10m","托运20kg"],"wait":0},{"num":"MU5173+MU9851","type":"转","fare":1115,"start":"07:35","end":"20:10","plus":0,"mins":755,"apt":"","path":["转北京 5h35m","托运20kg","标通程","直挂","抢订","剩1张"],"wait":335,"time":"03:29"},{"num":"MU5173+MU9851","type":"转","fare":1220,"start":"07:35","end":"20:10","plus":0,"mins":755,"apt":"","path":["转北京 5h35m","托运20kg","剩1张"],"wait":335,"time":"03:29"},{"num":"MU6114+MU9851","type":"转","fare":1287,"start":"09:40","end":"20:10","plus":0,"mins":630,"apt":"","path":["转北京 3h25m","托运20kg","直挂"],"wait":205,"time":"03:29"}]},
+"khn-yin08": {"time":"01:11","rows":[{"num":"CA1582+CA1255","type":"转","fare":1730,"start":"07:30","end":"20:25","plus":0,"mins":775,"apt":"","path":["转北京 5h5m","换楼","托运20kg","标通程"],"wait":305,"time":"03:27"},{"num":"MU5551+9C6461","type":"转","fare":1770,"start":"07:40","end":"16:25","plus":0,"mins":525,"apt":"","path":["转西安 2h20m","无免费托运"],"wait":140,"time":"03:27"},{"num":"MU5551+9C6461","type":"转","fare":1930,"start":"07:40","end":"16:25","plus":0,"mins":525,"apt":"","path":["转西安 2h20m","托运20kg","优选飞","含行李档"],"wait":140,"time":"03:27"}]},
+"khn-yin09": {"time":"01:11","rows":[{"num":"9C7402+9C6669","type":"转","fare":1770,"start":"07:30","end":"17:55","plus":0,"mins":625,"apt":"","path":["转兰州 3h45m","无免费托运"],"wait":225},{"num":"9C7402+9C6669","type":"转","fare":2050,"start":"07:30","end":"17:55","plus":0,"mins":625,"apt":"","path":["转兰州 3h45m","托运20kg","含行李档"],"wait":225}]},
+"sha-aat08": {"time":"02:46","rows":[{"num":"CZ8990","type":"直","fare":2590,"start":"16:15","end":"22:20","plus":0,"mins":365,"apt":"浦东","path":["托运20kg"],"wait":0},{"num":"MU5525","type":"直","fare":3590,"start":"10:00","end":"16:15","plus":0,"mins":375,"apt":"浦东","path":[],"wait":0},{"num":"9C7141","type":"经","fare":3090,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","无免费托运"],"wait":0},{"num":"9C7141","type":"经","fare":3250,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","托运20kg","含行李档"],"wait":0},{"num":"9C8819+9C7119","type":"转","fare":1870,"start":"07:45","end":"21:25","plus":0,"mins":820,"apt":"虹桥","path":["转成都 6h"],"wait":360},{"num":"MU5411+9C7119","type":"转","fare":1910,"start":"11:45","end":"21:25","plus":0,"mins":580,"apt":"浦东","path":["转成都 2h20m","无免费托运","普通档"],"wait":140},{"num":"CZ8233+3U6573","type":"转","fare":2010,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"浦东","path":["转成都 3h20m"],"wait":200},{"num":"MU5411+9C7119","type":"转","fare":2070,"start":"11:45","end":"21:25","plus":0,"mins":580,"apt":"浦东","path":["转成都 2h20m","托运20kg","含行李档"],"wait":140}]},
+"sha-aat09": {"time":"02:47","rows":[{"num":"CZ6860","type":"直","fare":2950,"start":"16:15","end":"22:20","plus":0,"mins":365,"apt":"浦东","path":["托运20kg"],"wait":0},{"num":"MU5525","type":"直","fare":3060,"start":"07:55","end":"13:45","plus":0,"mins":350,"apt":"浦东","path":[],"wait":0},{"num":"9C7141","type":"经","fare":3040,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","无免费托运"],"wait":0},{"num":"9C7141","type":"经","fare":3200,"start":"10:15","end":"17:55","plus":0,"mins":460,"apt":"浦东","path":["停兰州 50m","托运20kg","含行李档"],"wait":0},{"num":"9C8819+3U6573","type":"转","fare":1812,"start":"07:45","end":"18:30","plus":0,"mins":645,"apt":"虹桥","path":["转成都 3h45m","无免费托运","限最多4人"],"wait":225},{"num":"CZ8233+3U6573","type":"转","fare":1890,"start":"07:50","end":"18:30","plus":0,"mins":640,"apt":"浦东","path":["转成都 3h20m","剩2张"],"wait":200},{"num":"9C8819+3U6573","type":"转","fare":1932,"start":"07:45","end":"18:30","plus":0,"mins":645,"apt":"虹桥","path":["转成都 3h45m","托运20kg","含行李档","限最多4人"],"wait":225}]},
+"sha-urc08": {"time":"00:59","rows":[{"num":"9C6927","type":"直","fare":1110,"start":"06:35","end":"12:05","plus":0,"mins":330,"apt":"虹桥","path":["无免费托运"],"wait":0,"time":"03:30"},{"num":"9C6927","type":"直","fare":1290,"start":"06:35","end":"12:05","plus":0,"mins":330,"apt":"虹桥","path":["托运20kg","优选飞","含行李档"],"wait":0,"time":"03:30"},{"num":"FM9221","type":"直","fare":1180,"start":"17:10","end":"22:40","plus":0,"mins":330,"apt":"虹桥","path":["托运20kg","剩3张"],"wait":0},{"num":"MU5687","type":"直","fare":1280,"start":"15:25","end":"21:20","plus":0,"mins":355,"apt":"浦东","path":["托运20kg","剩3张"],"wait":0},{"num":"GS7482","type":"经","fare":1000,"start":"11:20","end":"18:45","plus":0,"mins":445,"apt":"浦东","path":["停宜昌 45m","无免费托运"],"wait":0,"time":"03:30"},{"num":"GS7482","type":"经","fare":1130,"start":"11:20","end":"18:45","plus":0,"mins":445,"apt":"浦东","path":["停宜昌 45m","托运20kg","特惠行李","含行李档"],"wait":0,"time":"03:30"},{"num":"MU5129+MU9851","type":"转","fare":950,"start":"09:15","end":"20:10","plus":0,"mins":655,"apt":"浦东","path":["转北京 4h","托运20kg","标通程","直挂","抢订","剩1张"],"wait":240,"time":"03:30"},{"num":"MU5129+MU9851","type":"转","fare":1380,"start":"09:15","end":"20:10","plus":0,"mins":655,"apt":"浦东","path":["转北京 4h","托运20kg"],"wait":240,"time":"03:30"}]},
+"sha-urc09": {"time":"00:58","rows":[{"num":"CZ6994","type":"直","fare":1180,"start":"16:15","end":"22:05","plus":0,"mins":350,"apt":"浦东","path":["托运20kg"],"wait":0},{"num":"HO1255","type":"直","fare":1215,"start":"09:40","end":"15:25","plus":0,"mins":345,"apt":"虹桥","path":["托运20kg"],"wait":0},{"num":"CA8319","type":"经","fare":1100,"start":"07:40","end":"15:25","plus":0,"mins":465,"apt":"浦东","path":["停西宁 1h15m"],"wait":0},{"num":"9C6517+9C6367","type":"转","fare":1120,"start":"07:15","end":"20:00","plus":0,"mins":765,"apt":"虹桥","path":["转石家庄 6h10m","标通程"],"wait":370}]},
+"sha-yin08": {"time":"01:09","rows":[{"num":"GS7482+GS7537","type":"转","fare":1500,"start":"11:20","end":"22:20","plus":0,"mins":660,"apt":"浦东","path":["转乌鲁木齐 2h30m","另停宜昌","托运20kg"],"wait":150,"time":"03:27"},{"num":"CZ6998+CZ6827","type":"转","fare":1580,"start":"08:40","end":"20:55","plus":0,"mins":735,"apt":"虹桥","path":["转乌鲁木齐 5h10m","托运20kg","标通程","限12岁以上"],"wait":310,"time":"03:27"}]},
+"sha-yin09": {"time":"01:09","rows":[{"num":"MU6843","type":"直","fare":2810,"start":"06:45","end":"12:55","plus":0,"mins":370,"apt":"浦东","path":["托运20kg"],"wait":0},{"num":"9C6623+9C6669","type":"转","fare":1680,"start":"06:30","end":"17:55","plus":0,"mins":685,"apt":"浦东","path":["转兰州 4h20m","无免费托运","标通程"],"wait":260},{"num":"HO1255+GS7537","type":"转","fare":1710,"start":"09:40","end":"22:20","plus":0,"mins":760,"apt":"虹桥","path":["转乌鲁木齐 5h35m","无免费托运","剩3张"],"wait":335,"time":"03:29"},{"num":"HO1255+GS7537","type":"转","fare":1815,"start":"09:40","end":"22:20","plus":0,"mins":760,"apt":"虹桥","path":["转乌鲁木齐 5h35m","托运20kg","特惠行李","含行李档"],"wait":335,"time":"03:29"}]},
+"urc-can14": {"time":"02:53","rows":[{"num":"CZ6891","type":"直","fare":2330,"start":"08:45","end":"14:00","plus":0,"mins":315,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"CZ6883","type":"直","fare":2330,"start":"12:45","end":"18:00","plus":0,"mins":315,"apt":"","path":["白云T2"],"wait":0},{"num":"CZ8708","type":"直","fare":2330,"start":"17:45","end":"22:35","plus":0,"mins":290,"apt":"","path":["白云T2"],"wait":0},{"num":"AQ1166","type":"经","fare":2145,"start":"18:55","end":"01:35","plus":1,"mins":400,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩2张"],"wait":0,"time":"03:35"},{"num":"AQ1166","type":"经","fare":2349,"start":"18:55","end":"01:35","plus":1,"mins":400,"apt":"","path":["停嘉峪关 45m","白云T2","托运20kg","含行李档"],"wait":0,"time":"03:35"},{"num":"MU6112+MU6309","type":"转","fare":2473,"start":"10:30","end":"19:50","plus":0,"mins":560,"apt":"","path":["转北京 2h50m","白云T3","托运20kg","直挂"],"wait":170}]},
+"urc-can15": {"time":"02:54","rows":[{"num":"CZ6014","type":"直","fare":2140,"start":"08:45","end":"14:00","plus":0,"mins":315,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"CZ6895","type":"直","fare":2140,"start":"11:10","end":"16:00","plus":0,"mins":290,"apt":"","path":["白云T2"],"wait":0},{"num":"CZ6883","type":"直","fare":2140,"start":"12:40","end":"18:00","plus":0,"mins":320,"apt":"","path":["白云T2"],"wait":0},{"num":"CZ6885","type":"直","fare":2140,"start":"14:45","end":"19:55","plus":0,"mins":310,"apt":"","path":["白云T2"],"wait":0},{"num":"CZ8708","type":"直","fare":2140,"start":"17:45","end":"22:35","plus":0,"mins":290,"apt":"","path":["白云T2"],"wait":0},{"num":"AQ1166","type":"经","fare":1848,"start":"18:55","end":"01:35","plus":1,"mins":400,"apt":"","path":["停嘉峪关 45m","白云T2","无免费托运","剩4张"],"wait":0,"time":"03:35"},{"num":"AQ1166","type":"经","fare":2049,"start":"18:55","end":"01:35","plus":1,"mins":400,"apt":"","path":["停嘉峪关 45m","白云T2","托运20kg","含行李档"],"wait":0,"time":"03:35"},{"num":"MU6112+MU6309","type":"转","fare":2223,"start":"10:30","end":"19:50","plus":0,"mins":560,"apt":"","path":["转北京 2h50m","白云T3","托运20kg","直挂"],"wait":170}]},
+"urc-hgh14": {"time":"00:59","rows":[{"num":"GS7521","type":"直","fare":2680,"start":"13:50","end":"18:30","plus":0,"mins":280,"apt":"","path":["托运20kg"],"wait":0},{"num":"GS7517","type":"经","fare":2390,"start":"10:50","end":"17:20","plus":0,"mins":390,"apt":"","path":["停万州 45m","托运20kg"],"wait":0,"time":"03:31"}]},
+"urc-hgh15": {"time":"00:56","rows":[{"num":"CZ6979","type":"直","fare":2060,"start":"08:55","end":"13:50","plus":0,"mins":295,"apt":"","path":["托运20kg"],"wait":0},{"num":"GS7517","type":"经","fare":2000,"start":"10:50","end":"17:20","plus":0,"mins":390,"apt":"","path":["停万州 45m"],"wait":0}]},
+"urc-khn14": {"time":"00:59","rows":[{"num":"CZ6683","type":"直","fare":1530,"start":"10:55","end":"15:40","plus":0,"mins":285,"apt":"","path":["托运20kg"],"wait":0},{"num":"RY8940","type":"经","fare":1950,"start":"17:30","end":"23:55","plus":0,"mins":385,"apt":"","path":["停西安 1h5m"],"wait":0},{"num":"FM9546+MU6370","type":"转","fare":1555,"start":"07:55","end":"18:10","plus":0,"mins":615,"apt":"","path":["转成都 4h25m","标通程"],"wait":265}]},
+"urc-khn15": {"time":"00:57","rows":[{"num":"CZ6683","type":"直","fare":1370,"start":"11:00","end":"15:40","plus":0,"mins":280,"apt":"","path":["托运20kg"],"wait":0},{"num":"RY8940","type":"经","fare":1950,"start":"17:30","end":"23:55","plus":0,"mins":385,"apt":"","path":["停西安 1h5m"],"wait":0},{"num":"FM9546+MU6370","type":"转","fare":1480,"start":"07:55","end":"18:10","plus":0,"mins":615,"apt":"","path":["转成都 4h25m","标通程","剩4张"],"wait":265}]},
+"urc-sha14": {"time":"00:55","rows":[{"num":"MU7274","type":"直","fare":2200,"start":"10:15","end":"14:40","plus":0,"mins":265,"apt":"浦东","path":["托运20kg","剩3张"],"wait":0},{"num":"9C8748","type":"直","fare":2200,"start":"16:50","end":"21:35","plus":0,"mins":285,"apt":"虹桥","path":["无免费托运"],"wait":0},{"num":"9C8748","type":"直","fare":2380,"start":"16:50","end":"21:35","plus":0,"mins":285,"apt":"虹桥","path":["托运20kg","含行李档"],"wait":0},{"num":"CA8320","type":"经","fare":2180,"start":"16:25","end":"22:30","plus":0,"mins":365,"apt":"浦东","path":["停西宁 45m"],"wait":0}]},
+"urc-sha15": {"time":"00:58","rows":[{"num":"9C6928","type":"直","fare":1980,"start":"19:15","end":"23:55","plus":0,"mins":280,"apt":"虹桥","path":["无免费托运"],"wait":0},{"num":"9C6928","type":"直","fare":2160,"start":"19:15","end":"23:55","plus":0,"mins":280,"apt":"虹桥","path":["托运20kg","含行李档"],"wait":0},{"num":"CA8308","type":"直","fare":2180,"start":"17:50","end":"22:30","plus":0,"mins":280,"apt":"浦东","path":["托运20kg"],"wait":0},{"num":"GS7481","type":"经","fare":2270,"start":"13:20","end":"19:55","plus":0,"mins":395,"apt":"浦东","path":["停宜昌 45m"],"wait":0}]},
+"urc-wnz14": {"time":"00:55","rows":[{"num":"HU7819","type":"经","fare":2520,"start":"09:30","end":"16:20","plus":0,"mins":410,"apt":"","path":["停武汉 1h","托运20kg"],"wait":0},{"num":"PN6288+ZH8383","type":"转","fare":2000,"start":"12:40","end":"21:00","plus":0,"mins":500,"apt":"","path":["转郑州 2h20m","无免费托运"],"wait":140,"time":"03:31"},{"num":"PN6288+ZH8383","type":"转","fare":2160,"start":"12:40","end":"21:00","plus":0,"mins":500,"apt":"","path":["转郑州 2h20m","托运20kg","含行李档"],"wait":140,"time":"03:31"}]},
+"urc-wnz15": {"time":"00:58","rows":[{"num":"HU7819","type":"经","fare":1860,"start":"09:30","end":"16:20","plus":0,"mins":410,"apt":"","path":["停武汉 1h","托运20kg"],"wait":0},{"num":"PN6288+ZH8383","type":"转","fare":1880,"start":"12:40","end":"21:00","plus":0,"mins":500,"apt":"","path":["转郑州 2h20m"],"wait":140}]},
+"wnz-aat08": {"time":"02:48","rows":[{"num":"3U6902+9C7119","type":"转","fare":1990,"start":"11:10","end":"21:25","plus":0,"mins":615,"apt":"","path":["转成都 3h10m","无免费托运"],"wait":190},{"num":"3U6902+9C7119","type":"转","fare":2150,"start":"11:10","end":"21:25","plus":0,"mins":615,"apt":"","path":["转成都 3h10m","托运20kg","含行李档"],"wait":190},{"num":"CA8523+GS7669","type":"转","fare":2545,"start":"08:30","end":"17:40","plus":0,"mins":550,"apt":"","path":["转西安 2h25m","换楼","剩3张"],"wait":145},{"num":"CA1540+CA1241","type":"转","fare":4660,"start":"08:00","end":"19:40","plus":0,"mins":700,"apt":"","path":["转北京 4h20m","标通程"],"wait":260}]},
+"wnz-aat09": {"time":"02:48","rows":[{"num":"CA8523+MU2377","type":"转","fare":2587,"start":"08:30","end":"18:40","plus":0,"mins":610,"apt":"","path":["转西安 3h5m","托运20kg","换楼"],"wait":185}]},
+"wnz-urc08": {"time":"00:54","rows":[{"num":"UQ2544","type":"经","fare":1510,"start":"15:30","end":"23:00","plus":0,"mins":450,"apt":"","path":["停达州 1h","无免费托运"],"wait":0},{"num":"UQ2544","type":"经","fare":1670,"start":"15:30","end":"23:00","plus":0,"mins":450,"apt":"","path":["停达州 1h","托运20kg","含行李档"],"wait":0},{"num":"9C6126+9C6367","type":"转","fare":1080,"start":"11:05","end":"21:00","plus":0,"mins":595,"apt":"","path":["转石家庄 3h","无免费托运"],"wait":180}]},
+"wnz-urc09": {"time":"00:57","rows":[{"num":"UQ2546","type":"经","fare":1730,"start":"17:30","end":"00:30","plus":1,"mins":420,"apt":"","path":["停汉中 45m","无免费托运"],"wait":0},{"num":"UQ2546","type":"经","fare":1890,"start":"17:30","end":"00:30","plus":1,"mins":420,"apt":"","path":["停汉中 45m","托运20kg","含行李档"],"wait":0},{"num":"MU9908+MU2783","type":"转","fare":1200,"start":"11:15","end":"22:10","plus":0,"mins":655,"apt":"","path":["转太原 4h20m","托运20kg","直挂"],"wait":260}]},
+"wnz-yin08": {"time":"01:10","rows":[{"num":"KN5916+CZ5264","type":"转","fare":2170,"start":"07:10","end":"22:30","plus":0,"mins":920,"apt":"","path":["转北京 5h35m","另停东营","托运20kg","剩1张","抢订"],"wait":335},{"num":"KN5916+CZ5264","type":"转","fare":2330,"start":"07:10","end":"22:30","plus":0,"mins":920,"apt":"","path":["转北京 5h35m","另停东营","托运20kg"],"wait":335},{"num":"CZ8812+CZ5264","type":"转","fare":2700,"start":"08:15","end":"22:30","plus":0,"mins":855,"apt":"","path":["转北京 6h5m"],"wait":365}]},
+"wnz-yin09": {"time":"01:10","rows":[{"num":"KN5916+CZ5264","type":"转","fare":2090,"start":"07:10","end":"22:30","plus":0,"mins":920,"apt":"","path":["转北京 5h35m","另停东营","托运20kg","剩1张","抢订"],"wait":335},{"num":"KN5916+CZ5264","type":"转","fare":2170,"start":"07:10","end":"22:30","plus":0,"mins":920,"apt":"","path":["转北京 5h35m","另停东营","托运20kg"],"wait":335},{"num":"CZ8812+CZ5264","type":"转","fare":2700,"start":"08:15","end":"22:30","plus":0,"mins":855,"apt":"","path":["转北京 6h5m"],"wait":365}]},
+"yin-can14": {"time":"02:50","rows":[{"num":"CZ2370","type":"经","fare":3790,"start":"16:20","end":"23:35","plus":0,"mins":435,"apt":"","path":["停重庆 1h5m","白云T2","托运20kg"],"wait":0},{"num":"9C7126+9C7396","type":"转","fare":2730,"start":"13:35","end":"23:35","plus":0,"mins":600,"apt":"","path":["转兰州 3h20m","白云T3","无免费托运","标通程"],"wait":200},{"num":"CZ6826+CZ6895","type":"转","fare":3240,"start":"08:00","end":"15:55","plus":0,"mins":475,"apt":"","path":["转乌鲁木齐 1h20m","白云T2","托运20kg","标通程"],"wait":80,"time":"03:31"}]},
+"yin-can15": {"time":"02:51","rows":[{"num":"CZ2370","type":"经","fare":3110,"start":"16:20","end":"23:35","plus":0,"mins":435,"apt":"","path":["停重庆 1h5m","白云T2","托运20kg"],"wait":0},{"num":"9C7126+9C7396","type":"转","fare":2550,"start":"13:35","end":"23:35","plus":0,"mins":600,"apt":"","path":["转兰州 3h20m","白云T3","无免费托运","标通程"],"wait":200},{"num":"MU2274+CZ3204","type":"转","fare":2795,"start":"14:55","end":"23:55","plus":0,"mins":540,"apt":"","path":["转西安 2h25m","白云T2","托运20kg","行李代转运"],"wait":145,"time":"03:32"}]},
+"yin-hgh14": {"time":"01:08","rows":[{"num":"MU2274","type":"经","fare":3700,"start":"14:55","end":"22:00","plus":0,"mins":425,"apt":"","path":["停西安 1h10m","托运20kg"],"wait":0,"time":"03:26"},{"num":"9C7152+CZ3939","type":"转","fare":2540,"start":"11:55","end":"20:30","plus":0,"mins":515,"apt":"","path":["转郑州 2h35m","无免费托运"],"wait":155},{"num":"9C7152+CZ3939","type":"转","fare":2720,"start":"11:55","end":"20:30","plus":0,"mins":515,"apt":"","path":["转郑州 2h35m","托运20kg","含行李档"],"wait":155}]},
+"yin-hgh15": {"time":"01:09","rows":[{"num":"MU2274","type":"经","fare":3410,"start":"14:55","end":"22:00","plus":0,"mins":425,"apt":"","path":["停西安 1h10m","托运20kg"],"wait":0,"time":"03:27"},{"num":"CZ6822+CZ6989","type":"转","fare":2560,"start":"09:35","end":"22:45","plus":0,"mins":790,"apt":"","path":["转乌鲁木齐 6h55m","托运20kg","标通程"],"wait":415}]},
+"yin-khn14": {"time":"01:11","rows":[{"num":"3U6592+RY6680","type":"转","fare":2290,"start":"15:20","end":"23:40","plus":0,"mins":500,"apt":"","path":["转成都 2h30m","托运20kg"],"wait":150}]},
+"yin-khn15": {"time":"01:12","rows":[{"num":"MU2364+MU9932","type":"转","fare":2240,"start":"07:30","end":"15:35","plus":0,"mins":485,"apt":"","path":["转西安 2h40m","托运20kg","直挂"],"wait":160}]},
+"yin-sha14": {"time":"01:09","rows":[{"num":"9C7126+9C6624","type":"转","fare":2810,"start":"13:35","end":"22:50","plus":0,"mins":555,"apt":"浦东","path":["转兰州 3h","无免费托运","标通程"],"wait":180},{"num":"MU2274+9C8676","type":"转","fare":2822,"start":"14:55","end":"23:40","plus":0,"mins":525,"apt":"虹桥","path":["转西安 2h55m","剩1张"],"wait":175},{"num":"MU2364+MU2176","type":"转","fare":3590,"start":"07:30","end":"15:45","plus":0,"mins":495,"apt":"浦东","path":["转西安 2h35m","托运20kg","抢订","行李代转运","剩1张"],"wait":155,"time":"03:22"},{"num":"MU2364+MU2176","type":"转","fare":3610,"start":"07:30","end":"15:45","plus":0,"mins":495,"apt":"浦东","path":["转西安 2h35m","托运20kg","标通程","直挂","剩3张"],"wait":155,"time":"03:22"},{"num":"MU2364+MU2226","type":"转","fare":3576,"start":"07:30","end":"14:55","plus":0,"mins":445,"apt":"虹桥","path":["转西安 2h5m","托运20kg","抢订","行李代转运","剩1张"],"wait":125,"time":"03:22"},{"num":"MU2364+MU2226","type":"转","fare":3610,"start":"07:30","end":"14:55","plus":0,"mins":445,"apt":"虹桥","path":["转西安 2h5m","托运20kg","标通程","直挂","剩3张"],"wait":125,"time":"03:22"}]},
+"yin-sha15": {"time":"01:10","rows":[{"num":"9C7126+9C6464","type":"转","fare":2455,"start":"13:35","end":"22:50","plus":0,"mins":555,"apt":"浦东","path":["转兰州 3h","无免费托运","标通程"],"wait":180},{"num":"MU2364+MU2176","type":"转","fare":2430,"start":"07:30","end":"15:45","plus":0,"mins":495,"apt":"浦东","path":["转西安 2h35m","托运20kg","行李代转运"],"wait":155,"time":"03:23"},{"num":"MU2364+MU2226","type":"转","fare":2760,"start":"07:30","end":"14:55","plus":0,"mins":445,"apt":"虹桥","path":["转西安 2h5m","托运20kg","行李代转运"],"wait":125,"time":"03:23"},{"num":"MU2364+MU2226","type":"转","fare":2780,"start":"07:30","end":"14:55","plus":0,"mins":445,"apt":"虹桥","path":["转西安 2h5m","托运20kg","标通程","直挂"],"wait":125,"time":"03:23"}]},
+"yin-wnz14": {"time":"01:10","rows":[{"num":"9C7152+ZH8383","type":"转","fare":2510,"start":"11:55","end":"21:00","plus":0,"mins":545,"apt":"","path":["转郑州 2h45m","无免费托运"],"wait":165},{"num":"9C7152+ZH8383","type":"转","fare":2690,"start":"11:55","end":"21:00","plus":0,"mins":545,"apt":"","path":["转郑州 2h45m","托运20kg","含行李档"],"wait":165}]},
+"yin-wnz15": {"time":"01:11","rows":[{"num":"MU2364+MU2289","type":"转","fare":2330,"start":"07:30","end":"19:50","plus":0,"mins":740,"apt":"","path":["转西安 6h35m","托运20kg","直挂","部分档余3张"],"wait":395}]}
 }
 </script>
 <script>
-const schedules={
-  'hgh-aat09':['3U6243 06:30–12:00 或 GJ6099 09:40–15:30','https://flyteam.jp/en/airline_route/hgh_aat/flight_schedule/2027/02/09'],
-  'aat-hgh15':['GJ6100 19:00–次日 00:30，或 GJ8082 经银川 15:40–22:15','https://flyteam.jp/en/airline_route/aat_hgh/flight_schedule/2027/02/15'],
-  'can-urc08':['CZ6892 15:15–21:00','https://flyteam.jp/en/flightnumber/CZ6892'],
-  'can-urc09':['优先复核南航 CZ6882 的当日班次','https://flyteam.jp/en/flightnumber/CZ6882'],
-  'can-yin08':['OQ2369 经重庆 07:30–15:35','https://aviability.com/en/flight/oq2369-chongqing-airlines'],
-  'can-yin09':['OQ2369 常规班期不含周二，先查中转','https://jc.lishui.store/airports/YIN/airlines'],
-  'can-aat08':['CZ5833 12:15–17:45','https://flyteam.jp/flightnumber/CZ5833'],
-  'can-aat09':['CZ5833 06:55–12:30','https://flyteam.jp/flightnumber/CZ5833'],
-  'aat-can14':['CZ5834 13:35–18:50','https://flyteam.jp/flightnumber/CZ5834'],
-  'aat-can15':['CZ5834 18:30–23:35','https://flyteam.jp/flightnumber/CZ5834']
-};
-for(const date of ['08','09']){
- const ret=String(+date+6);
- schedules['urc-can'+ret]=['CZ6883 12:45–18:00','https://flyteam.jp/en/flightnumber/CZ6883'];
- schedules['yin-can'+ret]=['OQ2370 经重庆 16:20–23:55','https://aviability.com/en/flight/oq2370-chongqing-airlines'];
- schedules['sha-aat'+date]=['浦东 MU5525 '+(date==='08'?'10:00–16:15':'07:55–13:45')+' 或 CZ6860 16:15–22:20','https://flyteam.jp/en/airline_route/pvg_aat/flight_schedule/2027/02/'+date];
- schedules['aat-sha'+ret]=['浦东 CZ6859 10:00–15:05 或 MU5526 17:05–21:55','https://flyteam.jp/en/airline_route/aat_pvg/flight_schedule/2027/02/'+ret];
- for(const code of ['wnz','khn']){
-  const w=code==='wnz';
-  const plan='https://flyteam.jp/en/airline_route/';
-  schedules[code+'-aat'+date]=[(w?'CA8523 08:30–11:25':'MU5551 07:40–09:40')+'，转西安 MU2377 14:30–18:40',plan+code+'_xiy/flight_schedule/2027/02',plan+'xiy_aat/flight_schedule/2027/02'];
-  schedules['aat-'+code+ret]=['9H8380 11:25–14:55，转西安 '+(w?'KN5016 '+(ret==='14'?'20:00–22:40':'19:05–21:50'):'MU6998 21:15–23:25'),plan+'aat_xiy/flight_schedule/2027/02',plan+'xiy_'+code+'/flight_schedule/2027/02'];
- }
-}
 const $=id=>document.getElementById(id);
 const fares=JSON.parse($('fares').textContent);
 const from={hgh:'杭州',sha:'上海',wnz:'温州',khn:'南昌',can:'广州'};
 const to={urc:'乌鲁木齐',yin:'伊宁',aat:'阿勒泰'};
 const desc={urc:'天池 · 吐鲁番',yin:'赛湖 · 那拉提',aat:'布尔津 · 禾木'};
-const typeName={'直':'不经停','经':'同号经停','转':'中转'};
+const typeName={'直':'直飞','经':'同号经停','转':'中转'};
 const cities=Object.keys(from),destinations=Object.keys(to);
 const money=n=>'¥'+n.toLocaleString('zh-CN');
 const minutes=n=>Math.floor(n/60)+'小时'+(n%60?n%60+'分':'');
 const query=new URLSearchParams(location.search);
-let origin=cities.includes(query.get('from'))?query.get('from'):'hgh';
-let day=query.get('date')==='09'?'09':'08';
-const selection={},counts=Object.fromEntries(cities.map(c=>[c,0]));
+
+const passengers=Array(5).fill('');
+if(cities.includes(query.get('from')))passengers[0]=query.get('from');
+const rates={fund:50,short:80,long:150};
+const choices=new Map();
+let active=0,mode=2,day=query.get('date')==='09'?'09':'08';
+const typeLevel={'直':0,'经':1,'转':2};
+const needsBag=()=>$('bag').checked;
+const hasBag=r=>r.path.includes('托运20kg');
+const selectionKey=(i,k)=>[i,k,mode,needsBag()].join('/');
 function legId(c,b,back){
  return back?b+'-'+c+(Number(day)+6):c+'-'+b+day;
 }
@@ -278,15 +333,30 @@ function ticketUrl(k){
  return 'https://flights.ctrip.com/online/list/oneway-'+k.slice(0,7)+'?depdate=2027-02-'+k.slice(-2);
 }
 function external(url,title){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+'</a>'}
-function entry(k){
- const rows=fares[k]?.rows||[];
- const def=rows.findIndex(r=>r.primary);
- const i=selection[k]??(def>=0?def:0);
- return rows[i];
+
+function charge(r){
+ const transfer=r.type==='转';
+ const short=transfer&&r.path.some(s=>s.startsWith('转乌鲁木齐'));
+ const fund=rates.fund*(transfer?2:1);
+ const fuel=rates.long+(transfer?(short?rates.short:rates.long):0);
+ return {fund,fuel,price:r.fare+fund+fuel,short};
 }
-function trip(c,b){
- const keys=[legId(c,b,false),legId(c,b,true)],r=keys.map(entry);
- return {keys,r,price:r.every(Boolean)?r[0].fare+r[1].fare:null};
+function rank(r){
+ return (r.plus?4:0)+(r.type==='转'&&r.wait<120?2:0)+(r.path.includes('抢订')?1:0);
+}
+function candidates(k){
+ return fares[k].rows.filter(r=>typeLevel[r.type]<=mode&&(!needsBag()||hasBag(r)))
+  .sort((a,b)=>rank(a)-rank(b)||charge(a).price-charge(b).price||a.mins-b.mins);
+}
+function trip(i,b){
+ const keys=[legId(passengers[i],b,false),legId(passengers[i],b,true)];
+ const r=keys.map(k=>{
+  const options=candidates(k);
+  const selected=choices.get(selectionKey(i,k));
+  return options.includes(selected)?selected:options[0];
+ });
+ const price=r.every(Boolean)?r.reduce((v,f)=>v+charge(f).price,0):null;
+ return {keys,r,price};
 }
 function warnings(t){
  const list=[];
@@ -295,108 +365,177 @@ function warnings(t){
   const tag=j?'返程':'去程';
   if(r.plus)list.push(tag+' 2/'+(Number(t.keys[j].slice(-2))+r.plus)+' '+r.end+' 落地');
   if(r.type==='转'&&r.wait<120)list.push(tag+'转机不足 2 小时');
-  if(r.type!=='直'){
-   const direct=fares[t.keys[j]].rows.filter(f=>f.type==='直'&&!f.plus&&f.fare<=r.fare+200&&r.mins-f.mins>=120)
-    .sort((a,b)=>a.fare-b.fare)[0];
-   if(direct){
-    const diff=direct.fare-r.fare;
-    const cost=diff===0?'同价':(diff>0?'多':'少')+money(Math.abs(diff));
-    const saving=r.mins-direct.mins;
-    list.push(tag+'改选 '+direct.num+' 不经停'+(direct.apt?'（'+direct.apt+'）':'')+'，票面'+cost+'，行程缩短'+Math.floor(saving/60)+'小时'+(saving%60?saving%60+'分':''));
-   }
+  if(r.type==='直')return;
+  const direct=candidates(t.keys[j]).find(f=>f.type==='直'&&!f.plus&&charge(f).price<=charge(r).price+200&&r.mins-f.mins>=120);
+  if(direct){
+   const diff=charge(direct).price-charge(r).price;
+   const cost=diff===0?'同价':(diff>0?'多':'少')+money(Math.abs(diff));
+   list.push(tag+'改选 '+direct.num+' 直飞'+(direct.apt?'（'+direct.apt+'）':'')+'，含税'+cost+'，缩短'+minutes(r.mins-direct.mins));
   }
  });
  if(t.r.every(f=>f?.apt)&&t.r[0].apt!==t.r[1].apt)list.push(t.r[0].apt+'出发，回到'+t.r[1].apt);
  return list;
 }
-function leg(k,back,b){
- const date=Number(k.slice(-2)),label=back?'返程':'去程',r=entry(k),raw=fares[k];
- let html='<div class="leg"><div class="caption"><b>'+label+' · 2/'+date+'</b>'+external(ticketUrl(k),(raw?.time?raw.time+' 快照 · ':'')+'查票 ↗')+'</div>';
+function leg(k,back,b,r){
+ const origin=passengers[active],date=Number(k.slice(-2)),label=back?'返程':'去程',raw=fares[k];
+ const when=r?.time||raw.time;
+ let html='<div class="leg"><div class="caption"><b>'+label+' · 2/'+date+'</b>'+external(ticketUrl(k),(when?when+' 快照 · ':'')+'查票 ↗')+'</div>';
  if(!r){
-  const plan=schedules[k];
-  html+='<div class="missing"><b>待核票价'+(plan?' · 仅有计划班表':'')+'</b>';
-  if(plan)html+='<p>'+plan[0]+'</p>'+plan.slice(1).map((link,i)=>external(link,plan.length===2?'班表 ↗':'第'+(i+1)+'段 ↗')).join(' ');
-  return html+'</div></div>';
+  const exists=raw.rows.some(f=>typeLevel[f.type]<=mode);
+  const tip=exists?'该类型还没查到含 20 公斤的票档。':'已查航班中没有符合的班次。';
+  return html+'<div class="missing"><b>缺'+label+'报价</b><p>'+tip+'可放宽筛选或去携程重查。</p></div></div>';
  }
- function name(f){return typeName[f.type]+' '+f.num+(f.apt?' · '+f.apt:'')+(f.path.includes('含行李档')?' · 20kg':'')+'　'+money(f.fare)+(f.plus?' · 跨日':'')}
- if(raw.rows.length>1){
-  html+='<select aria-label="'+from[origin]+'往返'+to[b]+label+'" data-leg="'+k+'">'+raw.rows.map((f,i)=>'<option value="'+i+'"'+(r===f?' selected':'')+'>'+name(f)+'</option>').join('')+'</select>';
+ const options=candidates(k);
+ function name(f){
+  return typeName[f.type]+' '+f.num+'　'+money(charge(f).price)+(f.apt?' · '+f.apt:'')+
+   (!needsBag()&&hasBag(f)?' · 20kg':'')+(f.path.includes('直挂')?' · 直挂':'')+(f.plus?' · 跨日':'')+(f.path.includes('抢订')?' · 抢订':'');
+ }
+ if(options.length>1){
+  html+='<select aria-label="第'+(active+1)+'人'+from[origin]+'往返'+to[b]+label+'" data-leg="'+k+'">'+options.map(f=>'<option value="'+raw.rows.indexOf(f)+'"'+(r===f?' selected':'')+'>'+name(f)+'</option>').join('')+'</select>';
  }else html+='<div class="fixed">'+name(r)+'</div>';
  const endpoint=back?(r.apt||from[origin]):to[b];
  html+='<div class="route"><b>'+r.start+'</b><span>'+minutes(r.mins)+'</span><b'+(r.plus?' class="flag"':'')+'>'+r.end+'</b></div>'+
- '<div class="meta"><span>'+(back?to[b]:(r.apt||from[origin]))+'</span><span>'+(r.plus?'2/'+(date+r.plus)+' ':'')+endpoint+'</span></div>';
- const tags=r.path.map(s=>s.replace(/(\d+)h/g,'$1小时').replace(/(\d+)m/g,'$1分').replace(/(\d+)kg/,'$1 公斤'));
+  '<div class="meta"><span>'+(back?to[b]:(r.apt||from[origin]))+'</span><span>'+(r.plus?'2/'+(date+r.plus)+' ':'')+endpoint+'</span></div>';
+ const tags=r.path.filter(s=>s!=='含行李档').map(s=>s.replace(/(\d+)h/g,'$1小时').replace(/(\d+)m/g,'$1分').replace('托运20kg','含 20 公斤托运'));
  if(!tags.some(x=>x.includes('托运')))tags.push('托运待核');
- html+='<div class="detail">'+tags.join(' · ')+'</div>';
+ const fee=charge(r);
+ html+='<div class="detail">'+tags.join(' · ')+'</div>'+
+  '<div class="charge">票价 '+money(r.fare)+' + 机建 '+money(fee.fund)+' + 燃油 '+money(fee.fuel)+' = <strong>'+money(fee.price)+'</strong></div>';
+ const notes=[];
+ if(hasBag(r)){
+  const low=raw.rows.find(f=>f.num===r.num&&f.path.includes('无免费托运')&&f.fare<r.fare);
+  if(low)notes.push('比同班无托运档贵 '+money(r.fare-low.fare)+'，已计入票价');
+ }else notes.push('未计另购托运费');
+ if(r.type==='转')notes.push(fee.short?'一段长程、一段短程':'按两段长程预留');
+ if(r.num==='9C7152+CZ3939')notes.push('郑州至杭州燃油档位待核');
+ if(notes.length)html+='<div class="note">'+notes.join(' · ')+'</div>';
  return html+'</div>';
 }
 function drawCards(){
- const baseline=trip(origin,'urc').price;
- $('caption').textContent=from[origin]+'出发 · 每人往返';
+ const origin=passengers[active];
+ $('detail').hidden=!origin;
+ if(!origin){$('cards').replaceChildren();$('peopleNav').replaceChildren();return}
+ $('peopleNav').innerHTML=passengers.map((c,i)=>!c?'':'<button data-person="'+i+'" aria-pressed="'+(active===i)+'">第 '+(i+1)+' 人 · '+from[c]+'</button>').join('');
+ const baseline=trip(active,'urc').price;
+ $('caption').textContent='第 '+(active+1)+' 人 · '+from[origin]+'往返'+(needsBag()?'（含税和托运）':'（含税，另购托运未计）');
  $('cards').innerHTML=destinations.map(b=>{
-  const t=trip(origin,b);
+  const t=trip(active,b);
   const delta=t.price!==null&&baseline!==null?t.price-baseline:null;
-  const against=b==='urc'?'比价基准':delta===null?'':delta===0?'与乌市同价':'比乌市'+(delta>0?'多 ':'少 ')+money(Math.abs(delta));
+  const against=delta===null?'':b==='urc'?'比价基准':delta===0?'与乌市同价':'比乌市'+(delta>0?'多 ':'少 ')+money(Math.abs(delta));
   const warn=warnings(t);
   return '<article class="ticket" data-dest="'+b+'"><div class="stub"><div class="top"><h3>'+to[b]+'<small>'+b.toUpperCase()+'</small></h3><span>'+desc[b]+'</span></div>'+
-   '<div class="amount"><strong>'+(t.price===null?'待核价':money(t.price))+'</strong><span>'+(t.price===null?'':against)+'</span></div></div>'+
-   t.keys.map((k,i)=>leg(k,i,b)).join('')+(warn.length?'<div class="alert">'+warn.join(' · ')+'</div>':'')+'</article>';
+   '<div class="amount"><strong>'+(t.price===null?'未配齐':money(t.price))+'</strong><span>'+against+'</span></div></div>'+
+   t.keys.map((k,j)=>leg(k,j,b,t.r[j])).join('')+(warn.length?'<div class="alert">'+warn.join(' · ')+'</div>':'')+'</article>';
  }).join('');
 }
+
+
+
 function group(){
- const n=Object.values(counts).reduce((a,b)=>a+b,0);
- $('count').textContent='已分配 '+n+' / 5 人';
- const totals=[0,0,0],missing=[0,0,0],limited=new Set(),shared=new Map();
- $('people').innerHTML=cities.map(c=>{
-  const sel=Array.from({length:6},(_,i)=>'<option'+(counts[c]===i?' selected':'')+(n-counts[c]+i>5?' disabled':'')+'>'+i+'</option>').join('');
-  const row=destinations.map((b,j)=>{
-   const t=trip(c,b),a=counts[c];
-   if(t.price===null)missing[j]+=a;
-   else totals[j]+=t.price*a;
-   if(a)t.r.forEach((r,idx)=>{
-    if(!r)return;
-    const seats=r.path.join(' ').match(/余(\d+)张|剩(\d+)张/);
-    if(r.path.includes('限最多4人')&&a>4)limited.add(r.num+' 该档限最多 4 人，5 人须重查');
-    if(seats&&Number(seats[1]||seats[2])<a)limited.add(from[c]+'往返'+to[b]+'的 '+r.num+' 低价档可能不够 '+a+' 人');
+ const n=passengers.filter(Boolean).length;
+ $('count').textContent='已选 '+n+' / 5 人';
+ const totals=destinations.map(()=>({fare:0,fund:0,fuel:0,price:0,missing:0}));
+ const limited=new Set(),shared=new Map(),products=new Map();
+ passengers.forEach((c,i)=>{
+  const row=$('people').rows[i];
+  row.classList.toggle('current',!!c&&i===active);
+  row.querySelector('button').disabled=!c;
+  destinations.forEach((b,j)=>{
+   const cell=row.cells[j+2],total=totals[j];
+   if(!c){cell.textContent='—';return}
+   const t=trip(i,b);
+   if(t.price===null){
+    total.missing++;
+    cell.innerHTML='<small>'+(!t.r.some(Boolean)?'缺往返':!t.r[0]?'缺去程':'缺返程')+'</small>';
+    return;
+   }
+   total.price+=t.price;
+   const flags=new Set();
+   if(t.r[0].apt&&t.r[1].apt&&t.r[0].apt!==t.r[1].apt)flags.add('换机场');
+   t.r.forEach((r,idx)=>{
+    const fee=charge(r);
+    total.fare+=r.fare;total.fund+=fee.fund;total.fuel+=fee.fuel;
+    if(r.plus)flags.add((idx?'返':'去')+'跨日');
+    if(r.type==='转'&&r.wait<120)flags.add('短转机');
+    if(r.path.includes('抢订'))flags.add('抢订');
+    const qty=(products.get(r)||0)+1;
+    products.set(r,qty);
+    const seats=r.path.join(' ').match(/(?:余|剩)(\d+)张/);
+    if(r.path.includes('限最多4人')&&qty>4)limited.add(r.num+' 该档最多 4 人，5 人须重查');
+    if(seats&&Number(seats[1])<qty)limited.add(r.num+' 查询时仅余 '+seats[1]+' 张，所选人数超出余票');
     r.num.split('+').forEach(f=>{
      const key=[b,idx,f].join('/');
-     if(shared.has(key)&&shared.get(key)!==c)limited.add(f+' 有多人共用同一航段，余票不能相加');
-     shared.set(key,c);
+     if(shared.has(key)&&shared.get(key)!==r)limited.add(to[b]+'方案有多人共用 '+f+'，余票不能相加');
+     shared.set(key,r);
     });
    });
-   return '<td>'+(t.price===null?'待核':money(t.price))+'</td>';
-  }).join('');
-  return '<tr'+(c===origin?' class="current"':'')+'><th scope="row"><button class="jump" data-from="'+c+'">'+from[c]+'</button></th><td><select aria-label="'+from[c]+'人数" data-count="'+c+'">'+sel+'</select></td>'+row+'</tr>';
- }).join('');
- $('sum').innerHTML='<tr><th colspan="2" scope="row">'+(n?n+' 人合计':'合计')+'</th>'+totals.map((v,i)=>'<td>'+(!n?'—':missing[i]?'<small>缺 '+missing[i]+' 人报价</small>':money(v))+'</td>').join('')+'</tr>';
- $('caveat').textContent=[...limited,'按所选档位乘人数试算，未核实多人同价库存。未配齐的目的地不显示总价。'].join('。');
+   cell.innerHTML=money(t.price)+[...flags].map(x=>'<small>'+x+'</small>').join('');
+  });
+ });
+ const totalLabel=n===5?'五人合计':n?n+' 人小计':'待选出发地';
+ const lines=[['fare',needsBag()?'含托运票价':'票价'],['fund','机建'],['fuel','燃油'],['price',totalLabel]];
+ $('sum').innerHTML=lines.filter(([k])=>k==='price'||n>0).map(([key,label])=>
+  '<tr class="'+(key==='price'?'total':'breakdown')+'" data-sum="'+key+'"><th scope="row" colspan="2">'+label+'</th>'+
+  totals.map(t=>'<td>'+(!n?'—':t.missing?(key==='price'?'<small>缺 '+t.missing+' 人</small>':'—'):key==='price'?'<strong>'+money(t.price)+'</strong>':money(t[key]))+'</td>').join('')+'</tr>'
+ ).join('');
+ const status=!n?'选择出发地后，下方会显示这位旅客可选的往返航班。':
+  (totals.some(t=>t.missing)?'缺少任一人的往返航班，该地暂不合计。':'')+
+  (needsBag()?'估价含机建、燃油和每人每程 20 公斤托运。':'当前不限行李额度，未计另购托运费。')+'多人同价库存待核。';
+ $('caveat').innerHTML='<p>'+status+'</p>'+[...limited].map(s=>'<p class="warn">'+s+'。</p>').join('');
 }
 function paint(){
  document.querySelectorAll('#dates button').forEach(b=>b.setAttribute('aria-pressed',String(day===b.dataset.date)));
- document.querySelectorAll('#origins button').forEach(b=>b.setAttribute('aria-pressed',String(origin===b.dataset.from)));
+ document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',String(mode===Number(b.dataset.mode))));
+ $('scope').textContent=['仅限不经停航班','包括直飞和同号经停','包括直飞、同号经停和换机'][mode]+' · '+(needsBag()?'含税估价':'含税，另购行李费未计');
  drawCards();group();
 }
-$('origins').insertAdjacentHTML('beforeend',cities.map(c=>'<button data-from="'+c+'">'+from[c]+'</button>').join(''));
-$('dates').addEventListener('click',e=>{const b=e.target.closest('button[data-date]');if(b){day=b.dataset.date;paint()}});
-document.addEventListener('click',e=>{
- const b=e.target.closest('button[data-from]');
- if(!b)return;
- origin=b.dataset.from;const jump=b.classList.contains('jump');paint();
- if(jump){document.querySelector('#origins button[aria-pressed=true]').focus({preventScroll:true});$('origins').scrollIntoView({block:'start'})}
-});
-$('cards').addEventListener('change',e=>{
- const id=e.target.dataset.leg;if(!id)return;
- selection[id]=Number(e.target.value);drawCards();group();
- document.querySelector('[data-leg="'+id+'"]')?.focus({preventScroll:true});
-});
+$('people').innerHTML=passengers.map((c,i)=>
+ '<tr><th scope="row"><button class="jump" data-person="'+i+'" aria-label="查看第'+(i+1)+'人航班">第'+(i+1)+'人</button></th>'+
+ '<td><select id="person'+i+'" data-index="'+i+'" aria-label="第'+(i+1)+'人出发地"><option value="">请选择</option>'+
+ cities.map(city=>'<option value="'+city+'"'+(c===city?' selected':'')+'>'+from[city]+'</option>').join('')+'</select></td><td></td><td></td><td></td></tr>'
+).join('');
 $('people').addEventListener('change',e=>{
- const id=e.target.dataset.count;
- if(!id)return;
- const cap=5-cities.reduce((n,c)=>c===id?n:n+counts[c],0);
- counts[id]=Math.min(cap,Math.max(0,Number(e.target.value)||0));group();
- document.querySelector('[data-count="'+id+'"]').focus({preventScroll:true});
+ const i=Number(e.target.dataset.index);
+ passengers[i]=e.target.value;
+ active=passengers[i]?i:Math.max(0,passengers.findIndex(Boolean));
+ paint();
 });
-$('reset').onclick=()=>{for(const b of destinations)for(const back of [false,true])delete selection[legId(origin,b,back)];paint()};
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');
+ if(!btn)return;
+ const data=btn.dataset;
+ if(data.date){day=data.date;paint()}
+ if(data.mode!==undefined){mode=Number(data.mode);paint()}
+ if(data.person!==undefined){
+  active=Number(data.person);paint();
+  $('peopleNav').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  if(btn.classList.contains('jump'))$('detail').scrollIntoView({block:'start'});
+ }
+});
+$('bag').addEventListener('change',paint);
+$('cards').addEventListener('change',e=>{
+ const k=e.target.dataset.leg;if(!k)return;
+ choices.set(selectionKey(active,k),fares[k].rows[Number(e.target.value)]);
+ paint();document.querySelector('[data-leg="'+k+'"]')?.focus({preventScroll:true});
+});
+$('reset').onclick=()=>{
+ for(const b of destinations)for(const back of [false,true])choices.delete(selectionKey(active,legId(passengers[active],b,back)));
+ paint();
+};
+for(const key of Object.keys(rates)){
+ $(key).onchange=()=>{
+  const el=$(key);
+  if(el.value!==''&&el.validity.valid)rates[key]=el.valueAsNumber;
+  el.value=rates[key];paint();
+ };
+}
+$('defaults').onclick=()=>{
+ for(const key of Object.keys(rates)){
+  $(key).value=$(key).defaultValue;
+  rates[key]=$(key).valueAsNumber;
+ }
+ paint();
+};
 paint();
 </script>
 </body>
