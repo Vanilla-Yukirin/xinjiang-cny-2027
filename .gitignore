@@ -1,0 +1,6 @@
+# 个人订单和证件请留在本地
+/private/
+.env
+.env.*
+Thumbs.db
+.DS_Store

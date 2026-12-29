@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新疆伊犁6日游路书 · 1月1日-1月6日</title>
+<style>
+  :root {
+    --lake: #2E6E8E;
+    --lake-deep: #1B4A63;
+    --ice: #7FB2C9;
+    --snow: #F5F9FB;
+    --gold: #D9A441;
+    --ink: #22313A;
+    --gray: #5C6B75;
+    --line: #DCE7EC;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; color: var(--ink); background: var(--snow); }
+  .container { scroll-snap-type: y mandatory; height: 100vh; overflow-y: scroll; }
+  .page {
+    min-height: 100vh; padding: 8vh 8vw; display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden; scroll-snap-align: start;
+  }
+  /* 封面 */
+  .cover {
+    background: linear-gradient(160deg, var(--lake-deep) 0%, var(--lake) 55%, #4E86A6 100%);
+    color: #fff; text-align: center;
+  }
+  .cover .city { font-size: clamp(3rem, 10vw, 6rem); font-weight: 800; letter-spacing: 0.1em; }
+  .cover .sub { font-size: 1.25rem; opacity: 0.92; margin-top: 1.2rem; letter-spacing: 0.15em; }
+  .cover .meta { margin-top: 3rem; font-size: 1.02rem; opacity: 0.88; line-height: 2; }
+  .cover .badge {
+    display: inline-block; margin-top: 2.6rem; background: var(--gold); color: var(--lake-deep);
+    padding: 0.6rem 2.2rem; border-radius: 999px; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.08em;
+  }
+  .decor { position: absolute; font-size: 20rem; opacity: 0.07; right: -2rem; bottom: -5rem; font-family: "KaiTi", serif; pointer-events: none; }
+  /* 通用 */
+  h1.sec-title { font-size: clamp(2rem, 5vw, 3rem); color: var(--lake); margin-bottom: 1rem; }
+  h1.sec-title .num { color: var(--gold); margin-right: 0.6rem; }
+  .lead { color: var(--gray); margin-bottom: 2.5rem; font-size: 1.05rem; line-height: 1.8; }
+  .card {
+    background: #fff; border-radius: 16px; padding: 2rem 2.2rem; box-shadow: 0 8px 30px rgba(46,110,142,0.08);
+    border-top: 5px solid var(--lake); margin-bottom: 1.5rem;
+  }
+  .card.gold { border-top-color: var(--gold); }
+  .card h3 { font-size: 1.2rem; margin-bottom: 0.9rem; color: var(--lake-deep); }
+  .card ul { list-style: none; line-height: 1.95; font-size: 0.98rem; }
+  .card ul li::before { content: "❄"; color: var(--ice); margin-right: 0.5rem; font-size: 0.8rem; }
+  .price-line { margin-top: 1rem; font-size: 1.02rem; font-weight: 700; color: var(--lake); }
+  /* 路线 */
+  .route { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-top: 0.5rem; }
+  .route .stop { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 0.7rem 1.4rem; font-weight: 600; }
+  .route .arrow { color: var(--gold); font-weight: 700; }
+  /* 每日行程 */
+  .day-block { background: #fff; border-radius: 16px; padding: 2rem 2.2rem; margin-bottom: 1.5rem; box-shadow: 0 6px 24px rgba(46,110,142,0.06); }
+  .day-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .day-num { background: var(--lake); color: #fff; border-radius: 12px; padding: 0.4rem 1rem; font-weight: 700; font-size: 1.02rem; }
+  .day-title { font-size: 1.25rem; font-weight: 700; }
+  .day-tip { margin-left: auto; font-size: 0.85rem; color: var(--gray); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th { background: #EAF2F6; text-align: left; padding: 0.7rem 0.9rem; color: var(--ink); }
+  td { padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td .time { color: var(--lake); font-weight: 700; white-space: nowrap; }
+  .warn { background: #FFF7E6; border-left: 4px solid var(--gold); padding: 0.9rem 1.2rem; border-radius: 8px; margin-top: 1.2rem; font-size: 0.92rem; }
+  /* 天气穿搭 */
+  .temp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .temp-card { background: #fff; border-radius: 14px; padding: 1.4rem 1.6rem; box-shadow: 0 6px 20px rgba(46,110,142,0.06); text-align: center; }
+  .temp-card .t { font-size: 1.9rem; font-weight: 800; color: var(--lake); }
+  .temp-card .l { font-size: 0.9rem; color: var(--gray); margin-top: 0.4rem; }
+  /* 美食 */
+  .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.2rem; }
+  .food-card { background: #fff; border-radius: 14px; padding: 1.4rem 1.6rem; box-shadow: 0 6px 20px rgba(46,110,142,0.06); }
+  .food-card h4 { color: var(--lake); margin-bottom: 0.4rem; }
+  .food-card .price { color: var(--gold); font-weight: 700; font-size: 0.93rem; }
+  .food-card p { font-size: 0.88rem; color: var(--gray); margin-top: 0.4rem; line-height: 1.7; }
+  /* 预算 */
+  .budget-table td:last-child, .budget-table th:last-child { text-align: right; }
+  .total-row td { font-weight: 800; color: var(--lake); border-top: 2px solid var(--lake); font-size: 1.05rem; }
+  .note { font-size: 0.88rem; color: var(--gray); margin-top: 1rem; line-height: 1.8; }
+  /* 注意 */
+  .tips-list { list-style: none; line-height: 2; }
+  .tips-list li { padding-left: 1.5rem; position: relative; }
+  .tips-list li::before { content: "★"; color: var(--gold); position: absolute; left: 0; }
+  /* 结尾 */
+  .end { background: linear-gradient(160deg, var(--lake-deep), var(--lake)); color: #fff; text-align: center; }
+  .end .big { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; margin-bottom: 1.5rem; line-height: 1.4; }
+  .end p { opacity: 0.85; line-height: 2; }
+  .fade-in { opacity: 0; transform: translateY(24px); animation: fadeIn 0.8s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 640px) { .page { padding: 6vh 6vw; } .day-block, .card { padding: 1.5rem 1.3rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 封面 -->
+  <section class="page cover">
+    <div class="decor">疆</div>
+    <div class="fade-in">
+      <div class="city">伊犁河谷</div>
+      <div class="sub">新疆 · 冬日雪原自驾</div>
+      <div class="meta">2027年1月1日 — 1月6日<br>广州出发 · 2人 · 预算 ¥30000<br>飞机 + 落地自驾</div>
+      <div class="badge">旅行路书 · 蓝冰 · 雪原 · 滑雪</div>
+    </div>
+  </section>
+
+  <!-- 01 交通 -->
+  <section class="page">
+    <h1 class="sec-title fade-in"><span class="num">01</span>交通 · 怎么去</h1>
+    <p class="lead fade-in">广州没有直飞伊宁的航班，需中转一次；落地后在伊宁机场租四驱车自驾，走「伊宁 → 赛里木湖 → 那拉提」小环线。</p>
+    <div class="card fade-in">
+      <h3>✈️ 去程 · 1月1日（元旦当天实查）</h3>
+      <ul>
+        <li><strong>首选</strong>：CZ3205 转 9C6669，广州 10:00 → 兰州中川 13:15 → 伊宁 17:55（总8h），<strong>¥2,110/人</strong></li>
+        <li>直飞 CZ2369 07:30→15:35 需 ¥3,790/人（元旦价高，不推荐）</li>
+        <li>1月平日往返最低 ¥2,600 起（春秋中转，Skyscanner 实查）</li>
+      </ul>
+      <div class="price-line">2人去程 ≈ ¥4,220</div>
+    </div>
+    <div class="card gold fade-in">
+      <h3>✈️ 返程 · 1月6日</h3>
+      <ul>
+        <li>伊宁 → 广州需中转（经兰州/乌鲁木齐/宁波等），1月往返最低 ¥2,600 起，按单程约 ¥1,400/人预算</li>
+        <li>1/6 当日具体航班与价格出行前 30 天起在携程/航司官网确认（超预售期数据未出）</li>
+      </ul>
+      <div class="price-line">2人返程 ≈ ¥2,800（待确认）</div>
+    </div>
+    <div class="card fade-in">
+      <h3>🚙 落地租车 · 伊宁机场取还</h3>
+      <ul>
+        <li>车型：四驱 SUV（坦克300 / 途观 / 哈弗大狗等），冬季雪路必备</li>
+        <li>价格：约 ¥350-500/天 + 基础保险 ≈ ¥50/天；神州坦克300 促销价 ¥108/天起（淡季浮动）</li>
+        <li>建议：确认车辆已换<strong>雪地胎</strong>，随车配防滑链；全程约 900km</li>
+      </ul>
+      <div class="price-line">4天租车 + 保险 ≈ ¥2,000 · 油费过路 ≈ ¥900</div>
+    </div>
+  </section>
+
+  <!-- 02 行程概览 -->
+  <section class="page">
+    <h1 class="sec-title fade-in"><span class="num">02</span>行程概览</h1>
+    <p class="lead fade-in">一条冬季小环线：以伊宁为基地，先向北看赛里木湖蓝冰，再向东进那拉提雪原，最后滑雪收尾。</p>
+    <div class="route fade-in">
+      <span class="stop">广州 ✈ 伊宁</span><span class="arrow">➜</span>
+      <span class="stop">赛里木湖<br>蓝冰·冰泡</span><span class="arrow">➜</span>
+      <span class="stop">那拉提<br>空中草原雪原</span><span class="arrow">➜</span>
+      <span class="stop">哈茵赛<br>滑雪度假区</span><span class="arrow">➜</span>
+      <span class="stop">伊宁 ✈ 广州</span>
+    </div>
+    <div style="height:2.2rem"></div>
+    <div class="day-block fade-in" style="background:transparent; box-shadow:none; padding:0;">
+      <table>
+        <tr><th>日期</th><th>主题</th><th>亮点</th><th>住宿</th></tr>
+        <tr><td><span class="time">1/1 周五</span></td><td>抵达伊宁</td><td>六星街夜景、手抓饭</td><td>伊宁市区</td></tr>
+        <tr><td><span class="time">1/2 周六</span></td><td>赛里木湖</td><td>蓝冰、冰泡湖、天鹅、果子沟大桥</td><td>伊宁市区</td></tr>
+        <tr><td><span class="time">1/3 周日</span></td><td>进那拉提</td><td>空中草原雪原、河谷雾凇</td><td>那拉提镇</td></tr>
+        <tr><td><span class="time">1/4 周一</span></td><td>滑雪日</td><td>哈茵赛滑雪度假区全天滑雪</td><td>那拉提镇</td></tr>
+        <tr><td><span class="time">1/5 周二</span></td><td>返伊宁</td><td>喀赞其民俗村、雪地体验</td><td>伊宁市区</td></tr>
+        <tr><td><span class="time">1/6 周三</span></td><td>返程</td><td>还车，伊宁中转飞回广州</td><td>—</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 03 逐日行程 -->
+  <section class="page">
+    <h1 class="sec-title fade-in"><span class="num">03</span>逐日行程</h1>
+
+    <div class="day-block fade-in">
+      <div class="day-head"><span class="day-num">DAY 1</span><span class="day-title">1/1 周五 · 抵达伊宁</span><span class="day-tip">交通：CZ3205转9C6669 ¥2,110</span></div>
+      <table>
+        <tr><th>时间</th><th>安排</th><th>备注</th></tr>
+        <tr><td><span class="time">07:00</span></td><td>广州白云机场值机</td><td>中转航班，行李直挂确认</td></tr>
+        <tr><td><span class="time">10:00</span></td><td>起飞 → 兰州中转</td><td>中转1小时，无需重新托运（确认）</td></tr>
+        <tr><td><span class="time">17:55</span></td><td>抵达伊宁机场</td><td>取行李，机场租车点提车（提前预约四驱车）</td></tr>
+        <tr><td><span class="time">19:30</span></td><td>入住酒店</td><td>推荐六星街/喀赞其周边，淡季 ¥220-400</td></tr>
+        <tr><td><span class="time">20:00</span></td><td>六星街夜市</td><td>手抓饭、烤包子、酸奶粽子</td></tr>
+      </table>
+      <div class="warn">伊宁与广州时差约2小时，实际天黑在 19:30 后；落地当天别安排太满。</div>
+    </div>
+
+    <div class="day-block fade-in">
+      <div class="day-head"><span class="day-num">DAY 2</span><span class="day-title">1/2 周六 · 赛里木湖蓝冰</span><span class="day-tip">自驾往返约 260km</span></div>
+      <table>
+        <tr><th>时间</th><th>安排</th><th>备注</th></tr>
+        <tr><td><span class="time">08:30</span></td><td>伊宁出发 → 赛里木湖</td><td>连霍高速约 2-2.5 小时，雪路慢行</td></tr>
+        <tr><td><span class="time">11:00</span></td><td>赛里木湖东门入园</td><td>淡季门票 ¥35/人，自驾服务费 ¥120/车；48小时有效</td></tr>
+        <tr><td><span class="time">11:30</span></td><td>环湖看蓝冰/冰泡</td><td>12月-2月蓝冰巅峰期，冰层透明度达3米；注意冰面安全</td></tr>
+        <tr><td><span class="time">14:00</span></td><td>午餐 · 湖畔简餐/自带</td><td>冬季景区内餐饮少，建议自带保温餐</td></tr>
+        <tr><td><span class="time">15:30</span></td><td>果子沟大桥观景</td><td>出景区返程顺路，大桥横跨雪谷</td></tr>
+        <tr><td><span class="time">18:00</span></td><td>返回伊宁晚餐</td><td>椒麻鸡、马肠子拼盘</td></tr>
+      </table>
+      <div class="warn">⚠️ 湖面冰层有暗裂缝，只在景区划定区域活动，禁止私自上冰；冬季仅开放东门至点将台路段，限速30km/h。</div>
+    </div>
+
+    <div class="day-block fade-in">
+      <div class="day-head"><span class="day-num">DAY 3</span><span class="day-title">1/3 周日 · 那拉提雪原</span><span class="day-tip">自驾约 250km · 4小时</span></div>
+      <table>
+        <tr><th>时间</th><th>安排</th><th>备注</th></tr>
+        <tr><td><span class="time">09:00</span></td><td>伊宁出发 → 那拉提</td><td>G218 国道，雪地四驱慢行，途经巩乃斯河谷</td></tr>
+        <tr><td><span class="time">13:00</span></td><td>抵达那拉提镇，午餐</td><td>那拉提镇餐饮配套全</td></tr>
+        <tr><td><span class="time">14:30</span></td><td>那拉提空中草原</td><td>淡季大门票 ¥75/人，区间车 ¥40（或自驾入园，冬季视开放）</td></tr>
+        <tr><td><span class="time">17:00</span></td><td>河谷草原·雾凇日落</td><td>雪岭云杉挂雾凇，日落金光洒雪原</td></tr>
+        <tr><td><span class="time">19:00</span></td><td>入住那拉提镇民宿</td><td>淡季 ¥240-450；或体验草原毡房 ¥180-400</td></tr>
+      </table>
+      <div class="warn">1月那拉提最低约 -20℃，傍晚务必在天黑前回镇（18:30 左右天黑），雪路夜车风险高。</div>
+    </div>
+
+    <div class="day-block fade-in">
+      <div class="day-head"><span class="day-num">DAY 4</span><span class="day-title">1/4 周一 · 滑雪日</span><span class="day-tip">哈茵赛滑雪度假区</span></div>
+      <table>
+        <tr><th>时间</th><th>安排</th><th>备注</th></tr>
+        <tr><td><span class="time">09:30</span></td><td>前往滑雪场</td><td>那拉提机场旁3.5公里，车程约15分钟</td></tr>
+        <tr><td><span class="time">10:00</span></td><td>全天滑雪</td><td>雪票 ¥168（含全天不限时）或全天票+装备 ¥240；教练双板 ¥380/2h（新手推荐）</td></tr>
+        <tr><td><span class="time">13:00</span></td><td>雪场午餐</td><td>景区物价平价（烤肠、奶茶）</td></tr>
+        <tr><td><span class="time">16:30</span></td><td>收板，雪地摩托/马拉爬犁</td><td>可选体验，约 ¥100-300/人</td></tr>
+        <tr><td><span class="time">19:00</span></td><td>那拉提镇晚餐</td><td>手抓肉、奶茶、烤羊排</td></tr>
+      </table>
+      <div class="warn">营业时间 10:00-18:00（11月-次年3月）；护具齐全再上雪道，新手请教练带1-2小时更安全。</div>
+    </div>
+
+    <div class="day-block fade-in">
+      <div class="day-head"><span class="day-num">DAY 5</span><span class="day-title">1/5 周二 · 返伊宁</span><span class="day-tip">自驾约 250km</span></div>
+      <table>
+        <tr><th>时间</th><th>安排</th><th>备注</th></tr>
+        <tr><td><span class="time">09:00</span></td><td>那拉提出发返回伊宁</td><td>G218 返程，可停库尔德宁方向拍照</td></tr>
+        <tr><td><span class="time">13:30</span></td><td>抵达伊宁 · 午餐</td><td>碎肉拌面、面肺子</td></tr>
+        <tr><td><span class="time">15:00</span></td><td>喀赞其民俗旅游区</td><td>蓝色小镇、马车巡游、手工冰淇淋</td></tr>
+        <tr><td><span class="time">18:00</span></td><td>汉人街巴扎采购</td><td>干果、馕、薰衣草制品伴手礼</td></tr>
+        <tr><td><span class="time">19:30</span></td><td>晚餐 · 庆功宴</td><td>烤全羊/架子肉，人均 ¥150</td></tr>
+      </table>
+    </div>
+
+    <div class="day-block fade-in">
+      <div class="day-head"><span class="day-num">DAY 6</span><span class="day-title">1/6 周三 · 返程</span><span class="day-tip">航班以当日查询为准</span></div>
+      <table>
+        <tr><th>时间</th><th>安排</th><th>备注</th></tr>
+        <tr><td><span class="time">09:00</span></td><td>还车 · 加油结账</td><td>满油还车，检查违章记录</td></tr>
+        <tr><td><span class="time">10:00</span></td><td>伊宁机场值机</td><td>中转航班，预留充足时间</td></tr>
+        <tr><td><span class="time">12:00</span></td><td>起飞返穗</td><td>经兰州/乌鲁木齐等中转，约 8-9 小时到家</td></tr>
+      </table>
+      <div class="warn">伊宁直飞广州班次少，多数需中转；1/6 具体航班与价格出行前确认，预留中转缓冲。</div>
+    </div>
+  </section>
+
+  <!-- 04 天气穿搭 -->
+  <section class="page">
+    <h1 class="sec-title fade-in"><span class="num">04</span>天气与穿搭</h1>
+    <p class="lead fade-in">1月伊犁是真正的极寒模式：城市 -6~-14℃，景区 -20~-25℃，风大时体感可达 -35℃。请按「东北极寒标准」准备。</p>
+    <div class="temp-grid fade-in">
+      <div class="temp-card"><div class="t">-2 ~ 3℃</div><div class="l">伊宁市区白天</div></div>
+      <div class="temp-card"><div class="t">-6 ~ -14℃</div><div class="l">伊犁河谷夜间</div></div>
+      <div class="temp-card"><div class="t">-20℃ 左右</div><div class="l">那拉提最低温</div></div>
+      <div class="temp-card"><div class="t">-20 ~ -25℃</div><div class="l">赛里木湖湖区</div></div>
+    </div>
+    <div style="height:2rem"></div>
+    <div class="card fade-in">
+      <h3>🧥 御寒清单（必备）</h3>
+      <ul>
+        <li>羽绒服（充绒量 250g+）/ 冲锋衣外层，保暖内衣+抓绒中层</li>
+        <li>帽子（遮耳）、围巾、触屏手套、暖宝宝（贴手机防冻关机）</li>
+        <li>雪地靴/防滑高帮鞋 + 羊毛袜，裤脚扎进靴筒防雪</li>
+        <li>墨镜（雪地反射强烈防雪盲）、保湿霜+润唇膏（极干燥）</li>
+        <li>保温杯，随身热水；相机备用电池（低温掉电快）</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 美食 -->
+  <section class="page">
+    <h1 class="sec-title fade-in"><span class="num">05</span>伊犁必吃 TOP 6</h1>
+    <p class="lead fade-in">新疆美食热量拉满，正好对抗 -20℃ 的冷。</p>
+    <div class="food-grid fade-in">
+      <div class="food-card"><h4>手抓饭</h4><div class="price">¥25-40</div><p>伊宁六星街老店，羊腿抓饭配酸奶</p></div>
+      <div class="food-card"><h4>烤包子</h4><div class="price">¥5-8/个</div><p>炭火现烤，皮酥馅烫，羊肉洋葱经典款</p></div>
+      <div class="food-card"><h4>马肠子·熏马肉</h4><div class="price">人均 ¥60</div><p>伊犁特色，咸香有嚼劲，配皮芽子（洋葱）</p></div>
+      <div class="food-card"><h4>椒麻鸡</h4><div class="price">人均 ¥50</div><p>麻辣鲜香，配皮带面一绝</p></div>
+      <div class="food-card"><h4>纳仁</h4><div class="price">人均 ¥40</div><p>哈萨克风味，手擀面配马肉汤，暖胃神器</p></div>
+      <div class="food-card"><h4>手工冰淇淋·酸奶粽子</h4><div class="price">¥10-20</div><p>喀赞其蓝色小院里的甜蜜收尾</p></div>
+    </div>
+    <div class="note fade-in">人均为网友经验参考区间，具体以店内实价为准；冬季部分夜市摊位减少，正餐以餐厅为主。</div>
+  </section>
+
+  <!-- 06 预算 -->
+  <section class="page">
+    <h1 class="sec-title fade-in"><span class="num">06</span>预算总览 · ¥30000</h1>
+    <div class="card fade-in">
+      <table class="budget-table">
+        <tr><th>项目</th><th>明细</th><th>小计</th></tr>
+        <tr><td>往返机票</td><td>去程 CZ3205转9C6669 ¥2,110×2 + 返程按 ¥1,400×2 估算</td><td>¥7,020</td></tr>
+        <tr><td>租车</td><td>四驱SUV 4天 × ¥450 + 基础保险</td><td>¥2,000</td></tr>
+        <tr><td>油费过路</td><td>全程约900km</td><td>¥900</td></tr>
+        <tr><td>住宿</td><td>伊宁2晚×¥400 + 那拉提3晚×¥500</td><td>¥2,300</td></tr>
+        <tr><td>滑雪</td><td>全天票+装备 ¥240×2 + 教练双板 ¥380×2</td><td>¥1,240</td></tr>
+        <tr><td>门票</td><td>赛里木湖 ¥35×2 + 自驾 ¥120 + 那拉提 ¥75×2 + 区间车 ¥40×2</td><td>¥420</td></tr>
+        <tr><td>餐饮</td><td>2人 × 6天 × ¥200</td><td>¥2,400</td></tr>
+        <tr><td>雪上体验</td><td>雪地摩托/马拉爬犁等</td><td>¥800</td></tr>
+        <tr><td>机动金</td><td>可升级住宿至4-5星、进阶滑雪、伴手礼</td><td>¥12,920</td></tr>
+        <tr class="total-row"><td>合计</td><td>2人总预算</td><td>¥30,000</td></tr>
+      </table>
+      <div class="note">
+        · 机票：1/1 去程为携程实查价；1/6 返程为 1 月往返最低 ¥2,600/人的拆分估算，具体以出行前30天查询为准。<br>
+        · 租车为淡季四驱SUV常见区间（¥350-500/天），促销价可低至 ¥108/天起，实际以取车门店报价为准。<br>
+        · 门票均为 2026 年官方/OTA 公开价：赛里木湖淡季 ¥35/人、自驾服务费 ¥120/车（8月20日起按车收费）；那拉提淡季大门票 ¥75/人、空中草原区间车 ¥40。<br>
+        · 机动金充裕，若想升级体验（如赛湖湖畔酒店、双教练、雪地穿越），空间很大。
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 注意事项 -->
+  <section class="page">
+    <h1 class="sec-title fade-in"><span class="num">07</span>自驾与安全 · 注意事项</h1>
+    <div class="card fade-in">
+      <h3>🚗 自驾安全（最重要）</h3>
+      <ul class="tips-list">
+        <li>必选四驱车 + 雪地胎，随车备防滑链；赛里木湖湖面路段尤其湿滑</li>
+        <li>冬季天黑早（18:30左右），每天 17:00 前结束长途驾驶</li>
+        <li>G218 巩乃斯段有积雪暗冰，控制车速 60km/h 内，与前车保持 3 倍距离</li>
+        <li>出发前查路况与天气，大雪预警时延后行程；备应急干粮和水</li>
+      </ul>
+    </div>
+    <div class="card fade-in">
+      <h3>🎫 预约与行前</h3>
+      <ul class="tips-list">
+        <li>赛里木湖自驾需提前3天在「赛里木湖旅游」小程序/携程预约（自驾服务费按车 ¥120）</li>
+        <li>那拉提冬季自驾入园政策以景区当日公告为准；区间车票现场购</li>
+        <li>滑雪场 11月-次年3月 10:00-18:00 营业，护具齐全再上道</li>
+        <li>租车提前在 App 预约（神州/一嗨），选机场门店取还，核对雪地胎与保险条款</li>
+      </ul>
+    </div>
+    <div class="card fade-in">
+      <h3>📌 其他</h3>
+      <ul class="tips-list">
+        <li>伊宁与广州时差约2小时，作息按当地时间调整</li>
+        <li>极寒注意防冻伤：皮肤裸露不超10分钟，出现麻木立即回室内</li>
+        <li>景区海拔高（赛里木湖2071米），活动量力而行</li>
+        <li>尊重哈萨克族等少数民族风俗，清真餐厅勿外带猪肉食品</li>
+        <li>1月部分景区配套减少，餐饮自带备餐更稳妥</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <section class="page end">
+    <div class="big">-25℃ 的赛里木湖<br>藏着最蓝的冬天</div>
+    <p>从岭南的暖阳，驶向天山的雪原<br>祝你们一路顺风，玩得尽兴 ⛄</p>
+    <p style="margin-top:2.5rem; font-size:0.9rem; opacity:0.7;">路书生成于 2026-10-26 · 票价/门票为当日查证，出行前请复核</p>
+  </section>
+
+</div>
+</body>
+</html>
