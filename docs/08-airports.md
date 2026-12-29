@@ -10,31 +10,31 @@
 
 | 出发地 · 2月 | 乌鲁木齐 URC | 伊宁 YIN | 阿勒泰 AAT |
 |---|---|---|---|
-| 南昌 · 8–14 | **¥2,480** [转950](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-08) + [直1530](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-14) | **¥4,020** [转1730](https://flights.ctrip.com/online/list/oneway-khn-yin?depdate=2027-02-08) + [转2290](https://flights.ctrip.com/online/list/oneway-yin-khn?depdate=2027-02-14) | — |
-| 南昌 · 9–15 | **¥2,485** [转1115](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09) + [直1370](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-15) | **¥4,010** [转1770](https://flights.ctrip.com/online/list/oneway-khn-yin?depdate=2027-02-09) + [转2240](https://flights.ctrip.com/online/list/oneway-yin-khn?depdate=2027-02-15) | — |
+| 南昌 · 8–14 | **¥2,480** [转950](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-08) + [直1530](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-14) | **¥4,020** [转1730](https://flights.ctrip.com/online/list/oneway-khn-yin?depdate=2027-02-08) + [转2290](https://flights.ctrip.com/online/list/oneway-yin-khn?depdate=2027-02-14) | **¥4,079** [转1910](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-08) + [转2169](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-14) |
+| 南昌 · 9–15 | **¥2,485** [转1115](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09) + [直1370](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-15) | **¥4,010** [转1770](https://flights.ctrip.com/online/list/oneway-khn-yin?depdate=2027-02-09) + [转2240](https://flights.ctrip.com/online/list/oneway-yin-khn?depdate=2027-02-15) | **¥3,850** [转2010](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-09) + [转1840](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-15) |
 | 杭州 · 8–14 | **¥3,360** [转970](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-08) + [经2390](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14) | **¥4,250** [转1710](https://flights.ctrip.com/online/list/oneway-hgh-yin?depdate=2027-02-08) + [转2540](https://flights.ctrip.com/online/list/oneway-yin-hgh?depdate=2027-02-14) | **¥5,230** [转1900](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-08) + [转3330](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-14) |
-| 杭州 · 9–15 | **¥3,150** [经1150](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-09) + [经2000](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15) | **¥4,210** [转1650](https://flights.ctrip.com/online/list/oneway-hgh-yin?depdate=2027-02-09) + [转2560](https://flights.ctrip.com/online/list/oneway-yin-hgh?depdate=2027-02-15) | — |
-| 温州 · 8–14 | **¥3,080** [转1080](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-08) + [转2000](https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-14) | **¥4,680** [转2170](https://flights.ctrip.com/online/list/oneway-wnz-yin?depdate=2027-02-08) + [转2510](https://flights.ctrip.com/online/list/oneway-yin-wnz?depdate=2027-02-14) | — |
-| 温州 · 9–15 | **¥3,060** [转1200](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09) + [经1860](https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-15) | **¥4,420** [转2090](https://flights.ctrip.com/online/list/oneway-wnz-yin?depdate=2027-02-09) + [转2330](https://flights.ctrip.com/online/list/oneway-yin-wnz?depdate=2027-02-15) | — |
-| 上海 · 8–14 | **¥3,130** [转950](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08) + [经2180](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14) | **¥4,310** [转1500](https://flights.ctrip.com/online/list/oneway-sha-yin?depdate=2027-02-08) + [转2810](https://flights.ctrip.com/online/list/oneway-yin-sha?depdate=2027-02-14) | — |
-| 上海 · 9–15 | **¥3,080** [经1100](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09) + [直1980](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15) | **¥4,135** [转1680](https://flights.ctrip.com/online/list/oneway-sha-yin?depdate=2027-02-09) + [转2455](https://flights.ctrip.com/online/list/oneway-yin-sha?depdate=2027-02-15) | — |
-| 广州备选 · 8–14 | — | — | — |
-| 广州备选 · 9–15 | — | — | — |
+| 杭州 · 9–15 | **¥3,150** [经1150](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-09) + [经2000](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15) | **¥4,210** [转1650](https://flights.ctrip.com/online/list/oneway-hgh-yin?depdate=2027-02-09) + [转2560](https://flights.ctrip.com/online/list/oneway-yin-hgh?depdate=2027-02-15) | **¥4,170** [转1590](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-09) + [转2580](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-15) |
+| 温州 · 8–14 | **¥3,080** [转1080](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-08) + [转2000](https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-14) | **¥4,680** [转2170](https://flights.ctrip.com/online/list/oneway-wnz-yin?depdate=2027-02-08) + [转2510](https://flights.ctrip.com/online/list/oneway-yin-wnz?depdate=2027-02-14) | **¥5,000** [转1990](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-08) + [转3010](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-14) |
+| 温州 · 9–15 | **¥3,060** [转1200](https://flights.ctrip.com/online/list/oneway-wnz-urc?depdate=2027-02-09) + [经1860](https://flights.ctrip.com/online/list/oneway-urc-wnz?depdate=2027-02-15) | **¥4,420** [转2090](https://flights.ctrip.com/online/list/oneway-wnz-yin?depdate=2027-02-09) + [转2330](https://flights.ctrip.com/online/list/oneway-yin-wnz?depdate=2027-02-15) | **¥4,827** [转2587](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-09) + [转2240](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-15) |
+| 上海 · 8–14 | **¥3,130** [转950](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08) + [经2180](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14) | **¥4,310** [转1500](https://flights.ctrip.com/online/list/oneway-sha-yin?depdate=2027-02-08) + [转2810](https://flights.ctrip.com/online/list/oneway-yin-sha?depdate=2027-02-14) | **¥4,810** [转1870](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-08) + [转2940](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-14) |
+| 上海 · 9–15 | **¥3,080** [经1100](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09) + [直1980](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15) | **¥4,135** [转1680](https://flights.ctrip.com/online/list/oneway-sha-yin?depdate=2027-02-09) + [转2455](https://flights.ctrip.com/online/list/oneway-yin-sha?depdate=2027-02-15) | **¥4,132** [转1812](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-09) + [转2320](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-15) |
+| 广州备选 · 8–14 | **¥3,539** [经1209](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-08) + [直2330](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-14) | **¥4,490** [转1760](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-08) + [转2730](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-14) | **¥4,700** [转1880](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-08) + [转2820](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-14) |
+| 广州备选 · 9–15 | **¥3,429** [经1289](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-09) + [直2140](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-15) | **¥4,459** [转1909](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-09) + [转2550](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-15) | **¥4,600** [转1710](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-09) + [转2890](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-15) |
 
-**选票方法**　逐方向从下方每类列出的一班里，排除跨日和转机不足 2 小时的组合，取其余较低价，粗体对应上表。两小时是本团筛选标准，仍须按机场、行李和承运人确认。选样时优先有完整航班号、能同日到、转机不用换机场、等候约 2–8 小时的组合，部分保留带通程标记或少一次经停的稍贵航班。只比较本次样本。横线表示未配齐，待补日期见文末。
+**选票方法**　逐方向从下方每类列出的一班里，排除跨日和转机不足 2 小时的组合，取其余较低价，粗体对应上表。两小时是本团筛选标准，仍须按机场、行李和承运人确认。选样时优先有完整航班号、能同日到、转机不用换机场、等候约 2–8 小时的组合，部分保留带通程标记或少一次经停的稍贵航班。只比较本次样本。横线表示没有配齐这一类的两程。独立比价页还提供部分同航班的含 20 公斤档，选择后按所选价格重算。
 
-**金额口径**　北京时间 2026 年 12 月 30 日 00:51–01:12，EgoLite 读取携程国内单程列表。共取得 34 组城市、方向和日期的报价。表中单位为元/人，未加机建燃油、额外行李、接送和过夜费用。中转可能多计航段费用，不能一律按往返 400 元加。要比较含 20 公斤托运的乌市预算，请看[乌市逐班核价](01-flights.md)和[携程票价说明](https://help.ctrip.com/?hotCqId=2)。这里部分航班采用不同产品或班次，两个表的合计不能直接相减。
+**金额口径**　北京时间 2026 年 12 月 30 日 00:51–02:54，EgoLite 读取携程国内单程列表。共取得 60 组城市、方向和日期的报价。表中单位为元/人，未加机建燃油、额外行李、接送和过夜费用。标“已减”的档位已计入页面优惠，不要再减一次。账号、余票或出行人数变化会影响可买价格。中转可能多计航段费用，不能一律按往返 400 元加。要比较含 20 公斤托运的乌市预算，请看[乌市逐班核价](01-flights.md)和[携程票价说明](https://help.ctrip.com/?hotCqId=2)。这里部分航班采用不同产品或班次，两个表的合计不能直接相减。
 
 ### 相比乌市，多花多少机票钱
 
-按上表每一行相减，单位为元。若南昌、杭州、温州和上海各一人，第五人也从其中一城走，最后一列就是四地差价之和再加最小或最大的一份。仅为五人纸面试算。初三温州去伊宁和初四南昌去乌市的样本都只余一张，对应的范围上限重复计入了这些低价票，实际需要换档。
+按上表每一行相减，单位为元。若南昌、杭州、温州和上海各一人，第五人也从其中一城走，最后一列就是四地差价之和再加最小或最大的一份。仅为五人纸面试算。初三温州去伊宁和初四南昌去乌市的样本都只余一张，对应的范围上限重复计入了这些低价票，实际需要换档。阿勒泰同样存在共用后段的情况，初三上海、温州、南昌和广州同接 9C7119，初四杭州、上海、南昌和广州同接 3U6573。
 
 | 日期与目的地 | 南昌 | 杭州 | 温州 | 上海 | 五人差额范围 |
 |---|---:|---:|---:|---:|---:|
 | 初三 · 伊宁 | +1,540 | +890 | +1,600 | +1,180 | +6,100 至 +6,810 |
-| 初三 · 阿勒泰 | — | +1,870 | — | — | 待补 |
+| 初三 · 阿勒泰 | +1,599 | +1,870 | +1,920 | +1,680 | +8,668 至 +8,989 |
 | 初四 · 伊宁 | +1,525 | +1,060 | +1,360 | +1,055 | +6,055 至 +6,525 |
-| 初四 · 阿勒泰 | — | — | — | — | 待补 |
+| 初四 · 阿勒泰 | +1,365 | +1,020 | +1,767 | +1,052 | +6,224 至 +6,971 |
 
 这笔差价对应三种不同玩法。若目的地就是伊犁，只买到乌市还要另付去伊宁的交通和时间成本。[乌市转火车的行程调整](01-flights.md)会占用两天的部分游玩时间。
 
@@ -45,13 +45,13 @@
 | 南昌 · 8–14 | **¥3,220** [直1690](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-08) + [直1530](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-14) | — | — |
 | 南昌 · 9–15 | **¥2,740** [直1370](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09) + [直1370](https://flights.ctrip.com/online/list/oneway-urc-khn?depdate=2027-02-15) 翌日到疆 | — | — |
 | 杭州 · 8–14 | **¥4,020** [直1340](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-08) + [直2680](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-14) | — | **¥6,250** [直2940](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-08) + [直3310](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-14) 次日落地 |
-| 杭州 · 9–15 | **¥3,380** [直1320](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-09) + [直2060](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15) | — | — |
+| 杭州 · 9–15 | **¥3,380** [直1320](https://flights.ctrip.com/online/list/oneway-hgh-urc?depdate=2027-02-09) + [直2060](https://flights.ctrip.com/online/list/oneway-urc-hgh?depdate=2027-02-15) | — | **¥5,275** [直1980](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-09) + [直3295](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-15) 次日落地 |
 | 温州 · 8–14 | — | — | — |
 | 温州 · 9–15 | — | — | — |
-| 上海 · 8–14 | **¥3,310** [直1110](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08) + [直2200](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14) | — | — |
-| 上海 · 9–15 | **¥3,160** [直1180](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09) + [直1980](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15) | — | — |
-| 广州备选 · 8–14 | — | — | — |
-| 广州备选 · 9–15 | — | — | — |
+| 上海 · 8–14 | **¥3,310** [直1110](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-08) + [直2200](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-14) | — | **¥5,540** [直2590](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-08) + [直2950](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-14) |
+| 上海 · 9–15 | **¥3,160** [直1180](https://flights.ctrip.com/online/list/oneway-sha-urc?depdate=2027-02-09) + [直1980](https://flights.ctrip.com/online/list/oneway-urc-sha?depdate=2027-02-15) | — | **¥5,900** [直2950](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-09) + [直2950](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-15) |
+| 广州备选 · 8–14 | **¥3,790** [直1460](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-08) + [直2330](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-14) | — | **¥7,980** [直3990](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-08) + [直3990](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-14) |
+| 广州备选 · 9–15 | **¥3,680** [直1540](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-09) + [直2140](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-15) | — | **¥7,270** [直3280](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-09) + [直3990](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-15) |
 
 上表只相加不经停的两个方向，允许跨午夜并注明。横线表示本次没有配成往返，单程仍可能有直飞。**同号经停仍会落地**，是否下机听航司安排。下方明细另列同号经停的价格和经停地。
 
@@ -76,6 +76,19 @@
 
 - [杭州初三](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-08) GJ6099 不经停 12:15–18:05，2,940 元。厦航接川航经成都 07:30–18:30，1,900 元。省 1,040 元，多花 5 小时 10 分。两条都见到 20 公斤托运档。
 - [初九回杭州](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-14) GJ6100 不经停，**2 月 15 日 00:30** 才到。想当晚落地，[GJ8082](https://flyteam.jp/en/flightnumber/GJ8082) 经银川 22:15 到，贵 370 元。比表内转乌市、再停绵阳的组合只贵 350 元，能晚 7 小时出发，建议优先。配初三成都换机去是 **5,580 元**。
+- **杭州初四**。看[去程](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-09)和[初十返程](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-15)时，优先比较 3U6243 去、GJ8082 回。两段都查到 20 公斤托运档，票面 1,980 + 2,931 = **4,911 元**。若两程都选不经停，GJ6100 把落地时间推到 2 月 16 日 00:30，票面也贵 364 元。
+- **浦东初三往返**。选[2/8 CZ8990](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-08)加[2/14 CZ6859](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-14)，合计 **5,540 元**。这里回浦东不经停比表中乌市换机回虹桥只多 10 元，15:05 就到，比换机早落地 5 小时 10 分。看去程时，若希望天黑前抵达，可比 MU5525，10:00–16:15，3,590 元。
+- **上海初四往返**。[2/9 CZ6860](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-09)和[2/15 CZ8989](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-15)往返浦东合计 **5,900 元**。去程改 MU5525 只加 110 元，13:45 到，比 CZ6860 早 8 小时 35 分。低价中转组合可走虹桥，回程 MU6414 接 MU9192 查到 20 公斤直挂档。
+- **温州**。[初三去](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-08)经成都的 1,990 元档无免费托运，20 公斤档 2,150 元，[初九回](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-14) 3,010 元含 20 公斤，转西安后还停宜昌。[初四去](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-09)和[初十回](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-15)的 4,827 元组合，两次都须在西安换航站楼。返程展示的 2,198 元限 3 人且有 55 岁及以上限制，表中按 2,240 元普通档计算。
+- **南昌**。[初三去](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-08)可换 ZH9472 + 9C7119，12:25 起飞，21:25 抵达。比 RY6665 接同一班晚出发 4 小时 5 分，起价只多 30 元，20 公斤档 2,100 元。加[初九回程](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-14) 2,169 元，含托运往返 4,269 元。[初十返程](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-15) 9C6686 + RY6680 的 20 公斤档为 1,980 元，23:40 才到南昌。
+- **初四集合最紧凑**。[杭州](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-09)、[上海](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-09)、[南昌](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-09)均有在成都转 3U6573 的组合，18:30 到阿勒泰。[温州](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-09)经西安 18:40 到。杭州、南昌的组合都提示余 2 张，末段库存可能共用，先按实际人数一起确认。
+
+### 广州备选 · 行李和中转要一起看
+
+- **伊宁**。[初三去](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-08)经乌市换机 1,760 元，[初九回](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-14)兰州换机 2,730 元，往返 **4,490 元**，回程无免费托运。两程若改坐经重庆的 CZ2369、CZ2370，均有 20 公斤托运，合计 7,280 元。两种返程都在 23:35 到广州。
+- [初四去伊宁](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-09)经兰州 1,909 元的组合 06:05 就要起飞。南航 CZ6888 + CZ6827 12:05 出发，20:55 到，1,920 元含 20 公斤，贵 11 元。接[初十 CZ2370 经停重庆](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-15)，含 20 公斤的往返票面合计 5,030 元。
+- **阿勒泰**。南航 CZ5833 + CZ5834 [初三去](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-08)、[初九回](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-14)不经停合计 **7,980 元**。[初四去](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-09)、[初十回](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-15)不经停合计 **7,270 元**。若初四在成都换机接 3U6573，也能和其他三城一起到。JD5161 + 3U6573 含 20 公斤 1,740 元，配初十南航经乌市换机回广州 2,890 元，合计 **4,630 元**。同一后段的余票不能重复计算。
+- **乌鲁木齐**。含 20 公斤托运、两程不经停，推荐白云 T3 的 HU6259 去，回白云 T2。[初三](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-08)配[初九 CZ6891](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-14)票面 **3,790 元**，[初四](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-09)配[初十 CZ6014](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-15)票面 **3,680 元**。去程若改九元 AQ1165 经停嘉峪关，两天都能少 251 元，但无免费托运。回程 AQ1166 要到次日 01:35 才抵达。
 
 ## 逐城核对时间、行李与余票
 
@@ -93,6 +106,10 @@
 | [2/14 伊宁→南昌](https://flights.ctrip.com/online/list/oneway-yin-khn?depdate=2027-02-14) | — | — | **¥2,290** 3U6592+RY6680 · 15:20–23:40 · 转成都 2h30m · 托运20kg |
 | [2/9 南昌→伊宁](https://flights.ctrip.com/online/list/oneway-khn-yin?depdate=2027-02-09) | — | — | **¥1,770** 9C7402+9C6669 · 07:30–17:55 · 转兰州 3h45m · 无免费托运 |
 | [2/15 伊宁→南昌](https://flights.ctrip.com/online/list/oneway-yin-khn?depdate=2027-02-15) | — | — | **¥2,240** MU2364+MU9932 · 07:30–15:35 · 转西安 2h40m · 托运20kg · 直挂 |
+| [2/8 南昌→阿勒泰](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-08) | — | — | **¥1,910** RY6665+9C7119 · 08:20–21:25 · 转成都 6h15m |
+| [2/14 阿勒泰→南昌](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-14) | — | — | **¥2,169** CA2506+ZH9475 · 11:55–19:55 · 转成都 2h10m · 托运20kg |
+| [2/9 南昌→阿勒泰](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-09) | — | — | **¥2,010** MU6502+3U6573 · 06:45–18:30 · 转成都 5h50m · 剩2张 |
+| [2/15 阿勒泰→南昌](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-15) | — | — | **¥1,840** 9C6686+RY6680 · 15:00–23:40 · 转成都 2h45m · 无免费托运 |
 
 ### 杭州
 
@@ -108,6 +125,8 @@
 | [2/15 伊宁→杭州](https://flights.ctrip.com/online/list/oneway-yin-hgh?depdate=2027-02-15) | — | ¥3,410 MU2274 · 14:55–22:00 · 停西安 1h10m | **¥2,560** CZ6822+CZ6989 · 09:35–22:45 · 转乌鲁木齐 6h55m · 托运20kg · 标通程 |
 | [2/8 杭州→阿勒泰](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-08) | ¥2,940 GJ6099 · 12:15–18:05 · 托运20kg | ¥3,310 GJ8081 · 07:10–14:35 · 停银川 50m | **¥1,900** MF8491+3U6573 · 07:30–18:30 · 转成都 4h · 托运20kg · 标通程 |
 | [2/14 阿勒泰→杭州](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-14) | ¥3,310 GJ6100 · 19:00–次日00:30 | ¥3,680 GJ8082 · 15:40–22:15 · 停银川 50m · 托运20kg | **¥3,330** CZ6842+3U6224 · 08:40–22:40 · 转乌鲁木齐 5h50m · 另停绵阳 · 托运20kg |
+| [2/9 杭州→阿勒泰](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-09) | ¥1,980 3U6243 · 06:30–12:00 · 托运20kg · 已减10元 | — | **¥1,590** 3U6940+3U6573 · 07:40–18:30 · 转成都 4h · 托运20kg · 标通程 · 剩2张 |
+| [2/15 阿勒泰→杭州](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-15) | ¥3,295 GJ6100 · 19:00–次日00:30 · 托运20kg · 已减15元 | ¥2,931 GJ8082 · 15:40–22:15 · 停银川 50m · 托运20kg · 已减9元 | **¥2,580** CZ6842+CZ6989 · 08:40–22:45 · 转乌鲁木齐 7h50m · 标通程 |
 
 ### 温州
 
@@ -121,6 +140,10 @@
 | [2/14 伊宁→温州](https://flights.ctrip.com/online/list/oneway-yin-wnz?depdate=2027-02-14) | — | — | **¥2,510** 9C7152+ZH8383 · 11:55–21:00 · 转郑州 2h45m · 无免费托运 |
 | [2/9 温州→伊宁](https://flights.ctrip.com/online/list/oneway-wnz-yin?depdate=2027-02-09) | — | — | **¥2,090** KN5916+CZ5264 · 07:10–22:30 · 转北京 5h35m · 另停东营 · 托运20kg · 剩1张 |
 | [2/15 伊宁→温州](https://flights.ctrip.com/online/list/oneway-yin-wnz?depdate=2027-02-15) | — | — | **¥2,330** MU2364+MU2289 · 07:30–19:50 · 转西安 6h35m · 托运20kg · 直挂 |
+| [2/8 温州→阿勒泰](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-08) | — | — | **¥1,990** 3U6902+9C7119 · 11:10–21:25 · 转成都 3h10m · 无免费托运 |
+| [2/14 阿勒泰→温州](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-14) | — | — | **¥3,010** 9H8380+9H8353 · 11:25–20:50 · 转西安 2h15m · 另停宜昌 · 托运20kg |
+| [2/9 温州→阿勒泰](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-09) | — | — | **¥2,587** CA8523+MU2377 · 08:30–18:40 · 转西安 3h5m · 托运20kg · 换楼 |
+| [2/15 阿勒泰→温州](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-15) | — | — | **¥2,240** 9H8380+MU2289 · 11:25–19:50 · 转西安 2h45m · 托运20kg · 换楼 · 剩3张 · 普通档 |
 
 ### 上海 · 虹桥与浦东
 
@@ -134,30 +157,33 @@
 | [2/14 伊宁→上海](https://flights.ctrip.com/online/list/oneway-yin-sha?depdate=2027-02-14) | — | — | **¥2,810** 浦东 · 9C7126+9C6624 · 13:35–22:50 · 转兰州 3h · 无免费托运 · 标通程 |
 | [2/9 上海→伊宁](https://flights.ctrip.com/online/list/oneway-sha-yin?depdate=2027-02-09) | ¥2,810 浦东 · MU6843 · 06:45–12:55 · 托运20kg | — | **¥1,680** 浦东 · 9C6623+9C6669 · 06:30–17:55 · 转兰州 4h20m · 无免费托运 · 标通程 |
 | [2/15 伊宁→上海](https://flights.ctrip.com/online/list/oneway-yin-sha?depdate=2027-02-15) | — | — | **¥2,455** 浦东 · 9C7126+9C6464 · 13:35–22:50 · 转兰州 3h · 无免费托运 · 标通程 |
+| [2/8 上海→阿勒泰](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-08) | ¥2,590 浦东 · CZ8990 · 16:15–22:20 · 托运20kg | ¥3,090 浦东 · 9C7141 · 10:15–17:55 · 停兰州 50m · 无免费托运 | **¥1,870** 虹桥 · 9C8819+9C7119 · 07:45–21:25 · 转成都 6h |
+| [2/14 阿勒泰→上海](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-14) | ¥2,950 浦东 · CZ6859 · 10:00–15:05 · 托运20kg | ¥2,890 浦东 · 9C7142 · 18:40–次日01:35 · 停兰州 50m | **¥2,940** 虹桥 · CZ6842+CZ6997 · 08:40–20:15 · 转乌鲁木齐 5h25m · 托运20kg · 标通程 |
+| [2/9 上海→阿勒泰](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-09) | ¥2,950 浦东 · CZ6860 · 16:15–22:20 · 托运20kg | ¥3,040 浦东 · 9C7141 · 10:15–17:55 · 停兰州 50m · 无免费托运 | **¥1,812** 虹桥 · 9C8819+3U6573 · 07:45–18:30 · 转成都 3h45m · 无免费托运 · 限最多4人 |
+| [2/15 阿勒泰→上海](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-15) | ¥2,950 浦东 · CZ8989 · 10:00–15:05 · 托运20kg · 剩2张 | ¥2,820 浦东 · 9C7142 · 18:40–次日01:35 · 停兰州 50m · 无免费托运 | **¥2,320** 虹桥 · MU6414+MU9192 · 13:20–21:25 · 转北京 2h15m · 托运20kg · 直挂 |
 
 ### 广州 · 早期备选
 
-本轮未核到在售价格，详见下方班表。
-
-## 仅有班表、待查票价的日期
-
-携程提示登录后，以下日期尚未取得报价。链接只预填查询条件。
-
-| 出发地 | 集合点 | 初三去 | 初九回 | 初四去 | 初十回 |
-|---|---|---|---|---|---|
-| 南昌 | 阿勒泰 | [查 2/8](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-08) | [查 2/14](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-14) | [查 2/9](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-09) | [查 2/15](https://flights.ctrip.com/online/list/oneway-aat-khn?depdate=2027-02-15) |
-| 杭州 | 阿勒泰 | 已核 | 已核 | [查 2/9](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-09) | [查 2/15](https://flights.ctrip.com/online/list/oneway-aat-hgh?depdate=2027-02-15) |
-| 温州 | 阿勒泰 | [查 2/8](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-08) | [查 2/14](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-14) | [查 2/9](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-09) | [查 2/15](https://flights.ctrip.com/online/list/oneway-aat-wnz?depdate=2027-02-15) |
-| 上海 | 阿勒泰 | [查 2/8](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-08) | [查 2/14](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-14) | [查 2/9](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-09) | [查 2/15](https://flights.ctrip.com/online/list/oneway-aat-sha?depdate=2027-02-15) |
-| 广州 | 乌市 | [查 2/8](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-08) | [查 2/14](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-14) | [查 2/9](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-09) | [查 2/15](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-15) |
-| 广州 | 伊宁 | [查 2/8](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-08) | [查 2/14](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-14) | [查 2/9](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-09) | [查 2/15](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-15) |
-| 广州 | 阿勒泰 | [查 2/8](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-08) | [查 2/14](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-14) | [查 2/9](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-09) | [查 2/15](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-15) |
+| 去回日期 · 携程 | 不经停 | 同号经停 | 换机中转 |
+|---|---|---|---|
+| [2/8 广州→乌市](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-08) | ¥1,460 HU6259 · 07:55–13:25 · 白云T3 · 托运20kg | **¥1,209** AQ1165 · 06:05–13:00 · 停嘉峪关 45m · 白云T2 · 无免费托运 · 剩1张 | ¥1,420 9C7391+9C6367 · 07:50–21:00 · 转石家庄 6h5m · 白云T3 · 无免费托运 |
+| [2/14 乌市→广州](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-14) | **¥2,330** CZ6891 · 08:45–14:00 · 白云T2 · 托运20kg | ¥2,145 AQ1166 · 18:55–次日01:35 · 停嘉峪关 45m · 白云T2 · 无免费托运 · 剩2张 | ¥2,473 MU6112+MU6309 · 10:30–19:50 · 转北京 2h50m · 白云T3 · 托运20kg · 直挂 |
+| [2/9 广州→乌市](https://flights.ctrip.com/online/list/oneway-can-urc?depdate=2027-02-09) | ¥1,540 HU6259 · 07:55–13:25 · 白云T3 · 托运20kg | **¥1,289** AQ1165 · 06:05–13:05 · 停嘉峪关 45m · 白云T2 · 无免费托运 · 剩3张 | ¥1,580 9C7391+9C6367 · 06:55–20:00 · 转石家庄 5h35m · 白云T3 · 无免费托运 |
+| [2/15 乌市→广州](https://flights.ctrip.com/online/list/oneway-urc-can?depdate=2027-02-15) | **¥2,140** CZ6014 · 08:45–14:00 · 白云T2 · 托运20kg | ¥1,848 AQ1166 · 18:55–次日01:35 · 停嘉峪关 45m · 白云T2 · 无免费托运 · 剩4张 | ¥2,223 MU6112+MU6309 · 10:30–19:50 · 转北京 2h50m · 白云T3 · 托运20kg · 直挂 |
+| [2/8 广州→伊宁](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-08) | — | ¥3,490 CZ2369 · 07:30–15:35 · 停重庆 1h5m · 白云T2 · 托运20kg | **¥1,760** CZ6888+CZ6827 · 12:05–20:55 · 转乌鲁木齐 2h · 白云T2 · 托运20kg · 标通程 |
+| [2/14 伊宁→广州](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-14) | — | ¥3,790 CZ2370 · 16:20–23:35 · 停重庆 1h5m · 白云T2 · 托运20kg | **¥2,730** 9C7126+9C7396 · 13:35–23:35 · 转兰州 3h20m · 白云T3 · 无免费托运 · 标通程 |
+| [2/9 广州→伊宁](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-09) | — | — | **¥1,909** AQ1065+9C6669 · 06:05–17:55 · 转兰州 4h55m · 白云T2 |
+| [2/15 伊宁→广州](https://flights.ctrip.com/online/list/oneway-yin-can?depdate=2027-02-15) | — | ¥3,110 CZ2370 · 16:20–23:35 · 停重庆 1h5m · 白云T2 · 托运20kg | **¥2,550** 9C7126+9C7396 · 13:35–23:35 · 转兰州 3h20m · 白云T3 · 无免费托运 · 标通程 |
+| [2/8 广州→阿勒泰](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-08) | ¥3,990 CZ5833 · 12:15–17:45 · 白云T2 · 托运20kg | — | **¥1,880** JD5161+9C7119 · 07:50–21:25 · 转成都 7h10m · 白云T3 |
+| [2/14 阿勒泰→广州](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-14) | ¥3,990 CZ5834 · 13:25–19:00 · 白云T2 · 托运20kg | — | **¥2,820** 9C6620+9C7396 · 15:00–23:35 · 转兰州 2h15m · 白云T3 · 无免费托运 |
+| [2/9 广州→阿勒泰](https://flights.ctrip.com/online/list/oneway-can-aat?depdate=2027-02-09) | ¥3,280 CZ5833 · 06:55–12:30 · 白云T2 · 托运20kg | — | **¥1,710** 3U6710+3U6573 · 06:30–18:30 · 转成都 5h45m · 白云T2 · 标通程 · 剩2张 |
+| [2/15 阿勒泰→广州](https://flights.ctrip.com/online/list/oneway-aat-can?depdate=2027-02-15) | ¥3,990 CZ5834 · 18:30–23:35 · 白云T2 · 托运20kg | — | **¥2,890** CZ6842+CZ6883 · 08:40–18:00 · 转乌鲁木齐 2h35m · 白云T2 · 托运20kg |
 
 ## 用班表交叉核对
 
 以下为计划时刻，不能证明有余票或可联程。报价与班表有差异时按目标日重新查，订票后以航司通知为准。
 
 - **杭州至阿勒泰**。[2/8](https://flyteam.jp/en/airline_route/hgh_aat/flight_schedule/2027/02/08)有不经停 GJ6099，[2/9](https://flyteam.jp/en/airline_route/hgh_aat/flight_schedule/2027/02/09)可查 3U6243 06:30–12:00、GJ6099 09:40–15:30。[2/14](https://flyteam.jp/en/airline_route/aat_hgh/flight_schedule/2027/02/14)、[2/15](https://flyteam.jp/en/airline_route/aat_hgh/flight_schedule/2027/02/15)回杭州按 GJ6100 19:00–次日 00:30 或 GJ8082 15:40–22:15 经银川比。
-- **上海浦东至阿勒泰**。东航 MU5525 [2/8](https://flyteam.jp/en/airline_route/pvg_aat/flight_schedule/2027/02/08) 10:00–16:15、[2/9](https://flyteam.jp/en/airline_route/pvg_aat/flight_schedule/2027/02/09) 07:55–13:45，两天也可查南航 CZ6860 16:15–22:20。[2/14](https://flyteam.jp/en/airline_route/aat_pvg/flight_schedule/2027/02/14)、[2/15](https://flyteam.jp/en/airline_route/aat_pvg/flight_schedule/2027/02/15)均可查 CZ6859 10:00–15:05 或 MU5526 17:05–21:55。[春秋去程](https://flights.ch.com/flight-date/num-9C7141/)和[回程](https://flights.ch.com/flight-date/num-9C7142/)经停兰州，回程跨日。[虹桥](https://flyteam.jp/en/airline_route/sha_aat/flight_schedule)没有查到相同的不经停机会。
+- **上海浦东至阿勒泰**。东航 MU5525 [2/8](https://flyteam.jp/en/airline_route/pvg_aat/flight_schedule/2027/02/08) 10:00–16:15、[2/9](https://flyteam.jp/en/airline_route/pvg_aat/flight_schedule/2027/02/09) 07:55–13:45，南航 16:15–22:20 的班表号与携程不同，实售列表初三为 CZ8990、初四为 CZ6860。[2/14](https://flyteam.jp/en/airline_route/aat_pvg/flight_schedule/2027/02/14)、[2/15](https://flyteam.jp/en/airline_route/aat_pvg/flight_schedule/2027/02/15)计划有 10:00–15:05 南航和 17:05–21:55 东航。实查早班初九为 CZ6859、初十为 CZ8989，初九未在本次样本中配到 MU5526。[春秋去程](https://flights.ch.com/flight-date/num-9C7141/)和[回程](https://flights.ch.com/flight-date/num-9C7142/)经停兰州，回程跨日。[虹桥](https://flyteam.jp/en/airline_route/sha_aat/flight_schedule)没有查到相同的不经停机会。
 - **南昌、温州至阿勒泰**。按班表可在西安会合。[南昌 MU5551](https://flyteam.jp/en/airline_route/khn_xiy/flight_schedule/2027/02) 07:40–09:40，[温州 CA8523](https://flyteam.jp/en/airline_route/wnz_xiy/flight_schedule/2027/02) 08:30–11:25，接 [MU2377](https://flyteam.jp/en/airline_route/xiy_aat/flight_schedule/2027/02) 14:30–18:40。返程先查 [9H8380](https://flyteam.jp/en/airline_route/aat_xiy/flight_schedule/2027/02) 11:25–14:55，再分流到[南昌 MU6998](https://flyteam.jp/en/airline_route/xiy_khn/flight_schedule/2027/02) 21:15–23:25 或[温州 KN5016](https://flyteam.jp/en/airline_route/xiy_wnz/flight_schedule/2027/02) 初九 20:00–22:40、初十 19:05–21:50。这一组只为找备选，跨航司，不直接拆票购买。
-- **广州备选**。乌市见[广州往返班表及查询](01-flights.md)。伊宁可比[重庆航空 OQ2369](https://aviability.com/en/flight/oq2369-chongqing-airlines)和[OQ2370](https://aviability.com/en/flight/oq2370-chongqing-airlines)，经停重庆，按[伊宁机场班期](https://jc.lishui.store/airports/YIN/airlines)周一、三、五、日，初四先按中转找。阿勒泰可查[去程 CZ5833](https://flyteam.jp/flightnumber/CZ5833)与[返程 CZ5834](https://flyteam.jp/flightnumber/CZ5834)。
+- **广州备选**。乌市见[广州往返班表及查询](01-flights.md)。伊宁在携程查到的航班号是 CZ2369、CZ2370，班表可交叉看[重庆航空 OQ2369](https://aviability.com/en/flight/oq2369-chongqing-airlines)和[OQ2370](https://aviability.com/en/flight/oq2370-chongqing-airlines)，经停重庆，按[伊宁机场班期](https://jc.lishui.store/airports/YIN/airlines)周一、三、五、日，初四先按中转找。阿勒泰可查[去程 CZ5833](https://flyteam.jp/flightnumber/CZ5833)与[返程 CZ5834](https://flyteam.jp/flightnumber/CZ5834)。初九返程旧表为 13:35–18:50，本次携程为 13:25–19:00。
