@@ -2,6 +2,8 @@
 
 **先查 2 月 8 日到乌鲁木齐天山国际机场（URC），14 日回。** 按最新名单查江西、杭州、温州和上海，广州保留作早先提过的备选。江西实际机场及五人分布未定。南昌只作比较，上海两场任选其一。五人约同一酒店，晚到者不让大家在机场干等。
 
+**[对照乌市、伊宁、阿勒泰的往返与中转](08-airports.md)**　该页按列表起价横比三个机场。本页乌市主表统一按 20 公斤托运选档并估税，另保留班表备选。
+
 ## 日期和请假
 
 | 出发 | 七天六晚的返程 | 按国办调休日历请假 |
@@ -97,7 +99,7 @@
 
 - 杭州先查 [MU2273](https://flyteam.jp/flightnumber/MU2273) 06:25 → 14:10，[MU2274](https://flyteam.jp/flightnumber/MU2274) 14:55 → 22:00，[同号经停西安](https://www.hzairport.com/flight/index/p/30.html)，机场动态页会滚动。
 - [温州到伊宁](https://www.flightconnections.com/flights-from-wnz-to-yin)及[回温州](https://www.flightconnections.com/flights-from-yin-to-wnz)都未核到不经停。上海可查[浦东 2/9 MU6843](https://flyteam.jp/en/airline_route/pvg_yin/flight_schedule/2027/02/09) 06:45 → 12:55，但[14、15 日回浦东](https://flyteam.jp/en/airline_route/yin_pvg/flight_schedule/2027/02)未查到匹配的不经停。[虹桥](https://aviability.com/zh-hans/route/sha-shanghai-hongqiao/yin-yining)也未核到二月不经停。
-- [广州到伊宁](https://aviability.com/en/route/can-guangzhou-baiyun/yin-yining)和[南昌到伊宁](https://www.flightconnections.com/flights-from-khn-to-yin)这次未找到足以落实目标日不经停的依据。广州可查[经重庆的 CZ2369](https://aviability.com/zh-hans/flight/cz2369-china-southern)当日有无排班，或查有保障的联程。不要照搬[元旦转机组合](07-review.md)。
+- [广州到伊宁](https://aviability.com/en/route/can-guangzhou-baiyun/yin-yining)和[南昌到伊宁](https://www.flightconnections.com/flights-from-khn-to-yin)这次未找到足以落实目标日不经停的依据。广州可查[经重庆的 OQ2369](https://aviability.com/en/flight/oq2369-chongqing-airlines)当日有无排班，或查有保障的联程。不要照搬[元旦转机组合](07-review.md)。
 - 若需乌市转火车，[机场快线 1 号去乌鲁木齐站，2 号去乌鲁木齐南站](https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html)，按车票选站。[一季度列车图](https://www.xjyl.gov.cn/xjylz/c112426/202612/6ab23c94f7154d72a604da54fec0f9ef.shtml)有乌鲁木齐南至伊宁列车调整。[旧车次单铁路段就接近五小时](https://www.wlmq.gov.cn/wlmqs/c119052/202408/10fadddd199743de87a23836c3a335c4.shtml)。初三晚落地的组合别再套当天入伊宁。若必须这样走，D2 给火车，取消天鹅泉，D5 回伊宁，D6 回乌市，D7 飞。
 
 注意报价方向。[Trip.com 上海至伊宁页](https://www.trip.com/flights/shanghai-to-yining/airfares-sha-yin/)复核时，带 2/9 的组合是 2/2 从上海出发、2/9 从伊宁返回，和本次方向相反，未计入预算。
@@ -106,7 +108,7 @@
 
 [浦东 MU5525](https://flyteam.jp/en/airline_route/pvg_aat/flight_schedule/2027/02) 2/8 为 10:00 → 16:15，2/9 为 07:55 → 13:45。[MU5526](https://flyteam.jp/en/airline_route/aat_pvg/flight_schedule/2027/02) 14、15 日均可查 17:05 → 21:55。[虹桥](https://flyteam.jp/en/airline_route/sha_aat/flight_schedule)、[温州](https://www.flightconnections.com/flights-from-wnz-to-aat)未见对应不经停。春秋 [9C7141](https://flights.ch.com/flight-date/num-9C7141/) 同号经兰州。
 
-[杭州 3U6243](https://flyteam.jp/flightnumber/3U6243)周二四六，初四可先查 06:30 → 12:00。[广州 CZ5833](https://flyteam.jp/flightnumber/CZ5833)初三 12:15 → 17:45、初四 06:55 → 12:30，[回程 CZ5834](https://flyteam.jp/flightnumber/CZ5834) 14 日 13:35 → 18:50 或 15 日 18:30 → 23:35。[南昌到阿勒泰](https://www.flightconnections.com/flights-from-khn-to-aat)未核到不经停。杭州、江西回程须再配，未配齐前不先买山里住宿。
+杭州[初三 GJ6099](https://flights.ctrip.com/online/list/oneway-hgh-aat?depdate=2027-02-08) 12:15 → 18:05 不经停，[初四](https://flyteam.jp/en/airline_route/hgh_aat/flight_schedule/2027/02/09)可查 3U6243 和 GJ6099。回杭州 [GJ6100](https://flyteam.jp/en/flightnumber/GJ6100) 跨午夜，[GJ8082](https://flyteam.jp/en/flightnumber/GJ8082) 同号经停银川，当晚 22:15 到。[广州 CZ5833](https://flyteam.jp/flightnumber/CZ5833)初三 12:15 → 17:45、初四 06:55 → 12:30，[回程 CZ5834](https://flyteam.jp/flightnumber/CZ5834) 14 日 13:35 → 18:50 或 15 日 18:30 → 23:35。[南昌到阿勒泰](https://www.flightconnections.com/flights-from-khn-to-aat)未核到不经停。各地先确认返程落地日、各段衔接和行李，再决定山里住宿。
 
 ## 按日期查往返价格
 
