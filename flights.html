@@ -3,177 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="2027 年春节，比较杭州、上海、温州、南昌、广州往返乌鲁木齐、伊宁和阿勒泰的航班时间、托运和票价。">
-<title>飞往新疆 · 春节机票对比</title>
+<meta name="description" content="2027 年春节五人新疆机票对比：杭州、上海、温州、南昌、广州往返乌鲁木齐、伊宁、阿勒泰含税预算、托运档位与汇合时间窗。">
+<title>飞往新疆 · 2027 春节五人机票对比</title>
 <style>
-:root{--deep:#113942;--ink:#16373b;--teal:#0c695f;--muted:#526b6c;--fog:#f5f7f3;--line:#d5e1dc;--mint:#e3f1e9;--orange:#a04220;--cream:#ffe3ae}
+:root{
+  --deep:#113740;--ink:#16343b;--teal:#0f6862;--teal-d:#0c514c;--muted:#4f686e;
+  --fog:#f6f8f5;--line:#d7e3e0;--mint:#e7f2ef;--orange:#a94222;--cream:#ffdfa8;--warn:#fff8ec;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fog);font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fog);font:15.5px/1.65 "PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 a{color:var(--teal);text-underline-offset:4px}
 a:hover{color:var(--orange)}
-button,select{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #b4cbc6;border-radius:8px}
-button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #db9453;outline-offset:3px}
-button{padding:9px 16px}
+button,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer;background:#fff;border:1px solid #b5ccc7;border-radius:8px}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e69148;outline-offset:3px}
+button{padding:7px 14px;transition:background .15s,border-color .15s,color .15s}
 button:hover{border-color:var(--teal)}
-button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal);font-weight:650}
+button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:650}
 .wrap{width:min(1160px,92%);margin:auto}
-header{background:var(--deep);color:white}
-nav,footer,.row,.filters,.field,.top,.caption,.route,.head,.amount,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
-nav{padding:18px 0;font-size:14px;border-bottom:1px solid #ffffff29}
-nav a{color:#e0f1e9;text-decoration:none}
+header{background:linear-gradient(155deg,#0f323b 0%,#154752 100%);color:#fff}
+nav,footer,.filters,.field,.top,.caption,.route,.head,.amount,.meta,.preset-bar,.bagbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:16px 0;font-size:14px;border-bottom:1px solid #ffffff26}
+nav a{color:#dff3ec;text-decoration:none}
 nav a:hover{color:var(--cream)}
-.intro{padding:30px 0 32px;position:relative;isolation:isolate}
-.intro svg{position:absolute;right:0;top:0;height:100%;width:44%;z-index:-1}
-.kicker{color:var(--cream);font-size:14px;letter-spacing:.13em;font-weight:600}
+.intro{padding:28px 0 32px;position:relative;isolation:isolate}
+.intro svg{position:absolute;right:0;top:0;height:100%;width:44%;z-index:-1;pointer-events:none}
+.kicker{color:var(--cream);font-size:13.5px;letter-spacing:.14em;font-weight:600}
 h1,h2,h3,p{margin:0}
-h1{font:700 clamp(33px,4.2vw,49px)/1.25 "STSong","SimSun",serif;margin:5px 0 10px}
-.intro p{font-size:15px;color:#c8e0db}
-h2{font-size:22px;line-height:1.4}
-.filters{margin:22px 0;align-items:flex-start;flex-wrap:wrap}
-.field{justify-content:flex-start;flex-wrap:wrap;gap:8px}
-.field>span{font-size:14px;color:var(--muted);margin-right:5px}
-#dates button{display:flex;align-items:center;gap:8px}
-#dates small{font-size:13px}
-.head{margin:22px 0 12px;flex-wrap:wrap}
-.head p,.meta,.footnote,footer,.muted,details p,details li{font-size:14px;color:var(--muted)}
-.head p{margin-top:5px}
-#reset{font-size:14px;border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal);padding:6px 0}
-#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.ticket{background:white;border-radius:16px;box-shadow:0 2px 6px #143b4307;border:1px solid var(--line);overflow:hidden}
-.stub{padding:19px 21px 15px;position:relative;background:#e2efeb;border-top:4px solid #287267}
-.ticket:nth-child(2) .stub{background:#f5ead8;border-color:#b9753d}
-.ticket:nth-child(3) .stub{background:#e5edf3;border-color:#52738e}
-.stub h3{font-size:21px;line-height:1.3}
-.stub h3 small{font-size:12px;letter-spacing:.12em;margin-left:8px;color:#446466}
-.stub .top>span{font-size:13px;color:#39595a}
-.amount{align-items:baseline;margin-top:6px}
-.amount strong{font-size:32px;line-height:1.4;letter-spacing:-.02em}
-.amount span{font-size:14px}
-.leg{margin:0 20px;padding:16px 0}
-.leg+.leg{border-top:1px dashed #b6ccca}
-.caption{font-size:14px;margin-bottom:9px}
-.caption a{font-size:13px}
-.leg select{width:100%;height:39px;padding:4px 7px;font-size:14px;background:#fbfcfa}
-.fixed{font-size:14px;background:var(--fog);border-radius:7px;line-height:1.45;padding:9px 10px}
-.route{gap:10px;align-items:baseline;margin:12px 0 3px}
-.route b{font-size:23px;line-height:1.25;font-weight:650}
-.route span{flex:1;color:var(--muted);font-size:13px;text-align:center;white-space:nowrap}
-.route span:before,.route span:after{content:"";display:inline-block;vertical-align:middle;border-top:1px solid var(--line);width:12%;margin:0 6px}
-.meta{font-size:13px;flex-wrap:wrap;gap:0 6px}
-.detail{font-size:14px;margin-top:8px;line-height:1.65}
-.flag{color:var(--orange);font-size:14px;font-weight:650}
-.alert{border-top:1px dashed var(--line);padding:12px 20px;background:#fff9ed;font-size:14px;color:#873d1c}
-.missing{min-height:138px;font-size:15px}
-.missing b{font-size:13px;color:var(--orange)}
-.missing p{margin:8px 0}
-.missing a{margin-right:10px;font-size:14px}
-.footnote{margin:12px 0 30px}
-#group,details{background:white;border:1px solid var(--line);border-radius:14px;margin-top:20px;padding:20px 24px}
-#group .head{margin-top:0}
-.tablebox{overflow:auto;margin:0 -4px}
+h1{font:700 clamp(30px,4.4vw,46px)/1.25 "STSong","Noto Serif SC","SimSun",serif;margin:6px 0 10px}
+.intro p{font-size:15.5px;color:#cde3de;max-width:42em}
+h2{font-size:21px;line-height:1.38}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:20px 0;box-shadow:0 2px 10px #12374008}
+.filters{flex-wrap:wrap;gap:12px 20px}
+.field{justify-content:flex-start;flex-wrap:wrap;gap:7px}
+.field>span{font-size:13.5px;color:var(--muted);font-weight:600;margin-right:4px}
+#dates button{display:inline-flex;align-items:center;gap:6px}
+#dates small{font-size:12.5px;opacity:.9}
+.bagbar{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap;font-size:13.5px}
+.bagbar .rule-link{margin-left:auto;font-size:13.5px;white-space:nowrap}
+#dateDiff{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--mint);color:#144643;font-size:14px;font-weight:500}
+.head{margin:0 0 12px;flex-wrap:wrap}
+.head p,.meta,.footnote,footer,.muted,details p,details li{font-size:13.5px;color:var(--muted)}
+.head p{margin-top:4px}
+#count{color:var(--teal);font-weight:700;font-size:14px}
+.preset-bar{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.preset-bar button{font-size:13.5px;padding:6px 12px;border-radius:999px;background:#fafcfb}
+.preset-bar button.primary-act{background:var(--mint);border-color:#93bdb5;color:var(--teal-d);font-weight:650;margin-left:auto}
+.preset-bar button.primary-act:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+#copyMsg{font-size:13px;color:var(--teal);font-weight:600}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
 th,td{padding:10px 14px;border-bottom:1px solid var(--line)}
-thead th{font-size:14px;color:#475f61;font-weight:500}
-th:first-child,td:first-child{text-align:left}
-tbody tr.current{background:#eef6f1}
+thead th{background:var(--mint);font-size:14px;color:#1d494c;font-weight:700}
+thead th small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:1px}
+th:first-child,td:first-child,thead th:nth-child(2),tbody td:nth-child(2){text-align:left}
+tbody tr:hover{background:#f7fbfa}
+tbody tr.current{background:#edf7f4}
+tbody tr.current th{border-left:3.5px solid var(--teal);padding-left:11px}
 tbody tr:last-child>*{border-bottom:none}
-tfoot{background:var(--deep);color:white}
-tfoot td{font-weight:bold;font-size:17px}
-td small{font-size:12px;display:block;font-weight:400;color:#ffdfa9}
-table select{padding:3px 8px;min-width:63px}
-.jump{border:none;padding:2px 0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-weight:600}
-#caveat{margin-top:12px;font-size:14px}
-details{margin-bottom:18px}
-summary{cursor:pointer;font-weight:650}
-details p,details ul{margin:10px 0}
-li+li{margin-top:6px}
-footer{flex-wrap:wrap;margin:0 auto 34px!important;padding:8px 0}
+tbody td small{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#fde9d8;color:#933d1b;font-size:11.5px;font-weight:600}
+tbody td small.muted-tag{background:#ebf1f0;color:#4f686e}
+table select{padding:5px 8px;min-width:104px;font-size:14.5px}
+.jump{border:none;padding:2px 0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-weight:650}
+button:disabled{color:var(--muted);text-decoration:none;cursor:default;opacity:.75}
+tfoot tr.breakdown{background:#eef5f2;color:var(--ink);font-size:13.5px}
+tfoot tr.breakdown td,tfoot tr.breakdown th{padding:6px 14px;font-weight:500}
+tfoot tr.total{background:var(--deep);color:#fff}
+tfoot tr.total td strong{font-size:21px}
+tfoot tr.subsum{background:#184852;color:#dff2ee;font-size:13px}
+tfoot tr.subsum td,tfoot tr.subsum th{padding:7px 14px;font-weight:500;border-bottom-color:#ffffff1f}
+tfoot tr.subsum b{color:var(--cream)}
+tfoot td small{display:block;font-size:12px;color:var(--cream);font-weight:400}
+#caveat{margin-top:12px;font-size:13.5px;color:var(--muted)}
+#caveat p{margin:4px 0}
+#caveat .warn{color:var(--orange);font-weight:600}
+#detail{scroll-margin-top:14px}
+#peopleNav{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}
+#peopleNav button{font-size:14px;padding:6px 13px;border-radius:999px}
+#reset{font-size:13.5px;border:none;background:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal);padding:4px 0}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ticket{background:#fff;border-radius:16px;box-shadow:0 2px 8px #143b430a;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.stub{padding:16px 20px 14px;background:#e4f1ed;border-top:4px solid #1d7068}
+.ticket:nth-child(2) .stub{background:#f7ecd9;border-color:#c27636}
+.ticket:nth-child(3) .stub{background:#e7eff5;border-color:#4e7491}
+.stub h3{font-size:20px;line-height:1.3}
+.stub h3 small{font-size:12px;letter-spacing:.1em;margin-left:6px;color:#486668}
+.stub .top>span{font-size:12.5px;color:#39595a;font-weight:600}
+.amount{align-items:baseline;margin-top:6px}
+.amount strong{font-size:30px;line-height:1.3;letter-spacing:-.02em}
+.amount span{font-size:13.5px;color:#385659;font-weight:600}
+.leg{margin:0 18px;padding:15px 0}
+.leg+.leg{border-top:1px dashed #b9cecb}
+.caption{font-size:13.5px;margin-bottom:8px}
+.caption a{font-size:13px;font-weight:600}
+.leg select{width:100%;height:38px;padding:4px 8px;font-size:13.5px;background:#fbfcfa}
+.fixed{font-size:13.5px;background:var(--fog);border-radius:8px;padding:8px 10px;border:1px solid var(--line)}
+.route{gap:10px;align-items:baseline;margin:11px 0 3px}
+.route b{font-size:22px;line-height:1.2;font-weight:700}
+.route span{flex:1;color:var(--muted);font-size:12.5px;text-align:center;white-space:nowrap}
+.route span:before,.route span:after{content:"";display:inline-block;vertical-align:middle;border-top:1px solid var(--line);width:12%;margin:0 5px}
+.meta{font-size:12.5px;flex-wrap:wrap;gap:0 6px}
+.detail{font-size:13.5px;margin-top:8px;line-height:1.6}
+.flag{color:var(--orange)}
+.charge{font-size:13px;color:#445e60;padding-top:8px;margin-top:9px;border-top:1px solid var(--line)}
+.charge strong{color:var(--teal);font-size:15.5px;white-space:nowrap}
+.note{color:var(--muted);font-size:12.5px;margin-top:4px}
+.hidden-tip{margin-top:7px;font-size:12.5px;color:var(--teal);background:var(--fog);border:1px dashed #a7c4bf;border-radius:7px;padding:5px 9px}
+.hidden-tip button{border:none;background:none;color:var(--teal-d);text-decoration:underline;padding:0;font-size:12.5px;font-weight:650}
+.alert{margin-top:auto;border-top:1px dashed var(--line);padding:11px 18px;background:var(--warn);font-size:13.5px;color:#873d1c}
+.missing{min-height:120px;font-size:14px}
+.missing b{color:var(--orange)}
+.missing p{margin:6px 0}
+.return{display:inline-block;margin-top:14px;font-size:14px}
+.footnote{margin:12px 0 22px}
+details#rules{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 22px;margin-bottom:24px}
+details#rules summary{cursor:pointer;font-weight:700;font-size:15.5px}
+details#rules ul{margin:10px 0 0;padding-left:1.3em}
+details#rules li+li{margin-top:6px}
+.rate{margin:12px 0;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:14px;padding:10px 14px;background:var(--fog);border-radius:10px}
+.rate input{width:68px;padding:5px 7px;border:1px solid #a2bcb7;border-radius:6px;background:#fff}
+.rate button{padding:5px 11px;font-size:13.5px}
+footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
 @media(max-width:960px){
- #cards{gap:10px}.stub{padding:14px}.leg{margin:0 13px}.stub h3{font-size:19px}.amount strong{font-size:26px}.amount{gap:4px;flex-wrap:wrap}
- .route b{font-size:20px}.route span:before,.route span:after{display:none}
- .intro svg{width:38%}.intro p{max-width:60%}
+  #cards{gap:12px}.stub{padding:14px 15px}.leg{margin:0 14px}.amount strong{font-size:25px}
+  .route b{font-size:19px}.route span:before,.route span:after{display:none}.intro svg{width:38%}
 }
 @media(max-width:760px){
- .wrap{width:92%}#cards{grid-template-columns:1fr;gap:16px}.intro{padding:22px 0}
- .intro svg{display:none}.intro p{max-width:none;font-size:14px}.intro .kicker{font-size:12px}
- .filters{margin:17px 0;gap:12px;display:block}
- .field{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.field span{grid-column:1/-1}
- #dates{margin-top:10px;grid-template-columns:repeat(2,1fr)}#dates button{justify-content:center;gap:4px}
- .field button{padding:9px 3px;font-size:15px}.head{gap:6px;margin-top:17px}h2{font-size:20px}
- .stub{padding:15px 18px}.stub h3{font-size:21px}.amount strong{font-size:30px}.leg{margin:0 18px}
- .route b{font-size:23px}.route span:before,.route span:after{display:inline-block}
- .leg select{font-size:16px}.missing{min-height:unset}
- #group,details{padding:15px 12px}.tablebox{margin:0 -6px}
- th,td{padding:10px 5px;font-size:14px}thead th{font-size:12px}tfoot td{font-size:14px}
- table select{min-width:40px;padding:6px 2px;font-size:16px}
- footer{font-size:13px}.footnote{margin-bottom:22px}
+  #cards{grid-template-columns:1fr}.intro{padding:20px 0}.intro svg{display:none}
+  .panel{padding:14px}.bagbar .rule-link{margin-left:0}.preset-bar button.primary-act{margin-left:0}
+  th,td{padding:8px 7px;font-size:13.5px}table select{min-width:78px;font-size:15px}
+  tfoot tr.total td strong{font-size:16px}.leg select{font-size:15px}.missing{min-height:unset}
 }
-@media print{.filters,nav,#reset,footer{display:none}#cards{grid-template-columns:repeat(3,1fr)}.wrap{width:100%}header{background:white;color:black}.intro svg{display:none}.intro p,.kicker{color:#222}.ticket,#group{break-inside:avoid}}
-
-.filters{align-items:center;margin-bottom:10px}
-#types button{padding-inline:12px}
-.bagbar{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.bagbar label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:15px;color:var(--ink);font-weight:600}
-.bagbar input{margin:0;width:18px;height:18px;accent-color:var(--teal)}
-.bagbar a{margin-left:auto}
-#count{color:var(--teal);font-weight:650}
-#group .head{margin-bottom:4px}
-#group th,#group td{padding-block:7px}
-#group thead th:nth-child(2),#group tbody td:nth-child(2){text-align:left}
-#group table select{width:128px;max-width:100%;padding:5px 8px}
-#group tbody td small{font-size:12px;color:var(--orange)}
-#group .jump{font-weight:500}
-#group button:disabled{color:var(--muted);text-decoration:none;cursor:default}
-#group tbody tr.current th{border-left:3px solid var(--teal);padding-left:11px}
-#group tfoot td strong{font-size:21px}
-#group .breakdown{background:#eaf3ef;color:var(--ink);font-size:14px;font-weight:400}
-#group .breakdown td{font-size:14px;font-weight:500}
-#group .breakdown th{font-weight:500}
-#group .breakdown>*{padding-block:3px}
-#group .breakdown:first-child>*{padding-top:7px}
-#group .breakdown:nth-child(3)>*{padding-bottom:7px}
-#caveat{color:var(--muted)}
-#caveat .warn{color:var(--orange)}
-#detail{scroll-margin-top:15px}
-#peopleNav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}
-#peopleNav button{font-size:14px;padding:6px 12px}
-#detail .head{margin-top:8px}
-.charge{font-size:13px;line-height:1.6;color:#455f61;padding-top:8px;margin-top:9px;border-top:1px solid var(--line)}
-.charge strong{color:var(--teal);font-size:16px;white-space:nowrap}
-.note{color:var(--muted);font-size:13px;margin-top:4px}
-.rate{margin:12px 0;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:14px}
-.rate label{white-space:nowrap}
-.rate input{font:inherit;width:70px;padding:5px;border:1px solid #a2bcb7;border-radius:6px;background:var(--fog);color:var(--ink)}
-.rate button{padding:5px 10px}
-@media(max-width:760px){
- #types{grid-template-columns:repeat(3,1fr);margin-top:10px}#types button{padding-inline:2px}
- .bagbar{line-height:1.5;gap:6px}.bagbar a{margin-left:0}
- #group th,#group td{padding-inline:3px;font-size:clamp(12px,3.5vw,15px)}
- #group thead th{font-size:12px}#group tbody tr.current th{padding-left:0}
- #group table select{width:clamp(65px,18vw,103px);padding:5px 2px;font-size:15px}
- #group tbody td small{font-size:11px}
- #group tfoot td strong{font-size:clamp(13px,3.7vw,16px)}
- #group .breakdown td,#group .breakdown th{font-size:12px}
- #group .head p{font-size:13px}
- #peopleNav button{padding:5px 9px}
- .charge{font-size:14px}
+@media print{
+  .panel:first-of-type,.preset-bar,nav,#peopleNav,#reset,.rate,footer,.return{display:none!important}
+  #cards{grid-template-columns:repeat(3,1fr)}.wrap{width:100%}
+  header{background:#fff;color:#000;border-bottom:2px solid #000}.intro svg{display:none}.intro p,.kicker{color:#222}
+  .ticket,.panel{break-inside:avoid;box-shadow:none}
 }
-@media(max-width:365px){#group th,#group td{padding-inline:1px}#group tfoot td strong{font-size:12px}#group table select{width:59px;font-size:14px}}
-@media print{.bagbar,#peopleNav,.rate{display:none}}
-@media(max-width:760px){h1{font-size:clamp(23px,7.5vw,33px)}.intro p{max-width:29em}}
-#group{scroll-margin:12px}.return{display:inline-block;margin-top:12px;font-size:14px}
-
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <nav><a href="index.html">← 新疆冬日路书</a><a href="trip.html">查看七日行程 →</a></nav>
+  <nav><a href="index.html">← 路书目录</a><a href="trip.html">查看七日完整攻略 →</a></nav>
   <div class="intro">
-   <div class="kicker">2027 春节　／　五地出发</div>
-   <h1>飞往新疆，在哪儿集合？</h1>
-   <p>每人选出发地，比较乌鲁木齐、伊宁、阿勒泰的含税往返预算。</p>
+   <div class="kicker">2027 春节　／　五人机票比价</div>
+   <h1>飞往新疆，在哪儿集合最划算？</h1>
+   <p>直接选出每个人的出发城市，一键横向对比乌鲁木齐、伊宁、阿勒泰的含税往返总价与落地汇合时间。</p>
    <svg viewBox="0 0 460 176" aria-hidden="true">
     <circle cx="354" cy="67" r="43" fill="#ffd69b"/>
     <path fill="#376d74" d="M67 133 149 92 178 110 230 66 267 93 295 62 317 72 346 45 368 75 386 57 460 117 460 154 67 154Z"/>
@@ -188,59 +166,104 @@ footer{flex-wrap:wrap;margin:0 auto 34px!important;padding:8px 0}
  </div>
 </header>
 <main class="wrap">
- <div class="filters">
-  <div class="field" id="dates" role="group" aria-label="去程和返程起飞日"><span>起飞日期</span>
-   <button data-date="08">初三 <small>2/8–14</small></button><button data-date="09">初四 <small>2/9–15</small></button>
+ <section class="panel" aria-label="筛选条件">
+  <div class="filters">
+   <div class="field" id="dates" role="group" aria-label="去程和返程起飞日">
+    <span>起飞日期</span>
+    <button type="button" data-date="08">初三出发 <small>2/8–14 · 请1天假</small></button>
+    <button type="button" data-date="09">初四出发 <small>2/9–15 · 请2天假</small></button>
+   </div>
+   <div class="field" id="types" role="group" aria-label="允许的航班类型">
+    <span>航班类型</span>
+    <button type="button" data-mode="0">只看直飞</button>
+    <button type="button" data-mode="1">直飞 + 经停</button>
+    <button type="button" data-mode="2">接受中转</button>
+   </div>
   </div>
-  <div class="field" id="types" role="group" aria-label="允许的航班类型"><span>航班类型</span>
-   <button data-mode="0">只看直飞</button><button data-mode="1">接受经停</button><button data-mode="2">接受中转</button>
+  <div class="bagbar">
+   <div class="field" id="bags" role="group" aria-label="托运行李筛选">
+    <span>冬季托运</span>
+    <button type="button" data-bag="2">已核 20kg 托运</button>
+    <button type="button" data-bag="1">含待核班次（排除无托运）</button>
+    <button type="button" data-bag="0">全部票档（含裸票）</button>
+   </div>
+   <a class="rule-link" href="#rules" onclick="document.getElementById('rules').open=true">税费调节与口径 ↓</a>
   </div>
- </div>
- <div class="bagbar">
-  <label><input type="checkbox" id="bag" checked>每人去回各含 20 公斤托运</label>
-  <span id="scope"></span><a href="#rules">计价规则与来源 ↓</a>
- </div>
- <section id="group" aria-labelledby="gtitle">
-  <div class="head"><div><h2 id="gtitle">五人往返预算</h2><p>每人选一个出发地，可重复。点旅客编号换航班。江西暂按南昌，上海含虹桥和浦东。</p></div><span id="count" aria-live="polite"></span></div>
+  <div id="dateDiff" aria-live="polite"></div>
+ </section>
+
+ <section class="panel" id="group" aria-labelledby="gtitle">
+  <div class="head">
+   <div>
+    <h2 id="gtitle">五人含税往返预算</h2>
+    <p>默认先按已确认的四地（杭·沪·温·昌）填入演示，第 5 人与各人城市随时可改；点击旅客编号即可下翻微调航班。</p>
+   </div>
+   <span id="count" aria-live="polite"></span>
+  </div>
+  <div class="preset-bar">
+   <button type="button" data-preset="4">默认四地（杭·沪·温·昌）</button>
+   <button type="button" data-preset="sha2">五人示例 · 上海2人</button>
+   <button type="button" data-preset="hgh2">五人示例 · 杭州2人</button>
+   <button type="button" data-preset="can">五人示例 · 含广州</button>
+   <button type="button" data-preset="clear">清空重选</button>
+   <button type="button" class="primary-act" id="copyPlan">复制配票清单（发群里）</button>
+   <span id="copyMsg" aria-live="polite"></span>
+  </div>
   <div class="tablebox">
-   <table aria-label="每人的含税往返估价与五人合计">
-    <thead><tr><th scope="col">旅客</th><th scope="col">出发地</th><th scope="col">乌鲁木齐</th><th scope="col">伊宁</th><th scope="col">阿勒泰</th></tr></thead>
-    <tbody id="people"></tbody><tfoot id="sum" aria-live="polite"></tfoot>
+   <table aria-label="每人含税往返预算与团队汇总">
+    <thead>
+     <tr>
+      <th scope="col">旅客</th>
+      <th scope="col">出发地</th>
+      <th scope="col">乌鲁木齐 URC<small>A 线 · 直飞省心</small></th>
+      <th scope="col">伊宁 YIN<small>B 线 · 冬日首推</small></th>
+      <th scope="col">阿勒泰 AAT<small>C 线 · 禾木雪村</small></th>
+     </tr>
+    </thead>
+    <tbody id="people"></tbody>
+    <tfoot id="sum" aria-live="polite"></tfoot>
    </table>
   </div>
   <div id="caveat" aria-live="polite"></div>
  </section>
- <section id="detail" aria-labelledby="caption" hidden>
-  <div id="peopleNav" role="group" aria-label="切换旅客"></div>
+
+ <section class="panel" id="detail" aria-labelledby="caption">
+  <div id="peopleNav" role="group" aria-label="切换旅客或城市预览"></div>
   <div class="head">
-   <div><h2 id="caption">个人往返</h2><p>分别选择去程和返程。下拉框显示单程含税价，换班只影响这位旅客。</p></div>
-   <button id="reset">恢复这位旅客的默认航班</button>
+   <div>
+    <h2 id="caption">个人往返明细</h2>
+    <p id="detailSub">在下拉框里直接看起降时间和含税单程价，换航班只影响当前这位旅客。</p>
+   </div>
+   <button type="button" id="reset">恢复当前默认推荐</button>
   </div>
   <div id="cards" aria-live="polite"></div>
-  <a class="return" href="#group">↑ 返回五人往返预算</a>
+  <a class="return" href="#group">↑ 返回五人汇总表</a>
  </section>
- <p class="footnote">北京时间 · 2026/12/30 携程查询记录，共 60 组单程。价格随出票日、优惠和库存变化，未核实多人同价余票或支付页总价。</p>
- <details id="rules" open>
-  <summary>票价怎么算？</summary>
-  <p>下方按普通成人每人每航段计费，单位为元。可按出票时的新标准改数，页面会重新计算全部旅客的预算。</p>
+
+ <p class="footnote">机票数据查自 2026 年 12 月 30 日携程在售列表（覆盖五地往返三城共 60 组单程），实际票价与余位请点卡片内「查票 ↗」核对实时页面。</p>
+
+ <details id="rules">
+  <summary>税费标准调节与计价说明（点击展开）</summary>
+  <p style="margin-top:10px">默认按 2026 年 12 月起执行的普通成人国内机建燃油标准估算，如临近出票燃油费有调整可直接改下方数字，全表自动重算：</p>
   <div class="rate">
-   <label>机建 <input type="number" id="fund" min="0" max="999" value="50"></label>
-   <label>燃油 ≤800 公里 <input type="number" id="short" min="0" max="999" value="80"></label>
-   <label>燃油 &gt;800 公里 <input type="number" id="long" min="0" max="999" value="150"></label>
-   <button id="defaults">恢复查询日费率</button>
+   <label>机建基金 <input type="number" id="fund" min="0" max="999" value="50"> 元/段</label>
+   <label>燃油 ≤800km <input type="number" id="short" min="0" max="999" value="80"> 元/段</label>
+   <label>燃油 &gt;800km <input type="number" id="long" min="0" max="999" value="150"> 元/段</label>
+   <button type="button" id="defaults">恢复默认费率</button>
   </div>
   <ul>
-   <li>初三组 2 月 8 日出发、14 日返程，初四组 2 月 9 日出发、15 日返程，均指起飞日。日期、筛选条件和托运选项全员共用，每种组合分别保留手选航班，刷新后重置。依次优先当天落地、换机至少留两小时、普通预订，再按含税价和时长排序。两小时是选票偏好，换楼或分开购票需另核衔接。<a href="trip.html#flights">请假日历与集合方案</a></li>
-   <li>每人往返估价为去回两张票的票价加机建和燃油。勾选托运时只用明确含 20 公斤的成人票档，已含的行李不重复收费。若低价档无托运或额度不明，且没有查到含行李档，就不计入。取消勾选后可看全部样本，另购行李费未计。中转要核对两段额度、直挂和提取要求。同价也可能有不同托运权益。</li>
-   <li>直飞不经停。同号经停按起讫地一段估算，换航班按两段分别算，即使其中一段另有经停。实际依客票和订单明细，含税报价勿再加费。<a href="https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202103/t20210315_206814.html">民航局运输规定</a> · <a href="https://m.thepaper.cn/newsDetail_forward_34217649">中转计费说明</a> · <a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-04-20/29105.shtml">国航运输总条件</a></li>
-   <li>普通国内航班的<a href="https://www.mof.gov.cn/gkml/caizhengwengao/2012wg/wg201205/201207/t20120724_668809.htm">民航发展基金</a>按 50 元估算，<a href="https://www.caac.gov.cn/XXGK/XXGK/ZFGW/201904/t20190410_195589.html">部分支线机型免征</a>。燃油按 2026 年 12 月 5 日起成人标准预估，出票时再核。<a href="https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261204_30883.html">东航燃油公告</a> · <a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-12-01/31021.shtml">国航燃油公告</a></li>
-   <li>在乌市转机，往返<a href="https://flyteam.jp/en/airline_route/urc_yin/flight_schedule">伊宁</a>或<a href="https://flyteam.jp/en/airline_route/urc_aat/flight_schedule">阿勒泰</a>的疆内段按短段预估。其余样本按长段预留，含接近分界的<a href="https://flyteam.jp/en/airline_route/hgh_cgo/flight_schedule">郑州至杭州</a>。公开空距仅供参考，实际以出票计费为准。</li>
-   <li>每段的“查票”链接可打开携程对应方向和日期，点击后请核对人数、机场和具体产品。已减金额不再重复扣除，排除查明的学生及长者专享价。“通程”按平台标记记录。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/01-flights.md">乌市托运票档</a> · <a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/08-airports.md">原始票面与班表</a> · <a href="https://help.ctrip.com/?hotCqId=2">携程帮助</a></li>
+   <li><strong>假期与筛选逻辑</strong>：初三组（2/8–14）只需请 2/14 周日补班 1 天假，初四组（2/9–15）需请 2 天假。默认优先排在前面的是当天抵达、中转 ≥2 小时、非抢订档的含税更低航班。<a href="trip.html#flights">查看请假日历与集合方案</a></li>
+   <li><strong>三档托运区别</strong>：「已核 20kg 托运」最严谨，只算明确含行李的冬装票档；部分国航/东航/南航白班航班抓取时未展开子舱位，切到「含待核班次」就能把这些好时刻航班一起放出来对比（排除明确无免费托运的廉航裸票）。</li>
+   <li><strong>中转税费算法</strong>：直飞与同号经停按 1 段计税，换机中转按 2 段分别计税；在乌鲁木齐转机往返伊宁或阿勒泰的疆内段按 ≤800km 短段燃油（¥80）算，其余航段按长段（¥150）预留。<a href="https://www.mof.gov.cn/gkml/caizhengwengao/2012wg/wg201205/201207/t20120724_668809.htm" target="_blank" rel="noopener noreferrer">民航基金标准</a> · <a href="https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261204_30883.html" target="_blank" rel="noopener noreferrer">东航</a> / <a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-12-01/31021.shtml" target="_blank" rel="noopener noreferrer">国航燃油公告</a></li>
+   <li><strong>订票核对提醒</strong>：点卡片右上角「查票 ↗」直达携程对应日期，下单时核对多机场城市（如虹桥/浦东、首都/大兴）与同订单行李直挂条款。<a href="https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202103/t20210315_206814.html" target="_blank" rel="noopener noreferrer">民航局运输规定</a> · <a href="https://help.ctrip.com/?hotCqId=2" target="_blank" rel="noopener noreferrer">携程票价说明</a></li>
   </ul>
  </details>
- <noscript>需要启用 JavaScript 才能切换航班。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/08-airports.md">阅读静态比价表</a></noscript>
+ <noscript>需要启用 JavaScript 才能交互比价。<a href="trip.html#compare">查看路书内静态比价表</a></noscript>
 </main>
-<footer class="wrap"><a href="index.html">返回路书目录</a><a href="trip.html#budget">带着含税价去算全程预算 →</a></footer>
+<footer class="wrap">
+ <a href="index.html">← 返回路书目录</a>
+ <a href="trip.html#budget">带着含税机票价去算五人总预算 →</a>
+</footer>
 <script type="application/json" id="fares">
 {
 "aat-can14": {"time":"02:52","rows":[{"num":"CZ5834","type":"直","fare":3990,"start":"13:25","end":"19:00","plus":0,"mins":335,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"9C6620+9C7396","type":"转","fare":2820,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","无免费托运"],"wait":135},{"num":"9C6620+9C7396","type":"转","fare":3150,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","托运20kg","含行李档"],"wait":135}]},
@@ -310,231 +333,358 @@ const $=id=>document.getElementById(id);
 const fares=JSON.parse($('fares').textContent);
 const from={hgh:'杭州',sha:'上海',wnz:'温州',khn:'南昌',can:'广州'};
 const to={urc:'乌鲁木齐',yin:'伊宁',aat:'阿勒泰'};
-const desc={urc:'天池 · 吐鲁番',yin:'赛湖 · 那拉提',aat:'布尔津 · 禾木'};
-const typeName={'直':'直飞','经':'同号经停','转':'中转'};
+const desc={urc:'A 线 · 天池与吐鲁番',yin:'B 线 · 赛湖与那拉提（首推）',aat:'C 线 · 布尔津与禾木'};
+const typeName={'直':'直飞','经':'经停','转':'中转'};
 const cities=Object.keys(from),destinations=Object.keys(to);
-const money=n=>'¥'+n.toLocaleString('zh-CN');
+const money=n=>'¥'+Math.round(n).toLocaleString('zh-CN');
 const minutes=n=>Math.floor(n/60)+'小时'+(n%60?n%60+'分':'');
-const query=new URLSearchParams(location.search);
+const toMins=(t,plus=0)=>{const [h,m]=t.split(':').map(Number);return plus*1440+h*60+m;};
+const fmtDay=d=>({8:'2/8 周一（初三）',9:'2/9 周二（初四）',14:'2/14 周日（初九）',15:'2/15 周一（初十）'})[d]||('2/'+d);
 
+const query=new URLSearchParams(location.search);
 const passengers=Array(5).fill('');
-if(cities.includes(query.get('from')))passengers[0]=query.get('from');
+if(query.get('p')){
+  query.get('p').split(',').slice(0,5).forEach((c,i)=>{if(cities.includes(c))passengers[i]=c;});
+}else if(cities.includes(query.get('from'))){
+  passengers[0]=query.get('from');
+}else{
+  ['hgh','sha','wnz','khn',''].forEach((c,i)=>passengers[i]=c);
+}
+
+const presets={
+  '4':['hgh','sha','wnz','khn',''],
+  'sha2':['hgh','sha','sha','wnz','khn'],
+  'hgh2':['hgh','hgh','sha','wnz','khn'],
+  'can':['hgh','sha','wnz','khn','can'],
+  'clear':['','','','','']
+};
 const rates={fund:50,short:80,long:150};
 const choices=new Map();
-let active=0,mode=2,day=query.get('date')==='09'?'09':'08';
+let active=0,previewCity='hgh',mode=2,bagMode=2,day=query.get('date')==='09'?'09':'08';
 const typeLevel={'直':0,'经':1,'转':2};
-const needsBag=()=>$('bag').checked;
 const hasBag=r=>r.path.includes('托运20kg');
-const selectionKey=(i,k)=>[i,k,mode,needsBag()].join('/');
-function legId(c,b,back){
- return back?b+'-'+c+(Number(day)+6):c+'-'+b+day;
+const noBag=r=>r.path.includes('无免费托运');
+const bagOk=r=>bagMode===2?hasBag(r):bagMode===1?!noBag(r):true;
+const selectionKey=(i,k)=>[i,k,mode,bagMode].join('/');
+
+function legId(c,b,back,d=day){
+  return back?b+'-'+c+(Number(d)+6):c+'-'+b+d;
 }
 function ticketUrl(k){
- return 'https://flights.ctrip.com/online/list/oneway-'+k.slice(0,7)+'?depdate=2027-02-'+k.slice(-2);
+  return 'https://flights.ctrip.com/online/list/oneway-'+k.slice(0,7)+'?depdate=2027-02-'+k.slice(-2);
 }
-function external(url,title){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+'</a>'}
-
+function external(url,title){
+  return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+'</a>';
+}
 function charge(r){
- const transfer=r.type==='转';
- const short=transfer&&r.path.some(s=>s.startsWith('转乌鲁木齐'));
- const fund=rates.fund*(transfer?2:1);
- const fuel=rates.long+(transfer?(short?rates.short:rates.long):0);
- return {fund,fuel,price:r.fare+fund+fuel,short};
+  const transfer=r.type==='转';
+  const short=transfer&&r.path.some(s=>s.startsWith('转乌鲁木齐'));
+  const fund=rates.fund*(transfer?2:1);
+  const fuel=rates.long+(transfer?(short?rates.short:rates.long):0);
+  return {fund,fuel,price:r.fare+fund+fuel,short};
 }
 function rank(r){
- return (r.plus?4:0)+(r.type==='转'&&r.wait<120?2:0)+(r.path.includes('抢订')?1:0);
+  return (r.plus?4:0)+(r.type==='转'&&r.wait<120?2:0)+(r.path.includes('抢订')?1:0);
 }
 function candidates(k){
- return fares[k].rows.filter(r=>typeLevel[r.type]<=mode&&(!needsBag()||hasBag(r)))
-  .sort((a,b)=>rank(a)-rank(b)||charge(a).price-charge(b).price||a.mins-b.mins);
+  return fares[k].rows.filter(r=>typeLevel[r.type]<=mode&&bagOk(r))
+    .sort((a,b)=>rank(a)-rank(b)||charge(a).price-charge(b).price||a.mins-b.mins);
 }
-function trip(i,b){
- const keys=[legId(passengers[i],b,false),legId(passengers[i],b,true)];
- const r=keys.map(k=>{
-  const options=candidates(k);
-  const selected=choices.get(selectionKey(i,k));
-  return options.includes(selected)?selected:options[0];
- });
- const price=r.every(Boolean)?r.reduce((v,f)=>v+charge(f).price,0):null;
- return {keys,r,price};
+function tripFor(origin,b,personIdx=-1,d=day){
+  const keys=[legId(origin,b,false,d),legId(origin,b,true,d)];
+  const r=keys.map(k=>{
+    const options=candidates(k);
+    const selected=personIdx>=0?choices.get(selectionKey(personIdx,k)):null;
+    return options.includes(selected)?selected:options[0];
+  });
+  const price=r.every(Boolean)?r.reduce((v,f)=>v+charge(f).price,0):null;
+  return {keys,r,price};
 }
+function trip(i,b,d=day){
+  return tripFor(passengers[i],b,i,d);
+}
+
 function warnings(t){
- const list=[];
- t.r.forEach((r,j)=>{
-  if(!r)return;
-  const tag=j?'返程':'去程';
-  if(r.plus)list.push(tag+' 2/'+(Number(t.keys[j].slice(-2))+r.plus)+' '+r.end+' 落地');
-  if(r.type==='转'&&r.wait<120)list.push(tag+'转机不足 2 小时');
-  if(r.type==='直')return;
-  const direct=candidates(t.keys[j]).find(f=>f.type==='直'&&!f.plus&&charge(f).price<=charge(r).price+200&&r.mins-f.mins>=120);
-  if(direct){
-   const diff=charge(direct).price-charge(r).price;
-   const cost=diff===0?'同价':(diff>0?'多':'少')+money(Math.abs(diff));
-   list.push(tag+'改选 '+direct.num+' 直飞'+(direct.apt?'（'+direct.apt+'）':'')+'，含税'+cost+'，缩短'+minutes(r.mins-direct.mins));
+  const list=[];
+  t.r.forEach((r,j)=>{
+    if(!r)return;
+    const tag=j?'返程':'去程';
+    if(r.plus)list.push(tag+'次日 2/'+(Number(t.keys[j].slice(-2))+r.plus)+' '+r.end+' 才落地');
+    if(r.type==='转'&&r.wait<120)list.push(tag+'转机时间不足 2 小时，略紧');
+    if(r.type==='直')return;
+    const direct=candidates(t.keys[j]).find(f=>f.type==='直'&&!f.plus&&charge(f).price<=charge(r).price+250&&r.mins-f.mins>=120);
+    if(direct){
+      const diff=charge(direct).price-charge(r).price;
+      const cost=diff===0?'同价':(diff>0?'仅多 ':'还省 ')+money(Math.abs(diff));
+      list.push('建议：'+tag+'改选 '+direct.num+' 直飞'+(direct.apt?'（'+direct.apt+'）':'')+'，含税'+cost+'，能少折腾 '+minutes(r.mins-direct.mins));
+    }
+  });
+  if(t.r.every(f=>f?.apt)&&t.r[0].apt!==t.r[1].apt)list.push('注意：去程'+t.r[0].apt+'起飞、返程回'+t.r[1].apt);
+  return list;
+}
+
+function leg(k,back,b,r,origin,isPreview){
+  const date=Number(k.slice(-2)),label=back?'返程':'去程',raw=fares[k];
+  let html='<div class="leg"><div class="caption"><b>'+label+' · '+fmtDay(date)+'</b>'+external(ticketUrl(k),'携程查票 ↗')+'</div>';
+  const hiddenUnknown=bagMode===2?raw.rows.filter(f=>typeLevel[f.type]<=mode&&!hasBag(f)&&!noBag(f)).length:0;
+  if(!r){
+    const anyType=raw.rows.some(f=>typeLevel[f.type]<=mode);
+    const tip=anyType?'当前筛选下暂未标出含 20kg 托运的票档，可切到「含待核班次」或点右上角查票。':'当前航班类型下暂无匹配班次，试试放宽到「直飞+经停」或「接受中转」。';
+    html+='<div class="missing"><b>暂无匹配'+label+'</b><p>'+tip+'</p></div>';
+    if(hiddenUnknown)html+='<div class="hidden-tip">另有 '+hiddenUnknown+' 班未展开托运额度的航班，<button type="button" data-bag="1">点此查看</button></div>';
+    return html+'</div>';
   }
- });
- if(t.r.every(f=>f?.apt)&&t.r[0].apt!==t.r[1].apt)list.push(t.r[0].apt+'出发，回到'+t.r[1].apt);
- return list;
+  const options=candidates(k);
+  function optText(f){
+    const bagTxt=hasBag(f)?'20kg':noBag(f)?'无托运':'托运待核';
+    return `[${typeName[f.type]}] ${f.num} · ${f.start}–${f.end}${f.plus?'(+1)':''}${f.apt?' '+f.apt:''} · 含税${money(charge(f).price)} · ${bagTxt}${f.path.includes('直挂')?' · 直挂':''}`;
+  }
+  if(!isPreview&&options.length>1){
+    html+='<select aria-label="第'+(active+1)+'人'+from[origin]+'往返'+to[b]+label+'" data-leg="'+k+'">'+
+      options.map(f=>'<option value="'+raw.rows.indexOf(f)+'"'+(r===f?' selected':'')+'>'+optText(f)+'</option>').join('')+'</select>';
+  }else{
+    html+='<div class="fixed">'+optText(r)+'</div>';
+  }
+  const endpoint=back?(r.apt||from[origin]):to[b];
+  html+='<div class="route"><b>'+r.start+'</b><span>'+minutes(r.mins)+'</span><b'+(r.plus?' class="flag"':'')+'>'+r.end+'</b></div>'+
+    '<div class="meta"><span>'+(back?to[b]:(r.apt||from[origin]))+'</span><span>'+(r.plus?'2/'+(date+r.plus)+' ':'')+endpoint+'</span></div>';
+  const tags=r.path.filter(s=>s!=='含行李档').map(s=>s.replace(/(\d+)h/g,'$1小时').replace(/(\d+)m/g,'$1分').replace('托运20kg','含 20kg 托运'));
+  if(!hasBag(r)&&!noBag(r))tags.push('托运待核');
+  const fee=charge(r);
+  html+='<div class="detail">'+tags.join(' · ')+'</div>'+
+    '<div class="charge">票面 '+money(r.fare)+' + 机建 '+money(fee.fund)+' + 燃油 '+money(fee.fuel)+' = <strong>'+money(fee.price)+'</strong></div>';
+  const notes=[];
+  if(hasBag(r)){
+    const low=raw.rows.find(f=>f.num===r.num&&noBag(f)&&f.fare<r.fare);
+    if(low)notes.push('已含 20kg 行李（比裸票高 '+money(r.fare-low.fare)+'）');
+  }else if(noBag(r)){notes.push('不含免费托运，冬装大箱需另买行李额');}
+  if(r.type==='转')notes.push(fee.short?'按 1 长段 + 1 疆内短段计税':'按 2 段长程计税');
+  if(notes.length)html+='<div class="note">'+notes.join(' · ')+'</div>';
+  if(hiddenUnknown)html+='<div class="hidden-tip">另有 '+hiddenUnknown+' 班未标托运档的白班航班，<button type="button" data-bag="1">点此一并对比</button></div>';
+  return html+'</div>';
 }
-function leg(k,back,b,r){
- const origin=passengers[active],date=Number(k.slice(-2)),label=back?'返程':'去程',raw=fares[k];
- const when=r?.time||raw.time;
- let html='<div class="leg"><div class="caption"><b>'+label+' · 2/'+date+'</b>'+external(ticketUrl(k),(when?when+' 快照 · ':'')+'查票 ↗')+'</div>';
- if(!r){
-  const exists=raw.rows.some(f=>typeLevel[f.type]<=mode);
-  const tip=exists?'该类型还没查到含 20 公斤的票档。':'已查航班中没有符合的班次。';
-  return html+'<div class="missing"><b>缺'+label+'报价</b><p>'+tip+'可放宽筛选或去携程重查。</p></div></div>';
- }
- const options=candidates(k);
- function name(f){
-  return typeName[f.type]+' '+f.num+'　'+money(charge(f).price)+(f.apt?' · '+f.apt:'')+
-   (!needsBag()&&hasBag(f)?' · 20kg':'')+(f.path.includes('直挂')?' · 直挂':'')+(f.plus?' · 跨日':'')+(f.path.includes('抢订')?' · 抢订':'');
- }
- if(options.length>1){
-  html+='<select aria-label="第'+(active+1)+'人'+from[origin]+'往返'+to[b]+label+'" data-leg="'+k+'">'+options.map(f=>'<option value="'+raw.rows.indexOf(f)+'"'+(r===f?' selected':'')+'>'+name(f)+'</option>').join('')+'</select>';
- }else html+='<div class="fixed">'+name(r)+'</div>';
- const endpoint=back?(r.apt||from[origin]):to[b];
- html+='<div class="route"><b>'+r.start+'</b><span>'+minutes(r.mins)+'</span><b'+(r.plus?' class="flag"':'')+'>'+r.end+'</b></div>'+
-  '<div class="meta"><span>'+(back?to[b]:(r.apt||from[origin]))+'</span><span>'+(r.plus?'2/'+(date+r.plus)+' ':'')+endpoint+'</span></div>';
- const tags=r.path.filter(s=>s!=='含行李档').map(s=>s.replace(/(\d+)h/g,'$1小时').replace(/(\d+)m/g,'$1分').replace('托运20kg','含 20 公斤托运'));
- if(!tags.some(x=>x.includes('托运')))tags.push('托运待核');
- const fee=charge(r);
- html+='<div class="detail">'+tags.join(' · ')+'</div>'+
-  '<div class="charge">票价 '+money(r.fare)+' + 机建 '+money(fee.fund)+' + 燃油 '+money(fee.fuel)+' = <strong>'+money(fee.price)+'</strong></div>';
- const notes=[];
- if(hasBag(r)){
-  const low=raw.rows.find(f=>f.num===r.num&&f.path.includes('无免费托运')&&f.fare<r.fare);
-  if(low)notes.push('比同班无托运档贵 '+money(r.fare-low.fare)+'，已计入票价');
- }else notes.push('未计另购托运费');
- if(r.type==='转')notes.push(fee.short?'一段长程、一段短程':'按两段长程预留');
- if(r.num==='9C7152+CZ3939')notes.push('郑州至杭州燃油档位待核');
- if(notes.length)html+='<div class="note">'+notes.join(' · ')+'</div>';
- return html+'</div>';
-}
+
 function drawCards(){
- const origin=passengers[active];
- $('detail').hidden=!origin;
- if(!origin){$('cards').replaceChildren();$('peopleNav').replaceChildren();return}
- $('peopleNav').innerHTML=passengers.map((c,i)=>!c?'':'<button data-person="'+i+'" aria-pressed="'+(active===i)+'">第 '+(i+1)+' 人 · '+from[c]+'</button>').join('');
- const baseline=trip(active,'urc').price;
- $('caption').textContent='第 '+(active+1)+' 人 · '+from[origin]+'往返'+(needsBag()?'（含税和托运）':'（含税，另购托运未计）');
- $('cards').innerHTML=destinations.map(b=>{
-  const t=trip(active,b);
-  const delta=t.price!==null&&baseline!==null?t.price-baseline:null;
-  const against=delta===null?'':b==='urc'?'比价基准':delta===0?'与乌市同价':'比乌市'+(delta>0?'多 ':'少 ')+money(Math.abs(delta));
-  const warn=warnings(t);
-  return '<article class="ticket" data-dest="'+b+'"><div class="stub"><div class="top"><h3>'+to[b]+'<small>'+b.toUpperCase()+'</small></h3><span>'+desc[b]+'</span></div>'+
-   '<div class="amount"><strong>'+(t.price===null?'未配齐':money(t.price))+'</strong><span>'+against+'</span></div></div>'+
-   t.keys.map((k,j)=>leg(k,j,b,t.r[j])).join('')+(warn.length?'<div class="alert">'+warn.join(' · ')+'</div>':'')+'</article>';
- }).join('');
+  const hasAny=passengers.some(Boolean);
+  const origin=hasAny?passengers[active]:previewCity;
+  if(hasAny){
+    $('peopleNav').innerHTML=passengers.map((c,i)=>!c?'':'<button type="button" data-person="'+i+'" aria-pressed="'+(active===i)+'">第 '+(i+1)+' 人 · '+from[c]+'</button>').join('');
+    $('caption').textContent='第 '+(active+1)+' 人 · '+from[origin]+'往返明细';
+    $('detailSub').textContent='下拉框里直接标出了起降时间与含税价，换航班只影响这位旅客，上方总表会同步重算。';
+    $('reset').hidden=false;
+  }else{
+    $('peopleNav').innerHTML='<span class="muted" style="align-self:center;margin-right:4px">单城速览：</span>'+
+      cities.map(c=>'<button type="button" data-preview="'+c+'" aria-pressed="'+(previewCity===c)+'">'+from[c]+'</button>').join('');
+    $('caption').textContent=from[origin]+'出发 · 三地往返速览';
+    $('detailSub').textContent='上方五人表目前为空，先按单城预览航班；在上方选好出发地即可逐人配票。';
+    $('reset').hidden=true;
+  }
+  const base=hasAny?trip(active,'urc').price:tripFor(origin,'urc').price;
+  $('cards').innerHTML=destinations.map(b=>{
+    const t=hasAny?trip(active,b):tripFor(origin,b);
+    const delta=t.price!==null&&base!==null?t.price-base:null;
+    const against=delta===null?'':b==='urc'?'比价基准':delta===0?'与乌市同价':'比乌市'+(delta>0?'多 ':'少 ')+money(Math.abs(delta));
+    const warn=warnings(t);
+    return '<article class="ticket" data-dest="'+b+'"><div class="stub"><div class="top"><h3>'+to[b]+'<small>'+b.toUpperCase()+'</small></h3><span>'+desc[b]+'</span></div>'+
+      '<div class="amount"><strong>'+(t.price===null?'暂缺配对':money(t.price))+'</strong><span>'+against+'</span></div></div>'+
+      t.keys.map((k,j)=>leg(k,j,b,t.r[j],origin,!hasAny)).join('')+(warn.length?'<div class="alert">'+warn.join('<br>')+'</div>':'')+'</article>';
+  }).join('');
 }
 
 
+
+function sumForDay(d){
+  return destinations.map(b=>{
+    let total=0,missing=0;
+    passengers.forEach((c,i)=>{
+      if(!c)return;
+      const t=trip(i,b,d);
+      if(t.price===null)missing++; else total+=t.price;
+    });
+    return missing?null:total;
+  });
+}
+
+function updateDateDiff(){
+  const n=passengers.filter(Boolean).length;
+  if(!n){$('dateDiff').textContent='在下方选好出发城市后，这里会自动对比「初三出发（请1天假）」和「初四出发（请2天假）」的总票价差额。';return;}
+  const t08=sumForDay('08'),t09=sumForDay('09');
+  const parts=destinations.map((b,j)=>{
+    if(t08[j]===null||t09[j]===null)return null;
+    const diff=t08[j]-t09[j];
+    if(diff===0)return to[b]+'两天同价';
+    return to[b]+(diff>0?'初四省 '+money(diff):'初三省 '+money(-diff));
+  }).filter(Boolean);
+  $('dateDiff').textContent=parts.length
+    ?`初三 vs 初四实时对比（按当前 ${n} 人含税价）：${parts.join('　·　')}（初三请 1 天假，初四请 2 天假）`
+    :'当前筛选下部分目的地缺配对航班，可放宽航班类型或托运档位对比两天差价。';
+}
 
 function group(){
- const n=passengers.filter(Boolean).length;
- $('count').textContent='已选 '+n+' / 5 人';
- const totals=destinations.map(()=>({fare:0,fund:0,fuel:0,price:0,missing:0}));
- const limited=new Set(),shared=new Map(),products=new Map();
- passengers.forEach((c,i)=>{
-  const row=$('people').rows[i];
-  row.classList.toggle('current',!!c&&i===active);
-  row.querySelector('button').disabled=!c;
-  destinations.forEach((b,j)=>{
-   const cell=row.cells[j+2],total=totals[j];
-   if(!c){cell.textContent='—';return}
-   const t=trip(i,b);
-   if(t.price===null){
-    total.missing++;
-    cell.innerHTML='<small>'+(!t.r.some(Boolean)?'缺往返':!t.r[0]?'缺去程':'缺返程')+'</small>';
-    return;
-   }
-   total.price+=t.price;
-   const flags=new Set();
-   if(t.r[0].apt&&t.r[1].apt&&t.r[0].apt!==t.r[1].apt)flags.add('换机场');
-   t.r.forEach((r,idx)=>{
-    const fee=charge(r);
-    total.fare+=r.fare;total.fund+=fee.fund;total.fuel+=fee.fuel;
-    if(r.plus)flags.add((idx?'返':'去')+'跨日');
-    if(r.type==='转'&&r.wait<120)flags.add('短转机');
-    if(r.path.includes('抢订'))flags.add('抢订');
-    const qty=(products.get(r)||0)+1;
-    products.set(r,qty);
-    const seats=r.path.join(' ').match(/(?:余|剩)(\d+)张/);
-    if(r.path.includes('限最多4人')&&qty>4)limited.add(r.num+' 该档最多 4 人，5 人须重查');
-    if(seats&&Number(seats[1])<qty)limited.add(r.num+' 查询时仅余 '+seats[1]+' 张，所选人数超出余票');
-    r.num.split('+').forEach(f=>{
-     const key=[b,idx,f].join('/');
-     if(shared.has(key)&&shared.get(key)!==r)limited.add(to[b]+'方案有多人共用 '+f+'，余票不能相加');
-     shared.set(key,r);
+  const n=passengers.filter(Boolean).length;
+  $('count').textContent='已选 '+n+' / 5 人';
+  const totals=destinations.map(()=>({fare:0,tax:0,price:0,missing:0,arrs:[],deps:[]}));
+  const limited=new Set(),shared=new Map(),products=new Map();
+
+  passengers.forEach((c,i)=>{
+    const row=$('people').rows[i];
+    row.classList.toggle('current',!!c&&i===active);
+    row.querySelector('button').disabled=!c;
+    row.querySelector('select').value=c;
+    destinations.forEach((b,j)=>{
+      const cell=row.cells[j+2],total=totals[j];
+      if(!c){cell.textContent='—';return;}
+      const t=trip(i,b);
+      if(t.price===null){
+        total.missing++;
+        cell.innerHTML='<small class="muted-tag">'+(!t.r.some(Boolean)?'暂无配对':!t.r[0]?'缺去程':'缺返程')+'</small>';
+        return;
+      }
+      total.price+=t.price;
+      total.arrs.push({m:toMins(t.r[0].end,t.r[0].plus),txt:(t.r[0].plus?'次日':'')+t.r[0].end});
+      total.deps.push({m:toMins(t.r[1].start,0),txt:t.r[1].start});
+      const flags=[];
+      if(t.r[0].apt&&t.r[1].apt&&t.r[0].apt!==t.r[1].apt)flags.push('换机场');
+      t.r.forEach((r,idx)=>{
+        const fee=charge(r);
+        total.fare+=r.fare;total.tax+=fee.fund+fee.fuel;
+        if(r.plus)flags.push((idx?'返':'去')+'跨日');
+        if(r.type==='转'&&r.wait<120)flags.push('短转机');
+        if(!hasBag(r)&&!noBag(r))flags.push('托运待核');
+        const qty=(products.get(r)||0)+1;
+        products.set(r,qty);
+        const seats=r.path.join(' ').match(/(?:余|剩)(\d+)张/);
+        if(r.path.includes('限最多4人')&&qty>4)limited.add(r.num+' 特惠档单笔限最多 4 人，5 人同行需分档下单');
+        if(seats&&Number(seats[1])<qty)limited.add(r.num+' 查询时低价档仅剩 '+seats[1]+' 张，多人同乘可能顺延至高一档');
+        r.num.split('+').forEach(f=>{
+          const key=[b,idx,f].join('/');
+          if(shared.has(key)&&shared.get(key)!==r)limited.add('前往'+to[b]+'有多人中转共用同一航段 '+f+'，下单时建议同步锁位');
+          shared.set(key,r);
+        });
+      });
+      const uniq=[...new Set(flags)];
+      cell.innerHTML=money(t.price)+uniq.map(x=>'<small'+(x==='托运待核'?' class="muted-tag"':'')+'>'+x+'</small>').join('');
     });
-   });
-   cell.innerHTML=money(t.price)+[...flags].map(x=>'<small>'+x+'</small>').join('');
   });
- });
- const totalLabel=n===5?'五人合计':n?n+' 人小计':'待选出发地';
- const lines=[['fare',needsBag()?'含托运票价':'票价'],['fund','机建'],['fuel','燃油'],['price',totalLabel]];
- $('sum').innerHTML=lines.filter(([k])=>k==='price'||n>0).map(([key,label])=>
-  '<tr class="'+(key==='price'?'total':'breakdown')+'" data-sum="'+key+'"><th scope="row" colspan="2">'+label+'</th>'+
-  totals.map(t=>'<td>'+(!n?'—':t.missing?(key==='price'?'<small>缺 '+t.missing+' 人</small>':'—'):key==='price'?'<strong>'+money(t.price)+'</strong>':money(t[key]))+'</td>').join('')+'</tr>'
- ).join('');
- const status=!n?'选择出发地后，下方会显示这位旅客可选的往返航班。':
-  (totals.some(t=>t.missing)?'缺少任一人的往返航班，该地暂不合计。':'')+
-  (needsBag()?'估价含机建、燃油和每人每程 20 公斤托运。':'当前不限行李额度，未计另购托运费。')+'多人同价库存待核。';
- $('caveat').innerHTML='<p>'+status+'</p>'+[...limited].map(s=>'<p class="warn">'+s+'。</p>').join('');
+
+  const baseTotal=totals[0].missing?null:totals[0].price;
+  const totalLabel=n===5?'五人含税合计':n?n+' 人含税小计':'待选出发地';
+  const rowsHtml=[];
+  if(n>0){
+    rowsHtml.push('<tr class="breakdown"><th scope="row" colspan="2">票面小计</th>'+totals.map(t=>'<td>'+(t.missing?'—':money(t.fare))+'</td>').join('')+'</tr>');
+    rowsHtml.push('<tr class="breakdown"><th scope="row" colspan="2">机建 + 燃油合计</th>'+totals.map(t=>'<td>'+(t.missing?'—':money(t.tax))+'</td>').join('')+'</tr>');
+  }
+  rowsHtml.push('<tr class="total"><th scope="row" colspan="2">'+totalLabel+'</th>'+totals.map(t=>'<td>'+(!n?'—':t.missing?'<small>缺 '+t.missing+' 人配对</small>':'<strong>'+money(t.price)+'</strong>')+'</td>').join('')+'</tr>');
+  if(n>0){
+    rowsHtml.push('<tr class="subsum"><th scope="row" colspan="2">折合人均 / 相比乌市</th>'+totals.map((t,j)=>{
+      if(t.missing)return '<td>—</td>';
+      const avg=money(t.price/n);
+      if(j===0||baseTotal===null)return '<td>人均 <b>'+avg+'</b>'+(j===0?' · 基准':'')+'</td>';
+      const diff=t.price-baseTotal;
+      return '<td>人均 <b>'+avg+'</b> · '+(diff===0?'同价':(diff>0?'共多 ':'共省 ')+money(Math.abs(diff)))+'</td>';
+    }).join('')+'</tr>');
+    rowsHtml.push('<tr class="subsum"><th scope="row" colspan="2">D1 落地 / 返程起飞窗</th>'+totals.map(t=>{
+      if(t.missing||!t.arrs.length)return '<td>—</td>';
+      const aMin=t.arrs.reduce((a,b)=>a.m<b.m?a:b),aMax=t.arrs.reduce((a,b)=>a.m>b.m?a:b);
+      const dMin=t.deps.reduce((a,b)=>a.m<b.m?a:b);
+      const arrSpan=aMin.txt===aMax.txt?aMin.txt:aMin.txt+'–'+aMax.txt;
+      return '<td>去 '+arrSpan+' 到 · 返最早 '+dMin.txt+' 飞</td>';
+    }).join('')+'</tr>');
+  }
+  $('sum').innerHTML=rowsHtml.join('');
+
+  const bagHint=['当前包含无免费托运的裸票，冬季大箱需另加行李费。','当前已排除无免费托运裸票，并放出了未标托运档的白天全服务航班。','当前按每人每程已核 20kg 冬装托运 + 机建燃油估算。'][bagMode];
+  $('caveat').innerHTML='<p>'+(!n?'从上方选一位出发城市，或点快捷阵容一键试算。':bagHint)+'</p>'+[...limited].map(s=>'<p class="warn">⚠️ '+s+'。</p>').join('');
 }
+
+function copyPlan(){
+  const n=passengers.filter(Boolean).length;
+  if(!n){$('copyMsg').textContent='请先至少选 1 位旅客的出发地';return;}
+  const dTxt=day==='08'?'初三出发 2/8–14（请1天假）':'初四出发 2/9–15（请2天假）';
+  const lines=[`【2027 春节新疆机票配票清单 · ${dTxt}】`,''];
+  destinations.forEach(b=>{
+    let sum=0,ok=true;
+    const sub=[];
+    passengers.forEach((c,i)=>{
+      if(!c)return;
+      const t=trip(i,b);
+      if(t.price===null){ok=false;sub.push(`  第${i+1}人（${from[c]}）：暂缺配对`);return;}
+      sum+=t.price;
+      const [g,r]=t.r;
+      sub.push(`  第${i+1}人（${from[c]}）含税 ${money(t.price)}：去 ${g.num} ${g.start}-${g.end}${g.plus?'(+1)':''} / 返 ${r.num} ${r.start}-${r.end}${r.plus?'(+1)':''}`);
+    });
+    lines.push(`▸ ${to[b]}（${ok?n+'人合计 '+money(sum)+'，人均 '+money(sum/n):'暂未配齐'}）`);
+    lines.push(...sub,'');
+  });
+  const txt=lines.join('\n').trim();
+  const done=()=>{$('copyMsg').textContent='已复制，可直接粘贴发群里 ✓';setTimeout(()=>$('copyMsg').textContent='',3000);};
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{});}
+  else{const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+}
+
 function paint(){
- document.querySelectorAll('#dates button').forEach(b=>b.setAttribute('aria-pressed',String(day===b.dataset.date)));
- document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',String(mode===Number(b.dataset.mode))));
- $('scope').textContent=['仅限不经停航班','包括直飞和同号经停','包括直飞、同号经停和换机'][mode]+' · '+(needsBag()?'含税估价':'含税，另购行李费未计');
- drawCards();group();
+  document.querySelectorAll('#dates button').forEach(b=>b.setAttribute('aria-pressed',String(day===b.dataset.date)));
+  document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',String(mode===Number(b.dataset.mode))));
+  document.querySelectorAll('#bags button').forEach(b=>b.setAttribute('aria-pressed',String(bagMode===Number(b.dataset.bag))));
+  drawCards();group();updateDateDiff();
 }
+
 $('people').innerHTML=passengers.map((c,i)=>
- '<tr><th scope="row"><button class="jump" data-person="'+i+'" aria-label="查看第'+(i+1)+'人航班">第'+(i+1)+'人</button></th>'+
- '<td><select id="person'+i+'" data-index="'+i+'" aria-label="第'+(i+1)+'人出发地"><option value="">请选择</option>'+
- cities.map(city=>'<option value="'+city+'"'+(c===city?' selected':'')+'>'+from[city]+'</option>').join('')+'</select></td><td></td><td></td><td></td></tr>'
+  '<tr><th scope="row"><button type="button" class="jump" data-person="'+i+'" aria-label="查看第'+(i+1)+'人航班">第 '+(i+1)+' 人</button></th>'+
+  '<td><select id="person'+i+'" data-index="'+i+'" aria-label="第'+(i+1)+'人出发地"><option value="">待定</option>'+
+  cities.map(city=>'<option value="'+city+'"'+(c===city?' selected':'')+'>'+from[city]+'</option>').join('')+'</select></td><td></td><td></td><td></td></tr>'
 ).join('');
+
 $('people').addEventListener('change',e=>{
- const i=Number(e.target.dataset.index);
- passengers[i]=e.target.value;
- active=passengers[i]?i:Math.max(0,passengers.findIndex(Boolean));
- paint();
+  const i=Number(e.target.dataset.index);
+  passengers[i]=e.target.value;
+  active=passengers[i]?i:Math.max(0,passengers.findIndex(Boolean));
+  paint();
 });
+
 document.addEventListener('click',e=>{
- const btn=e.target.closest('button');
- if(!btn)return;
- const data=btn.dataset;
- if(data.date){day=data.date;paint()}
- if(data.mode!==undefined){mode=Number(data.mode);paint()}
- if(data.person!==undefined){
-  active=Number(data.person);paint();
-  $('peopleNav').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-  if(btn.classList.contains('jump'))$('detail').scrollIntoView({block:'start'});
- }
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  const d=btn.dataset;
+  if(d.date){day=d.date;paint();}
+  if(d.mode!==undefined){mode=Number(d.mode);paint();}
+  if(d.bag!==undefined){bagMode=Number(d.bag);paint();}
+  if(d.preset){
+    presets[d.preset].forEach((c,i)=>passengers[i]=c);
+    active=Math.max(0,passengers.findIndex(Boolean));
+    paint();
+  }
+  if(d.preview){previewCity=d.preview;paint();}
+  if(d.person!==undefined){
+    active=Number(d.person);paint();
+    $('peopleNav').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+    if(btn.classList.contains('jump'))$('detail').scrollIntoView({block:'start'});
+  }
 });
-$('bag').addEventListener('change',paint);
+
+$('copyPlan').addEventListener('click',copyPlan);
 $('cards').addEventListener('change',e=>{
- const k=e.target.dataset.leg;if(!k)return;
- choices.set(selectionKey(active,k),fares[k].rows[Number(e.target.value)]);
- paint();document.querySelector('[data-leg="'+k+'"]')?.focus({preventScroll:true});
+  const k=e.target.dataset.leg;if(!k)return;
+  choices.set(selectionKey(active,k),fares[k].rows[Number(e.target.value)]);
+  paint();document.querySelector('[data-leg="'+k+'"]')?.focus({preventScroll:true});
 });
 $('reset').onclick=()=>{
- for(const b of destinations)for(const back of [false,true])choices.delete(selectionKey(active,legId(passengers[active],b,back)));
- paint();
+  for(const b of destinations)for(const back of [false,true])choices.delete(selectionKey(active,legId(passengers[active],b,back)));
+  paint();
 };
 for(const key of Object.keys(rates)){
- $(key).onchange=()=>{
-  const el=$(key);
-  if(el.value!==''&&el.validity.valid)rates[key]=el.valueAsNumber;
-  el.value=rates[key];paint();
- };
+  $(key).onchange=()=>{
+    const el=$(key);
+    if(el.value!==''&&el.validity.valid)rates[key]=el.valueAsNumber;
+    el.value=rates[key];paint();
+  };
 }
 $('defaults').onclick=()=>{
- for(const key of Object.keys(rates)){
-  $(key).value=$(key).defaultValue;
-  rates[key]=$(key).valueAsNumber;
- }
- paint();
+  for(const key of Object.keys(rates)){
+    $(key).value=$(key).defaultValue;
+    rates[key]=$(key).valueAsNumber;
+  }
+  paint();
 };
 paint();
 </script>
