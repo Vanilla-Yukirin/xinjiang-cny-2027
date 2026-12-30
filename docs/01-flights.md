@@ -1,8 +1,8 @@
 # 四地怎么集合
 
-**先查 2 月 8 日到乌鲁木齐天山国际机场（URC），14 日回。** 按最新名单查江西、杭州、温州和上海，广州保留作早先提过的备选。江西实际机场及五人分布未定。南昌只作比较，上海两场任选其一。五人约同一酒店，晚到者不让大家在机场干等。
+**首推 B 线，先查 2 月 8 日飞伊犁伊宁国际机场（YIN），14 日回。** 看赛湖和那拉提雪原就比到伊宁的全程。想少换机看 A 线乌鲁木齐，想住禾木雪村看 C 线阿勒泰。出发地为江西、杭州、温州和上海，广州备选。江西实际机场及五人分布未定，南昌仅作示例。上海逐程核对虹桥和浦东。抵达后各自去约好的酒店。
 
-**[对照乌市、伊宁、阿勒泰的往返与中转](08-airports.md)**　该页按列表起价横比三个机场。本页乌市主表统一按 20 公斤托运选档并估税，另保留班表备选。
+**[三地含税往返预算](../flights.html)**　默认按每人每程已核 20 公斤托运估算。直飞与同号经停按一段计费，换机按两段计费。乌市中转去回伊宁或阿勒泰，疆内段按机建 50 元加短段燃油 80 元预留，其他段按 50 元加 150 元预留。出票时核实际收费、行李直挂和中转保障。[三地航班明细](08-airports.md)保留列表起价，部分不含托运。下方乌市表另选尽量不换机的班次。
 
 ## 日期和请假
 
@@ -13,7 +13,7 @@
 
 [香港天文台公农历表](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1) · [国办通知](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html)。春节休 2/5–13，2/14 周日上班。请假按到家当天已能休息算，若落地后还需跨城或过夜，单独核第二天到岗时间。
 
-## 四地票价实查 · 乌鲁木齐往返
+## A 线 · 四地票价实查，乌鲁木齐往返
 
 **初三集合顺，初四部分人更省。** 初三这组最早 21:20、最晚 23:00 到，温州无须换飞机，江西按南昌出发。初四这组杭州省 640 元，温州省 440 元但跨午夜，上海省 120–185 元，南昌如要当天到反而多 100 元。要少请一天假、尽量不换飞机，优先初三。
 
@@ -95,12 +95,12 @@
 
 ## B 线 · 伊宁集合
 
-想去赛湖、那拉提，可接受经停或转机，再比伊犁伊宁国际机场 YIN。D1 能到伊宁、D7 能回家是选择这条线的前提。各地可以用不同走法。
+先核五人能否 D1 到伊宁、D7 从伊宁飞回，另看落地后能否当天到家。[两组日期的含税样本](../README.md#b-线飞伊宁的时间和费用)按已核 20 公斤托运档估算。初三从温州出发的候选 22:30 才到伊宁，初九从伊宁回上海的候选 07:30 就起飞。D2 再取车，D6 白天回城还车，首晚和末晚都住伊宁。
 
 - 杭州先查 [MU2273](https://flyteam.jp/flightnumber/MU2273) 06:25 → 14:10，[MU2274](https://flyteam.jp/flightnumber/MU2274) 14:55 → 22:00，[同号经停西安](https://www.hzairport.com/flight/index/p/30.html)，机场动态页会滚动。
 - [温州到伊宁](https://www.flightconnections.com/flights-from-wnz-to-yin)及[回温州](https://www.flightconnections.com/flights-from-yin-to-wnz)都未核到不经停。上海可查[浦东 2/9 MU6843](https://flyteam.jp/en/airline_route/pvg_yin/flight_schedule/2027/02/09) 06:45 → 12:55，但[14、15 日回浦东](https://flyteam.jp/en/airline_route/yin_pvg/flight_schedule/2027/02)未查到匹配的不经停。[虹桥](https://aviability.com/zh-hans/route/sha-shanghai-hongqiao/yin-yining)也未核到二月不经停。
 - [广州到伊宁](https://aviability.com/en/route/can-guangzhou-baiyun/yin-yining)和[南昌到伊宁](https://www.flightconnections.com/flights-from-khn-to-yin)这次未找到足以落实目标日不经停的依据。广州可查[经重庆的 OQ2369](https://aviability.com/en/flight/oq2369-chongqing-airlines)当日有无排班，或查有保障的联程。不要照搬[元旦转机组合](07-review.md)。
-- 若需乌市转火车，[机场快线 1 号去乌鲁木齐站，2 号去乌鲁木齐南站](https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html)，按车票选站。[一季度列车图](https://www.xjyl.gov.cn/xjylz/c112426/202612/6ab23c94f7154d72a604da54fec0f9ef.shtml)有乌鲁木齐南至伊宁列车调整。[旧车次单铁路段就接近五小时](https://www.wlmq.gov.cn/wlmqs/c119052/202408/10fadddd199743de87a23836c3a335c4.shtml)。初三晚落地的组合别再套当天入伊宁。若必须这样走，D2 给火车，取消天鹅泉，D5 回伊宁，D6 回乌市，D7 飞。
+- 若需乌市转火车，[机场快线 1 号去乌鲁木齐站，2 号去乌鲁木齐南站](https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html)，按车票选站。[一季度列车图](https://www.xjyl.gov.cn/xjylz/c112426/202612/6ab23c94f7154d72a604da54fec0f9ef.shtml)有乌鲁木齐南至伊宁列车调整。[旧车次单铁路段就接近五小时](https://www.wlmq.gov.cn/wlmqs/c119052/202408/10fadddd199743de87a23836c3a335c4.shtml)。初三晚落地的组合别再套当天入伊宁。若往返都经乌市转火车，可将 D2 和 D6 留给铁路，住伊宁、保留赛湖，删去那拉提两晚，D7 从乌市飞。车次、取还车和住宿均需重排。
 
 注意报价方向。[Trip.com 上海至伊宁页](https://www.trip.com/flights/shanghai-to-yining/airfares-sha-yin/)复核时，带 2/9 的组合是 2/2 从上海出发、2/9 从伊宁返回，和本次方向相反，未计入预算。
 
