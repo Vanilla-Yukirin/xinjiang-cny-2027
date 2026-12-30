@@ -83,6 +83,9 @@ h2{font-size:21px;line-height:1.38}
 .meet-card button:enabled{background:var(--teal);color:white;border-color:var(--teal)}
 .meet-card button:enabled:hover{background:var(--teal-d)}
 .meet-card button:disabled{background:var(--fog)}
+.meet-card [data-airport-note]{margin-bottom:7px}
+.meet-card [data-use-airport]:enabled{margin-top:4px;background:white;color:var(--teal-d)}
+.meet-card [data-use-airport]:enabled:hover{background:var(--mint)}
 #homeDetails{margin-top:14px}
 #homeDetails .tablebox{margin-top:8px}
 #homeDetails th,#homeDetails td{font-size:13.5px;text-align:left;vertical-align:top}
@@ -324,7 +327,8 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
   <p id="timeError" role="alert" hidden></p>
   <div id="meetingCards"></div>
   <p class="muted">落地跨度是最早与最晚抵达的差，可分批进城。共同时间从最后一人到市区算到第一人离开市区，只计每天设定时段，已扣机场交通，未扣行程内自驾、休息、排队或延误。</p>
-  <p class="muted">点击「存入预算」会覆盖同线路、同日期的机票报价。再到五人账本确认导入。选班或改费率后要重存并复核。余票和价格请在付款前重查。</p>
+  <p class="muted">点击「存入预算」会覆盖同线路、同日期的机票报价和机场接驳时间。改选航班、费率或时间后需重存，再到五人账本确认导入。付款前重查余票和价格。</p>
+  <p class="muted">套用上次接驳时间时，三地共用出机场时间和提前量，往返市区的车程只改所选目的地。要恢复整套选择，请用「恢复已存配票」。</p>
   <p id="budgetMsg" role="status"></p>
   <p id="savedTools" hidden><a id="openBudget">导入五人账本 →</a>　<a id="openHotel">安排首晚和送机 →</a>　<a id="openDays">看本组七天时间表 →</a></p>
   <textarea class="manual-copy" id="budgetText" rows="3" readonly hidden aria-label="五人含税往返金额，选中后可手动复制"></textarea>

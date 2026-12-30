@@ -131,7 +131,10 @@
     const price = plan.read('flights');
     const saved = price?.complete === true && valid(price.lastArrival,0,2879) && valid(price.firstReturn,0,1439);
     const [arrive,from,depart,to] = examples[plan.line][plan.date-8];
+    const timing=(key,max)=>valid(price?.[key],0,max)?price[key]:null;
     return saved ? {arrive:price.lastArrival,depart:price.firstReturn,source:'机票页保存的五人方案',
+      exit:timing('exitMinutes',720), into:timing('intoMinutes',1440),
+      early:timing('earlyMinutes',720), out:timing('outMinutes',1440),
       home:valid(price.latestHome,0,4319) ? price.latestHome : null} :
       {arrive,depart,source:'还没有五人完整时刻，先用单班示例（'+from+'、'+to+'）'};
   }
@@ -146,7 +149,10 @@
         fast:item.fast === true,
         variant:typeof item.variant === 'string' && /^[a-z]{1,12}$/.test(item.variant) ? item.variant : '',
         extra:waitList.includes(item.extra) ? item.extra : null,
-        terminal:terminalList.includes(item.terminal) ? item.terminal : 120
+        // Older saves filled 120 on every day, even when the user had not set a value.
+        terminal:valid(item.terminal,0,720) && (item.terminalSet===true ||
+          (terminalList.includes(item.terminal)&&item.terminal!==120)) ? item.terminal : null,
+        terminalSet:item.terminalSet===true
       };
     }
     return result;
@@ -175,13 +181,16 @@
     if(n===1) {
       pick('抵达','分批抵达'+names[main()],{},'晚到的人直接去酒店，不等齐吃饭。','航班延误就联系酒店保留首晚，D2 推迟取车，驾驶员休息不足时先留城。');
       d.start = config.start ? minute(config.start)+(config.next?1440:0) : flights.arrive;
-      d.extra = config.extra ?? 15;
+      d.extra = config.extra ?? (flights.exit!=null?0:15);
+      d.ride = flights.into;
       return d;
     }
     if(n===7) {
       pick('返程','分批去机场',{},'早班机前不排景点。','实际酒店、道路、航司值机截载、托运和安检要求优先。赶不上先联系航司，别抢时间。');
       d.start = config.start ? minute(config.start) : flights.depart;
-      d.extra = config.extra ?? 15;
+      d.extra = config.extra ?? (flights.out!=null?0:15);
+      d.terminal = config.terminal ?? flights.early ?? 120;
+      d.ride = flights.out;
       return d;
     }
     if (line==='B') {
@@ -323,10 +332,13 @@
   }
   function drive(d,code,pause=0,note='',taxi=false) {
     const [from,to,km,lo,hi,title] = roads[code];
-    const minutes = d.config.fast ? lo : hi;
-    const description = km+' 公里，冬季行车留 '+span(minutes)+'。'+
+    const ride=taxi?d.ride:null;
+    const minutes = ride ?? (d.config.fast ? lo : hi);
+    const description = (ride!=null?'按机票页接驳 '+span(minutes)+'。地图以 '+km+' 公里参照路段独立试算。':
+      km+' 公里，冬季行车留 '+span(minutes)+'。')+
       (pause ? '途中另留 '+pause+' 分钟休息，先找可用的服务区或停车场。' : '')+note;
     const row = add(d,(taxi?'打车 · ':'')+title,minutes+pause,description,'road',{code,km,pause,minutes,taxi});
+    if(ride!=null&&ride<lo)alertDay(d,'机票页的接驳时长低于 '+byID(code)+' 冬季预留下限 '+span(lo)+'。请按实际酒店和接送方式复核。');
     if(taxi) d.taxi += minutes;
     else {
       d.drive += minutes;
@@ -405,9 +417,10 @@
     if (d.n===1) {
       d.clock = d.start;
       add(d,'最后一组落地',0,'先到的直接去酒店，分批用餐、买水和次日早餐。晚到者提前留房。在机场不等齐、不取车。','flight');
-      add(d,'下机、提行李',45,'这是团内估时。提前确认行李转运和上车点。');
+      add(d,'下机、提行李',flights.exit??45,(flights.exit!=null?'按机票页预留。':'这是团内估时。')+'提前确认行李转运和上车点。');
       if(d.extra) add(d,'等车和走到上车点',d.extra,'提前约好接送，分批到酒店。');
       drive(d,{A:36,B:35,C:16}[line],0,'实际按各自酒店重算。',true);
+      d.cityArrival=d.clock;
       meal(d,'办入住，晚到者补餐',25,'航程中先解决正餐。酒店周边店铺可能已打烊，留些干粮。');
       if(d.clock>=1440) alertDay(d,'预计 '+clock(d.clock,1)+' 才安顿好。提前约定跨夜留房，检查 D2 的顺延时间。');
       d.advice = line==='B' && !skipLake() ? 'D3 的赛湖车牌预约应提前查，'+date(0)+' 就看名额，没拿到车牌先问补录或换车。' :
@@ -423,8 +436,9 @@
       return;
     }
     const code = {A:13,B:5,C:26}[line];
-    const transfer = roads[code][d.config.fast?3:4];
-    d.clock = d.start-d.config.terminal-transfer-d.extra-40;
+    const transfer = d.ride??roads[code][d.config.fast?3:4];
+    d.clock = d.start-d.terminal-transfer-d.extra-40;
+    if(d.terminal<90)alertDay(d,'到机场距起飞不足 90 分钟，低于本页常用预留。值机截载和行李托运时间请先向航司核实。');
     const margin = d.clock+1440-prev.end;
     if (margin<0) alertDay(d,'最早一组应在 D6 行程结束前就准备离店。先删 D6 非必要项目，再核航班与住宿。');
     else if(margin<540) alertDay(d,'距 D6 结束仅 '+span(margin)+'。前晚提早还车、备好早餐并约送机。航班不会顺延。');
@@ -432,7 +446,7 @@
     if(d.extra) add(d,'下楼、等车',d.extra,'前一晚核实上车点，按实际行李量安排。');
     d.departHotel = d.clock;
     drive(d,code,0,'按酒店实际地址和路况重算。',true);
-    add(d,'到航站楼，办理托运和安检',d.config.terminal,'这里是团内预留，按航司值机截载和登机要求核实。');
+    add(d,'到航站楼，办理托运和安检',d.terminal,(d.config.terminal!=null?'按本页手填提前量。':flights.early!=null?'按机票页提前量。':'这里是团内预留。')+'按航司值机截载和登机要求核实。');
     add(d,'最早一组起飞',0,'转机另核换楼和行李直挂。途中安排午晚餐，跨日落地提前安排回家交通。','flight');
     d.advice = '若需要凌晨离店，先问送机和酒店退房手续，D6 留足调整时间。';
     if(Number.isInteger(flights.home) && !d.config.start) {
@@ -739,13 +753,13 @@
     const text = d.n===1 ? '最晚落地' : d.n===7 ? '最早起飞' : d.n===2 ? '取车或接车' : '早餐后开始';
     const choice = flight ? '' : '<label class="wide-choice">当天走法<select data-field="variant">'+selectOptions(d.choices,d.variant)+'</select></label>';
     const time = '<label>'+text+'<input type="time" data-field="start" value="'+hhmm(d.start)+'" required></label>';
-    const extraType = flight ? '等车和步行' : d.lake ? '东门排队及手续' : '额外等候';
+    const extraType = flight ? '另加等车和步行' : d.lake ? '东门排队及手续' : '额外等候';
     const delay = '<label>'+extraType+'<select data-field="extra">'+selectOptions(optionsFromNumbers(waitList),d.extra)+'</select></label>';
-    const terminal = d.n===7 ? '<label>航站楼预留<select data-field="terminal">'+selectOptions(optionsFromNumbers(terminalList),v.terminal)+'</select></label>' : '';
+    const terminal = d.n===7 ? '<label>航站楼预留<select data-field="terminal">'+selectOptions(optionsFromNumbers([...terminalList,d.terminal]),d.terminal)+'</select></label>' : '';
     const check = (key,label,value) => '<label><input type="checkbox" data-field="'+key+'"'+(value?' checked':'')+'>'+label+'</label>';
     const tomorrow = d.n===1 ? check('next','次日（'+date(2)+'）落地',d.start>=1440) : '';
     const waitSun = !flight && light(d.origin,d.n) ? check('daylight','等日出再开始',v.daylight) : '';
-    const road = d.roadTime ? check('fast','车程试用冬季预留下限',v.fast) : '';
+    const road = d.roadTime && d.ride==null ? check('fast','车程试用冬季预留下限',v.fast) : '';
     const reset = '<button type="button" data-reset="'+d.n+'">恢复当天</button>';
     return '<div class="controls" role="group" aria-label="调整 D'+d.n+' 的安排">'+choice+time+(d.blocked?'':delay+terminal)+
       '<div class="control-extra">'+tomorrow+waitSun+road+reset+'</div></div>';
@@ -796,7 +810,7 @@
     const parts=[];
     const put=(key,value)=>parts.push('<div>'+key+'<b>'+value+'</b></div>');
     if(d.n===1) {
-      put('最晚落地',clock(d.start,1)); put('预计安顿好',clock(d.end,1));
+      put('最晚落地',clock(d.start,1)); put('预计到市区',clock(d.cityArrival,1)); put('预计安顿好',clock(d.end,1));
     } else if(d.n===7) {
       put('最早起飞',clock(d.start,7)); put('预计离店',d.blocked?'需改签或重排':clock(d.departHotel,7));
     } else {
@@ -812,7 +826,10 @@
   function endName(d) { return d.n===7 ? (d.blocked?'返程待调整':'分批返航') : '住 '+names[d.place]; }
   function cardHTML(d) {
     const flight=d.n===1 || d.n===7;
-    const source = flight ? '<p class="muted">'+(d.config.start ? '手动覆盖航班时刻，点“恢复当天”重新读取。' : esc(flights.source)+'。修改时间后以本页手填为准。')+'</p>' :
+    const airNote = d.ride!=null && !d.blocked?'接驳采用机票页保存的 '+span(d.ride)+'。'+
+      (d.n===1?'额外等候会推迟进城。':'另加等候会提早准备退房。'):'';
+    const source = flight ? '<p class="muted">'+(d.config.start ? '手动覆盖航班时刻，点“恢复当天”重新读取。' : esc(flights.source)+'。修改时间后以本页手填为准。')+airNote+
+      (d.n===7 && !d.blocked && d.config.terminal!=null?'提前量按本页所选，点“恢复当天”取消覆盖。':'')+'</p>' :
       '<p class="muted">早餐安排在开始前 45 分钟。'+(d.n===2 && isClock(rental?.pickup) ? '取车时刻默认读自用车页。' : '')+
       '车程按冬季预留'+(d.config.fast?'下限试算，不能按此赶路。':'上限试排。')+'行车时间不含休息和游览。</p>';
     const warnings = d.alerts.length ? '<div class="issues warn" role="status"><ul>'+d.alerts.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>' : '';
@@ -895,6 +912,7 @@
   }
   $('day-cards').addEventListener('change',e=>{
     const input=e.target,key=input.dataset.field;
+    settings=readSettings();
     const d=week[active-1],store=settings[active];
     if(key==='start') {
       if(!isClock(input.value)) { input.value=hhmm(d.start); return; }
@@ -907,6 +925,7 @@
       store.variant=input.value;
     } else if(['extra','terminal'].includes(key)) {
       store[key]=Number(input.value);
+      if(key==='terminal')store.terminalSet=true;
     } else if(['daylight','fast'].includes(key)) store[key]=input.checked;
     else return;
     plan.write('days',settings);
@@ -918,6 +937,7 @@
     if(!btn) return;
     if(btn.dataset.jump) jump(+btn.dataset.jump);
     else if(btn.dataset.reset) {
+      settings=readSettings();
       delete settings[active];
       plan.write('days',settings);
       load();
@@ -942,6 +962,7 @@
   $('print-week').addEventListener('click',()=>window.print());
   $('split-try').addEventListener('click',()=>{
     if(plan.line!=='B')return;
+    settings=readSettings();
     settings[2].variant=settings[2].variant==='east'?'old':'east';
     plan.write('days',settings);
     active=3;
@@ -949,6 +970,9 @@
     jump(3);
   });
   window.addEventListener('planchange',load);
+  window.addEventListener('storage',e=>{
+    if(e.key==null || ['days','rental','flights'].some(k=>e.key==='xinjiang-cny-2027/v1/'+plan.line+'/'+plan.date+'/'+k)) load();
+  });
   window.addEventListener('hashchange',()=>{ if(hashDay()) jump(hashDay(),false); });
   window.addEventListener('pageshow',e=>{if(e.persisted) load();});
   active=hashDay() || 1;

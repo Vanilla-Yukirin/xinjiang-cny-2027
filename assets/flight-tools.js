@@ -22,6 +22,43 @@
   function assumptions(){
     return Object.fromEntries(fields.map(el=>[el.id,fieldMinutes(el)]));
   }
+  // A budget snapshot belongs to one destination/date. A restored selection or
+  // a shared link has its own settings and must not inherit this older snapshot.
+  const airportFields=b=>({exitMinutes:'exitMinutes',earlyMinutes:'earlyMinutes',
+    intoMinutes:'into-'+b,outMinutes:'out-'+b});
+  function savedAirport(b){
+    const saved=window.XJ?.read('flights',lines[b],Number(day));
+    if(saved?.complete!==true)return null;
+    const values={};
+    for(const [key,id] of Object.entries(airportFields(b))){
+      const n=saved[key];
+      if(!Number.isInteger(n)||n<0||n>Number($(id).max))return {legacy:true};
+      values[id]=n;
+    }
+    return {values,summary:'上次报价 · 出机场 '+saved.exitMinutes+' 分，进城 '+saved.intoMinutes+
+      ' 分，送机 '+saved.outMinutes+' 分，提前 '+saved.earlyMinutes+' 分到机场。'};
+  }
+  function showSavedAirports(){
+    for(const node of $('meetingCards').querySelectorAll('[data-airport-note]')){
+      const b=node.dataset.airportNote;
+      const saved=savedAirport(b);
+      node.hidden=!saved;
+      node.textContent='';
+      if(!saved)continue;
+      if(saved.legacy){
+        node.textContent='旧报价缺少完整的机场接驳时间，请核对后重新存入预算。';
+        continue;
+      }
+      node.textContent=saved.summary;
+      const changed=Object.entries(saved.values).some(([id,n])=>$(id).valueAsNumber!==n);
+      if(!changed)continue;
+      const button=document.createElement('button');
+      button.type='button';
+      button.dataset.useAirport=b;
+      button.textContent='套用'+to[b]+'上次的接驳时间';
+      node.append(button);
+    }
+  }
   function landing(r){return toMins(r.end,r.plus)}
   function travelTimes(b,a){
     const people=passengers.map((c,i)=>{
@@ -90,7 +127,7 @@
         '往返飞行含中转，共 '+span(model.flightMinutes)+'（'+selected.length+' 人相加）。</p>'+concerns(model);
     }
     return '<article class="meet-card"><div class="top"><h3>'+lines[b]+' · '+to[b]+'</h3><b>'+brief+'</b></div>'+body+
-      '<div class="save-area"><button type="button" data-save-flights="'+b+'" '+(reason?'disabled':'')+'>'+
+      '<div class="save-area"><p class="muted" data-airport-note="'+b+'" hidden></p><button type="button" data-save-flights="'+b+'" '+(reason?'disabled':'')+'>'+
       (reason||'存入预算 · '+to[b]+' '+money(selected.reduce((v,p)=>v+p.ticket.price,0)))+'</button></div></article>';
   }
   function homeCell(p,a){
@@ -132,6 +169,7 @@
     const a=assumptions(),models=destinations.map(b=>travelTimes(b,a));
     $('timingSummary').textContent='每天 '+clock(a.playFrom)+'–'+clock(a.playUntil)+'，落地后 '+a.exitMinutes+' 分钟出机场，提前 '+a.earlyMinutes+' 分钟到机场 · 调整时间和接驳';
     $('meetingCards').innerHTML=models.map(meetingCard).join('');
+    showSavedAirports();
     $('homeRows').innerHTML=passengers.map((c,i)=>!c?'':'<tr><th scope="row">第 '+(i+1)+' 人 · '+from[c]+
       '<br><small>接驳 '+a['home-'+i]+' 分</small></th>'+models.map(m=>homeCell(m.people[i],a)).join('')+'</tr>'
     ).join('')||'<tr><td colspan="4">选好出发地后显示返程落地时间。</td></tr>';
@@ -140,11 +178,12 @@
 
   function saveBudget(b){
     if(!destinations.includes(b)||!validTiming())return;
-    const m=travelTimes(b,assumptions());
+    const a=assumptions(),m=travelTimes(b,a);
     if(m.reason||!m.complete||!m.bags)return;
     const result={
       fares:m.selected.map(p=>p.ticket.price),origins:passengers.slice(),
       lastArrival:m.lastArrival,firstReturn:m.firstReturn,latestHome:m.lastHome,
+      ...Object.fromEntries(Object.entries(airportFields(b)).map(([key,id])=>[key,a[id]])),
       flightMinutes:m.flightMinutes,playMinutes:m.playMinutes,savedAt:new Date().toISOString(),complete:true
     };
     if(!result.fares.every(v=>Number.isFinite(v)&&v>0))return;
@@ -153,12 +192,13 @@
     box.hidden=true;
     box.value='';
     if(window.XJ?.write('flights',result,lines[b],Number(day))){
+      showSavedAirports();
       const params='?line='+lines[b]+'&date='+Number(day);
       $('openHotel').href='hotels.html'+params+'#hotel-times';
       $('openBudget').href='budget.html'+params+'#overview';
       $('openDays').href='days.html'+params;
       $('savedTools').hidden=false;
-      $('budgetMsg').textContent='已保存本机机票报价，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+'。请到账本确认导入，尚未锁价或锁位。';
+      $('budgetMsg').textContent='已保存本机机票报价和机场接驳时间，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+'。请到账本确认导入，尚未锁价或锁位。';
     }else{
       $('budgetMsg').textContent='本机未能持久保存。请复制下列五人含税估算，按第 1 至第 5 人顺序手动填入。';
       box.value=route+'\n'+result.fares.join('\t');
@@ -279,6 +319,16 @@
     }
   });
   $('meetingCards').addEventListener('click',e=>{
+    const b=e.target.closest('[data-use-airport]')?.dataset.useAirport;
+    if(destinations.includes(b)){
+      const saved=savedAirport(b);
+      if(!saved?.values){showSavedAirports();return;}
+      for(const [id,n] of Object.entries(saved.values))$(id).value=n;
+      render();
+      $('budgetMsg').textContent='已套用'+to[b]+'往返市区车程及三地共用的出机场时间和提前量。所选航班和已存预算均未改变。';
+      $('meetingCards').querySelector('[data-save-flights="'+b+'"]')?.focus({preventScroll:true});
+      return;
+    }
     const button=e.target.closest('button[data-save-flights]');
     if(button&&!button.disabled)saveBudget(button.dataset.saveFlights);
   });
@@ -289,6 +339,13 @@
   });
   document.querySelectorAll('[data-flight-tools]').forEach(el=>el.hidden=false);
   window.FlightTools=Object.freeze({render});
+  window.addEventListener('pageshow',e=>{if(e.persisted)showSavedAirports();});
+  window.addEventListener('storage',e=>{
+    if(e.key&&!e.key.endsWith('/'+Number(day)+'/flights'))return;
+    $('savedTools').hidden=true;
+    $('budgetMsg').textContent='';
+    showSavedAirports();
+  });
   if(query.has('fc')){
     const ok=applyPlan(location.search);
     if(!ok)render();
