@@ -1,0 +1,364 @@
+(() => {
+  'use strict';
+  // X01–12 对应 docs/06-xiaohongshu.md，X13–19 对应 trip.html#social 的综合摘记。
+  // 后续用 EgoLite 低频逐篇复核。在 stories 中追加唯一编号和公开笔记 ID，保留显示日期 shown 与实际查阅日 reviewed。
+  // 只填能分开核实的 body、comment。仅有综合摘记时只填 digest，仅见标题则三者都省略。
+  // topics 和 focus 自动生成选项。change、suggest 标注本组判断。go 用路线及天数（如 B3）或 destinations 中的键。
+  // 不记录账号、联系方式、登录参数或搜索历史。
+  const stories = [
+    {
+      id: 'X01', post: '6b1d1f08000000000d005955', title: '元旦三天玩转伊犁',
+      shown: '12-13', reviewed: '2026-12-30', kind: '旅行记录', routes: 'B',
+      topics: ['滑雪', '交通', '吃住'], focus: ['元旦出游', '往返接驳', '营业时间'],
+      body: '作者从成都飞到伊宁，三天里包车去赛湖、在阿勒玛滑雪，还逛了六星街和喀赞其。街区有店铺歇业。',
+      comment: '读者问雪场什么时候开。作者说这趟在当年元旦，去时打车，回程在雪场门口搭了大巴。',
+      change: 'D2、D5 · 先问回程怎么走', go: 'B5',
+      suggest: 'D2 逛街前先找两家营业的餐馆。之前查阿勒玛时显示暂停，旧班车也得再问。D5 先在哈茵赛日场和草原中选一个。'
+    },
+    {
+      id: 'X02', post: '6b0ce9e90000000026027767', title: '反向旅游之冬游伊犁|公共交通千字攻略',
+      shown: '11-30', reviewed: '2026-12-30', kind: '旅行记录', routes: 'B',
+      topics: ['交通', '吃住', '景点'], focus: ['春节出游', '往返接驳', '安排时长'],
+      body: '作者从伊宁坐大巴去赛湖，单程约两小时半。另一天拼车去库尔德宁。冬天六星街外围清静，州博物馆可以逛两三个小时。',
+      comment: '作者回忆是在一月底二月初、春节前后出发，住在客运站附近。讨论里还提醒，库尔德宁要过夜就先谈好回程。',
+      change: 'D2–3 · 把返程也问清楚', go: 'B3',
+      suggest: 'D2 在老城和州博物馆中选一处。若 D3 放弃自驾，先问客运总站当天班次、五个座位和末班车，再比较当地包车。'
+    },
+    {
+      id: 'X03', post: '6b261a3b000000000f031423', title: '伊犁7天自驾，雪地胎走琼库什台',
+      shown: '12-21', reviewed: '2026-12-30', kind: '旅行记录', routes: 'B',
+      topics: ['自驾', '吃住', '行程'], focus: ['路况天气', '安排时长', '一人主驾'],
+      body: '七天内去了库尔德宁、喀拉峻、琼库什台和昭苏，几乎每天搬一次行李。有两段山路各开了约四小时。',
+      comment: '对路况的描述分成两派。有人觉得容易，也有人在后山陷车。另有读者建议进村后多住一阵。',
+      change: 'D4–6 · 那拉提与库尔德宁二选一', go: 'B4',
+      suggest: '按一人主驾留休息时间。想看森林就把那拉提和滑雪一起换成库尔德宁，D6 直接回伊宁，不再串山村。'
+    },
+    {
+      id: 'X04', post: '6b16dc8d000000000f0299c4', title: '春节广东出发新疆伊犁7天自驾游',
+      shown: '12-09', reviewed: '2026-12-30', kind: '旅行记录', routes: 'B',
+      topics: ['交通', '费用', '行李'], focus: ['春节出游', '评论纠错', '价格核对'],
+      body: '一组飞乌市转火车，另一组飞伊宁，会合后才提车。标题说七天，正文从 2/12 写到 2/19，跨八个日期。机票小计写了 230 元，两程明细却是 2,645 元和 1,586 元。',
+      comment: '被问到机票是否约 4,200 元时，作者答是。作者还提到赛湖风大，要带羽绒服。',
+      change: 'D1–2 · 分批入住，次日提车', go: 'flights',
+      suggest: '五人按自己的到达时间去酒店，晚班先约留房。D2 再验车。两程合计 4,231 元仅供核错。另查各自含税含托运机票，记得带防风衣物。'
+    },
+    {
+      id: 'X05', post: '6b1146f0000000000b0068aa', title: '冬季赛里木湖自驾路况和经验',
+      shown: '12-03', reviewed: '2026-12-30', kind: '自驾记录', routes: 'B',
+      topics: ['自驾', '景点', '吃住'], focus: ['路况天气', '预约通行', '安排时长'],
+      body: '作者十一月中旬开到赛湖，高速路面较清，进园却遇到结冰打滑。当晚住东门附近，跟着前车从南门出，结果绕了路。',
+      comment: '作者答复车辆已经装了雪地胎。视频用了三倍速，看画面很难判断实际用时。',
+      change: 'D3 · 出口跟着住宿地点选', go: 'lake',
+      suggest: '当天回伊宁，先确认能否从东门进、沿北侧去西岸、从南门出。如果 D2 改住东门，先核对次日酒店至入口的接驳与停车，再定停靠点。'
+    },
+    {
+      id: 'X06', post: '6b332f2a0000000026011bd8', title: '2027 春节 伊宁',
+      shown: '昨天 11:55', reviewed: '2026-12-30', kind: '行程求助', routes: 'B',
+      topics: ['交通', '费用', '行程'], focus: ['春节出游', '价格核对', '评论纠错', '计划求助'],
+      body: '发帖人打算 2/2 从西安出发、2/9 返程，询问赛湖住宿和那拉提温泉。发帖时还在商量路线。',
+      comment: '有人追问回西安是否只需 290 元。作者解释图表由 AI 整理，合适班次实际查到 1,447 元。另有读者提醒库尔德宁可能因天气闭园。',
+      change: '订票前 · 用五个人各自的报价', go: 'flights',
+      suggest: '只把实际出发日能买到的含税、含托运报价填入预算。计划帖的图片价和评论里的包车广告都先放一边。'
+    },
+    {
+      id: 'X07', post: '6b1aa091000000000f032129', title: '阿勒泰自驾攻略完整版',
+      shown: '12-10', reviewed: '2026-12-30', kind: '视频配文', routes: 'C',
+      topics: ['行程', '自驾', '吃住'], focus: ['元旦出游', '路况天气', '预约通行'],
+      body: '配文介绍一趟七天七夜的自驾，范围包括禾木、白哈巴和喀纳斯。单看配文无法确认具体进村路线。',
+      comment: '作者补充元旦走的是铁喀段，在禾木连住两晚。谈到白哈巴时提及山路窄，回答房车问题时也提醒了冰雪路面。',
+      change: 'D3–5 · 禾木连住，提前出山', go: 'C3',
+      suggest: '我们只有六晚，从布尔津方向进出，禾木住两晚，D5 尽量出山。先查当天管制，不能据此推断阿禾公路春节会放行。'
+    },
+    {
+      id: 'X08', post: '6b1a26fc000000000b03bb4c', title: '天山天池1人1日攻略（阴天内容详细版）',
+      shown: '6 天前', reviewed: '2026-12-30', kind: '旅行记录', routes: 'A',
+      topics: ['景点', '交通', '费用'], focus: ['安排时长', '营业时间', '价格核对'],
+      body: '从乌市赶到天山天池后还要换区间车、步行。作者那天没坐成索道，晚上回城又遇堵车，车上买的票报了 115 元。',
+      comment: '读者追问后才知道出游在十一月中旬。作者建议至少留半天，之前也没抢到优惠券。',
+      change: 'D2 · 给天池留整天', go: 'A2',
+      suggest: '出发前查票种和开放区域，到场先问返程末班。D2 取车晚或闭园就考虑 D6，不把天池和回程飞机排同一天。'
+    },
+    {
+      id: 'X09', post: '6af5d815000000002501fd28', title: '求助，赛里木湖和天山天池哪个更值得去',
+      shown: '11-12', reviewed: '2026-12-30', kind: '选湖求助', routes: 'AB',
+      topics: ['行程', '景点', '交通'], focus: ['计划求助', '路况天气', '安排时长'],
+      body: '发帖人纠结赛里木湖和天山天池，正文没有一份可以照走的完整行程。',
+      comment: '有人更喜欢赛湖，有人建议怕累就选乌市和吐鲁番。也有人说碰到下雪临时封路，作者补充天气好时的观感不错。',
+      change: '定路线 · 五人能否接受中转', go: 'compare',
+      suggest: '一定要看赛湖就先比 B 线机票和车程，想少中转优先看 A 线。临时封路的说法只提醒我们临行再查公告。'
+    },
+    {
+      id: 'X10', post: '696b24a60000000021029d18', title: '18w人看过的冬季吐鲁番一日游攻略总结🪾',
+      shown: '01-17', reviewed: '2026-12-30', kind: '图文攻略', routes: 'A',
+      topics: ['行程', '景点', '交通'], focus: ['安排时长', '营业时间', '路况天气'],
+      body: '图 2–4 提到坎儿井、吐峪沟和沙漠等去处，还比较了自驾、火车和包车。部分体验冬季停开。',
+      comment: '1 月 18 日有人问客流，作者说几天前去时人少。另有读者推荐沙漠。这段讨论没给出春节客流信息。',
+      change: 'D4–5 · 吐鲁番分两天逛', go: 'A4',
+      suggest: '在高昌区住一晚，先去交河故城，次日上午看坎儿井乐园，再回乌市。出发前查两天风况，有风区预警就留在乌市。'
+    },
+    {
+      id: 'X11', post: '6b24f6ff000000000902da8b', title: '12 月初北疆 8 天自驾女生单人主驾心得',
+      shown: '12-18', reviewed: '2026-12-30', kind: '自驾记录', routes: 'ABC',
+      topics: ['自驾', '费用'], focus: ['一人主驾', '路况天气', '价格核对'],
+      body: '有自驾经验的主驾也遇到了雨刮冻住、风吹雪和陷车，最后靠公路救援脱困。',
+      comment: '作者补充当次没有备防滑链，临时盖的薄毯也被风吹走。有人猜测救援免费，没得到证实。',
+      change: '取车前 · 问清救援范围和收费', go: 'check',
+      suggest: '核对雪地胎、防滑链、除霜和雨刮，向车行要救援电话和拖车报价。按无人换手安排休息，长途吃力就缩线或另询当地包车。'
+    },
+    {
+      id: 'X12', post: '6b2b38e2000000000202d8cf', title: '丝绸之路欢乐谷｜开板实测',
+      shown: '6 天前', reviewed: '2026-12-30', kind: '滑雪体验', routes: 'A',
+      topics: ['滑雪', '费用'], focus: ['新手滑雪', '营业时间', '价格核对'],
+      body: '作者滑过丝绸之路的欢乐谷，觉得当时的雪道对新手不友好。',
+      comment: '有人说刚学会换刃时，滑完一趟用了很久。作者又补充当时只开西区，雪道上有冰和小石子。',
+      change: 'D3 · 先看教学区开放情况', go: 'A3',
+      suggest: '新手别从欢乐谷开始，先问初级教学、魔毯和教练。条件不合适就改雪圈或回城。全山票的评论问价不能用来定预算。'
+    },
+    {
+      id: 'X13', post: '6b03dd33000000002b01280f', title: '12月伊犁租车选择',
+      shown: '12-17', kind: '路书摘记', routes: 'ABC',
+      topics: ['行李', '自驾'], focus: ['装箱空间'],
+      digest: '此前记录提到，一行四人带两只 20 寸、一只 24 寸和一只 26 寸箱，已经装满。对后排是否舒适也有个人感受。',
+      change: '订车前 · 先量五人的箱子', go: 'bags',
+      suggest: '把轮子和把手也量进去。七座 2+3+2 自驾时，前两排能坐满五人才可放倒整个第三排。拿五人的箱包清单找车行核实。'
+    },
+    {
+      id: 'X14', post: '6ad76a2f0000000027034bfd', title: '新疆6人自驾租车攻略，真实经验分享',
+      shown: '10-20', kind: '路书摘记', routes: 'ABC',
+      topics: ['行李', '自驾'], focus: ['装箱空间', '往返接驳'],
+      digest: '六人租车的记录提醒看清车行用什么尺寸的箱子示范。宣传图能装几件小箱，无法回答换成大箱后还能放几件。',
+      change: '询价时 · 把司机也算进座位', go: 'space',
+      suggest: '自驾优先一辆 2+3+2 七座 SUV。若拿到 2+2+3 或 2+2+2，第三排要坐一人，先问能否分折。包车还有一名司机，六座就坐满了，按实际坐法量尾厢。'
+    },
+    {
+      id: 'X15', post: '6b310b6f000000002a004cde', title: '12.27 赛里木湖，是美的！！',
+      shown: '12-28', kind: '路书摘记', routes: 'B',
+      topics: ['行程', '自驾', '景点'], focus: ['安排时长', '一人主驾', '预约通行'],
+      digest: '这趟从伊宁到赛湖东门用了约两个半小时，顺时针游湖约四到五小时。',
+      change: 'D3 · 按实际入园时间重算', go: 'lake',
+      suggest: '本组拟逆时针走。08:45 出发早于日出。按详图的 11:45 出发示例，入园只剩 0–30 分钟。七天时间表另按 12:15 办完手续、缩短停留排，晚到先舍月亮湾。'
+    },
+    {
+      id: 'X16', post: '6b312c72000000000a03d82f', title: '新疆 Day2｜从天鹅泉日出到赛里木湖日落',
+      shown: '12-28', kind: '路书摘记', routes: 'B',
+      topics: ['景点', '费用', '行程'], focus: ['路况天气', '价格核对', '安排时长'],
+      digest: '既有摘记提到天鹅泉晨间雾凇，另列门票 35 元、区间车 10 元。',
+      change: 'D4 · 天鹅泉留作顺路停靠', go: 'tickets',
+      suggest: '去那拉提途中看时间和天气决定，不为雾凇赶日出，时间紧就直达。门票每人 35 元仍待核，县里批复的区间车 10 元可当日通乘，先查套票是否已含车费。'
+    },
+    {
+      id: 'X17', post: '69982961000000000a03f465', title: '春节期间来伊宁最正确的两个决定',
+      shown: '02-20', kind: '路书摘记', routes: 'B',
+      topics: ['行程', '吃住', '费用'], focus: ['春节出游', '安排时长', '价格核对'],
+      digest: '原路书记下春节去赛湖遇到拥堵，也提到霍城的用餐和住宿经历。',
+      change: 'D3、D6 · 不把回城时间排满', go: 'B6',
+      suggest: 'D3 额外留排队时间。D6 从那拉提直返伊宁，留出加油还车时间，不再绕霍城。订房另查 2027 年春节报价。'
+    },
+    {
+      id: 'X18', post: '6b1fd5980000000029013d47', title: '禾木的车位，在家约不了',
+      shown: '12-14', kind: '路书摘记', routes: 'C',
+      topics: ['自驾', '交通'], focus: ['预约通行', '往返接驳', '价格核对'],
+      digest: '摘记提到在景区附近提交车位申请，以及停车、换乘接驳的经历。旧记录未列出本次能用的办理条件。',
+      change: 'D3 · 先核车位和换乘', go: 'C3',
+      suggest: '出发前核对申请范围、办理时机、材料和收费。再问游客中心末班接驳与行李安排，别在没拿到确认时就按开进村里排时间。'
+    },
+    {
+      id: 'X19', post: '6b09661f000000002b032227', title: '冬天自驾禾木｜看完这篇再出发',
+      shown: '11-29', kind: '路书摘记', routes: 'C',
+      topics: ['吃住', '自驾', '行李'], focus: ['路况天气', '往返接驳'],
+      digest: '笔记比较了禾木老村、新村和雪场附近的住宿位置。原有记录也提及寒潮期间用车。',
+      change: 'D3–4 · 订房前问清从哪下车', go: 'hotels',
+      suggest: '问住处接驳停靠点到房间有多远、能否帮运箱子，按两晚村内活动选位置。低温停车和用车照车辆手册与车行要求执行。'
+    }
+  ];
+
+  const destinations = {
+    flights: ['flights.html#group', '核五人机票'],
+    compare: ['compare.html', '比较三条线'],
+    lake: ['trip.html#sayram', '看环湖图'],
+    tickets: ['budget.html#tickets', '核门票预算'],
+    space: ['rental.html#space', '量后备箱'],
+    check: ['rental.html#check', '看验车项'],
+    bags: ['packing.html#bags', '录入箱包'],
+    hotels: ['hotels.html', '看住宿']
+  };
+  const routes = [['', '全部线路'], ['B', 'B · 伊宁'], ['A', 'A · 乌市'], ['C', 'C · 禾木']];
+  const isTitle = s => !s.body && !s.comment && !s.digest;
+  const scopes = {
+    body: ['有正文或配文', s => !!s.body],
+    comment: ['有评论要点', s => !!s.comment],
+    digest: ['仅有路书摘记', s => !!s.digest],
+    title: ['仅有标题', isTitle]
+  };
+  const $ = id => document.getElementById(id);
+  const args = new URLSearchParams(location.search);
+  let line = routes.find(([code]) => code === args.get('line'))?.[0] || '';
+
+  function element(tag, content, cls) {
+    const el = document.createElement(tag);
+    if (content) el.textContent = content;
+    if (cls) el.className = cls;
+    return el;
+  }
+
+  function link(label, href, external = false) {
+    const a = element('a', label);
+    a.href = href;
+    if (external) {
+      a.rel = 'noopener noreferrer';
+      a.target = '_blank';
+    }
+    return a;
+  }
+
+  function plannerLink(s) {
+    const day = /^([ABC])([1-7])$/.exec(s.go);
+    const [path, label] = day ? ['days.html#d' + day[2], '看 ' + day[1] + ' 线 D' + day[2]] : destinations[s.go];
+    const url = new URL(path, location.href);
+    const route = day ? day[1] : s.routes.length === 1 ? s.routes : line;
+    if (route && !path.startsWith('trip.html')) url.searchParams.set('line', route);
+    if (['8', '9'].includes(args.get('date'))) url.searchParams.set('date', args.get('date'));
+    return link(label + ' →', url.href);
+  }
+
+  function makeCard(s) {
+    const card = element('article', '', 'panel');
+    card.id = s.id;
+    card.setAttribute('aria-labelledby', 'title-' + s.id);
+    const meta = element('div', '', 'row meta');
+    const label = isTitle(s) ? '仅标题' : s.digest ? '仅路书摘记' : s.kind;
+    const cls = s.digest ? ' digest' : isTitle(s) ? ' title-only' : '';
+    const direct = link(s.id, '#' + s.id);
+    direct.setAttribute('aria-label', '定位到笔记 ' + s.id);
+    meta.append(direct, element('span', label, 'pill' + cls),
+      element('span', s.routes === 'ABC' ? '三线通用' : [...s.routes].join(' / ') + ' 线'));
+    const heading = element('h3', s.title);
+    heading.id = 'title-' + s.id;
+    const tags = element('div', [...s.topics, ...s.focus].join(' · '), 'tags');
+    const info = element('dl');
+    function detail(title, text, muted) {
+      const row = element('div');
+      row.append(element('dt', title), element('dd', text, muted ? 'muted' : ''));
+      info.append(row);
+    }
+    if (s.digest) {
+      detail('路书摘记', s.digest);
+      detail('资料缺口', '正文与评论没有分开记录，需回原帖核对。', true);
+    } else {
+      detail(s.kind === '视频配文' ? '视频配文' : '正文要点', s.body || '未留正文记录。', !s.body);
+      detail('可见评论', s.comment || '未留可见评论记录。', !s.comment);
+    }
+    card.append(meta, heading, tags, info);
+    const advice = element('div', '', 'note advice');
+    advice.append(element('strong', '本组建议 · ' + (s.change || '待核实')),
+      element('p', s.suggest || '取得更多资料前不据此改行程。'));
+    card.append(advice);
+    const source = element('div', '', 'row sources');
+    source.append(link('看原帖 ↗', 'https://www.xiaohongshu.com/explore/' + s.post, true),
+      link('搜标题 ↗', 'https://www.xiaohongshu.com/search_result?keyword=' + encodeURIComponent(s.title), true));
+    card.append(source);
+    const when = s.reviewed ? s.reviewed + ' 查看' : '路书记录';
+    card.append(element('small', when + (s.shown ? ' · 当时显示“' + s.shown + '”' : '')));
+    $('results').append(card);
+    const haystack = [s.id, s.title, s.kind, s.body, s.comment, s.digest, s.change, s.suggest,
+      ...s.topics, ...s.focus].join(' ').toLowerCase();
+    return {s, card, source, haystack};
+  }
+
+  const rows = stories.map(makeCard);
+  $('shortcuts').append(link('赛湖从哪儿出', '#X05'), link('新手选哪条雪道', '#X12'), link('禾木住几晚', '#X07'));
+  function countLabel(n, label) {
+    const item = element('span');
+    item.append(element('strong', String(n)), label);
+    $('counts').append(item);
+  }
+  countLabel(stories.length, '条笔记');
+  for (const [key, [title, match]] of Object.entries(scopes)) {
+    const total = stories.filter(match).length;
+    countLabel(total, '条' + title);
+    $('scope').add(new Option(title + '（' + total + '）', key));
+  }
+  const selects = ['topic', 'focus', 'scope'];
+  for (const key of selects) {
+    const select = $(key);
+    if (key !== 'scope') {
+      const choices = new Set(stories.flatMap(s => key === 'topic' ? s.topics : s.focus));
+      choices.forEach(tag => select.add(new Option(tag, tag)));
+    }
+    const val = args.get(key);
+    if ([...select.options].some(opt => opt.value === val)) select.value = val;
+    select.addEventListener('change', () => filter(true));
+  }
+  const buttons = routes.map(([code, title]) => {
+    const btn = element('button', title);
+    btn.type = 'button';
+    btn.dataset.line = code;
+    const count = element('span');
+    btn.append(count);
+    btn.addEventListener('click', () => {
+      line = code;
+      filter(true);
+    });
+    $('lines').insertBefore(btn, $('clear'));
+    return {btn, count, code};
+  });
+
+  // 只在网址保留固定筛选选项。临时搜索词不进链接和存储。
+  function syncURL(resetAnchor) {
+    const url = new URL(location.href);
+    if (resetAnchor && /^#X\d+$/.test(url.hash)) url.hash = '';
+    for (const key of ['line', ...selects]) {
+      const val = key === 'line' ? line : $(key).value;
+      if (val) url.searchParams.set(key, val);
+      else url.searchParams.delete(key);
+    }
+    try { history.replaceState(null, '', url.href); } catch { /* 离线文件仍可本页筛选 */ }
+  }
+  function filter(sync = false) {
+    const topic = $('topic').value, focus = $('focus').value, scope = $('scope').value;
+    const terms = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const counts = {'': 0, A: 0, B: 0, C: 0};
+    for (const {s, card, source, haystack} of rows) {
+      const match = (!topic || s.topics.includes(topic)) &&
+        (!focus || s.focus.includes(focus)) && (!scope || scopes[scope][1](s)) &&
+        terms.every(term => haystack.includes(term));
+      if (match) {
+        counts['']++;
+        for (const code of s.routes) counts[code]++;
+      }
+      card.hidden = !match || !s.routes.includes(line);
+      if (!card.hidden && s.go) {
+        if (source.children.length > 2) source.lastElementChild.remove();
+        source.append(plannerLink(s));
+      }
+    }
+    for (const {btn, code, count} of buttons) {
+      btn.setAttribute('aria-pressed', String(code === line));
+      count.textContent = counts[code];
+    }
+    const label = routes.find(([code]) => code === line)[1];
+    $('summary').textContent = label + ' · ' + counts[line] + ' 条笔记';
+    $('empty').hidden = counts[line] !== 0;
+    $('print').disabled = counts[line] === 0;
+    if (sync) syncURL(true);
+  }
+  function reset(anchor = false) {
+    line = '';
+    for (const key of [...selects, 'search']) $(key).value = '';
+    filter();
+    syncURL(!anchor);
+  }
+  function reveal() {
+    const row = rows.find(({s}) => '#' + s.id === location.hash);
+    if (!row) return;
+    if (row.card.hidden) reset(true);
+    row.card.scrollIntoView?.({block: 'start'});
+  }
+  $('clear').addEventListener('click', () => reset());
+  $('reset').addEventListener('click', () => { reset(); $('search').focus(); });
+  $('search').addEventListener('input', () => filter(true));
+  $('print').addEventListener('click', () => window.print());
+  window.addEventListener('hashchange', reveal);
+  filter();
+  reveal();
+})();

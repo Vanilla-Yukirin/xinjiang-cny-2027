@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新疆冬游笔记 · 旅行者经历和评论</title>
+<meta name="description" content="按伊宁、乌鲁木齐和阿勒泰三条路线找冬游经验，分开看小红书正文、评论与本组行程建议。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.hero p{max-width:min(37em,72%)}
+.hero svg{position:absolute;width:25%;right:4%;top:8%;height:84%;z-index:-1}
+.shortcuts{margin-top:16px;font-size:14px}
+.shortcuts a{color:#ffdfad}
+.counts{display:flex;flex-wrap:wrap;gap:9px 20px;padding:19px 4px 0;font-size:14px;color:var(--muted)}
+.counts strong{font-size:21px;line-height:1;margin-right:5px;color:var(--pine);font-variant-numeric:tabular-nums}
+.counts span:first-child{font-weight:700}
+.counts span:nth-child(4) strong{color:var(--rust)}
+#about{margin:13px 4px 20px;font-size:14px;color:var(--muted)}
+#about summary{width:fit-content}
+#filters{padding:18px 21px}
+#lines{gap:7px}
+#lines button{min-height:42px}
+#lines span{font-weight:400;margin-left:7px;font-size:13px}
+#lines #clear{margin-left:auto;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.fields{display:grid;grid-template-columns:1fr 1fr 1.15fr 1.55fr;gap:14px;margin-top:14px}
+.fields label{min-width:0;font-size:13px;color:var(--muted)}
+.fields :is(input,select){display:block;margin-top:5px;width:100%;height:43px}
+.result-bar{justify-content:space-between;margin:23px 0 15px;gap:6px}
+.result-bar h2{font-size:19px;margin:0}
+#results{align-items:stretch}
+article.panel{display:flex;flex-direction:column;padding:20px;scroll-margin-top:18px}
+article:target{outline:3px solid var(--teal);outline-offset:2px}
+.meta{gap:7px 11px;font-size:13px;color:var(--muted)}
+.meta a{font-weight:700;letter-spacing:.05em}
+.digest,.title-only{background:#fff1df;color:var(--rust)}
+article h3{font-size:19px;line-height:1.45;margin:13px 0 6px}
+.tags{color:var(--pine);font-size:13px}
+dl{font-size:15px;line-height:1.72;margin:14px 0 18px}
+dl>div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}
+dl>div+div{margin-top:9px}
+dt{font-weight:650;color:var(--muted);font-size:14px;margin-top:1px}
+dd{margin:0}
+.advice{margin-top:auto;font-size:15px;color:#164845}
+.advice strong{display:block;font-size:14px;color:var(--pine);margin-bottom:3px}
+.sources{margin-top:13px;font-size:14px;gap:4px 17px}
+.sources a{padding-block:5px}
+.sources a:first-child{font-weight:650}
+.sources a:last-child{margin-left:auto}
+#empty{text-align:center}
+#empty p{margin-bottom:10px}
+.end{margin:20px auto 0;width:fit-content}
+@media(max-width:850px){
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+ article.panel{padding:16px}
+ dl>div{display:block}
+}
+@media(max-width:680px){
+ .hero svg{display:none}.hero p{max-width:none}
+ .shortcuts{gap:9px 15px}.counts{gap:10px 16px}
+ #filters{padding:14px}
+ #lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lines button{padding:9px 4px}
+ #lines #clear{grid-column:1/-1;min-height:34px;padding:4px;margin:auto}
+ .fields{margin-top:4px}
+ .fields label:nth-child(n+3){grid-column:1/-1}
+ .fields :is(input,select){padding-inline:7px}
+ .result-bar{margin:15px 0 11px}
+ article h3{font-size:18px}
+ .sources{gap:4px 12px}
+}
+@media print{
+ #results{display:block}
+ .counts{padding:6px 0}.counts strong{font-size:12pt}
+ #results article{break-inside:avoid;margin:8px 0;padding:10px;outline:0}
+ dl{margin:8px 0}dl>div{display:grid}
+ .advice,dl,dt,.meta,.tags,.sources{font-size:10pt}
+ .advice{border-left:2px solid;padding:4px 10px}
+ article h3{margin:6px 0 3px;font-size:13pt}
+ .sources{margin:4px 0 0}.sources a{padding:0}
+ .sources a:first-child::after{content:"  " attr(href);font-weight:400}
+ .sources a:not(:first-child){display:none}
+}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <a href="index.html">← 新疆冬日路书</a>
+  <nav aria-label="行程工具"><a href="trip.html#social">路书摘记</a><a href="days.html">每天怎么走</a><a href="rental.html">选车</a><a href="compare.html">方案比较</a></nav>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">2027 春节 · 五人同行 · 小红书资料</div>
+    <h1>新疆冬游笔记</h1>
+    <p>哪些帖子让我们改了行程？把作者的经历、评论里的补充和本组建议分开看。遇到价格、开放时间或通行条件，出发前再查当期公告。</p>
+    <div class="row shortcuts no-print" id="shortcuts"></div>
+    <svg aria-hidden="true" viewBox="0 0 260 200" fill="none">
+      <g transform="rotate(-11 129 99)">
+        <rect x="23" y="19" width="178" height="145" rx="5" fill="#b9dad0"/>
+        <path d="M38 38h100M38 50h134M38 62h134" stroke="#588c87" stroke-width="2"/>
+      </g>
+      <g transform="rotate(8 145 100)">
+        <rect x="49" y="34" width="186" height="142" rx="4" fill="#fff9e8"/>
+        <path fill="#afd5d3" d="M58 43h168v100H58z"/>
+        <circle cx="184" cy="67" r="15" fill="#ffda9f"/>
+        <path fill="#eff8f2" d="m58 105 31-31 16 16 26-32 42 47 28-24 25 22v26H58z"/>
+        <path fill="#4c8f8b" d="m58 111 35-25 9 11 9-4 8 8 16-19 17 18 7-4 14 16 28-19 25 15v26H58z"/>
+        <path fill="#155853" d="M58 121q45-12 88-1t80-3v26H58z"/>
+        <path d="M165 117q-48 6-28 11t-21 15" stroke="#abd8c9" stroke-width="4"/>
+        <path d="M62 157h43m9 0h21" stroke="#51817c" stroke-width="3"/>
+        <path d="M189 150q9 16 22 0m-15 2q1 14 21 7" stroke="#bc7147" stroke-width="2"/>
+      </g>
+    </svg>
+  </div>
+  <noscript><p class="warn">筛选和笔记列表需要启用 JavaScript。也可直接看<a href="trip.html#social">路书里的笔记与原帖链接</a>。</p></noscript>
+  <div class="counts" id="counts" aria-label="全部资料统计"></div>
+  <details id="about">
+    <summary>这些资料怎么读？正文和评论按篇计数，可以重叠。</summary>
+    <p>2026 年 12 月 30 日通过 EgoLite 查看了 X01–X12 的正文和当时可见的评论，包括作者回复。未逐条展开折叠讨论。视频只看可读配文和评论，X10 另看了图 2–4。卡片保留当时看到的日期写法，缺年份的没有补年。</p>
+    <p>X13–X19 只有<a href="trip.html#social">原路书的综合摘记</a>，无法分别核对原文与评论。没有评论记录只表示资料不足。定向挑选的冬游经验也无法预测春节客流、封路概率或票价。</p>
+    <p>点“看原帖”回查正文和评论。平台可能要求登录，直链打不开可试“搜标题”，对照原帖链接末尾的编号。筛选只在当前页生效，打开站内工具后按对应路线查看计划。</p>
+  </details>
+  <section class="panel no-print" id="filters" aria-label="筛选旅行笔记">
+    <div class="row" id="lines" role="group" aria-label="哪条线路">
+      <button id="clear" type="button">重置筛选</button>
+    </div>
+    <div class="fields">
+      <label>主题<select id="topic"><option value="">全部主题</option></select></label>
+      <label>关注点<select id="focus"><option value="">全部关注点</option></select></label>
+      <label>资料范围<select id="scope"><option value="">所有资料</option></select></label>
+      <label>搜笔记和建议<input type="search" id="search" maxlength="80" placeholder="例如 天鹅泉、托运、X05" autocomplete="off"></label>
+    </div>
+  </section>
+  <div class="row result-bar">
+    <h2 id="summary" aria-live="polite">笔记列表</h2>
+    <button type="button" id="print" class="no-print">打印筛选结果</button>
+  </div>
+  <div id="results" class="grid2" aria-labelledby="summary"></div>
+  <div id="empty" class="panel" hidden>
+    <p>没有符合这些条件的笔记。换个关键词，或查看其他路线。</p>
+    <button type="button" id="reset">查看全部笔记</button>
+  </div>
+  <div class="end no-print"><a href="#filters">回到筛选 ↑</a></div>
+</main>
+<footer class="wrap">
+  <nav aria-label="相关页面"><a href="index.html">首页</a><a href="trip.html#compare">比较三条路线</a><a href="trip.html#drive">自驾与预约依据</a><a href="flights.html">查机票</a><a href="budget.html">核算预算</a></nav>
+</footer>
+<script src="assets/stories.js"></script>
+</body>
+</html>
