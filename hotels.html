@@ -36,6 +36,15 @@
 .hotel-spread :is(h2,h3,p){margin:0}
 .hotel-actions{gap:8px}
 .hotel-actions button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.lodging .hotel-east{margin-top:15px;padding:14px 16px;background:var(--faint);border-radius:12px;font-size:14px}
+.hotel-east .hotel-actions{margin-bottom:8px}
+.hotel-east .hotel-actions .btn{min-height:42px}
+.hotel-east .hotel-actions strong{margin-right:4px}
+.hotel-east .hotel-day-match{margin-top:8px}
+.hotel-east .hotel-day-match p{display:inline}
+.hotel-east .hotel-day-match a{margin-left:6px}
+.hotel-east .hotel-day-match.warn{color:#773311}
+.hotel-east .hotel-fine{margin-top:6px}
 .hotel-checks{margin:12px 0;font-size:14px}
 .hotel-stay{position:relative}
 .hotel-stay h3{font-size:clamp(20px,2vw,25px)}
@@ -68,6 +77,9 @@
  .lodging .hero p{max-width:none;padding-bottom:80px}
  .lodging .hotel-art{width:220px}
  .lodging .hotel-stay button,.lodging .hotel-actions .btn{min-height:42px}
+ .lodging .hotel-east{padding:12px}
+ .hotel-east .hotel-actions strong{flex-basis:100%}
+ .hotel-east .hotel-actions .btn{flex:1 1 auto;padding:8px}
  .hotel-summary .hotel-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .hotel-strip li:last-child:nth-child(odd){grid-column:1/-1}
  .hotel-summary .hotel-totals{grid-template-columns:1fr 1fr;gap:12px}
@@ -125,6 +137,19 @@
   <div class="hotel-spread">
    <h2 id="hotel-heading">六晚分房</h2>
    <span id="hotel-range" class="pill"></span>
+  </div>
+  <div class="hotel-east" id="hotel-east" hidden>
+   <div class="hotel-actions" role="group" aria-label="B 线第二晚的住宿地点">
+    <strong id="hotel-east-title">第二晚住哪里</strong>
+    <button type="button" class="btn" data-east="no" aria-pressed="true">伊宁连住三晚</button>
+    <button type="button" class="btn" data-east="yes" aria-pressed="false">改住赛湖东门一晚</button>
+   </div>
+   <p id="hotel-east-plan"></p>
+   <p class="muted hotel-fine">两套报价分开保存，共用接送时刻。预算只能导入当前选中的完整报价。切换前后都要另查原房退订和改住库存，页面不会代订或退房。</p>
+   <div id="hotel-day-match" class="hotel-day-match" hidden>
+    <p id="hotel-days-note" role="status"></p>
+    <a id="hotel-days-link" href="#hotel-quotes">核对 D4–D5 住宿</a>
+   </div>
   </div>
   <ol class="hotel-strip" id="hotel-strip" aria-label="按入住顺序查看每段报价"></ol>
   <div class="hotel-actions" role="group" aria-label="统一切换六晚的分房方式">

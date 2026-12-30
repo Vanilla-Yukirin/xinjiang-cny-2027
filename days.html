@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七天小时行程 · 新疆冬日路书</title>
+<meta name="description" content="2027 春节五人新疆行程。伊宁、乌鲁木齐、阿勒泰三条线逐日调整出发时刻、停留和天气备选，核对驾驶、用餐、休息、日照及返航衔接。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.itinerary :is(section,article,div,aside,fieldset,label){min-width:0}
+.itinerary .hero p{max-width:min(36em,72%)}
+.itinerary .hero svg{position:absolute;width:27%;bottom:0;right:2%;z-index:-1;max-height:100%}
+.itinerary .air-strip{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:14px 0}
+.itinerary .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;position:sticky;top:0;z-index:4;background:var(--snow);padding:8px 0}
+.week a{display:block;text-decoration:none;text-align:center;color:var(--ink);border:1px solid var(--line);border-radius:11px;background:#fff;padding:8px 2px;font-size:14px;line-height:1.55}
+.week a:hover{border-color:var(--pine)}
+.week b,.week span{display:block}
+.week b{font-size:17px}
+.week small{margin-left:5px;font-weight:400;font-size:13px;color:inherit}
+.week a[aria-current=page]{color:white;background:var(--pine);border-color:var(--pine)}
+.week a.attn b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ea9c48;margin-left:5px;vertical-align:middle}
+.itinerary .legend{font-size:13px;color:var(--muted);margin:0 0 6px}
+.itinerary .day-card{scroll-margin-top:87px;margin-top:8px}
+.itinerary .day-head{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.itinerary .day-head h2{margin:4px 0}
+.itinerary .day-head .pill{font-size:14px;padding:5px 11px}
+.itinerary .controls{display:flex;align-items:flex-end;gap:10px 16px;flex-wrap:wrap;padding:15px;background:var(--fog);border-radius:12px;margin:15px 0;border:0}
+.controls label{font-size:14px;font-weight:600;flex:1 1 138px}
+.controls label.wide-choice{flex-basis:215px}
+.controls :is(select,input[type=time]){display:block;width:100%;min-height:42px;margin-top:5px;font-weight:400;padding:7px 9px}
+.controls .control-extra{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;width:100%}
+.controls .control-extra label{flex:0 1 auto;display:inline-flex;align-items:center;min-height:38px;cursor:pointer}
+.controls .control-extra button{margin-left:auto}
+.itinerary .day-summary{margin:14px 0}
+.itinerary .day-summary b{font-size:18px}
+.itinerary .issues{margin:12px 0}
+.itinerary .issues ul{margin-block:0}
+.itinerary .two-cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(265px,1fr);gap:clamp(18px,3vw,32px);align-items:start;margin-top:20px}
+.itinerary .schedule{padding:0;list-style:none;margin:8px 0}
+.itinerary .event{display:grid;grid-template-columns:106px minmax(0,1fr);align-items:start;gap:20px;margin:0;position:relative}
+.event .when{font-weight:700;color:#235a5d;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums;padding:10px 0}
+.event .what{position:relative;border-left:2px solid #d6e6e1;padding:9px 0 12px 18px}
+.event .what::before{content:"";position:absolute;top:17px;left:-6px;width:10px;height:10px;border-radius:50%;background:#77aaa1;box-shadow:0 0 0 3px white}
+.event.road .what::before{background:#075e59;border-radius:2px}
+.event.food .what::before{background:#cd893d}
+.event.dark .what::before{background:#b74d24;box-shadow:0 0 0 3px #fde8cc}
+.event.dark .when,.event.dark .caution{color:#993d15}
+.event .what p{margin:3px 0 0;font-size:14px;color:#4e6668}
+.event .what strong{font-size:16px;line-height:1.45}
+.event .what .source{font-size:13px;margin-left:9px;white-space:nowrap}
+.event .caution{font-weight:650}
+.event details{margin-top:9px;font-size:14px}
+.event details table{font-size:13px}
+.event :is(td,th){padding:8px}
+.itinerary .day-info>div{border-radius:12px;background:#f0f6f3;padding:16px;margin-bottom:13px;font-size:14px}
+.day-info h3{font-size:16px}
+.day-info :is(ul,p){margin-top:5px}
+.day-info .sun-row{padding:8px 0;border-bottom:1px solid #d2e1dc;font-variant-numeric:tabular-nums}
+.sun-row span{display:block;color:#436564;font-size:13px}
+.itinerary .day-nav,.itinerary .copy-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin-top:14px}
+.itinerary .day-nav{border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}
+.itinerary .day-nav button,.itinerary .copy-tools button{min-height:42px}
+.itinerary #copy-box{margin-top:10px}
+.itinerary .source-list{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+.itinerary .explain{font-size:14px}
+.itinerary .explain ul{margin-bottom:0}
+@media(max-width:790px){
+ .itinerary .two-cols{grid-template-columns:1fr;gap:10px}
+ .itinerary .day-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .itinerary .day-info>div{margin:0}
+ .itinerary .week a{font-size:13px}
+ .itinerary .week small{font-size:12px;display:block;margin:0}
+ .itinerary .day-card{scroll-margin-top:100px}
+}
+@media(max-width:560px){
+ .itinerary .hero p{max-width:100%;padding-right:15%}
+ .itinerary .hero svg{width:22%;right:0}
+ .itinerary .week{gap:3px}
+ .itinerary .week a{padding:6px 0;border-radius:8px;line-height:1.35}
+ .itinerary .week b{font-size:15px;position:relative}
+ .itinerary .week .attn b::after{position:absolute;right:3px;top:-3px;width:6px;height:6px}
+ .itinerary .week span{display:none}
+ .itinerary .day-card{scroll-margin-top:72px}
+ .itinerary .controls{gap:9px;padding:11px}
+ .itinerary .controls label{flex-basis:calc(50% - 7px)}
+ .itinerary .controls label.wide-choice{flex-basis:100%}
+ .itinerary .controls .control-extra label{flex-basis:auto}
+ .itinerary .controls .control-extra button{margin-left:0}
+ .itinerary .controls select{padding-inline:5px}
+ .itinerary .event{grid-template-columns:60px minmax(0,1fr);gap:10px}
+ .itinerary .event .end-time{display:block;color:inherit;font-weight:400}
+ .itinerary .event .what{padding-left:13px}
+ .itinerary .event .when{font-size:13px}
+ .itinerary .event .what strong{font-size:15px}
+ .itinerary .day-info{display:block}
+ .itinerary .day-info>div{margin-bottom:9px}
+ .itinerary .day-summary{gap:9px 14px;padding:12px}
+ .itinerary .day-summary>*{flex-basis:106px;font-size:13px}
+ .itinerary .day-summary b{font-size:16px}
+ .itinerary .event :is(th,td){padding:6px 4px}
+}
+@media print{
+ .itinerary :is(.week,.legend,.controls,.day-nav,.copy-tools,.hero svg,#copy-box,.explain){display:none!important}
+ .itinerary .day-card[hidden]{display:block!important}
+ .itinerary .day-card{break-before:page}
+ .itinerary .day-card:first-child{break-before:auto}
+ .itinerary .event,.itinerary .day-info>div{break-inside:avoid}
+ .itinerary .event .what{padding-block:4px}
+ .itinerary .event .when{padding-block:4px}
+ .itinerary .two-cols{grid-template-columns:1.65fr 1fr}
+}
+.solar-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.solar-heading div{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:14px}
+.solar-heading h2{margin-bottom:0}
+#sun-time{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(287px,100%),1fr));gap:12px;margin:16px 0}
+#sun-time article{background:#f4f7f4;border-radius:12px;padding:13px 15px;font-size:14px;break-inside:avoid}
+#sun-time header,#sun-time .hours,#sun-time .names{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:0}
+#sun-time .hours,#sun-time .names{font-variant-numeric:tabular-nums}
+#sun-time .names{color:#527073;font-size:13px}
+#sun-time header a{font-weight:600}
+#sun-time .bar{border-radius:8px;height:13px;position:relative;background:#264a58;margin:12px 0 10px;overflow:hidden}
+#sun-time .bar i{position:absolute;top:0;bottom:0;background:#93bbc0}
+#sun-time .bar i.gold{background:#edb65e}
+#daylight summary{cursor:pointer;font-weight:700;margin:12px 0}
+#season{margin:12px 0}
+@media print{#sun-time{display:grid;grid-template-columns:1fr 1fr}#sun-time .bar{print-color-adjust:exact}}
+</style>
+<script src="assets/planner.js" defer></script>
+<script src="assets/sun.js" defer></script>
+<script src="assets/roads.js" defer></script>
+<script src="assets/daylight.js" defer></script>
+<script src="assets/days.js" defer></script>
+</head>
+<body class="itinerary">
+<header class="top wrap">
+  <a href="index.html">← 路书目录</a>
+  <nav aria-label="相关工具"><a href="flights.html">机票</a><a href="rental.html">用车</a><a href="hotels.html">住宿</a><a href="trip.html#plan">地图</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="eyebrow">2027 春节 · 五人一车 · 北京时间</div>
+    <h1 id="title">七天怎么走</h1>
+    <p id="intro">点一天，改出发时刻，看看还能在哪儿停留、几点回到住处。</p>
+    <svg viewBox="0 0 300 180" aria-hidden="true" fill="none">
+      <circle cx="155" cy="107" r="65" fill="#ffda9f"/>
+      <g stroke="#ffda9f" stroke-width="3.2" stroke-linecap="round">
+        <path d="M155 11v15m-50-2 8 14m-45 9 14 10m-29 24 18 4m132-61-8 14m45 9-14 10m29 24-18 4"/>
+      </g>
+      <path d="M0 169 84 82l56 45 73-66 87 89v30H0Z" fill="#729994"/>
+      <path d="m55 112 29-30 37 30-35-14-7 10-5-7Zm122-18 36-33 39 40-38-18-11 12-6-9Z" fill="#e8f2ed"/>
+      <path d="M0 162 73 118l48 22 63-31 116 45v26H0Z" fill="#285c58"/>
+      <path d="M61 180q33-21 89-23t3-19q29 3 27 10t-51 17q-30 8-34 15Z" fill="#d4e8db"/>
+    </svg>
+  </section>
+  <div id="plan-switch"></div>
+  <noscript><p class="warn">请启用 JavaScript 调整时间，或直接看<a href="trip.html#days">三条线的逐日路书</a>。</p></noscript>
+  <div class="air-strip note">
+    <span id="flight-info"></span>
+    <a href="flights.html">核对五人航班 →</a>
+  </div>
+  <nav class="week" id="week" aria-label="选择行程日"></nav>
+  <div class="note" id="lake-split" hidden>
+    <strong>一名司机，D3 要不要少开 150.8 公里？</strong>
+    <p id="split-now"></p>
+    <div class="row no-print">
+      <button type="button" id="split-try">看 D2 东门过夜安排</button>
+      <a href="hotels.html">对照住宿</a><a href="rental.html#request">重核用车</a><a href="maps.html#M01">去程地形</a>
+    </div>
+  </div>
+  <p class="legend">橙点表示有时间或路况提醒。时刻是规划示例，营业、预约和放行以当天核实为准。<a href="#daylight">看各地日照</a> · <a href="trip.html#days">看行程依据</a></p>
+  <div id="day-cards"></div>
+  <div class="copy-tools">
+    <button type="button" data-copy="today" class="primary">复制当天行程</button>
+    <button type="button" data-copy="week">复制七天摘要</button>
+    <button type="button" id="print-week">打印七天</button>
+    <span class="muted" role="status" id="copy-status"></span>
+  </div>
+  <textarea id="copy-box" rows="9" readonly hidden aria-label="待复制的行程"></textarea>
+  <details class="panel explain">
+    <summary>时间、用车和备选怎么算</summary>
+    <ul>
+      <li>车程用<a href="trip.html#maps">路书分段冬季预留</a>，默认取较长一端。公里数从市区参照点、游客中心或停车场算，另核酒店和接送点。饭点、接驳、休息及排队时长均为本团试排。</li>
+      <li>五人只用一辆车。自驾按一名司机安排。D2–D6 默认在前一天结束到次日早餐间留 9 小时，可用时间不足就顺延。间隔包含洗漱等时间，驾驶员没休息好就继续推迟、减行程或询包车。</li>
+      <li>每段长途另留途中休息，实际地点先查开放的服务区或停车场。少停只减游览，别省休息。车辆、冬胎、驾驶经验或景区准入不满足时，取消对应自驾段或先确认有资质的接送。</li>
+      <li>遇封路只模拟改法，住宿和用车订单不会自动变更。D7 起飞时间固定，前晚仍未回到机场城市时先联系航司、车行和酒店。<a href="trip.html#drive">查看预约与路况入口</a>。</li>
+      <li>调整保存在本浏览器，按路线和出发日分开记录。D1、D7 可手填覆盖机票页时刻，恢复当天即可重新读取。只存行程条件，不记姓名、票号或酒店订单。</li>
+    </ul>
+  </details>
+  <section id="daylight" class="panel">
+    <div class="solar-heading">
+      <h2>冬季日照与地形</h2>
+      <div><label>查看日期 <select id="sun-day"></select></label><label class="no-print"><input type="checkbox" id="sun-all">显示全部 24 处</label></div>
+    </div>
+    <p class="muted">北京时间，横条从 08:00 到 21:00。金色为日出至日落，浅蓝为民用晨昏，深蓝为更暗时段。山影和天气会缩短可用光照。</p>
+    <div id="sun-time"></div>
+    <p id="season" class="note"></p>
+    <p>出发前和返程前都查<a href="https://www.weather.com.cn/xinjiang/">中国天气网新疆站</a>、<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml">交通厅出行指南</a>和<a href="trip.html#drive">景区公告</a>。遇预警先确认是否放行，今天能进也要核实回程。</p>
+    <details><summary>日照怎么算，海拔指哪里</summary>
+      <p>点地名看高德起终点。取参考坐标至 0.01 度，用 <a href="https://docs.astropy.org/en/stable/api/astropy.coordinates.get_sun.html">Astropy 太阳位置</a>计算 2027 年 2 月 8–15 日的平地估值。太阳中心几何高度 −6° 作为民用晨昏界，−0.8333° 作为近似日出日落。采用 Asia/Shanghai 时区和内置地球自转参数，未来极移量用近似值，时间取到分钟。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/sunlight.py">查看离线计算脚本</a></p>
+      <p>海拔取地标或附近导航端点的地面格网，按 25 米取整，方便判断沿途高差。游客中心、山顶、村内和雪场上站海拔不同。<a href="maps.html#map-method">看地形分辨率与误差说明</a></p>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><nav><a href="index.html">回路书目录</a><a href="trip.html#days">看原逐日攻略</a><a href="trip.html#maps">查高德路线</a><a href="#plan-switch">切换路线和日期 ↑</a></nav></footer>
+</body>
+</html>

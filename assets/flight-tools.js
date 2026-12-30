@@ -155,6 +155,7 @@
     if(window.XJ?.write('flights',result,lines[b],Number(day))){
       const params='?line='+lines[b]+'&date='+Number(day);
       $('openHotel').href='hotels.html'+params+'#hotel-times';
+      $('openDays').href='days.html'+params;
       $('savedTools').hidden=false;
       $('budgetMsg').textContent='已存入本机预算，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+'。未锁定票价或余位。';
     }else{

@@ -5,15 +5,42 @@
   const names = { self:'全程自驾', mixed:'自驾＋赛湖单日包车', charter:'全程包车' };
   const layouts = { '232':'七座 2+3+2', '223':'七座 2+2+3', '222':'六座 2+2+2' };
   const onLake = () => plan.line === 'B';
-  const modes = () => onLake() ? ['self','mixed','charter'] : ['self','charter'];
+  const storedModes = () => onLake() ? ['self','mixed','charter'] : ['self','charter'];
+  const modes = () => east ? ['self','charter'] : storedModes();
   const date = day => '2 月 ' + (plan.date + day - 1) + ' 日';
   const money = cents => plan.money(cents / 100);
   const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
-  let state, groups;
+  let state, groups, east, kurd;
+
+  function branch() {
+    const days = onLake() ? plan.read('days') : null;
+    return [days?.[2]?.variant === 'east' ? 'east' : '', days?.[4]?.variant === 'kurd' ? 'kurd' : ''].filter(Boolean).join('+');
+  }
+
+  function drawBranches() {
+    $('b-branches').hidden = !onLake();
+    if (!onLake()) return;
+    $('east-state').textContent = east ? 'D2 取车后住赛湖东门，D3 环湖回伊宁' : 'D2 住伊宁，D3 伊宁往返赛湖';
+    $('kurd-state').textContent = kurd ? 'D4–6 库尔德宁两晚，中沟进出' : 'D4–6 那拉提两晚，去程按经天鹅泉询价';
+    $('east-link').href = 'days.html?line=B&date='+plan.date+'#d2';
+    $('kurd-link').href = 'days.html?line=B&date='+plan.date+'#d4';
+    $('nalati-policy').hidden = kurd;
+    $('kurd-policy').hidden = !kurd;
+    $('branch-note').textContent = east ?
+      '东门过夜后，D3 若另包车，原租车会留在东门，没人把车开回伊宁。本组不另配司机，仅比较全程自驾和全程包车。此前单日包车的金额保留，暂不计入。' :
+      'D3 可另询伊宁往返的单日包车。原租车当天留在伊宁，先确认停车地点、费用和取回时间。';
+  }
 
   function route() {
-    const lake = date(3) + '伊宁往返赛里木湖，经果子沟。拟东门进、南门出，按实际放行调整';
-    const plate = date(0) + '起查赛湖自驾预约，何时能给车牌？若临时换车，能否补录或改约？';
+    const lake = date(3) + (east ? '从赛湖东门出发，拟环湖至南门后回伊宁' : '伊宁往返赛里木湖，经果子沟。拟东门进、南门出') + '，按实际放行调整';
+    const plate = date(0) + '起查 '+date(3)+' 入园的赛湖自驾预约，何时能给车牌？若临时换车，能否补录或改约？';
+    const lakePath = east ? '伊宁 → 赛湖东门过夜 → 环湖回伊宁' : '伊宁市内 → 赛湖往返';
+    const roadDays = kurd ?
+      [date(4)+'去库尔德宁镇，连住两晚',date(5)+'库尔德宁景区中沟进出，按当日开放范围游览'] :
+      [date(4)+'经英塔木天鹅泉到那拉提镇，连住两晚',date(5)+'哈茵赛或草原'];
+    const access = kurd ?
+      '库尔德宁冬季按中沟进出，请确认七座及以下车辆准入、雪地胎、防滑装备、停车与换乘。降雪闭园时能否退改？' :
+      '那拉提的 5、7 座优惠与冬季“7 座以下四驱车”的准入表述有歧义，请分别确认本车准入、收费和替代接驳。';
     const trips = {
       A: {
         path: '乌鲁木齐 → 天山天池往返 → 南山往返 → 交河故城 → 坎儿井乐园 → 乌鲁木齐',
@@ -25,12 +52,15 @@
         risk: '分别查去回程风况。遇大风预警或管制，取消吐鲁番，重问缩线价。'
       },
       B: {
-        path: '伊宁市内 → 赛湖往返 → 经天鹅泉去那拉提 → 哈茵赛或草原 → 伊宁',
-        km: '约 848.5 公里，含赛湖主线，另算市内、那拉提景区内和酒店绕行',
-        days: [date(2)+'伊宁市内', lake, date(4)+'经英塔木天鹅泉到那拉提镇，连住两晚',
-          date(5)+'哈茵赛或草原', date(6)+'白天直接回伊宁'],
-        ask: plate+' 那拉提的 5、7 座优惠与冬季“7 座以下四驱车”的准入表述有歧义，请分别确认本车准入、收费和替代接驳。',
-        risk: 'D3 赛湖往返含湖内主线约 331.8 公里，冬季仅驾驶就要留 7 小时 35 分至 8 小时 30 分。单人开车先评估体力，另询这一天包车的价格。'+date(0)+'起查赛湖车牌预约。',
+        path: lakePath + (kurd ? ' → 库尔德宁镇 → 中沟往返 → 伊宁' : ' → 经天鹅泉去那拉提 → 哈茵赛或草原 → 伊宁'),
+        km: kurd ? '约 645.7 公里，含赛湖主线和伊宁至库尔德宁游客中心往返，另算市内、酒店绕行和景区内路程' :
+          '约 848.5 公里，含赛湖主线，另算市内、那拉提景区内和酒店绕行',
+        days: [date(2)+(east ? '从伊宁出发，下午经果子沟去赛湖东门附近住一晚，当天不入园' : '伊宁市内'),
+          lake, ...roadDays, date(6)+'白天直接回伊宁'],
+        ask: plate + (east ? ' 请确认东门住宿接送、夜间停车和次日原车回伊宁的安排。' : '') + ' ' + access,
+        risk: (east ? 'D2 取车后走 M01，冬季驾驶预留 2 小时 30 分至 3 小时。先核果子沟路况、东门住宿和夜间停车，取车晚就重新评估。D3 环湖接 M02 回伊宁，约 181.0 公里。' :
+          'D3 赛湖往返含湖内主线约 331.8 公里，冬季仅驾驶就要留 7 小时 35 分至 8 小时 30 分。单人开车先评估体力，另询这一天包车的价格。') +
+          date(0)+'起查 '+date(3)+' 的赛湖车牌预约。' + (kurd ? 'D4–6 用 M04、M28 替换原行程，不经天鹅泉。中沟未放行就不进山。' : ''),
         lake, plate
       },
       C: {
@@ -92,7 +122,8 @@
     $('duration').textContent = m === null ? '请补全取还车时刻' : '实际租期 '+elapsed(m);
     $('billing').textContent = m === null ? '' : '，合 '+Math.floor(m/1440)+' 天'+(m%1440 ? '又 '+elapsed(m%1440) : '')+'。若不足一天按一天计，折合 '+Math.ceil(m/1440)+' 天。';
     $('price-scope').textContent = plan.line+' 线 · '+(m === null ? '取还时刻待填' : period())+'。'+
-      (onLake() ? '单日包车时，原租车停用一天，仍收整段租金。只把 D3 自驾费用换成当天的包车费用。' : '自驾与包车分别按整段行程询价。');
+      (east ? '东门过夜，M01 计入 D2。D3 只计湖内和 M02 回伊宁，单日包车不参与比价。' :
+        onLake() ? '单日包车时，原租车停用一天，仍收整段租金。只把 D3 自驾费用换成当天的包车费用。' : '自驾与包车分别按整段行程询价。');
     drawLetter();
   }
   function drawLetter() {
@@ -117,7 +148,7 @@
     $('letter').value = unavailable ? '' : [
       '您好，想问 2027 年春节用车，时间按北京时间。'+head,
       time,
-      oneDay ? '往返含湖内主线约 331.8 公里，开放范围以当天为准。' : r.days.filter(Boolean).join('，')+'。预估'+r.km+'。',
+      oneDay ? '往返含湖内主线约 331.8 公里，开放范围以当天为准。' : r.days.filter(Boolean).join('。\n')+'。\n预估'+r.km+'。',
       vehicle,
       oneDay ? r.plate+' 请确认包车能否入园、司机是否另购票和不能入园时的接驳。' : r.ask,
       fee,
@@ -140,8 +171,8 @@
     }
     return {
       shared: quote('self','整段租金'),
-      local: road('local',onLake() ? '自驾 · 除 D3 外' : '自驾 · 整段',onLake() ? '其余自驾日' : '自驾'),
-      lake: road('lake','D3 自驾去赛湖','D3 自驾'),
+      local: road('local',east ? '自驾 · 除 D3 外，含 D2 去东门' : onLake() ? '自驾 · 除 D3 外' : '自驾 · 整段',onLake() ? '其余自驾日' : '自驾'),
+      lake: road('lake',east ? 'D3 自驾 · 环湖和回伊宁' : 'D3 自驾去赛湖','D3 自驾'),
       day: quote('day','单日包车价'),
       dayRoad: road('day','D3 包车未含交通费','D3 包车'),
       full: quote('full','全程包车价'),
@@ -154,8 +185,11 @@
   })[key];
   const counted = key => key === 'mixed' ? ['shared','local','day','dayRoad'] : visible(key);
   const fields = ids => ids.flatMap(id => groups[id].fields);
-  const signature = key => key === 'mixed' ? state.layout :
-    [state.layout,state.pickup,state.endDay,state.dropoff].join('|');
+  // Keep the original signature for ordinary itineraries, including legacy quotes.
+  function signature(key, routeKey = state.branch) {
+    const base = key === 'mixed' ? state.layout : [state.layout,state.pickup,state.endDay,state.dropoff].join('|');
+    return routeKey ? base+'|'+routeKey : base;
+  }
   function stale(key) {
     return !!state.basis[key] && state.basis[key] !== signature(key);
   }
@@ -195,7 +229,7 @@
       }).join('');
       return '<article class="quote" id="quote-'+key+'"><h3>'+title+'</h3><p class="muted">'+tips[key]+'</p>'+contents+
         '<p id="error-'+key+'" class="warn" hidden>报价须大于 0，其他费用可填 0。只输入数字，最多两位小数。</p>'+
-        '<div id="review-'+key+'" hidden><p class="warn">用车条件已改，旧报价待复核。</p>'+
+        '<div id="review-'+key+'" hidden><p class="warn">用车条件已改。旧金额已保留，请核对新路线、时段和油路停车费，复核前不计入预算。</p>'+
         '<button type="button" data-review="'+key+'">已按新条件核过本栏费用</button></div>'+
         '<p id="sub-'+key+'" class="muted"></p></article>';
     }).join('');
@@ -207,6 +241,7 @@
   }
   function drawTotals() {
     const results = {};
+    $('branch-review').hidden = !onLake() || !modes().some(stale);
     for (const key of modes()) {
       let invalid = false;
       for (const field of fields(visible(key))) {
@@ -245,12 +280,15 @@
   }
 
   function checks() {
+    const ili = date(0)+'起查 '+date(3)+' 赛湖车牌名额，问换车补录和南门放行。'+
+      (east ? 'D2 不入园，先确认东门住宿能否从园外抵达、原车过夜和次日入园条件。' : '')+
+      (kurd ? '库尔德宁冬季只走中沟，核七座及以下、雪地胎和防滑装备，另问开放、验票和换乘。' :
+        '那拉提 5、7 座优惠和“7 座以下四驱车”准入需分开问。七座先确认能进，六座另核收费。');
     const items = [
       ['model','核对实际车型','行驶证核载、四驱、座椅布局和可替换配置写入订单。临时更换不合要求，先问能否取消。'],
       ['bags','按实际人数试装行李','五人自驾含司机，包车加司机共六人。试第三排分折、系安全带、固定行李，留出视线和出口。'],
       ['winter','查看冬季装备','核四条合格雪地胎、匹配防滑链和安装方法、除雪刷、警示牌、防冻液、玻璃水、雨刮和除霜。'],
-      ['plate','落实车牌和通行条件',plan.line === 'B' ?
-        date(0)+'起查'+date(3)+'赛湖车牌名额，问换车补录和南门放行。那拉提 5、7 座优惠和“7 座以下四驱车”准入需分开问。七座先确认能进，六座另核收费。' :
+      ['plate','落实车牌和通行条件',plan.line === 'B' ? ili :
         plan.line === 'C' ? '确认禾木车牌、停车位、接驳与行李安排，出发前再查进出山管制。' :
         '问车行是否限制山区、是否需登记车牌。查天池换乘停车和去回吐鲁番两天的风区预警。'],
       ['plan','留足休息和封路改期时间','开车前与回程前查路况。问清封路延还、替代接驳、异地救援、取消和退费条件。']
@@ -290,10 +328,18 @@
   }
   function load() {
     const data = plan.read('rental') || {};
-    const choice = key => modes().includes(data[key]) ? data[key] : 'self';
+    const current = branch();
+    const previous = ['east','kurd','east+kurd'].includes(data.branch) ? data.branch : '';
+    east = current.includes('east');
+    kurd = current.includes('kurd');
+    // Parking the rental at the east gate would leave it behind after a one-day charter.
+    // Preserve those fields and the prior choice while that option is unavailable.
+    const mixedChoice = key => onLake() && (data[key] === 'mixed' || data.suspended?.[key] === true);
+    const choice = key => mixedChoice(key) ? (east ? 'self' : 'mixed') : modes().includes(data[key]) ? data[key] : 'self';
     const validTime = (s,fallback) => typeof s === 'string' && (s === '' || clock.test(s)) ? s : fallback;
     state = {
       mode:choice('mode'), kind:choice('kind'),
+      branch:current, suspended:{mode:east && mixedChoice('mode'), kind:east && mixedChoice('kind')},
       layout:typeof data.layout === 'string' && Object.hasOwn(layouts,data.layout) ? data.layout : '232',
       pickup:validTime(data.pickup,'10:00'), dropoff:validTime(data.dropoff,'18:00'),
       endDay:plan.line === 'A' && data.endDay === 5 ? 5 : 6,
@@ -301,19 +347,24 @@
     };
     groups = formGroups();
     const permittedChecks = ['model','bags','winter','plate','plan','cover','inspect','provider','service'];
-    for (const key of modes()) {
+    for (const key of storedModes()) {
       const stored = data.checks?.[key];
       state.checks[key] = Array.isArray(stored) ? permittedChecks.filter(k => stored.includes(k)) : [];
+      if (previous !== current) state.checks[key] = state.checks[key].filter(k => !['plate','plan','cover','service'].includes(k));
       const stamp = data.basis?.[key];
-      if (typeof stamp === 'string' && /^[\d:|]{3,20}$/.test(stamp)) state.basis[key] = stamp;
+      if (typeof stamp === 'string' && /^[\d:|]{3,20}(?:\|(?:east(?:\+kurd)?|kurd))?$/.test(stamp)) state.basis[key] = stamp;
       for (const field of fields(visible(key))) {
         const raw = data.values?.[field.id];
-        if (cents(raw) !== null) state.values[field.id] = raw;
+        if (cents(raw) !== null) {
+          state.values[field.id] = raw;
+          state.basis[key] ||= signature(key, previous);
+        }
       }
     }
     $('pickup').value = state.pickup;
     $('dropoff').value = state.dropoff;
     drawSeats();
+    drawBranches();
     drawTrip();
     drawFields();
     drawChecks();
@@ -331,6 +382,7 @@
     const b = e.target.closest('button[data-kind]');
     if (!b || !modes().includes(b.dataset.kind)) return;
     state.kind = b.dataset.kind;
+    state.suspended.kind = false;
     drawLetter();
     update();
   });
@@ -369,6 +421,7 @@
   $('totals').addEventListener('change',e => {
     if (!modes().includes(e.target.value)) return;
     state.mode = e.target.value;
+    state.suspended.mode = false;
     drawChecks();
     update();
   });
@@ -381,8 +434,16 @@
     XJTrunk.load(state.layout, document.querySelector('[data-trunk][aria-pressed=true]')?.dataset.trunk);
     drawLetter();
   }
-  window.addEventListener('pageshow',e=>{ if(e.persisted) refreshBags(); });
-  window.addEventListener('storage',e=>{ if(e.key?.endsWith('/packing')) refreshBags(); });
+  function refreshBranch() {
+    if (state.branch === branch()) return;
+    load();
+    window.dispatchEvent(new Event('rentalroutechange'));
+  }
+  window.addEventListener('pageshow',e=>{ if(e.persisted) { refreshBranch(); refreshBags(); } });
+  window.addEventListener('storage',e=>{
+    if (e.key?.endsWith('/packing')) refreshBags();
+    if (e.key?.endsWith('/days') || !e.key) refreshBranch();
+  });
   window.addEventListener('planchange',load);
   load();
 })();

@@ -17,6 +17,9 @@
 .rental .quick,.rental .choices,.rental .action{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .rental .quick{gap:8px 22px;margin:16px 0;font-size:.94rem}
 .rental .quick a{font-weight:600;text-underline-offset:4px}
+.rental #b-branches .row{justify-content:space-between;gap:8px 14px}
+.rental #b-branches .row+.row{margin-top:10px}
+.rental #branch-note{margin-top:12px}
 .rental .choices button{font:inherit;font-size:.93rem;font-weight:600;min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid #c8d8d4;color:#204849;background:#fff;cursor:pointer}
 .rental .choices button[aria-pressed=true]{border-color:#145a55;color:#fff;background:#145a55}
 .rental :is(button,input,textarea,select,a):focus-visible{outline:3px solid #c68333;outline-offset:3px}
@@ -124,6 +127,15 @@
     <a href="#prices">填金额</a><a href="#compare">看合计</a><a href="#check">验车清单</a>
   </nav>
 
+  <section class="panel" id="b-branches" aria-labelledby="b-title" hidden>
+    <h2 id="b-title">这次从伊宁怎么走？</h2>
+    <div class="row"><strong id="east-state"></strong><a id="east-link" href="days.html?line=B&amp;date=8#d2">去 D2 改住宿地点 →</a></div>
+    <div class="row"><strong id="kurd-state"></strong><a id="kurd-link" href="days.html?line=B&amp;date=8#d4">去 D4 改目的地 →</a></div>
+    <p class="note" id="branch-note"></p>
+    <p class="warn" id="branch-review" role="status" hidden>用车条件与原报价不一致。手填费用已保留，<a href="#prices">按当前行程复核报价</a>后才可用于预算。</p>
+    <p class="muted">这里只同步七天行程里“东门过夜”和“库尔德宁两晚”两个选项，可同时选。天气调整、入园范围和实际接送地点请另告知车行。</p>
+  </section>
+
   <section class="panel" id="space" aria-labelledby="space-title">
     <h2 id="space-title">五份行李放得下吗？</h2>
     <p>首选七座四驱 SUV，优先试 2+3+2，六座备选。司机有限，不安排两辆车。自驾按一人驾驶留休息时间，车程超出把握就缩短路线或改包车。</p>
@@ -199,15 +211,16 @@
         <label>另加公里<input id="local-km" type="number" min="0" max="10000" step="0.1" value="0" inputmode="decimal"></label>
       </div>
       <div class="row" id="fuel-ili">
-        <label><input type="checkbox" id="swan-km" checked>D4 经天鹅泉</label>
+        <label id="swan-option"><input type="checkbox" id="swan-km" checked>D4 经天鹅泉</label>
         <label><input type="checkbox" id="moon-km">月亮湾往返</label>
-        <label><input type="checkbox" id="ski-km">哈茵赛往返</label>
+        <label id="ski-option"><input type="checkbox" id="ski-km">哈茵赛往返</label>
       </div>
+      <p class="muted" id="fuel-branch" hidden></p>
       <div id="fuel-parts" aria-live="polite"></div>
-      <p class="muted">油费 = 公里数 × 百公里油耗 × 单价 ÷ 100。这里只做试算，不改车行报价。若包车已含油费，不要再计入。另加公里都放在普通自驾日，赛湖单日包车时请另核司机实际用车里程。</p>
+      <p class="muted">油费 = 公里数 × 百公里油耗 × 单价 ÷ 100。这里只做试算，不改询价路线或车行报价。若包车已含油费，不要再计入。<span id="fuel-extra"></span></p>
     </details>
     <div id="quotes" class="quote-grid"></div>
-    <p class="muted">仅在本浏览器按路线、出发日分别记录金额、选项和核对进度。变更车型或用车时段后需复核原报价。此处不填写车牌、订单或个人资料。</p>
+    <p class="muted">仅在本浏览器按路线、出发日分别记录金额、选项和核对进度。变更车型、时段或 B 线走法后，保留手填金额，原报价需复核才能用于预算。此处不填写车牌、订单或个人资料。</p>
   </section>
 
   <section class="panel" id="compare" aria-labelledby="compare-title">
@@ -224,7 +237,7 @@
     <p>按选中的用车方案分别记录。费用填齐后，仍要逐项确认能坐、能装、能进景区。</p>
     <div id="checklist"></div>
     <p class="muted">出车前、返程前分别看路况和景区通知。驾驶员疲劳、装备不符或遇管制就调整行程。<a href="trip.html#drive">查景区规则和电话</a> · <a href="trip.html#maps">重算分段路线</a></p>
-    <p class="muted" id="references-B"><a href="https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335" target="_blank" rel="noopener noreferrer">赛湖冬季自驾公告 ↗</a> · <a href="https://wlmq.bendibao.com/tour/20261228/69434.shtm" target="_blank" rel="noopener noreferrer">那拉提冬季公示 ↗</a> · <a href="trip.html#sayram">赛湖环湖排程</a></p>
+    <p class="muted" id="references-B"><a href="https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335" target="_blank" rel="noopener noreferrer">赛湖冬季自驾公告 ↗</a> · <a id="nalati-policy" href="https://wlmq.bendibao.com/tour/20261228/69434.shtm" target="_blank" rel="noopener noreferrer">那拉提冬季公示 ↗</a><a id="kurd-policy" href="https://www.ctnews.com.cn/dongtai/m/content/2026-12/22/content_195925.html" target="_blank" rel="noopener noreferrer" hidden>库尔德宁冬季通行提示 ↗</a> · <a href="trip.html#sayram">赛湖环湖排程</a></p>
     <p class="muted" id="references-A" hidden><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202602/f1d03abf9af946cf964d520b2fd6e865.shtml" target="_blank" rel="noopener noreferrer">达坂城风区往年提示 ↗</a></p>
     <p class="muted" id="references-C" hidden><a href="https://i.ifeng.com/c/8x7M2YfpIUR" target="_blank" rel="noopener noreferrer">禾木冬季提示转载 ↗</a> · <a href="https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml" target="_blank" rel="noopener noreferrer">上个春节的封路案例 ↗</a></p>
   </section>

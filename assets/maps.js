@@ -143,6 +143,7 @@
   }
   function forecast() {
     const day=Number($('road-date').value);
+    $('to-day').href='days.html?line='+p.line+'&date='+p.date+'#d'+(day-p.date+1);
     const value=$('road-time').value, rest=$('road-rest').valueAsNumber;
     const [here,there]=refsFor(n);
     const origin=sun.lookup(here,day),dest=sun.lookup(there,day);
@@ -190,8 +191,9 @@
     $('drive-live').href=r.href[2];
     $('other-leg').href='trip.html#drive-'+segment;
     $('road-date').innerHTML=Array.from({length:7},(_,k)=>'<option value="'+(p.date+k)+'">D'+(k+1)+' · 2/'+(p.date+k)+'</option>').join('');
-    $('road-date').selectedIndex=order[i]-1;
-    $('road-time').value=suggested[i]||'10:30';
+    const split=i===1 && p.read('days')?.[2]?.variant==='east';
+    $('road-date').selectedIndex=split?1:order[i]-1;
+    $('road-time').value=split?'12:55':suggested[i]||'10:30';
     $('road-rest').value=String(r.winter[1]>=200?30:r.winter[1]>=100?15:0);
     text('road-days',group.line+' 线 · '+group.days);
     text('notes-title',group.title);
