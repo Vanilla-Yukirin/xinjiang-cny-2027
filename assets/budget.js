@@ -338,6 +338,9 @@
     if(!source) return '';
     if(rules.blocked) return {flights:'D7 赶不上原送机安排，请先核改签。',hotels:'D7 返程待重排，请先核续住和退改。',
       rental:'D7 返程待重排，请先核延租和还车。',food:'D7 返程待重排，请按实际停留地点核对餐费。'}[key];
+    if(key==='flights' && (source.capacity==='order'||source.capacity==='seats')){
+      return (source.capacity==='order'?'原特惠档单笔限购，需另核第 5 人票价。':'查票时至少一档余票少于选用人数。')+'请先重选该程并保存，或按确认的新价格手填。接驳试算保留。';
+    }
     if(key==='food'){
       if(source.version!==1||source.mealKey!==window.XJWeek.mealKey(rules.line,date)) return '餐饮计划与当天走法不符，请按实际停留地点重核餐费。';
       if(source.complete===true && (!validCount(source.samples)||![source.amount,source.breakfast,source.meals].every(safeNumber)||
@@ -369,7 +372,9 @@
       const origins=source.origins.map(validCity), fares=source.fares.map(cents);
       const times=['lastArrival','firstReturn','latestHome','flightMinutes','playMinutes'].map(k=>
         Number.isSafeInteger(source[k]) ? source[k] : null);
-      return {price:total(fares),fares,origins,detail:origins.map(c=>cities[c]).join('、'),
+      const common=Number.isSafeInteger(source.sharedLegs)&&source.sharedLegs>0&&source.sharedLegs<=10?
+        '。有 '+source.sharedLegs+' 个共用航段，按人数核同价票，不叠加不同组合的余位。':'';
+      return {price:total(fares),fares,origins,detail:origins.map(c=>cities[c]).join('、')+common,
         signature:JSON.stringify([fares,origins,times])};
     }
     if(!safeNumber(source.amount)) return null;
@@ -473,7 +478,7 @@
       return `<article class="card">
         <h3><a href="${url}?line=${XJ.line}&amp;date=${XJ.date}">${title} ↗</a></h3>
         <span class="price">${info?money(info.price):conflict?'需复核':'待补齐'}</span>
-        <p>${info?.detail || (key==='flights'?'配齐五人后在机票页保存本线路。':'完整报价才可导入。')}</p>
+        <p>${info?.detail || (key==='flights'?(issue?'当前机票方案需复核。':'配齐五人后在机票页保存本线路。'):'完整报价才可导入。')}</p>
         ${sample?'<p class="changed">'+sample+'</p>':''}
         <p class="${stale||modified||conflict?'changed':''}">${state}${modified?'本页金额或选项已手改。':''}</p>
         <button type="button" data-import="${key}" ${info?'':'disabled'}>${sample?(last?'重新导入试算':'导入试算'):last?'重新导入':'导入报价'}</button>

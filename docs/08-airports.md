@@ -4,9 +4,26 @@
 
 [打开独立机票对比页](../flights.html)可按出发地切换航班，查看跨日落地日期，再按实际人数合计。
 
+## 第五人从哪里出发
+
+先假定南昌、杭州、温州和上海各一人，**第五人仍由你选**。每格是五人往返合计，单位为元。按 2026 年 12 月 30 日[机票样本](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html)选「接受中转」，每人每程明确含 20 公斤托运，加上[机建燃油估算](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html#rules)。优先当日到达、转机至少两小时、没有标抢订的档位。实际出发城市、余票和五人同价待确认。
+
+| 日期及集合地 | [再加南昌](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html?type=2&p=khn,hgh,wnz,sha,khn) | [再加杭州](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html?type=2&p=khn,hgh,wnz,sha,hgh) | [再加温州](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html?type=2&p=khn,hgh,wnz,sha,wnz) | [再加上海](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html?type=2&p=khn,hgh,wnz,sha,sha) | [再加广州](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html?type=2&p=khn,hgh,wnz,sha,can) |
+|---|---:|---:|---:|---:|---:|
+| 初三 · 乌市 | 18,930 | 19,650 | 20,010 | 19,310 | 19,719 |
+| 初四 · 乌市 | 17,390＊ | 17,810 | 17,860 | 17,940 | 18,229 |
+| 初三 · 伊宁 | 26,460 | 26,800 | 27,460 | 27,480 | 27,720 |
+| 初四 · 伊宁 | 25,325 | 25,105 | 25,535 | 25,210 | 25,960 |
+| 初三 · 阿勒泰 | 27,678 | 28,569 | 28,569 | 28,229 | 28,539 |
+| 初四 · 阿勒泰 | 25,933 | 25,941 | 26,478 | 25,903 | 26,603 |
+
+＊**17,390 元这组需要重配。** [2 月 9 日南昌去乌市](https://flights.ctrip.com/online/list/oneway-khn-urc?depdate=2027-02-09)的 MU5173 接 MU9851，1,220 元这档当时只余一张。两人不能都按这档报价。把其中一人改为 RY8939 经停西安，票面 1,950 元，预计税费由 400 降至 200 元，五人合计增加 530 元到 **17,920 元**。07:35 出发改为 08:35，15:40 到乌市。改选 MU6114 接 MU9851 则多 67 元，仍共用后段，要一起核余位。[看这组原票档](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html?date=9&type=2&p=khn,hgh,wnz,sha,khn)
+
+五城各一人也可能同机。按初三含托运的组合，[杭州](https://flights.ctrip.com/online/list/oneway-hgh-yin?depdate=2027-02-08)和[广州](https://flights.ctrip.com/online/list/oneway-can-yin?depdate=2027-02-08)飞伊宁后段同为 CZ6827。[上海](https://flights.ctrip.com/online/list/oneway-sha-aat?depdate=2027-02-08)、[温州](https://flights.ctrip.com/online/list/oneway-wnz-aat?depdate=2027-02-08)和[南昌](https://flights.ctrip.com/online/list/oneway-khn-aat?depdate=2027-02-08)飞阿勒泰后段同为 9C7119。不同组合显示的余票不能相加。同城多人超出已知余票或单笔限购时，对比页保留估算并暂停排名。完成重配再存入账本，或按另核的成交价手填。
+
 ## 每人往返要花多少
 
-下表为 **当日抵达的样本**。每格先写合计，再写去程和返程的单程样本价。直为不经停，经为同一航班号经停，转为换航班。点任一单程可查看携程同日同方向的结果。上海同时比较虹桥和浦东，江西暂用南昌，广州单列为备选。
+从这张表起改看**当日抵达的票面样本**。未加机建燃油，也没有统一到 20 公斤托运档。每格先写合计，再写去程和返程的单程样本价。直为不经停，经为同一航班号经停，转为换航班。点任一单程可查看携程同日同方向的结果。上海同时比较虹桥和浦东，江西暂用南昌，广州单列为备选。
 
 | 出发地 · 2月 | 乌鲁木齐 URC | 伊宁 YIN | 阿勒泰 AAT |
 |---|---|---|---|

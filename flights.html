@@ -681,15 +681,58 @@ function drawCards(){
 
 
 
+// Shared with compare.html through tools/fare_preview.py.
+function checkFlightSeats(pairs){
+  // Identical fare rows share a product. A common flight number can span several products.
+  const products=new Map(),flights=[new Map(),new Map()];
+  for(const pair of pairs)pair.forEach((r,i)=>{
+    if(!r)return;
+    products.set(r,(products.get(r)||0)+1);
+    for(const num of new Set(r.num.split('+'))){
+      if(!flights[i].has(num))flights[i].set(num,{qty:0,rows:new Set()});
+      const f=flights[i].get(num);
+      f.qty++;
+      f.rows.add(r);
+    }
+  });
+  const notes=[];
+  let capacity='',mixed=false,sharedLegs=0;
+  for(const [r,qty] of products){
+    const left=r.path.join(' ').match(/(?:余|剩)(\d+)张/);
+    if(left&&qty>Number(left[1])){
+      notes.push(r.num+' 选了 '+qty+' 人，查询时'+(r.sameFare==='transfer'?'直挂档':'此档')+'仅余 '+left[1]+' 张，需核实多人同价或重选');
+      capacity='seats';
+    }
+    if(qty>4&&r.path.includes('限最多4人')){
+      notes.push(r.num+' 特惠档单笔最多 4 人，需另核第 5 人票价');
+      if(!capacity)capacity='order';
+    }
+  }
+  const groups=flights.map((legs,i)=>{
+    const entries=[];
+    for(const [num,{qty,rows}] of legs){
+      if(qty<2)continue;
+      sharedLegs++;
+      if(rows.size>1)mixed=true;
+      entries.push(num+'（'+qty+' 人）');
+    }
+    return entries.length?(i?'返程':'去程')+entries.join('、'):'';
+  }).filter(Boolean);
+  if(sharedLegs)notes.push(groups.join('，')+'，共用航段按人数核实同价余票'+(mixed?'，不同组合的余票不能相加':''));
+  return {notes,capacity,sharedLegs};
+}
+// End shared seat check.
+
 function sumForDay(d){
   return destinations.map(b=>{
     let total=0,missing=0;
+    const pairs=[];
     passengers.forEach((c,i)=>{
       if(!c)return;
       const t=trip(i,b,d);
-      if(t.price===null)missing++; else total+=t.price;
+      if(t.price===null)missing++; else {total+=t.price;pairs.push(t.r);}
     });
-    return missing?null:total;
+    return missing?null:{total,capacity:checkFlightSeats(pairs).capacity};
   });
 }
 
@@ -699,12 +742,14 @@ function updateDateDiff(){
   const t08=sumForDay('08'),t09=sumForDay('09');
   const parts=destinations.map((b,j)=>{
     if(t08[j]===null||t09[j]===null)return null;
-    const diff=t08[j]-t09[j];
+    const need=[t08[j].capacity?'初三':'',t09[j].capacity?'初四':''].filter(Boolean);
+    if(need.length)return to[b]+need.join('和')+'有余票或限购冲突，先重新配票';
+    const diff=t08[j].total-t09[j].total;
     if(diff===0)return to[b]+'两天同价';
     return to[b]+(diff>0?'初四省 '+money(diff):'初三省 '+money(-diff));
   }).filter(Boolean);
   $('dateDiff').textContent=parts.length
-    ?`初三 vs 初四实时对比（按当前 ${n} 人含税价）：${parts.join('　·　')}（初三请 1 天假，初四请 2 天假）`
+    ?`初三和初四票档试算（按当前 ${n} 人含税价）：${parts.join('　·　')}（初三请 1 天假，初四请 2 天假）`
     :'当前筛选下部分目的地缺配对航班，可放宽航班类型或托运档位对比两天差价。';
 }
 
@@ -714,7 +759,7 @@ function group(){
   $('count').textContent='已选 '+n+' / 5 人';
   const totals=destinations.map(()=>({fare:0,tax:0,price:0,missing:0,arrs:[],deps:[]}));
   bookingWarnings.forEach(list=>list.clear());
-  const shared=new Map(),products=new Map();
+  const pairs=destinations.map(()=>[]);
 
   passengers.forEach((c,i)=>{
     const row=$('people').rows[i];
@@ -722,7 +767,7 @@ function group(){
     row.querySelector('button').disabled=!c;
     row.querySelector('select').value=c;
     destinations.forEach((b,j)=>{
-      const cell=row.cells[j+2],total=totals[j],limited=bookingWarnings[j];
+      const cell=row.cells[j+2],total=totals[j];
       if(!c){cell.textContent='—';return;}
       const t=trip(i,b);
       if(t.price===null){
@@ -730,6 +775,7 @@ function group(){
         cell.innerHTML='<small class="muted-tag">'+(!t.r.some(Boolean)?'暂无配对':!t.r[0]?'缺去程':'缺返程')+'</small>';
         return;
       }
+      pairs[j].push(t.r);
       total.price+=t.price;
       total.arrs.push({m:toMins(t.r[0].end,t.r[0].plus),txt:(t.r[0].plus?'次日':'')+t.r[0].end});
       total.deps.push({m:toMins(t.r[1].start,0),txt:t.r[1].start});
@@ -744,47 +790,27 @@ function group(){
         if(r.sameFare)flags.push(r.sameFare==='transfer'?'同价选直挂档':'同价选 20kg 档');
         if(noBag(r))flags.push('无免费托运');
         else if(!hasBag(r))flags.push('托运待核');
-        if(!products.has(r))products.set(r,{j,qty:0});
-        const qty=++products.get(r).qty;
-        if(r.path.includes('限最多4人')&&qty>4)limited.add(r.num+' 特惠档单笔最多 4 人，需另核第 5 人票价');
-        r.num.split('+').forEach(f=>{
-          const key=[b,idx,f].join('/');
-          if(!shared.has(key))shared.set(key,{j,idx,f,rows:new Set(),count:0});
-          const item=shared.get(key);
-          item.count++;item.rows.add(r);
-        });
       });
       const uniq=[...new Set(flags)];
       cell.innerHTML=money(t.price)+uniq.map(x=>'<small'+(x==='托运待核'?' class="muted-tag"':'')+'>'+x+'</small>').join('');
     });
   });
 
-  products.forEach(({j,qty},r)=>{
-    const seats=r.path.join(' ').match(/(?:余|剩)(\d+)张/);
-    if(!seats||qty<=Number(seats[1]))return;
-    bookingWarnings[j].add(r.num+' 选了 '+qty+' 人，查询时'+(r.sameFare==='transfer'?'直挂档':'此档')+'仅余 '+seats[1]+' 张，需核实多人同价或重选');
-  });
-  destinations.forEach((_,j)=>{
-    const matching=[...shared.values()].filter(s=>s.j===j&&s.count>1);
-    if(!matching.length)return;
-    const groups=['去程','返程'].map((label,idx)=>{
-      const legs=matching.filter(s=>s.idx===idx).map(s=>s.f+'（'+s.count+' 人）');
-      return legs.length?label+legs.join('、'):'';
-    }).filter(Boolean);
-    bookingWarnings[j].add(groups.join('，')+'，共用航段按人数核实同价余票'+(matching.some(s=>s.rows.size>1)?'，不同组合的余票不能相加':''));
-  });
-  const baseTotal=totals[0].missing?null:totals[0].price;
+  const inventory=pairs.map(checkFlightSeats);
+  inventory.forEach((status,j)=>status.notes.forEach(note=>bookingWarnings[j].add(note)));
+  const baseTotal=totals[0].missing||inventory[0].capacity?null:totals[0].price;
   const totalLabel=n===5?'五人含税合计':n?n+' 人含税小计':'待选出发地';
   const rowsHtml=[];
   if(n>0){
     rowsHtml.push('<tr class="breakdown"><th scope="row" colspan="2">票面小计</th>'+totals.map(t=>'<td>'+(t.missing?'—':money(t.fare))+'</td>').join('')+'</tr>');
     rowsHtml.push('<tr class="breakdown"><th scope="row" colspan="2">机建 + 燃油合计</th>'+totals.map(t=>'<td>'+(t.missing?'—':money(t.tax))+'</td>').join('')+'</tr>');
   }
-  rowsHtml.push('<tr class="total"><th scope="row" colspan="2">'+totalLabel+'</th>'+totals.map(t=>'<td>'+(!n?'—':t.missing?'<small>缺 '+t.missing+' 人配对</small>':'<strong>'+money(t.price)+'</strong>')+'</td>').join('')+'</tr>');
+  rowsHtml.push('<tr class="total"><th scope="row" colspan="2">'+totalLabel+'</th>'+totals.map((t,j)=>'<td>'+(!n?'—':t.missing?'<small>缺 '+t.missing+' 人配对</small>':'<strong>'+money(t.price)+'</strong>'+(inventory[j].capacity?'<small>仅试算，需重配</small>':''))+'</td>').join('')+'</tr>');
   if(n>0){
     rowsHtml.push('<tr class="subsum"><th scope="row" colspan="2">折合人均 / 相比乌市</th>'+totals.map((t,j)=>{
       if(t.missing)return '<td>—</td>';
       const avg=money(t.price/n);
+      if(inventory[j].capacity)return '<td>试算人均 <b>'+avg+'</b> · 待核余位</td>';
       if(j===0||baseTotal===null)return '<td>人均 <b>'+avg+'</b>'+(j===0?' · 基准':'')+'</td>';
       const diff=t.price-baseTotal;
       return '<td>人均 <b>'+avg+'</b> · '+(diff===0?'同价':(diff>0?'共多 ':'共省 ')+money(Math.abs(diff)))+'</td>';

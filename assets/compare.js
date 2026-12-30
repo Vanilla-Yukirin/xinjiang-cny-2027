@@ -36,13 +36,40 @@
     const selected=set.sort((a,b)=>(Date.parse(b.savedAt)||0)-(Date.parse(a.savedAt)||0))[0];
     return selected?normalize(selected.origins):null;
   }
-  function airline(item){
-    const {key,line,date}=item, [toTown,fromTown]=ride[line];
-    const selected=cities.map(c=>c&&XJPreview[level][key][c]);
+  function quote(key,group){
+    const selected=group.map(c=>c&&XJPreview[level][key][c]);
     const list=selected.filter(Boolean);
     const fares=selected.map(f=>f?.amount);
     const ready=list.length===5;
     const amount=ready?sum(fares):null;
+    const seatCheck=ready&&window.checkFlightSeats&&list.every(f=>f.legs)?
+      window.checkFlightSeats(list.map(f=>f.legs)):null;
+    return {selected,list,fares,ready,amount,seatCheck};
+  }
+  function showLastCity(){
+    const slot=cities.indexOf('');
+    const show=mode==='air'&&slot>=0&&cities.lastIndexOf('')===slot;
+    $('one-left').hidden=!show;
+    if(!show){$('last-tables').replaceChildren();return;}
+    $('last-prompt').textContent='第 '+(slot+1)+' 人从哪里走？比较五个出发地的五人总价';
+    $('last-tables').innerHTML=[8,9].map(date=>{
+      const rows=Object.entries(city).map(([code,name])=>{
+        const group=cities.slice();group[slot]=code;
+        const values=['A','B','C'].map(line=>{
+          const {amount,seatCheck}=quote(line+date,group);
+          const limited=seatCheck?.capacity;
+          return '<td'+(limited?' class="shortage"':'')+'>'+(amount===null?'—':money(amount)+(limited?'*':''))+'</td>';
+        }).join('');
+        return '<tr><th scope="row"><button data-last-city="'+code+'" type="button" aria-label="第 '+(slot+1)+' 人选'+name+'">'+name+'</button>'+
+          '<span class="print-city">'+name+'</span></th>'+values+'</tr>';
+      }).join('');
+      return '<table><caption>'+(date===8?'初三':'初四')+' · 2/'+date+'–'+(date+6)+'</caption>'+
+        '<thead><tr><th scope="col">出发地</th><th scope="col">乌市</th><th scope="col">伊宁</th><th scope="col">阿勒泰</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    }).join('');
+  }
+  function airline(item){
+    const {key,line,date}=item, [toTown,fromTown]=ride[line];
+    const {selected,list,fares,ready,amount,seatCheck}=quote(key,cities);
     const last=Math.max(...list.map(f=>f.arrival)),first=Math.min(...list.map(f=>f.back));
     const late=Math.max(...list.map(f=>f.home));
     const inTown=last+45+toTown,leave=6*1440+first-120-fromTown;
@@ -55,13 +82,16 @@
     if(ready&&late>=1440)warnings.push('有人次日到家，请核对到岗时间。');
     if(ready&&list.some(f=>f.multi))warnings.push('上海去回机场不同。');
     if(ready&&list.some(f=>f.risk))warnings.push('存在短转或抢订，需重查。');
-    if(ready&&new Set(cities).size<5)warnings.push('有同城出发，核同航班多人同价票。');
+    if(ready&&new Set(cities).size<5)warnings.push('同城出发，核实多人同价。');
+    if(seatCheck)for(const msg of seatCheck.notes)warnings.push(msg+'。');
+    if(ready&&!seatCheck)warnings.push('请刷新票档资料后核同班余票。');
+    const limited=!!seatCheck?.capacity;
     const stat=ready?[
       row('最晚落地',fmt(date,last)),row('市区到齐',fmt(date,inTown)),row('最早起飞',fmt(date+6,first)),row('最晚到家',fmt(date+6,late)),
       row('共同时间上限',duration(play)),row('往返耗时最长者',duration(Math.max(...list.map(r=>r.flight)))),row('十程中换机 / 经停',transfer+' / '+stop+' 程')
     ].join(''):'';
     const title=ready?'往返含税及托运，人均约 '+money(amount/5):'已匹配 '+list.length+' 人。先看个人票档。';
-    return {...item,amount,parts:ready?fares:[],tag:title,origin:cities,body:
+    return {...item,amount,limited,parts:ready?fares:[],tag:limited?'仅试算，原票档需重配，暂不排名。':title,origin:cities,body:
       '<dl>'+stat+'</dl>'+details(fares,cities,'逐人机票')+
       (!ready?'<dl>'+fares.map((f,i)=>row('第 '+(i+1)+' 人'+(cities[i]?' · '+city[cities[i]]:''),cities[i]&&!maybe(f)?'缺往返':money(f))).join('')+'</dl>':''),
       summary:ready?'最晚落地 '+fmt(date,last)+'，最早返程 '+fmt(date+6,first)+'，共同时间上限 '+duration(play)+'。':'',warnings};
@@ -88,7 +118,7 @@
     let stat='';
     if(!real) {
       for(const [key,q] of Object.entries(check.quotes)){
-        const title=q.conflict?'行程不符':q.stale?'需重核':q.modified?'已手改':q.imported?'已导入':'报价';
+        const title=q.conflict?(key==='flights'&&source?.capacity?'原票档需重配':'行程不符'):q.stale?'需重核':q.modified?'已手改':q.imported?'已导入':'报价';
         stat+=row(xpField(key,q)+' · '+(q.samples>0&&!q.stale&&!q.conflict?title+'含示例':title),(q.conflict||q.stale)?'待核':money(q.amount));
       }
       if(!check.blocked && source?.complete&&check.quotes.flights.amount!=null) {
@@ -148,14 +178,17 @@
       '车、房、机票和餐费显示各来源页的完整报价。只有存入预算并补齐其他项目才有总额。已失效的导入金额须重新核对。';
     $('copy-link').hidden=!fare;
     $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人的出发地未定，不代填。';
-    $('offer-hint').textContent=fare?'点每组下方的票档核对具体班次和余票。往返耗时包括中转等待。调过的费率和手选航班请从机票页存入对应预算。':
+    $('offer-hint').textContent=fare?'点每组下方的票档核对具体班次和余票。往返耗时包括中转等待。不同城市也可能共用一段航班。换票或调费率后从机票页存入预算。':
       '已填小计未包含未报价的项目。本机数据不会跟普通网页链接传给其他人。';
     document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+    showLastCity();
     cards=all().map(fare?airline:ledger);
-    const ordered=cards.filter(r=>maybe(r.amount));
+    const limited=cards.filter(r=>r.limited);
+    const ordered=cards.filter(r=>maybe(r.amount)&&!r.limited);
     if(mode!=='actual')ordered.sort((a,b)=>a.amount-b.amount);
     $('matrix').innerHTML=cards.map(card).join('');
-    $('ranking').textContent=rank(ordered);
+    const capacityNote=limited.length?limited.length+' 组有余票或限购冲突，保留试算金额，暂不排名。':'';
+    $('ranking').textContent=capacityNote+(limited.length&&!ordered.length?'请按人数核实同价票或重选航班。':rank(ordered));
     const max=Math.max(1,...ordered.map(r=>r.amount));
     $('chart').innerHTML=ordered.map(r=>'<a href="#choice-'+r.key+'" class="c-row '+r.line.toLowerCase()+'">'+
       '<span>'+title(r)+'</span><div aria-hidden="true"><i style="width:'+(r.amount/max*100).toFixed(3)+'%"></i></div>'+
@@ -177,6 +210,14 @@
     try{history.replaceState(null,'',url);}catch{}
     render();
   }
+  $('last-tables').addEventListener('click',event=>{
+    const code=event.target.closest('button')?.dataset.lastCity;
+    const slot=cities.indexOf('');
+    if(slot<0||cities.lastIndexOf('')!==slot||!validCity(code))return;
+    const next=cities.slice();next[slot]=code;
+    choose(next);
+    $('from-'+slot).focus();
+  });
   $('choices').addEventListener('change',e=>{
     const i=Number(e.target.dataset.person);
     if(!Number.isInteger(i)||i<0||i>=5)return;

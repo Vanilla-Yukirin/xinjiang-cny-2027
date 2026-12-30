@@ -97,7 +97,7 @@
   function concerns(model){
     const legs=model.selected.flatMap(p=>p.ticket.r.filter(Boolean));
     const segments=legs.filter(r=>r.type==='转');
-    const checks=[];
+    const checks=checkFlightSeats(model.selected.map(p=>p.ticket.r)).notes;
     const missingThrough=segments.filter(r=>!r.path.includes('直挂')).length;
     const short=segments.filter(r=>r.wait<120);
     const crossed=legs.filter(r=>r.plus);
@@ -183,7 +183,9 @@
     if(!destinations.includes(b)||!validTiming())return;
     const a=assumptions(),m=travelTimes(b,a);
     if(m.reason||!m.complete||!m.bags)return;
+    const {capacity,sharedLegs}=checkFlightSeats(m.selected.map(p=>p.ticket.r));
     const result={
+      capacity,sharedLegs,
       fares:m.selected.map(p=>p.ticket.price),origins:passengers.slice(),
       lastArrival:m.lastArrival,firstReturn:m.firstReturn,latestHome:m.lastHome,
       ...Object.fromEntries(Object.entries(airportFields(b)).map(([key,id])=>[key,a[id]])),
@@ -201,9 +203,9 @@
       $('openBudget').href='budget.html'+params+'#overview';
       $('openDays').href='days.html'+params;
       $('savedTools').hidden=false;
-      $('budgetMsg').textContent='已保存本机机票报价和机场接驳时间，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+'。请到账本确认导入，尚未锁价或锁位。';
+      $('budgetMsg').textContent='已保存本机机票报价和机场接驳时间，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+(capacity?'。查票时有余位或限购冲突。保留接驳时间，重配后再导入或按新报价手填。':'。请到账本确认导入，尚未锁价或锁位。');
     }else{
-      $('budgetMsg').textContent='本机未能持久保存。请复制下列五人含税估算，按第 1 至第 5 人顺序手动填入。';
+      $('budgetMsg').textContent='本机未能持久保存。'+(capacity?'该组合有余位或限购冲突。仅供试算，须按实际核价填写。':'请复制下列五人含税估算，按第 1 至第 5 人顺序手动填入。');
       box.value=route+'\n'+result.fares.join('\t');
       box.hidden=false;
       box.focus();

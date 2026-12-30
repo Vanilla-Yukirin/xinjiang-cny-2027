@@ -49,7 +49,7 @@
     const selectedB=from[other]+(inbound.value===outbound.value?' ⇄ '+to[inbound.value]:' → '+to[inbound.value]+' / '+to[outbound.value]+' → '+from[other]);
     const old=priceFor(a),next=priceFor(b);
     const html='<div class="opt-route"><b>第 '+(i+1)+' 人 · '+from[c]+'</b>'+linesMarkup(a,selectedA)+linesMarkup(b,selectedB)+'</div>';
-    return {html,old,next,arrival:b[0].f?toMins(b[0].f.end,b[0].f.plus):null,departure:b[1].f?toMins(b[1].f.start):null,
+    return {html,old,next,pairA:a.map(l=>l.f),pairB:b.map(l=>l.f),arrival:b[0].f?toMins(b[0].f.end,b[0].f.plus):null,departure:b[1].f?toMins(b[1].f.start):null,
       warning:b.some(l=>l.f&&(l.f.plus||l.f.type==='转'&&l.f.wait<120||l.f.path.includes('抢订')))};
   }
   let previous='',rows=[];
@@ -60,12 +60,17 @@
     else {
       const current=rows.reduce((s,r)=>s+r.old,0),other=rows.reduce((s,r)=>s+r.next,0);
       const ceiling=current-other;
+      const first=checkFlightSeats(rows.map(r=>r.pairA)),alt=checkFlightSeats(rows.map(r=>r.pairB));
+      const limited=first.capacity||alt.capacity;
       out.push(rows.length+' 人原定往返 <b>'+yuan(current)+'</b>，备选 <b>'+yuan(other)+'</b>。'+
-        (ceiling>0?'额外成本低于 <b>'+yuan(ceiling)+'</b> 才省钱。':ceiling<0?'只算机票已多 '+yuan(-ceiling)+'。':'机票相同。'));
-      if(cost.value&&cost.validity.valid){
+        (limited?'原票档有余位或限购冲突，暂不算差价。':ceiling>0?'额外成本低于 <b>'+yuan(ceiling)+'</b> 才省钱。':ceiling<0?'只算机票已多 '+yuan(-ceiling)+'。':'机票相同。'));
+      const same=first.notes.join('。')===alt.notes.join('。');
+      if(first.notes.length)out.push((same?'两组':'原定')+' · '+first.notes.join('。')+'。');
+      if(!same&&alt.notes.length)out.push('备选 · '+alt.notes.join('。')+'。');
+      if(!limited&&cost.value&&cost.validity.valid){
         const saved=Math.round((ceiling-cost.valueAsNumber)*100)/100;
         out.push('备选加上额外开支共 '+yuan(other+cost.valueAsNumber)+'，'+(saved===0?'与原定持平。':'比原定'+(saved>0?'少 ':'多 ')+yuan(Math.abs(saved))+'。'));
-      } else out.push('额外支出尚未计入，确认没有再填 0。');
+      } else if(!limited) out.push('额外支出尚未计入，确认没有再填 0。');
       const arrive=Math.max(...rows.map(r=>r.arrival)), depart=Math.min(...rows.map(r=>r.departure));
       out.push('备选最晚 '+fmt(arrive)+' 落地，最早 '+fmt(depart,6)+' 起飞。');
       if(viaIn.value&&viaIn.validity.valid) {
@@ -105,7 +110,8 @@
     const total=priceFor(legs);
     if(total===null)return null;
     const id=legs.map(l=>[l.k,l.f.num,l.f.start,l.f.end,l.f.plus,l.f.apt].join(':')).join('|');
-    return {id,total,line:routes[city],d:Number(day)};
+    const {capacity}=checkFlightSeats(passengers.map((_,i)=>[legs[2*i].f,legs[2*i+1].f]));
+    return {id,total,capacity,line:routes[city],d:Number(day)};
   }
   const checkedRow=row=>row && typeof row.id==='string' && row.id.length<=1200 &&
     Number.isFinite(row.amount) && row.amount>0 && row.amount<=1000000 &&
@@ -129,7 +135,7 @@
     list.replaceChildren();
     const log=pay?historyFor(pay).filter(entry=>entry.id===pay.id):[];
     $('watch-undo').hidden=!log.length;
-    $('watch-label').textContent=pay?'2/'+pay.d+'–'+(pay.d+6)+' · '+to[watch.value]+' · 按 12 月 30 日票档和当前费率试算 '+yuan(pay.total)+'。同组已记 '+log.length+' 次。':'请先选齐五个出发地，并为这座城市配齐十程含托运的航班。';
+    $('watch-label').textContent=pay?'2/'+pay.d+'–'+(pay.d+6)+' · '+to[watch.value]+' · 按 12 月 30 日票档和当前费率试算 '+yuan(pay.total)+(pay.capacity?'，原票档有余位或限购冲突，请按五人重新查价。':'。')+'同组已记 '+log.length+' 次。':'请先选齐五个出发地，并为这座城市配齐十程含托运的航班。';
     for(let i=log.length-1;i>=0;i--){
       const row=log[i], delta=Math.round((row.amount-(log[i-1]?.amount??pay.total))*100)/100;
       const li=document.createElement('li');

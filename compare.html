@@ -12,6 +12,17 @@
 .picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:13px 0;font-size:14px;font-weight:600}
 .picker select{display:block;margin-top:4px;width:100%}
 #choice-note,#offer-hint,.sample-notes{margin-top:12px}
+#one-left{margin:12px 0}
+#one-left p{font-size:14px;margin:8px 0}
+#last-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
+#last-tables table{table-layout:fixed;font-size:clamp(12px,3.5vw,15px)}
+#last-tables caption{text-align:left;font-weight:650;padding:8px 0}
+#last-tables :is(td,th){padding:4px 1px;text-align:center;vertical-align:middle}
+#last-tables td{overflow-wrap:anywhere}
+#last-tables button{font-size:inherit;padding:7px 3px;width:92%}
+#last-tables .shortage{background:#fff1d9;color:#84310d;font-weight:650}
+#last-tables .print-city{display:none}
+@media print{#last-tables .print-city{display:inline}#last-tables table{break-inside:avoid;font-size:10pt}}
 #chart{margin:16px 0 20px;display:grid;gap:12px}
 .c-row{display:grid;grid-template-columns:9.4em 1fr 7.5em;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-width:0;font-size:15px}
 .c-row strong{text-align:right;white-space:nowrap}
@@ -156,6 +167,11 @@
    </div>
    <p id="choice-note" class="muted">按所选条件取<a href="flights.html">机票页</a>明确含 20 公斤托运的推荐票档。含机建和燃油估算，使用 2026 年 12 月 30 日记录，不读手动换班结果。选择只用于试算。</p>
    <p id="sample-invalid" class="warn" role="status"></p>
+   <details id="one-left" hidden>
+    <summary id="last-prompt">还差一人，查看不同出发地的五人合计</summary>
+    <p class="muted">保持另外四人的选择，按上面的航班条件试算五人含税往返。点城市名才会填入。横线表示没配齐，带 * 的票档在查询时余位不够或有单笔限购，需重选。实际同价人数请单独核实。</p>
+    <div id="last-tables"></div>
+   </details>
   </div>
   <p class="muted" id="ledger-note" hidden></p>
   <p class="note" id="ranking" role="status"></p>
