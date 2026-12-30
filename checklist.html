@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行前清单与预约日历 · 新疆冬日路书</title>
+<meta name="description" content="2027 春节五人新疆自驾清单，按路线和日期逐人核票、安排车辆和住宿、确认景区预约，保留应急电话与封路时的退出方案。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.check-page .hero p{max-width:62%}
+.check-page .hero svg{width:34%;height:100%;position:absolute;bottom:0;right:2%;pointer-events:none}
+.check-page :is(section,article){scroll-margin-top:15px}
+.check-page :is(.check-head,.check-toolbar,.check-filter,.check-links,.check-buttons,.stage-label){display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px}
+.check-page :is(.check-head,.check-toolbar,.stage-label){justify-content:space-between}
+.check-page :is(.check-head,.stage-label) :is(h2,h3){margin:0}
+.check-page :is(.check-links,.check-filter,.check-buttons){gap:8px}
+.check-page .check-links{font-size:14px;gap:10px 17px}
+.check-page .check-buttons button,.check-page .check-filter button{min-height:42px}
+.check-page :is(.check-team,.check-next,.check-toolbar,.check-filter,.check-sub,.check-sources,.check-save,.check-links){margin-top:14px}
+.check-page :is(.check-sub,.check-sources,.check-entry p,.check-members p,.check-mode,.hotline span,.check-print){font-size:14px;color:var(--muted)}
+.check-page .check-sub{margin-bottom:10px}
+.check-page .check-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px}
+.check-page .check-time{color:var(--pine);font-size:14px;letter-spacing:.02em}
+.check-page .check-count{min-width:140px;padding:10px 18px;border-radius:12px;color:white;background:#154d51;text-align:center;font-variant-numeric:tabular-nums}
+.check-page .check-count strong{font-size:24px;display:block;color:#ffdfa8}
+.check-page .check-count span{font-size:13px}
+.check-page progress{display:block;width:100%;height:9px;border:none;border-radius:6px;overflow:hidden;background:#d8e9e3;accent-color:#0c7166}
+.check-page progress::-webkit-progress-bar{background:#d8e9e3}
+.check-page progress::-webkit-progress-value{background:#0c7166}
+.check-page progress::-moz-progress-bar{background:#0c7166}
+.check-page .check-team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.check-page .check-team button{padding:12px;line-height:1.5;text-align:left}
+.check-page .check-team button span{display:block;font-weight:400;font-size:13px}
+.check-page .check-team button[aria-pressed=true] progress::-webkit-progress-value{background:#ffda9f}
+.check-page .check-team progress{margin-top:8px;height:6px}
+.check-page .check-lead{font-size:15px;margin-top:10px}
+.check-page #check-overdue,.check-page #change-alert,.check-page #check-gaps{margin-top:10px}
+.check-page .check-cutoffs{font-size:14px;margin:10px 0 0}
+.check-page .check-cutoffs li{overflow-wrap:anywhere}
+.check-page .check-cutoffs .passed{font-weight:650;color:var(--rust)}
+.check-page .past .stage-label{background:#f3ede4;color:#733c17}
+.check-page .stage-status{font-size:13px;font-weight:650}
+.check-page .check-trip-links{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:14px;margin-top:6px}
+.check-page .check-mode{margin-top:10px}
+.check-page .check-mode select{margin-left:6px}
+.check-page .check-sources{display:flex;flex-wrap:wrap;gap:8px 17px}
+.check-page .check-sources a{padding:5px 0}
+.check-page .check-print{display:none}
+.check-page .check-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
+.check-page .hotlines{display:grid;gap:10px}
+.check-page .hotline{background:#eef6f2;border-radius:10px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.check-page .hotline .number{font-size:19px;line-height:1.35;font-weight:700;text-decoration:none;white-space:nowrap}
+.check-page .hotline span{display:block}
+.check-page .hotline .evidence{font-size:13px}
+.check-page .check-exit{font-size:14px}
+.check-page .check-exit ol{padding-left:20px}
+.check-page .check-exit li+li{margin-top:9px}
+.check-page .check-exit p{margin-top:10px}
+.check-page .check-stage{padding:0;position:relative}
+.check-page .stage-label{padding:15px 21px;background:#e7f2ee;border-radius:15px 15px 0 0;color:#174d4c}
+.check-page .stage-label h3{font-size:18px}
+.check-page .stage-label .pill{background:#fff}
+.check-page .due .stage-label{background:#fff0da;color:#793c14}
+.check-page .check-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px;padding:15px 20px}
+.check-page :is(.check-entry,.check-members)+:is(.check-entry,.check-members){border-top:1px solid var(--line)}
+.check-page .check-entry label,.check-page .one-person,.check-page .check-show{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.check-page .check-entry input,.check-page .one-person input,.check-page .check-show input{width:21px;height:21px;flex:none;margin:2px 0 0}
+.check-page .check-entry :is(p,.check-links){margin:4px 0 0 31px}
+.check-page .check-entry .check-links{font-size:13px}
+.check-page .check-owner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.check-page .check-owner select{padding:6px 8px;min-height:38px;font-size:15px}
+.check-page .check-owner button{font-size:13px;min-height:38px}
+.check-page .check-entry.done strong,.check-page .one-person.done{color:var(--pine)}
+.check-page .check-entry.done,.check-page .one-person.done{background:#f5faf7}
+.check-page .check-entry.skipped strong{font-weight:400;color:var(--muted);text-decoration:line-through}
+.check-page .check-members{min-width:0;margin:0;padding:15px 20px;border:0}
+.check-page .check-members p{margin:4px 0}
+.check-page .one-person{align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:14px}
+.check-page .one-person input{margin:0}
+.check-page .check-members .check-team{margin-top:8px}
+.check-page .check-empty{margin:12px 0}
+.check-page .check-save{padding-top:14px;border-top:1px solid var(--line)}
+.check-page textarea{line-height:1.6;margin:10px 0}
+.check-page .check-fine{font-size:13px;color:var(--muted)}
+.check-page .check-danger{color:var(--rust)}
+.check-page #check-results{font-size:14px;color:var(--muted)}
+@media(max-width:780px){
+ .check-page .check-grid{grid-template-columns:1fr}
+ .check-page .check-team{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .check-page .check-team button{padding:10px}
+ .check-page .check-entry{grid-template-columns:1fr;gap:8px}
+ .check-page .check-owner{justify-content:flex-start;margin-left:31px}
+ .check-page .check-owner select{font-size:16px;min-height:42px}
+ .check-page :is(.check-entry,.check-members,.stage-label){padding:14px}
+ .check-page .check-mode select{margin:4px 0}
+}
+@media(max-width:560px){
+ .check-page .hero p{max-width:none;padding-bottom:67px}
+ .check-page .hero svg{width:158px;height:auto}
+ .check-page .check-top{grid-template-columns:1fr;gap:12px}
+ .check-page .check-count{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px}
+ .check-page .check-count strong{font-size:21px}
+ .check-page .check-fine{line-height:1.6}
+ .check-page .check-members .one-person{gap:6px;padding:10px 3px}
+ .check-page .stage-label h3{font-size:16px}
+ .check-page .stage-label{gap:5px}
+ .check-page .check-entry strong{font-size:15px}
+ .check-page .check-entry :is(p,.check-links){font-size:13.5px}
+}
+@media(max-width:365px){.check-page .check-team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@page{size:auto;margin:12mm}
+@media print{
+ .check-page :is(.hero,.top,footer,#plan-switch,#assignments,.check-links,.check-count,#check-actions,#check-results,#check-empty,.check-sub,.check-next,.check-owner select){display:none!important}
+ .check-page .check-print{display:block;font-size:9pt;color:#111}
+ .check-page .check-stage[hidden],.check-page .check-members[hidden]{display:block!important}
+ .check-page .check-entry[hidden]{display:grid!important}
+ .check-page .one-person[hidden]{display:flex!important}
+ .check-page :is(.check-stage,.panel){break-inside:auto;padding:0;border:none;margin:8px 0}
+ .check-page :is(.check-entry,.check-members,.hotline,.check-exit){break-inside:avoid}
+ .check-page .stage-label{border-block:1px solid #777;padding:4px 0;break-after:avoid}
+ .check-page .check-entry{grid-template-columns:1fr auto;padding:4px 0;gap:8px}
+ .check-page .check-members{padding:4px 0}
+ .check-page .check-team{grid-template-columns:repeat(5,1fr);margin-top:4px}
+ .check-page .one-person{padding:3px}
+ .check-page :is(.one-person,.check-entry) input{display:none}
+ .check-page :is(.check-entry label,.one-person)::before{content:"□";font-weight:bold}
+ .check-page :is(.check-entry.done label,.one-person.done)::before{content:"☑"}
+ .check-page .check-entry.skipped label::before{content:"—"}
+ .check-page .check-entry p{margin:1px 0 0 18px}
+ .check-page :is(.check-entry p,.check-members p,.check-entry strong,.one-person,.hotline span,.hotline .number,.check-exit,.check-fine){font-size:9.5pt;line-height:1.4;color:#111}
+ .check-page .check-grid{grid-template-columns:1fr 1.4fr;gap:12px}
+ .check-page .hotlines{gap:4px}
+ .check-page .hotline{padding:4px 0}
+ .check-page .stage-label h3{font-size:12pt}
+}
+</style>
+</head>
+<body class="check-page">
+<header class="wrap top">
+ <a href="index.html">← 路书目录</a>
+ <nav aria-label="出发准备"><a href="days.html">七日安排</a><a href="packing.html">打包行李</a><a href="budget.html">五人预算</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="eyebrow">2027 春节　/　行前清单</div>
+  <h1>谁来办，哪天查</h1>
+  <p>五个人各自核好证件、机票和行李。其余事项分人负责，从订房用车一直查到返程。</p>
+  <svg viewBox="0 0 350 175" aria-hidden="true">
+   <circle cx="246" cy="68" r="43" fill="#ffd395"/>
+   <path d="M0 166 65 82 107 121 199 50 248 109 280 81 350 149V175H0Z" fill="#77a59d"/>
+   <path d="m158 82 41-32 36 44-25-16-10 10-13-14-12 10Z" fill="#f3f6ec"/>
+   <g transform="translate(65 19) rotate(7 70 75)">
+    <rect x="2" y="5" width="134" height="144" rx="12" fill="#173f44"/>
+    <rect x="10" y="13" width="118" height="129" rx="7" fill="#f8f5e9"/>
+    <rect x="43" y="0" width="54" height="24" rx="5" fill="#da9e50"/>
+    <path d="M55 48H108M55 78H96M55 108H107" stroke="#92b2aa" stroke-width="6" stroke-linecap="round"/>
+    <path d="m23 45 7 7 13-15m-20 39 7 7 13-15" stroke="#13675d" fill="none" stroke-width="5" stroke-linecap="round"/>
+    <rect x="24" y="101" width="14" height="14" rx="3" fill="none" stroke="#13675d" stroke-width="3"/>
+   </g>
+   <path d="M0 175Q109 127 194 151T350 137V175Z" fill="#d4e7dc"/>
+   <path d="m291 168-31-1 17-25-11 2 18-26-10 2 17-34 17 34-10-2 18 26-11-2 17 25Z" fill="#17494b"/>
+  </svg>
+ </section>
+ <div id="plan-switch"></div>
+ <noscript><p class="panel">请启用 JavaScript 来切换清单。离线可查看<a href="trip.html#drive">路书中的预约与路况电话</a>。</p></noscript>
+ <section class="panel" aria-labelledby="check-title">
+  <div class="check-top">
+   <div>
+    <p id="check-time" class="check-time"></p>
+    <h2 id="check-title">七日出行准备</h2>
+    <progress id="whole-progress" max="1" value="0" aria-label="全组进度"></progress>
+   </div>
+   <div class="check-count" aria-live="polite"><strong id="check-total"></strong><span id="check-total-label"></span></div>
+  </div>
+  <p class="check-lead" id="check-highlight"></p>
+  <div class="check-trip-links no-print" id="check-trip-links"></div>
+  <p class="warn" id="change-alert" role="status" hidden></p>
+  <p class="check-fine" id="check-timing" hidden></p>
+  <p class="warn" id="check-overdue" hidden></p>
+  <p class="note check-next" id="check-next"></p>
+  <p class="check-print" id="check-print-status"></p>
+  <nav class="check-links" aria-label="清单跳转">
+   <a href="#assignments">五人分工</a><a href="#cutoffs">住宿退改</a>
+   <a href="#timeline">预约时间线</a>
+   <a href="#road-exit">封路与电话</a>
+   <a href="#check-actions">复制和打印</a>
+  </nav>
+ </section>
+ <section class="panel" id="road-exit" aria-labelledby="exit-title">
+  <div class="check-head">
+   <h2 id="exit-title">遇到封路，先看这里</h2>
+   <span class="pill" id="check-line"></span>
+  </div>
+  <div class="check-grid">
+   <div id="hotlines" class="hotlines"></div>
+   <div class="check-exit">
+    <strong>出发和返程前各查一次</strong>
+    <p>查微信“新疆路网”、<a href="http://cxfw.jtyst.xinjiang.gov.cn/" target="_blank" rel="noopener noreferrer">交通出行网</a>、<a href="https://www.weather.com.cn/xinjiang/" target="_blank" rel="noopener noreferrer">新疆天气</a>、交警与景区公告。管制、风吹雪影响辨路、驾驶员疲劳或车辆不合要求时，停止相应行程。</p>
+    <ol id="exit-plan"></ol>
+    <p>遇到管制按现场指引行动。回程受阻先找可安全停留的地点，联系车行、酒店和航司。求助时说清道路、行驶方向、附近标志和人数。</p>
+    <p class="check-fine"><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml" target="_blank" rel="noopener noreferrer">交通厅出行指南</a> · <a href="https://www.yining.gov.cn/yining/wtjjgzf/202601/6483289efc7e4de1a969878c5c7da9c6.shtml" target="_blank" rel="noopener noreferrer">冬季风险提示</a></p>
+   </div>
+  </div>
+  <p class="check-fine">电话取自路书所列资料，未拨测。可离线查看号码，拨号需通信信号。当前路况和开放时段须另查。</p>
+ </section>
+ <section class="panel" id="assignments" aria-labelledby="assign-title">
+  <div class="check-head">
+   <h2 id="assign-title">五人分工</h2>
+   <button type="button" id="all-owners" aria-pressed="true">看全组</button>
+  </div>
+  <p class="check-sub">点队员编号只看这一人的任务。默认按机票、用车、住宿、景区、行李分工，可在每条任务旁换负责人。负责用车联络的人不一定开车。</p>
+  <div id="check-team" class="check-team" role="group" aria-label="查看队员任务"></div>
+  <div class="check-toolbar">
+   <label class="check-mode">本组用车方式<select id="check-vehicle"></select></label>
+   <label class="check-show"><input type="checkbox" id="open-only">只看待办</label>
+  </div>
+  <p class="check-mode" id="mode-note"></p>
+  <div class="check-sources" id="prep-links"></div>
+  <p class="check-fine">只读本机同一方案的填写情况。填齐报价不会勾选任务，实际预订和付款需另行确认。</p>
+  <p class="note" id="check-gaps" hidden></p>
+ </section>
+ <section class="panel" id="cutoffs" aria-labelledby="cutoffs-title">
+  <div class="check-head"><h2 id="cutoffs-title">住宿退改截止</h2><a id="review-stays" href="hotels.html">去核住宿条款 →</a></div>
+  <p class="check-sub">按住宿页当前选择的地点和房型显示，北京时间。报价中的免费取消时间要和最终订单核对，改行程后也要检查原订单。</p>
+  <ul id="check-cutoffs" class="check-cutoffs"></ul>
+ </section>
+ <section id="timeline" aria-labelledby="timeline-title">
+  <div class="check-head">
+   <h2 id="timeline-title">预约与出行时间线</h2>
+   <span id="check-results" role="status"></span>
+  </div>
+  <p class="check-sub">使用北京时间。“已过建议日”表示还没勾选，不代表已经停售。实际放票、退订和放行时间以订单及当期通知为准。可选项目若取消，点“不适用”。</p>
+  <div id="check-steps"></div>
+  <p class="check-empty note" id="check-empty" hidden>当前筛选下没有待办。取消筛选可查看已完成事项。</p>
+ </section>
+ <section class="panel" id="check-actions" aria-labelledby="backup-title">
+  <h2 id="backup-title">把清单带在身上</h2>
+  <p class="check-sub">复制会保留当前队员和待办筛选，并附本线电话与退出安排。打印会列出全组所有任务、分工和进度，手机上也可使用系统打印菜单保存 PDF。</p>
+  <div class="check-buttons">
+   <button type="button" class="primary" id="check-copy">复制当前清单</button>
+   <button type="button" id="check-print">打印全组清单</button>
+   <span id="check-copy-message" class="check-fine" role="status"></span>
+  </div>
+  <textarea rows="10" readonly id="check-fallback" aria-label="手动复制清单" hidden></textarea>
+  <div class="check-save">
+   <p class="check-sub">勾选和分工只留在本机，按路线和日期分开。未开启本地存储时，刷新之前请先复制或打印。不要在公开仓库放证件、票号、车牌、订单截图或个人联系方式。</p>
+   <div class="check-buttons">
+    <button type="button" id="check-reset" class="check-danger">重置本组进度</button>
+    <button type="button" id="check-confirm" class="check-danger" hidden>确认重置</button>
+    <button type="button" id="check-cancel" hidden>保留进度</button>
+    <span id="check-reset-message" class="check-fine" role="status"></span>
+   </div>
+  </div>
+ </section>
+ <footer class="check-head">
+  <a href="index.html">← 返回路书目录</a><a href="trip.html#drive">自驾与预约原文</a><a href="#plan-switch">回到路线和日期 ↑</a>
+ </footer>
+</main>
+<script src="assets/planner.js"></script>
+<script src="assets/sun.js"></script>
+<script src="assets/days.js"></script>
+<script src="assets/budget.js"></script>
+<script src="assets/checklist.js"></script>
+</body>
+</html>
