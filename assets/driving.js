@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id);
   let date=XJ.date;
   const names={self:'自驾',charter:'全程包车',mixed:'仅赛湖日包车'};
-  const hm=m=>(m>=1440?'次日 ':'')+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const hm=m=>(m>=2880?'第 '+(3+Math.floor(m/1440))+' 天 ':m>=1440?'次日 ':'')+String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
   const duration=m=>[(m>=60?Math.floor(m/60)+' 小时':''),(m%60||!m?m%60+' 分':'')].filter(Boolean).join(' ');
   const short=m=>!m?'—':m>=60?Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):''):m+'分';
   const dayLink=(line,n)=>'days.html?line='+line+'&amp;date='+date+'#d'+n;
@@ -68,16 +68,22 @@
       const status=lake.reserve<0?'晚于计划出园上限 '+duration(-lake.reserve)+'，先减点。':
         lake.reserve===0?'刚好到计划出园上限，已无额外余量。':'距计划出园上限还剩 '+duration(lake.reserve)+'。';
       const starts=split?'从东门住处出发':'从伊宁出发';
-      const dawn=!split&&d.actual<XJSun.lookup('yin',date+2).rise?'出发早于日出，先核道路和能见度。':'';
+      const test=lake.daylight;
+      const dawn=test&&d.actual<test.rise?'出发早于日出，先核道路和能见度。':'';
+      const margin=test?(test.margin<0?'超出 '+duration(-test.margin):test.margin?'还余 '+duration(test.margin):'没有余量'):'';
+      const light=test?'<p class="sun-case '+(test.margin<=0?'warn':'times')+'">白天再走 · '+hm(test.start)+' 出发，'+
+        hm(test.exit)+' 出南门，比照 '+hm(lake.outBy)+' 的上限，'+margin+'。</p>':'<p class="warn">日照资料待补。</p>';
       return '<article class="lake-choice" data-demo="'+(split?'east-':'city-')+mode+'"><h4>'+title+'</h4>'+
         '<p class="times">'+drive+' · D3 '+(second.hired?'乘车 ':'开 ')+duration(second.minutes)+'</p>'+
         '<p>D3 '+hm(d.actual)+' '+starts+'，'+hm(lake.leave)+' 出南门，约 '+hm(lake.back)+' 回伊宁。</p>'+
-        '<p class="'+(lake.reserve<=0||dawn?'warn':'muted')+'">'+status+dawn+'</p>'+
+        '<p class="'+(lake.reserve<=0||dawn?'warn':'muted')+'">'+status+dawn+'</p>'+light+
         '<p>这趟自己开 '+duration(own)+'。'+note+'</p></article>';
     }).join('');
     return '<h3>赛湖这一天，怎么少开车？</h3>'+
       '<p>按 D3 选的「'+current[2].choices[current[2].variant]+'」试排。当前 D2 住'+(east?'东门附近':'伊宁')+
-      '。换住宿时，D3 改用对应的参考出发时间，保留已填等候、日出和休息条件。包车只换驾驶员，乘车时间照算。</p>'+
+      '。换住宿时，D3 改用对应的参考出发时间，保留排队和休息安排。包车能减少自己开车的时间，不能延长白天。</p>'+
+      '<p class="muted">「白天再走」从<a href="days.html?line=B&amp;date='+date+'#daylight">出发地日出</a>和计划出发时间中取较晚的一个。城际车程按冬季上限，'+
+      '<a href="maps.html#M01">伊宁出发</a>留 3 小时和 15 分钟休息，东门住处至检票口试留 20 分钟。两种走法都另计手续和<a href="maps.html#M02">南门返程</a>。山影、天气和管制可能缩短可用时间。</p>'+
       '<div class="lake-choices">'+cards+'</div>'+
       '<p class="muted">出园上限按日落前另留半小时倒推，遇管制听从现场安排。D2 市内短途另算。'+
       '<a href="'+dayLink('B',2)+'">调整 D2 住宿</a> · <a href="'+dayLink('B',3)+'">核对 D3 站序</a> · '+

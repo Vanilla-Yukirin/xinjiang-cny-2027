@@ -394,15 +394,25 @@
     const liteBy=outBy-stops.reduce((total,s)=>total+s[1]+s[3],0);
     const fromYinBy=liteBy-roads[1][4]-15-d.extra;
     const reserve=outBy-leave;
-    d.lake = {arrival,enter,leave,back:d.clock,road,dwell,sunset,outBy,inBy,liteBy,fromYinBy,reserve};
+    // A separate daylight check never shortens a selected delay or the winter driving allowance.
+    const originSun=overnight?sayram:yin;
+    const daylight=originSun && sunset!==null ? (() => {
+      const start=Math.max(d.actual,originSun.rise);
+      const toGate=overnight?20:roads[1][4]+15;
+      const enter=start+toGate+d.extra;
+      const exit=enter+road+dwell;
+      return {start,enter,exit,rise:originSun.rise,margin:outBy-exit,liteMargin:liteBy-enter};
+    })() : null;
+    d.lake = {arrival,enter,leave,back:d.clock,road,dwell,sunset,outBy,inBy,liteBy,fromYinBy,reserve,daylight};
     if (reserve<0) {
       const message = enter>liteBy ?
         '已超过少停方案的东门时限。不要按整条主线进，先问景区有无更短且开放的走法，否则取消。' :
         '改少停可提前至 '+clock(enter+outBy-liteBy,d.n)+' 出园，再核当日路况。';
       alertDay(d,'预计出园比 '+hhmm(outBy)+' 晚 '+span(-reserve)+'。'+message);
     } else if(reserve===0) alertDay(d,'预计刚好 '+hhmm(outBy)+' 出园，已无额外排队余量。');
-    if(!overnight && yin && sunset!==null && fromYinBy<yin.rise) {
-      alertDay(d,'按冬季较长车程，等伊宁 '+hhmm(yin.rise)+' 日出后再走，即使少停也会超出本页预留。别为赶时间走黑路，先问更短走法或取消。');
+    if(daylight && daylight.liteMargin<0) {
+      const action=overnight?'先问更短的开放路线，重新核对回程。':'优先核实前一晚能否住东门外，或缩线、取消。包车也要留足白天。';
+      alertDay(d,(overnight?'东门':'伊宁')+'日出约 '+hhmm(daylight.rise)+'。按冬季车程上限，'+clock(daylight.start,d.n)+' 出发，即使少停也会比 '+hhmm(outBy)+' 晚 '+span(-daylight.liteMargin)+' 出园。'+action);
     }
     if(overnight) {
       d.advice+=' 昨天已开完 M01。今天环湖加南门返回的冬季行车预留约 5 小时 5 分至 5 小时 30 分，月亮湾往返另留 10 分钟行车。';
@@ -776,8 +786,12 @@
     const why = sunset===null ? '日照数据暂缺，只能按团内 17:00 参考，不能判断剩余白天。' :
       '取伊宁、赛湖两地更早的日落 '+hhmm(sunset)+'，倒扣回程 2 小时 40 分、休息 15 分和本团另留的 30 分钟，再与 17:00 取更早值。';
     const margin = reserve<0 ? '预计晚 '+span(-reserve) : '预计还余 '+span(reserve);
+    const test=d.lake.daylight;
+    const check=test?'<p>若等到日出再走，保留较晚的出发时刻，城际按冬季上限。'+
+      clock(test.start,d.n)+' 出发 → '+clock(test.enter,d.n)+' 开上环湖路 → '+clock(test.exit,d.n)+' 出南门，'+
+      (test.margin<0?'超出计划 '+span(-test.margin):test.margin?'还余 '+span(test.margin):'没有额外余量')+'。</p>':'';
     return '<div class="'+(reserve<=0?'warn':'note')+'"><b>按本方案，'+hhmm(inBy)+' 前从东门开出，'+hhmm(outBy)+' 前出南门。'+margin+'。</b>'+
-      '<p>途中最晚离开时间约为'+waypoints+'。已晚就减停，按工作人员指引选择开放出口。少停方案在东门的最晚出发时刻约为 '+hhmm(liteBy)+'。</p>'+
+      '<p>途中最晚离开时间约为'+waypoints+'。已晚就减停，按工作人员指引选择开放出口。少停方案在东门的最晚出发时刻约为 '+hhmm(liteBy)+'。</p>'+check+
       '<p>'+why+' 这些是行程判断点，不是景区放行时间。排队、清雪和临时管制可能进一步挤占时间。</p></div>';
   }
   function renderLakeTable(d,row) {
