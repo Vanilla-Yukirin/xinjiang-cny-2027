@@ -69,6 +69,11 @@
 .rental .dim-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:15px}
 .rental .dim-fields input{width:100%;padding:8px;margin-top:5px}
 .rental #trunk-figure:empty{display:none}
+.rental #day-bags label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-block-end:1px solid var(--line)}
+.rental #day-bags select{width:5em;min-height:40px;flex-shrink:0}
+.rental #day-bags summary{font-weight:700}
+.rental #slot-option{margin:8px 0}
+.rental #bag-review{margin-top:10px}
 .rental #trunk-grid:not(:has(svg)){display:block}
 @media(max-width:800px){
  .rental .car-hero p{max-width:65%}
@@ -156,9 +161,16 @@
         <div>
           <div id="trunk-mode" class="choices" role="group" aria-label="试装载客方式">
             <button type="button" data-trunk="self" aria-pressed="true">自驾 · 5 人</button>
-            <button type="button" data-trunk="charter" aria-pressed="false">包车 · 6 人</button>
+            <button type="button" data-trunk="charter" aria-pressed="false">全程包车 · 6 人</button>
+            <button type="button" data-trunk="mixed" aria-pressed="false" hidden>赛湖当天 · 6 人</button>
           </div>
           <p id="trunk-hint"></p>
+          <p class="muted" id="preview-note"></p>
+          <details id="day-bags" hidden open>
+            <summary>赛湖当天带哪几件？</summary>
+            <p class="muted">先选中行李表里的机舱随身包，可按实际改件数。餐食、保暖衣物和司机行李另留空间。大件先和酒店确认寄存。</p>
+            <div id="day-load"></div>
+          </details>
           <div class="dim-fields">
             <label>纵深 cm<input id="trunk-length" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
             <label>净宽 cm<input id="trunk-width" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
@@ -187,6 +199,10 @@
     </div>
     <div class="hour-summary" aria-live="polite"><b id="duration"></b><span id="billing"></span></div>
     <p class="muted">租期按两时刻相减。超时、取整、保障另计等规则要问门店。包车另问每日出车时长和等候上限。</p>
+    <div id="slot-option">
+      <p id="schedule-fit" class="note" aria-live="polite"></p>
+      <button id="align-slot" type="button" hidden>按分时行程调整询价时段</button>
+    </div>
     <div class="choices" id="letters" role="group" aria-label="询价对象">
       <button type="button" data-kind="self" aria-pressed="true">自驾租车</button>
       <button type="button" data-kind="mixed" aria-pressed="false">赛湖单日包车</button>
@@ -240,6 +256,7 @@
 
   <section class="panel" id="check" aria-labelledby="check-title">
     <h2 id="check-title">下单和取车前核对 <span class="pill" id="progress"></span></h2>
+    <p id="bag-review" class="warn" role="status" hidden></p>
     <p>按选中的用车方案分别记录。费用填齐后，仍要逐项确认能坐、能装、能进景区。</p>
     <div id="checklist"></div>
     <p class="muted">出车前、返程前分别看路况和景区通知。驾驶员疲劳、装备不符或遇管制就调整行程。<a href="trip.html#drive">查景区规则和电话</a> · <a href="trip.html#maps">重算分段路线</a></p>

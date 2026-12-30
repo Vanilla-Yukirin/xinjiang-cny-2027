@@ -30,6 +30,7 @@
 .ledger .expense p{font-size:13px}
 .ledger .check{display:flex;align-items:flex-start;gap:9px;background:var(--fog);padding:10px 12px;border-radius:10px}
 .ledger .check input{width:19px;height:19px;flex:none;margin:2px 0}
+.ledger .check.recheck{background:#fff3de;color:#753c1d}
 .ledger .card{min-width:0;border:1px solid var(--line);border-radius:12px;background:#fafcfb;padding:15px;display:flex;flex-direction:column;gap:8px}
 .ledger .card h3{margin:0}
 .ledger .card p{margin-top:0}
@@ -156,6 +157,7 @@
    </div>
   </div>
   <p id="view-label" class="guide"></p>
+  <p class="guide" id="budget-ticket-review" hidden>原票价已保留，复核前暂不计入预估。<a href="#tickets">核对景区用车和票价 ↓</a></p>
   <p id="budget-food-estimate" class="warn" role="status" hidden></p>
   <div class="note" id="budget-itinerary" hidden>
    <strong id="budget-route-title"></strong>

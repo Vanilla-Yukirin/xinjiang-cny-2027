@@ -1,89 +1,158 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
-  const routeData=window.XJRoads;
+  const roads=window.XJRoads;
   const inputs=['litres','petrol','local-km','swan-km','moon-km','ski-km'].map($);
+  const [litres,petrol,local,swan,moon,ski]=inputs;
   const id=n=>'M'+String(n).padStart(2,'0');
-  function draw() {
-    const ili=XJ.line==='B';
-    const week=XJWeek.read(),custom=!!XJWeek.carKey();
-    const days=ili?XJ.read('days'):null;
-    const east=days?.[2]?.variant==='east', kurd=days?.[4]?.variant==='kurd';
-    $('fuel-ili').hidden=!ili||custom;
-    const [a,b,c,swan,moon,ski]=inputs;
-    $('swan-option').hidden=swan.disabled=kurd;
-    $('ski-option').hidden=ski.disabled=kurd;
-    $('fuel-branch').hidden=!east&&!kurd&&!custom;
-    $('fuel-branch').textContent=(east?'住东门，M01 移至 D2，只算一次。':'')+
-      (kurd?'库尔德宁只算 M04、M28。天鹅泉、那拉提和哈茵赛均不计入。':'')+
-      '切换后请重核手填的额外公里。';
-    $('fuel-extra').textContent=ili?'另加公里都计入 D3 以外的自驾日。'+
-      (east?'D3 只算环湖与回伊宁。':'赛湖单日包车时另核司机实际用车里程。'):'';
-    if(custom){
-      $('fuel-branch').textContent='跟随七天时间表，已取消的路段不计。只累计量过的参照里程。市区、酒店偏移和景区内接驳请另核。'+
-        (week[6].blocked?'市区还车路线缺失，当前只能看已列路段。':'');
-      $('fuel-extra').textContent='额外公里可补市内和未量路段。若 D3 单独包车，只填其他自驾日的额外公里。';
+  const sum=values=>values.reduce((a,b)=>a+b,0);
+  const valid=input=>input.validity.valid && Number.isFinite(input.valueAsNumber);
+  let manual={},defaults={};
+
+  function tollLink(n){
+    const road=roads[n];
+    return '<a href="'+road.href[2].replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">'+
+      id(n)+' '+(Number.isFinite(road.toll)?XJ.money(road.toll):'未标价')+'</a>';
+  }
+  function totals(parts){
+    const legs=parts.flatMap(p=>p.legs);
+    const tolls=legs.map(n=>roads[n].toll).filter(Number.isFinite);
+    const unknown=legs.length-tolls.length;
+    const km=sum(legs.map(n=>roads[n].km))+sum(parts.map(p=>p.lake+p.extra));
+    const toll=tolls.length?'通行费已标价样本 '+XJ.money(sum(tolls))+(unknown?'，另有 '+unknown+' 段未标价':''):
+      '通行费待核';
+    return {km,toll};
+  }
+  function draw(){
+    const week=XJWeek.read(), ili=XJ.line==='B', blocked=!!week[6].blocked;
+    const [,d2,d3,d4,d5]=week;
+    const east=ili&&d2.variant==='east', lake=ili&&!!d3.lake;
+    const via=ili&&d4.variant==='via', hasSwan=via||(ili&&d4.variant==='direct');
+    const skiLegs=ili?d5.rows.filter(r=>[7,27].includes(r.code)&&!r.taxi).map(r=>r.code):[];
+    const rental=XJ.read('rental');
+    const mixed=rental?.mode==='mixed'&&lake&&!east;
+    const charter=rental?.mode==='charter';
+    const split=lake&&!charter;
+    const notices=[];
+    // Saved detour choices are a comparison only. Never override the latest route.
+    defaults={'swan-km':via,'moon-km':lake&&d3.variant==='moon','ski-km':false};
+    for(const [input,name,available] of [[swan,'swan',hasSwan],[moon,'moon',lake],[ski,'ski',!!skiLegs.length]]){
+      $(name+'-option').hidden=input.disabled=!available;
+      input.checked=available&&(manual[input.id]??defaults[input.id]);
     }
-    const extra=c.valueAsNumber;
-    const known=a.validity.valid&&b.validity.valid&&Number.isFinite(a.valueAsNumber)&&Number.isFinite(b.valueAsNumber);
-    const unit=known?a.valueAsNumber*b.valueAsNumber/100:NaN;
-    if (!c.validity.valid || !Number.isFinite(extra)) {
-      $('fuel-parts').textContent='请填额外公里数。没有绕路就填 0。';
+    $('fuel-ili').hidden=swan.disabled&&moon.disabled&&ski.disabled;
+    if(east) notices.push('D2 到东门，M01 只算一次。');
+    if(ili&&!lake) notices.push('本次不环湖，停用赛湖单日包车。');
+    if(ili&&d4.variant==='kurd') notices.push('库尔德宁按实际去回程计，中沟内部路程另量。');
+    if(skiLegs.length) notices.push('哈茵赛往返 '+sum(skiLegs.map(n=>roads[n].km)).toFixed(1)+' km，'+
+      (ski.checked?'已按手选计入，先核车辆准入，别再加到额外公里。':'仅确认能开车进入并勾选后计入，换乘费另核。'));
+    if([swan,moon,ski].some(el=>el.disabled&&Object.hasOwn(manual,el.id))) notices.push('未经过的手选路段已保留，本次不计。');
+    if(XJWeek.carKey()) notices.push('按七天表实际走法，只计已量路段，改道后请重核额外公里。');
+    if(blocked) notices.push('D6 尚未回到机场城市，原还车和送机计划待重排。');
+    const changeSwan=hasSwan&&swan.checked!==via;
+    const changeMoon=lake&&moon.checked!==defaults['moon-km'];
+    if(changeSwan||changeMoon) notices.push('手选与七天表不同，单列对照，不改行程和报价。');
+    $('fuel-branch').hidden=!notices.length;
+    $('fuel-branch').textContent=notices.join('');
+    $('fuel-extra').textContent=mixed?'另加公里只填其余自驾日。D3 暂按上方油耗试算，另向司机核实际油耗、里程和限额。':
+      split?'另加公里计入 D3 以外的自驾日，别重复加环湖段。':'另加公里只补实际用车的未量路段。';
+    const output=$('fuel-parts');
+    if(!valid(local)){
+      output.textContent='请填额外公里数。没有绕路就填 0。';
       return;
     }
-    const parts=[];
-    if (custom) {
-      for(const {n,legs,lake} of XJWeek.drives(week)){
-        if(!legs.length&&!lake)continue;
-        const note=lake?'<a href="trip.html#sayram">含环湖 '+lake.toFixed(1)+' km</a>':
-          legs.includes(12)||legs.includes(14)?'以景区附近为参照，进出酒店另算。':'只计已量路段。';
-        parts.push(['D'+n+' '+(week[n-1].choices[week[n-1].variant]||week[n-1].short),legs,lake,note]);
-      }
-      if(extra)parts.push(['另加里程',[],extra,'手动补充，另核通行费。']);
-      if(!parts.length){
-        $('fuel-parts').textContent='取消相应行程后，暂无已量取路段可计。请按实际用车填入额外公里。';
-        return;
-      }
-    } else if (ili) {
-      if (east) parts.push(['D2 伊宁至赛湖东门',[1],0,'按东门停车场定位，住宿绕行另量。']);
-      parts.push([east?'D3 环湖回伊宁':'D3 赛湖',east?[2]:[1,2],moon.checked?66.984:64.379,
-        '<a href="trip.html#sayram">湖内约 '+(moon.checked?'67.0':'64.4')+' km</a>']);
-      const later=kurd?[4,28]:[...(swan.checked?[3,19]:[6]),...(ski.checked?[7,27]:[]),20];
-      const label=kurd?'库尔德宁游客中心往返':'那拉提往返';
-      parts.push([(east?'D4–6 ':'其他自驾日 · ')+label,later,extra,'另加 '+extra+' km。'+
-        (kurd?'镇上住宿至检票口和中沟内路程另量。':'其余景区内路程另量。')]);
-    } else {
-      parts.push([XJ.line==='A'?'天池、南山和吐鲁番':'布尔津及禾木游客中心往返',
-        XJ.line==='A'?[10,23,11,24,12,15,14]:[17,18,21,22],extra,'另加 '+extra+' km']);
+    const extra=local.valueAsNumber;
+    const known=valid(litres)&&valid(petrol);
+    const unit=known?litres.valueAsNumber*petrol.valueAsNumber/100:NaN;
+    const parts=XJWeek.drives(week).map(({n,legs,lake})=>{
+      if(n===5 && ski.checked) legs=[...new Set([...legs,...skiLegs])];
+      return {n,legs,lake,extra:0};
+    }).filter(p=>p.legs.length||p.lake);
+    if(extra) parts.push({n:0,legs:[],lake:0,extra});
+    if(!parts.length){
+      output.textContent='暂无已量取路段可计。按实际用车补充额外公里，另核通行费。';
+      return;
     }
-    let total=0;
-    let otherKm=0,otherTolls=0;
-    $('fuel-parts').innerHTML=parts.map(([name,legs,add,note])=>{
-      const km=legs.reduce((s,n)=>s+routeData[n].km,add);
-      total+=km;
-      const tolls=legs.filter(n=>Number.isFinite(routeData[n].toll));
-      const subtotal=tolls.reduce((s,n)=>s+routeData[n].toll,0);
-      if (east && !legs.includes(2)) { otherKm+=km; otherTolls+=subtotal; }
-      const links=legs.map(n=>'<a href="'+routeData[n].href[2].replaceAll('&','&amp;')+'" target="_blank" rel="noopener noreferrer">'+id(n)+' '+(Number.isFinite(routeData[n].toll)?XJ.money(routeData[n].toll):'未标价')+'</a>');
-      return '<p class="note"><b>'+name+' · '+km.toFixed(1)+' km · 油费 '+XJ.money(unit*km)+'</b><br>'+note+(legs.length?'<br>通行费样本 ':'')+links.join(' / ')+(tolls.length?'，已标价合计 '+XJ.money(subtotal):'')+'</p>';
-    }).join('')+(east&&week[2].lake?'<p><strong>除 D3 外小计</strong>（含 D2 去东门和另加公里）约 '+otherKm.toFixed(1)+
-      ' km，油费 '+XJ.money(unit*otherKm)+'，已标价通行费样本 '+XJ.money(otherTolls)+'。填报价时只计一次。</p>':'')+
-      '<p><strong>'+(week[6].blocked?'不完整里程，已计入约 ':'自驾约 ')+total.toFixed(1)+' km，油费 '+XJ.money(unit*total)+'</strong>。'+(known?'按未取整的公里数计算。':'请填实际油耗和油价后再估算。')+'</p>';
+    const other=parts.filter(p=>p.n!==3), day=parts.filter(p=>p.n===3);
+    function amount(items,title,contract=false){
+      if(!items.length) return title+'暂无已量路段，费用待核';
+      const {km,toll}=totals(items);
+      return title+'约 '+km.toFixed(1)+' km，'+(contract?'仅合同未含时参考油费 ':'油费 ')+XJ.money(unit*km)+'。'+toll;
+    }
+    const heading=blocked?'不完整里程 · ':'';
+    const extraNote=extra?'含另加 '+extra+' km。':'';
+    let main;
+    if(mixed){
+      main='<strong>'+heading+amount(other,'自驾')+'</strong>。'+extraNote+'不含 D3，只填在其余自驾日。'+
+        '<br><b>'+amount(day,'D3 单日包车',true)+'</b>。单日包价已含的油路停车费填 0，别再抄进自驾栏。';
+    }else if(charter){
+      main='<strong>'+heading+amount(parts,'全程包车',true)+'</strong>。只补合同未含的油路停车费，已含填 0，不再加自驾费。';
+    }else{
+      main='<strong>'+heading+amount(parts,'自驾')+'</strong>。';
+      if(split) main+='<br>'+amount(other,'除 D3 外小计')+'。'+extraNote+'<br>'+amount(day,'D3 自驾')+'。分栏填，别再加总数。';
+    }
+    const details=parts.map(p=>{
+      if(!p.n)return '<p>另加 '+extra+' km，手填路段的通行费另核。</p>';
+      const d=week[p.n-1];
+      const choice=d.choices[d.variant]||d.short;
+      const title=p.lake?(east?'环湖回伊宁':'赛湖往返'):(choice.includes(d.short)?choice:d.short+' · '+choice);
+      const km=totals([p]).km;
+      const fuel=known?' · '+(charter||mixed&&p.n===3?'未含时参考油费 ':'油费 ')+XJ.money(unit*km):'';
+      const note=p.lake?'，含<a href="trip.html#sayram">环湖 '+p.lake.toFixed(1)+' km</a>':
+        p.legs.includes(12)||p.legs.includes(14)?'，以景区附近为参照，进出酒店另算':'';
+      return '<p>D'+p.n+' '+title+' · '+km.toFixed(1)+' km'+note+fuel+'<br>'+p.legs.map(tollLink).join(' / ')+'</p>';
+    }).join('');
+    let alternative='';
+    if(changeSwan||changeMoon){
+      const revised=parts.map(p=>{
+        if(p.n===4&&changeSwan) return {...p,legs:swan.checked?[3,19]:[6]};
+        if(p.n===3&&changeMoon) return {...p,lake:moon.checked?66.984:64.379};
+        return p;
+      });
+      const labels=[];
+      if(changeMoon) labels.push(moon.checked?'D3 加月亮湾':'D3 不去月亮湾');
+      if(changeSwan) labels.push(swan.checked?'D4 经天鹅泉':'D4 直达那拉提');
+      if(ski.checked) labels.push('D5 含哈茵赛往返');
+      const comparison=[];
+      if(!mixed) comparison.push(amount(revised,charter?'全程包车合计':'全程自驾合计',charter));
+      if(split){
+        comparison.push(amount(revised.filter(p=>p.n!==3),'除 D3 外自驾'));
+        comparison.push(amount(revised.filter(p=>p.n===3),mixed?'D3 单日包车':'D3 自驾',mixed));
+      }
+      alternative='<p class="warn"><b>手选对照 · '+labels.join('、')+'</b><br>'+comparison.join('。<br>')+'。与七天表二选一，不相加。</p>';
+    }
+    output.innerHTML='<p class="note">'+main+'</p><p class="muted">'+
+      (known?'油费按未取整里程估算。':'请填实际油耗和油价。')+
+      '通行费只列有标价的导航样本，未标价和另加路段另核。</p>'+alternative+details;
   }
-  function load() {
+  function load(){
     const stored=XJ.read('fuel')||{};
-    for(const el of inputs) {
+    manual={};
+    for(const el of inputs){
       const value=stored[el.id];
-      if(el.type==='checkbox') el.checked=typeof value==='boolean'?value:el.defaultChecked;
-      else el.value=typeof value==='string'&&/^\d{0,5}(?:\.\d{1,2})?$/.test(value)?value:el.defaultValue;
+      if(el.type==='checkbox'){
+        // Old saves included unchecked defaults even when only the oil price changed.
+        const override=stored.manual?stored.manual[el.id]:value!==el.defaultChecked?value:null;
+        if(typeof override==='boolean') manual[el.id]=override;
+      }else el.value=typeof value==='string'&&/^\d{0,5}(?:\.\d{1,2})?$/.test(value)?value:el.defaultValue;
     }
     draw();
   }
   for(const el of inputs) el.addEventListener('input',()=>{
-    XJ.write('fuel',Object.fromEntries(inputs.map(f=>[f.id,f.type==='checkbox'?f.checked:f.value])));
+    if(el.type==='checkbox'){
+      if(el.checked===defaults[el.id]) delete manual[el.id];
+      else manual[el.id]=el.checked;
+    }
+    XJ.write('fuel',{...Object.fromEntries(inputs.map(f=>[f.id,f.type==='checkbox'?f.checked:f.value])),manual});
     draw();
   });
   window.addEventListener('planchange',load);
   window.addEventListener('rentalroutechange',draw);
+  window.addEventListener('pageshow',event=>{if(event.persisted)load();});
+  window.addEventListener('storage',event=>{
+    const group='/'+XJ.line+'/'+XJ.date+'/';
+    if(!event.key||event.key.endsWith(group+'fuel')) load();
+    else if(event.key.endsWith(group+'rental')) draw();
+  });
   load();
 })();

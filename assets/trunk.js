@@ -5,17 +5,16 @@ window.XJTrunk = (() => {
   const get = id => document.getElementById(id);
   const fields = ['length','width','height'].map(n => get('trunk-'+n));
   const labels = {hard:'硬箱',soft:'软包',ski:'雪具',cabin:'随身包'};
-  const modes = {self:5,charter:6};
-  let layout = '232', mode = 'self', bags, dims;
-  function manifest() {
-    const data = XJ.read('packing') || {};
-    const rows=Array.isArray(data.bags) ? data.bags : [];
+  const modes = {self:5,charter:6,mixed:6};
+  let layout = '232', mode = 'self', bags, dayBags, dims, rows, stamp;
+  function manifest(data,day=false) {
     const complete=Array.from({length:5},(_,i) => data.ready?.[i] === true).every(Boolean);
     let count=0, litres=0, valid=complete;
     const pieces=[], types = new Map();
-    for(const r of rows) {
-      if(!r || !Number.isInteger(r.qty) || r.qty < 0 || r.qty > 100) { valid=false; continue; }
-      if(r.qty === 0) continue;
+    for(const [i,entry] of rows.entries()) {
+      if(!entry || !Number.isInteger(entry.qty) || entry.qty < 0 || entry.qty > 100) { valid=false; continue; }
+      const r=day?{...entry,qty:dims.dayLoad.qty[i]}:entry;
+      if(!r.qty) continue;
       count+=r.qty;
       if(![r.l,r.w,r.h].every(n => Number.isFinite(n)&&n>0&&n<=1000) ||
           !Number.isInteger(r.person) || r.person<1 || r.person>5 || !Object.hasOwn(labels,r.kind)) {
@@ -28,7 +27,7 @@ window.XJTrunk = (() => {
       litres+=r.qty*dim[0]*dim[1]*dim[2]/1e6;
       for(let k=0;k<r.qty&&pieces.length<40;k++) pieces.push({dim,id:pieces.length+1,person:r.person,kind:labels[r.kind]});
     }
-    valid=valid && data.summary?.complete===true && count===data.summary.pieces;
+    valid=valid && data.summary?.complete===true && (day?bags.valid:count===data.summary.pieces);
     const desc=Array.from(types,([k,n])=>k+' cm × '+n+' 件').join('、');
     return {pieces,count,litres,valid,desc};
   }
@@ -91,7 +90,9 @@ window.XJTrunk = (() => {
     return svg.join('')+'<p class="muted">按图中编号，宽 × 深 × 高（厘米）</p><ol>'+list.join('')+'</ol>';
   }
   function draw() {
+    const loadBags=mode==='mixed'?dayBags:bags;
     const output=get('trunk-result'), chart=get('trunk-figure');
+    get('day-bags').hidden=mode!=='mixed';
     const rear=modes[mode]-2-Number(layout[1]);
     get('trunk-hint').textContent=layout.split('').join('+')+' · '+(!rear?'第三排全倒后再量。':
       '第三排留 '+rear+' 人座位，'+(rear===Number(layout[2])?'不能放倒。':'只量余座允许放倒后可用的区域。'));
@@ -100,35 +101,52 @@ window.XJTrunk = (() => {
     const [D,W,H]=fields.map(f=>Math.floor(Number(f.value)*10+1e-8));
     const missing=fields.some(f=>!f.value);
     const bad=fields.some(f=>!f.validity.valid);
-    const known=bags.valid ? '共 '+bags.count+' 件，外廓合计约 '+Math.ceil(bags.litres)+' L。' : '';
+    const known=loadBags.valid ? '共 '+loadBags.count+' 件，外廓合计约 '+Math.ceil(loadBags.litres)+' L。' : '';
     if(bad) {
       output.className='warn';
       output.textContent='请按厘米填 1 至 600 之间的数，最多一位小数。';
-    } else if(!bags.valid) {
+    } else if(!loadBags.valid) {
       output.textContent='五人的件数和尺寸尚未全部确认，请先补全行李表。'+(!missing?'测得的可用长方体约 '+Math.floor(D*W*H/1e6)+' L。':'');
-    } else if(!bags.count) {
-      output.textContent='五人均确认未带行李，请核对随身包。';
+    } else if(!loadBags.count) {
+      output.textContent=mode==='mixed'?'还没选赛湖当天要带的行李。请核对随身包和当日补给。':'五人均确认未带行李，请核对随身包。';
     } else if(missing) {
       output.textContent=known+'等车行回复后补齐三个尺寸。';
-    } else if(bags.count>40) {
+    } else if(loadBags.count>40) {
       output.textContent=known+'超过 40 件，请门店按清单实测。';
     } else {
-      const result=pack(bags.pieces,W,D,H);
+      const result=pack(loadBags.pieces,W,D,H);
       output.className=result.placed?'note':'warn';
       output.textContent=known+'可用长方体约 '+Math.floor(W*D*H/1e6)+' L。'+(result.reason||'找到一种一层摆法。按图请门店试装，确认尾门能关严。');
       if(result.placed) chart.innerHTML=figure(W,D,result.placed);
     }
   }
+  function dayInputs() {
+    get('day-load').innerHTML=!bags.valid?'请先补齐五人行李件数和尺寸。':
+      rows.map((r,i)=>{
+        if(!r.qty)return '';
+        const opts=Array.from({length:r.qty+1},(_,j)=>'<option value="'+j+'"'+(dims.dayLoad.qty[i]===j?' selected':'')+'>'+j+' 件</option>');
+        return '<label>'+r.person+' 号 · '+labels[r.kind]+' '+[r.l,r.w,r.h].join('×')+
+          ' cm<select data-bag="'+i+'">'+opts.join('')+'</select></label>';
+      }).join('')||'行李表暂无物品。';
+  }
   function load(key,kind='self') {
     layout=key;
-    mode=kind==='charter'?'charter':'self';
-    bags=manifest();
+    mode=Object.hasOwn(modes,kind)?kind:'self';
+    const data=XJ.read('packing')||{};
+    rows=Array.isArray(data.bags)&&data.bags.length<=150?data.bags:[];
+    bags=manifest(data);
+    stamp=JSON.stringify([bags.valid,rows.map(r=>[r?.person,r?.kind,r?.qty,r?.l,r?.w,r?.h,r?.kg])]);
     const raw=XJ.read('trunk');
     dims={};
     for(const k of ['232','223','222']) for(const m of Object.keys(modes)) {
       const col=raw?.[k+m];
       dims[k+m]=fields.map((_,i)=>typeof col?.[i]==='string'&&/^\d{1,3}(?:\.\d)?$/.test(col[i])?col[i]:'');
     }
+    const old=raw?.dayLoad?.stamp===stamp ? raw.dayLoad.qty : [];
+    dims.dayLoad={stamp,qty:rows.map((r,i)=>Number.isInteger(old?.[i])&&old[i]>=0&&old[i]<=r?.qty?
+      old[i]:r?.kind==='cabin'?r.qty:0)};
+    dayBags=manifest(data,true);
+    dayInputs();
     get('trunk-mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trunk===mode)));
     fields.forEach((f,i)=>f.value=dims[layout+mode][i]);
     draw();
@@ -137,13 +155,34 @@ window.XJTrunk = (() => {
     dims[layout+mode]=fields.map(el=>el.validity.valid?el.value:'');
     XJ.write('trunk',dims);
     draw();
+    window.dispatchEvent(new Event('trunkchange'));
   }));
+  get('day-load').addEventListener('change',e=>{
+    const i=Number(e.target.dataset.bag),qty=Number(e.target.value);
+    if(!Number.isInteger(i)||!rows[i]||!Number.isInteger(qty)||qty<0||qty>rows[i].qty)return;
+    dims.dayLoad.qty[i]=qty;
+    XJ.write('trunk',dims);
+    dayBags=manifest(XJ.read('packing')||{},true);
+    draw();
+    window.dispatchEvent(new Event('trunkchange'));
+  });
   get('trunk-mode').addEventListener('click',e=>{
     const k=e.target.closest('button')?.dataset.trunk;
-    if(Object.hasOwn(modes,k)) load(layout,k);
+    if(Object.hasOwn(modes,k)) {
+      load(layout,k);
+      window.dispatchEvent(new Event('trunkpreview'));
+    }
   });
   return {
     load,
-    letter:()=>bags?.valid && bags.count ? '五人行李外廓（含轮）为 '+bags.desc+'。请按以上坐法核对能否装下。' : '五人行李尺寸另报，请告知关门后可用净宽、纵深和净高。'
+    current:()=>mode,
+    // A physical check applies to a particular set of bags, seats and measured space.
+    checkKey:key=>JSON.stringify([layout,stamp,dims[layout+(key==='mixed'?'self':key)],
+      ...(key==='mixed'?[dims[layout+'mixed'],dims.dayLoad.qty]:[])]),
+    letter:(day=false)=>{
+      const b=day?dayBags:bags;
+      if(day)return b.valid&&b.count?'赛湖当天预计随车行李 '+b.desc+'，请另给司机物品和补给留空间。':'当天随身行李量另确认。';
+      return b?.valid && b.count ? '五人行李外廓（含轮）为 '+b.desc+'。请按以上坐法核对能否装下。' : '五人行李尺寸另报，请告知关门后可用净宽、纵深和净高。';
+    }
   };
 })();
