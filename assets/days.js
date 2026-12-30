@@ -5,9 +5,17 @@
   // It uses the same route options and delays without changing the active day.
   if (plan === window.XJ) {
     window.XJWeek = Object.freeze({
-      read(line=plan.line,date=plan.date) {
+      read(line=plan.line,date=plan.date,vehicle) {
         if (!Object.hasOwn(plan.lines,line) || ![8,9].includes(+date)) throw new Error('Invalid itinerary');
-        return schedule({line,date:+date,read:part=>plan.read(part,line,+date)});
+        return schedule({line,date:+date,read:part=>part==='rental' && vehicle!==undefined?vehicle:plan.read(part,line,+date)});
+      },
+      carTime(line=plan.line,date=plan.date,vehicle=plan.read('rental',line,+date)) {
+        const days=window.XJWeek.read(line,date,vehicle);
+        const start=days[1].carStart;
+        const handoff=days.find(d=>Number.isInteger(d.carEnd));
+        const end=handoff?(handoff.n-2)*1440+handoff.carEnd:null;
+        const issue=days.flatMap(d=>d.carIssues||[]).join(' ');
+        return {issue,start,end,elapsed:end===null?null:end-start};
       },
       roadParam(day,row) {
         // Travel times can cross midnight. Keep the source day and signed minutes together.
@@ -111,6 +119,13 @@
     ['克勒涌珠',10,25,20], ['松树头',30,20,10], ['南门',10,0,0]
   ];
   let settings, flights, rental, week, active;
+  const charter=()=>rental?.mode==='charter';
+  const endDay=()=>plan.line==='A'&&rental?.endDay===5?5:6;
+  const skipLake=()=>['stay','stuck'].includes(settings[3].variant);
+  function carConflict(d,message) {
+    (d.carIssues??=[]).push(message);
+    alertDay(d,message);
+  }
 
   function readFlights() {
     const price = plan.read('flights');
@@ -395,7 +410,7 @@
       drive(d,{A:36,B:35,C:16}[line],0,'实际按各自酒店重算。',true);
       meal(d,'办入住，晚到者补餐',25,'航程中先解决正餐。酒店周边店铺可能已打烊，留些干粮。');
       if(d.clock>=1440) alertDay(d,'预计 '+clock(d.clock,1)+' 才安顿好。提前约定跨夜留房，检查 D2 的顺延时间。');
-      d.advice = line==='B' ? 'D3 的赛湖车牌预约应提前查，'+date(0)+' 就看名额，没拿到车牌先问补录或换车。' :
+      d.advice = line==='B' && !skipLake() ? 'D3 的赛湖车牌预约应提前查，'+date(0)+' 就看名额，没拿到车牌先问补录或换车。' :
         '核对 D2 门店营业时段、雪地胎和行李空间，取车后再按当天路况决定行程。';
       return;
     }
@@ -442,14 +457,13 @@
     add(d,'休整，复查路况',90,'风雪大就留在室内。确认接驳、退改和次日安排。','rest');
   }
   function returnCar(d) {
-    if(rental?.mode==='charter') {
-      add(d,'核对包车结束地点',30,'向司机确认费用、行李和酒店接送，次日送机单独约。');
-      return;
-    }
-    add(d,'补油、验车还车',60,'按约定油量交车，核对外观、里程以及押金和预授权。');
-    if(rental?.endDay===d.n && isClock(rental.dropoff) && d.clock>minute(rental.dropoff)) {
-      alertDay(d,'预计还车 '+clock(d.clock,d.n)+'，超过用车页的 '+rental.dropoff+'。减点或和门店重约，确认超时费。');
-    }
+    if(charter()) add(d,'核对包车结束地点',30,'向司机确认费用、行李和酒店接送，次日送机单独约。');
+    else add(d,'补油、验车还车',60,'按约定油量交车，核对外观、里程以及押金和预授权。');
+    d.carEnd=d.clock;
+    if(!isClock(rental?.dropoff))return;
+    const extra=(d.n-endDay())*1440+d.clock-minute(rental.dropoff);
+    if(extra>0)carConflict(d,'预计 D'+d.n+' '+clock(d.clock,d.n)+(charter()?' 结束包车':' 还车')+
+      '，超过用车页约定的 D'+endDay()+' '+rental.dropoff+' 约 '+span(extra)+'。减点或重约，确认超时费。');
   }
 
   function routeB(d) {
@@ -457,14 +471,14 @@
     switch(d.n) {
       case 2:
         if(v==='east'){
-          d.short='东门过夜'; d.title='下午提前到赛湖东门，明早入园';
+          d.short='东门过夜'; d.title=skipLake()?'到赛湖东门附近暂住，次日行程待定':'下午提前到赛湖东门，明早入园';
           d.cut='省去老城和博物馆。取车晚、门外住宿未落实或果子沟不能通行，改回伊宁市内方案。';
-          d.backup='先核实东门周边冬季住宿、供暖、晚餐和车位。当天不默认能提前入园，车牌预约仍按 D3 查。';
+          d.backup=skipLake()?'D3 已模拟封路。尚未出发时建议直接改住伊宁，已经到东门就找续住和返城方案。':'先核实东门周边冬季住宿、供暖、晚餐和车位。当天不默认能提前入园，车牌预约仍按 D3 查。';
           add(d,'试车、补油、备好两天简餐',60,'取车时按五人实际坐法试装。先确认 G30 和东门外住处的通行情况。');
           meal(d,'伊宁市内午餐',55,'早一点吃完，留出风雪和途中休息时间。');
           drive(d,1,15,'经果子沟到东门参照点。确认住宿在检票口外、冬季有车位。');
           add(d,'从东门参照点去住处，办理入住',45,'此处仅计本团预留。没有定位前不能保证酒店就在停车场旁。');
-          alertDay(d,'D2 改住东门，伊宁首段连住改为 D1、D3 分开订。用车按整段重新询价，不能沿用伊宁市区出发的 D3 单日包车报价。');
+          alertDay(d,skipLake()?'D3 暂留东门。请重排伊宁住宿、环湖预约和包车。':'D2 改住东门，伊宁首段连住改为 D1、D3 分开订。用车按整段重新询价，不能沿用伊宁市区出发的 D3 单日包车报价。');
           break;
         }
         if(v==='rest') {inTown(d);break;}
@@ -475,7 +489,8 @@
           add(d,'伊犁州博物馆',120,'冬季常规周二至周日 10:30–17:30。春节先问 0999-8227785，未确认就改逛老城。');
           if(d.clock>1050) alertDay(d,'超出州博物馆常规冬季时段。先核春节公告，必要时删去。');
         } else add(d,'伊犁老城散步',120,'按体力选开放街巷，留出打车或找停车位的时间。');
-        add(d,'回六星街，确认次日出车',45,'核车牌、果子沟路况、赛湖东门和南门开放情况。');
+        if(skipLake()) add(d,'回六星街，确认次日安排',45,'已取消环湖，核对改签、退款和市内活动。');
+        else add(d,'回六星街，确认次日出车',45,'核车牌、果子沟路况、赛湖东门和南门开放情况。');
         break;
       case 3: lake(d);break;
       case 4:
@@ -550,7 +565,7 @@
     add(d,'天池开放步道',short?60:135,'只走开放区域。天色转差就收队，不为了索道多等。');
     add(d,'集合，换区间车下山',60,'仅为排队和换乘预留。先核末班，别卡点。');
     drive(d,23);
-    if(d.n===6) returnCar(d);
+    if(d.n===6 && endDay()===6) returnCar(d);
   }
   function routeA(d) {
     const v=d.variant;
@@ -586,7 +601,7 @@
           if(d.n===6 || rental?.endDay===5) returnCar(d);
           add(d,'回乌市入住',35,'若 D6 仍要用车，先核续租和保险。');
         } else if(v==='tianchi') {
-          if(rental?.endDay===5) alertDay(d,'用车页选择 D5 还车。补天池前需续租或另约往返包车。');
+          if(endDay()===5) carConflict(d,'原用车到 D5 结束。D6 补天池前需延长用车或另约往返包车。');
           d.title='只补一处天池'; tianchi(d,false);
         } else {
           if(v==='rest') inTown(d);
@@ -672,18 +687,20 @@
       const lakeTrip = plan.line==='B' && i===3 && !restoring;
       if(!lakeTrip && d.extra) add(d,'额外等候',d.extra,'模拟延误或临时调整。');
       if(i===2) {
-        if(rental?.mode==='charter') add(d,'与司机确认用车',30,'核乘坐人数、行李、保险、路况和每日接送点。');
+        d.carStart=d.clock;
+        if(charter()) add(d,'与司机确认用车',30,'核乘坐人数、行李、保险、路况和每日接送点。');
         else add(d,'取车、验车、试装行李',60,'优先七座四驱 SUV，六座备选。确认第三排分折、四条雪地胎、除霜和防滑装备。');
-        if(isClock(rental?.pickup) && d.actual+d.extra!==minute(rental.pickup)) {
-          alertDay(d,'与用车页约定的 '+rental.pickup+' 开始时刻不同，请和门店或司机重约。');
+        if(isClock(rental?.pickup) && d.carStart!==minute(rental.pickup)) {
+          carConflict(d,'D2 预计 '+clock(d.carStart,d.n)+(charter()?' 与司机会合':' 取车')+'，与用车页的 '+rental.pickup+' 不同。先和门店或司机核对。');
         }
       }
       if(restoring || d.localOnly) {
         inTown(d);
-        if(i===6 && d.place===main() && rental?.endDay!==5) returnCar(d);
+        if(i===endDay() && d.place===main()) returnCar(d);
       } else if(plan.line==='B') routeB(d);
       else if(plan.line==='A') routeA(d);
       else routeC(d);
+      if(i===endDay() && d.place!==main()) carConflict(d,'D'+i+' 仍在'+names[d.place]+'，无法按原约定在'+names[main()]+(charter()?'结束包车。请重约接送并核对费用。':'还车。请提前联系车行确认续租和保险。'));
       restUntil(d,1125,'回住处休息、整理行李');
       meal(d,i===6?'晚餐，核对送机和航班':'晚餐，核对明日安排',60,
         i===6?'分别核对起飞时刻、托运和送机。早睡，不再临时加点。':'先问餐厅节日营业，晚到用备用餐。驾驶员优先休息。');
@@ -816,12 +833,13 @@
     buildWeek();
     const east=plan.line==='B'&&week[1].variant==='east';
     $('lake-split').hidden=plan.line!=='B';
-    $('split-try').textContent=east?'改回 D2 住伊宁，D3 往返':'改为 D2 下午开到东门附近住一晚';
-    $('split-now').textContent=east?
+    const lake=!!week[2].lake;
+    $('split-try').textContent=east?(lake?'改回 D2 住伊宁，D3 往返':'改回 D2、D3 住伊宁'):'改为 D2 下午开到东门附近住一晚';
+    $('split-now').textContent=!lake?(east?'D2 已到东门，D3 模拟封路。暂不计算环湖和南门返城，先核续住与东门出路。':'D3 已取消环湖，D2、D3 均住伊宁。只调整住处不会恢复环湖。'):east?
       '当前已把 M01 移到 D2。D3 湖内主线加回城约 181 公里，冬季行车留 5 小时 5 分至 5 小时 30 分。先落实东门外住处、停车、退改和道路放行。':
       '当前 D2 住伊宁。若 D3 环湖往返，三段冬季行车留 7 小时 35 分至 8 小时 30 分。改住东门会减少伊宁市内游览时间，需要另查住宿和用车报价。';
     $('intro').textContent = plan.line+' 线 · '+plan.lines[plan.line]+'进出。'+
-      ({A:'把 D6 留作机动，吐鲁番看两天风况。',B:'D3 对照日照试算环湖。D4 '+week[3].title+'。',C:'经布尔津进出禾木，出山留在返航前两天。'})[plan.line];
+      ({A:'把 D6 留作机动，吐鲁番看两天风况。',B:(lake?'D3 对照日照试算环湖。':'D3 '+week[2].title+'。')+'D4 '+week[3].title+'。',C:'经布尔津进出禾木，出山留在返航前两天。'})[plan.line];
     const manual=week[0].config.start || week[6].config.start;
     $('flight-info').textContent = flights.source+'。'+(manual?'含本页手填时刻。':'')+'落地 '+date(1+Math.floor(week[0].start/1440))+' '+hhmm(week[0].start)+' · 起飞 '+date(7)+' '+hhmm(week[6].start);
     $('week').innerHTML = week.map(d=>'<a href="#d'+d.n+'" data-jump="'+d.n+'" aria-label="D'+d.n+' '+date(d.n)+' '+d.short+(d.alerts.length?'，有提醒':'')+'"'+
