@@ -68,6 +68,52 @@
  .board .links{display:none}
  .board dl>div{padding:2px}
 }
+
+#driving .wheel-tools{gap:6px}
+.wheel-tools button{min-height:42px}
+.wheel-tools [aria-pressed=true]{background:#125f5a;color:white}
+.wheel-key{margin:14px 0;display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px}
+.wheel-key small{color:#476165;font-size:14px}
+.wheel-key span:before{content:"";display:inline-block;vertical-align:baseline;width:.75em;height:.75em;border-radius:3px;margin-right:5px;background:#14766a}
+.wheel-key span+span:before{background:#b85e30}
+#drive-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wheel-row,.lake-choice{border-radius:14px;border:1px solid var(--line);padding:15px;break-inside:avoid}
+.wheel-row h3{margin:0;font-size:18px}
+.wheel-row p{font-size:14px;color:#415f60;margin:8px 0 0}
+.wheel-row .peak{font-size:16px;color:#103f41;margin:5px 0 0;font-weight:700}
+.day-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 4px}
+.day-bars a{text-decoration:none;text-align:center;font-variant-numeric:tabular-nums;min-width:0;font-size:13px;line-height:1.4;font-weight:600;border-radius:8px;padding-block:5px}
+.day-bars a:hover{background:#dfede8}
+.day-bars b{display:block;font-size:13px;color:var(--ink)}
+.day-bars i{height:90px;display:flex;margin:6px auto;align-items:flex-end;background:#ebf1ed;border-radius:6px;width:60%;max-width:32px;overflow:hidden}
+.day-bars i span{width:100%;background:#14766a;border-radius:5px 5px 0 0}
+.day-bars a.hired{color:#8e3e17}
+.day-bars .hired i span{background:#b85e30}
+#lake-load h3{font-size:19px;margin:20px 0 6px}
+#lake-load p{font-size:15px}
+.lake-choices{display:grid;gap:10px;margin:14px 0;grid-template-columns:1fr 1fr}
+.lake-choice{background:#f5f9f6}
+.lake-choice h4{margin:0 0 4px}
+.lake-choice p{margin:4px 0 0}
+.lake-choice .warn{margin-top:8px;padding:8px 10px;border-radius:8px}
+.lake-choice .times{color:#094844;font-weight:650;font-variant-numeric:tabular-nums}
+#driving details{margin-top:16px}
+@media(max-width:1000px){
+ #drive-lines{grid-template-columns:1fr}
+ .wheel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+}
+@media(max-width:630px){
+ .lake-choices,.wheel-row{grid-template-columns:1fr;gap:8px}
+ .day-bars{margin:0}
+ .day-bars i{height:64px}
+ .wheel-tools{margin-bottom:10px}
+ .wheel-row,.lake-choice{padding:13px}
+}
+@media print{
+ .day-bars i,.day-bars span,.wheel-key span:before{print-color-adjust:exact}
+ .wheel-tools{display:none}
+ .day-bars i{height:52px}
+}
 </style>
 <script src="assets/planner.js" defer></script>
 <script src="assets/sun.js" defer></script>
@@ -75,9 +121,10 @@
 <script src="assets/budget.js" defer></script>
 <script src="assets/fare-preview.js" defer></script>
 <script src="assets/compare.js" defer></script>
+<script src="assets/driving.js" defer></script>
 </head>
 <body class="comparison">
-<header class="wrap top"><a href="index.html">← 新疆冬日路书</a><nav><a href="flights.html">机票</a><a href="days.html">时间表</a><a href="budget.html">五人预算</a></nav></header>
+<header class="wrap top"><a href="index.html">← 新疆冬日路书</a><nav><a href="flights.html">机票</a><a href="#driving">驾驶时长</a><a href="days.html">时间表</a><a href="budget.html">五人预算</a></nav></header>
 <main class="wrap">
  <section class="hero">
   <div class="eyebrow">五人同行　/　初三或初四　/　七天六晚</div>
@@ -125,6 +172,26 @@
   <h2 id="result-heading">按出发日期对照</h2>
   <p class="muted" id="offer-hint"></p>
   <div id="matrix" class="board"></div>
+ </section>
+
+ <section class="panel" id="driving" aria-labelledby="driving-title">
+  <div class="bar-top">
+    <h2 id="driving-title">只有一人开车，哪天最累？</h2>
+    <div class="row wheel-tools" role="group" aria-label="对照哪一周">
+      <button type="button" data-weekday="8">初三出发</button>
+      <button type="button" data-weekday="9">初四出发</button>
+    </div>
+  </div>
+  <p>按这台设备保存的<a href="days.html">分时行程</a>和<a href="rental.html">用车选择</a>计算。点某天看当天时间表。只改这里的对照日期，不会改预算或订车。</p>
+  <div class="wheel-key"><span>由同行人驾驶</span><span>包车乘坐</span><small>数字为纯行驶时长。横杠表示没有计入的自驾路段。</small></div>
+  <div id="drive-lines" aria-live="polite"></div>
+  <div id="lake-load"></div>
+  <details>
+    <summary>驾驶时长的范围和依据</summary>
+    <p>按一辆车、一位驾驶员计算 D2 至 D6 已纳入行程的公路和环湖车程。高德样本与冬季预留分开，当前按各天所选的预留值。五人分批打车、景区接驳、去酒店的偏移、等候和游览不算自驾时长。</p>
+    <p>哈茵赛 M07、M27 按区内接驳另核。M15 是交河故城与坎儿井之间的参考路段，实际经住宿地，未折算成固定车程。包车仍需核实司机休息、营业时间、额外里程和景区准入。</p>
+    <p><a href="trip.html#maps">高德车程和冬季预留</a> · <a href="trip.html#sayram">环湖分段</a> · <a href="maps.html#when">日照判断</a> · <a href="rental.html#fuel">公里数和油费</a></p>
+  </details>
  </section>
  <section class="panel" id="tradeoffs">
   <h2>决定前，各看一个难点</h2>

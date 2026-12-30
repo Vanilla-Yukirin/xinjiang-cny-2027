@@ -5,9 +5,13 @@
   // It uses the same route options and delays without changing the active day.
   if (plan === window.XJ) {
     window.XJWeek = Object.freeze({
-      read(line=plan.line,date=plan.date,vehicle) {
+      read(line=plan.line,date=plan.date,vehicle,dayOptions) {
         if (!Object.hasOwn(plan.lines,line) || ![8,9].includes(+date)) throw new Error('Invalid itinerary');
-        return schedule({line,date:+date,read:part=>part==='rental' && vehicle!==undefined?vehicle:plan.read(part,line,+date)});
+        return schedule({line,date:+date,read(part){
+          if(part==='rental' && vehicle!==undefined)return vehicle;
+          if(part==='days' && dayOptions!==undefined)return dayOptions;
+          return plan.read(part,line,+date);
+        }});
       },
       carTime(line=plan.line,date=plan.date,vehicle=plan.read('rental',line,+date)) {
         const days=window.XJWeek.read(line,date,vehicle);
