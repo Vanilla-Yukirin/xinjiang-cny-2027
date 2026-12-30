@@ -8,7 +8,12 @@
   const cities = {hgh:'杭州',sha:'上海',pvg:'上海浦东',wnz:'温州',khn:'南昌',can:'广州'};
   const modes = {self:'全程自驾',mixed:'自驾＋赛湖单日包车',charter:'全程包车'};
   const books = {estimate:'预估',actual:'实付'};
-  const sources = {flights:['五人含税机票','flights.html'],hotels:['六晚房费','hotels.html'],rental:['用车总价','rental.html']};
+  const sources = {flights:['五人含税机票','flights.html'],hotels:['六晚房费','hotels.html'],
+    rental:['用车总价','rental.html'],food:['五人餐费','food.html']};
+  const usesBranch = key=>key==='hotels'||key==='rental';
+  const foodKeys = ['breakfast','meals'];
+  const validCount = n=>Number.isSafeInteger(n)&&n>=0;
+  const sampleNote = count=>count?'含 '+count+' 项规划示例，仅供试算，请另核实际店价。':'';
   const allowedModes = (line=XJ.line) => line==='B' ? ['self','mixed','charter'] : ['self','charter'];
   const money = cents => Number.isInteger(cents) ? XJ.money(cents/100) : '待填';
   const average = cents => (cents%5 ? '约 ' : '')+money(Math.round(cents/5));
@@ -173,8 +178,8 @@
       rows.push({key,name,category,owner,help,reference,focus,amount,editable:fixed===undefined&&!invalid});
     };
     add('hotel','六晚房费','hotel',{help:'<a href="hotels.html">住宿页</a>按实际房间数合计。'});
-    add('breakfast','房费未含的早餐','daily',{help:'只计五人另付的部分。'});
-    add('meals','午晚餐、干粮和水','daily',{help:'不重复加早餐或包车已含餐费。'});
+    add('breakfast','房费未含的早餐','daily',{help:'六次早餐合计，只计五人另付的部分。'});
+    add('meals','午晚餐、干粮和水','daily',{help:'只计另外购买的部分，不重复加早餐或包车已含餐费。'});
     const m = book.mode;
     if(r.noMixed && m==='mixed'){
       add('modeConflict','请改用车方式','vehicle',{invalid:true,focus:'choose-mode',help:'原包车方案留在本机，暂不计入。请先核对退订条件。'});
@@ -264,7 +269,7 @@
   const branchKey=(east,kurd)=>[east?'east':'',kurd?'kurd':''].filter(Boolean).join('+');
   const branchName=id=>own(branches,id)?branches[id]:'待核对的路线';
   function sourceBranch(line,key,source){
-    if(line!=='B'||key==='flights') return '';
+    if(line!=='B'||!usesBranch(key)) return '';
     if(key==='hotels') return branchKey(source?.east===true,
       Array.isArray(source?.stays)&&source.stays.some(s=>s?.place==='kdn'));
     const value=source?.branch||'';
@@ -277,9 +282,15 @@
     if(!Array.isArray(source.stays)||source.stays.length!==lengths.length) return '';
     return source.stays.flatMap((s,i)=>Array(lengths[i]).fill(places[s?.place]||'')).join('/');
   }
-  function sourceIssue(key,source,rules){
+  function sourceIssue(key,source,rules,date){
     if(!source) return '';
-    if(rules.blocked) return {flights:'D7 赶不上原送机安排，请先核改签。',hotels:'D7 返程待重排，请先核续住和退改。',rental:'D7 返程待重排，请先核延租和还车。'}[key];
+    if(rules.blocked) return {flights:'D7 赶不上原送机安排，请先核改签。',hotels:'D7 返程待重排，请先核续住和退改。',
+      rental:'D7 返程待重排，请先核延租和还车。',food:'D7 返程待重排，请按实际停留地点核对餐费。'}[key];
+    if(key==='food'){
+      if(source.version!==1||source.mealKey!==window.XJWeek.mealKey(rules.line,date)) return '餐饮计划与当天走法不符，请按实际停留地点重核餐费。';
+      if(source.complete===true && (!validCount(source.samples)||![source.amount,source.breakfast,source.meals].every(safeNumber)||
+        cents(source.amount)!==cents(source.breakfast)+cents(source.meals))) return '请在餐饮页核对早餐、其余餐费和五人总额。';
+    }
     if(key==='hotels'){
       const path=source.stayKey||legacyStayKey(rules.line,source);
       if(path!==rules.stayKey){
@@ -297,7 +308,7 @@
     return source.stale===true?'原报价已失效，请先在报价页复核，或按新价格手填。':'';
   }
   function sourceInfo(key,source,line,branch){
-    if(source?.complete!==true || (key!=='flights'&&sourceBranch(line,key,source)!==branch)) return null;
+    if(source?.complete!==true || (usesBranch(key)&&sourceBranch(line,key,source)!==branch)) return null;
     if(key==='flights'){
       if(!Array.isArray(source.fares) || source.fares.length!==5 || !source.fares.every(safeNumber)
         || !Array.isArray(source.origins) || source.origins.length!==5 || !source.origins.every(validCity)) return null;
@@ -309,6 +320,11 @@
     }
     if(!safeNumber(source.amount)) return null;
     const price=cents(source.amount);
+    if(key==='food'){
+      const breakfast=cents(source.breakfast), meals=cents(source.meals), samples=source.samples;
+      const detail='六次早餐 '+money(breakfast)+'，午晚餐、干粮和水 '+money(meals)+'。';
+      return {price,breakfast,meals,samples,detail,signature:JSON.stringify([source.mealKey,breakfast,meals,samples])};
+    }
     // Keep the original signature for old, unbranched v1 imports.
     const signature=parts=>JSON.stringify(branch?[...parts,branch]:parts);
     const option=line==='B'?branchName(branch)+' · ':'';
@@ -326,6 +342,7 @@
     const value=id=>cents(book.values[id]);
     if(key==='flights') return [...people.map(i=>value('air'+i)),...book.origins];
     if(key==='hotels') return [value('hotel')];
+    if(key==='food') return foodKeys.map(value);
     const layout=book.road[book.mode];
     const keys=layout==='all'?['All']:['Base','Fuel','Tolls','Park','Extra'];
     return [book.mode,layout,...keys.map(suffix=>value(book.mode+suffix))];
@@ -337,21 +354,27 @@
     for(const key of Object.keys(sources)){
       const source=XJ.read(key,line,date);
       const selected=sourceBranch(line,key,source);
-      const issue=sourceIssue(key,source,rules);
-      const conflict=!!issue || (!!source && key!=='flights' && selected!==branch);
+      const issue=sourceIssue(key,source,rules,date);
+      const conflict=!!issue || (!!source && usesBranch(key) && selected!==branch);
       const info=issue?null:sourceInfo(key,source,line,branch);
       const last=book.imports[key];
-      const modified=!!last && last.fields!==JSON.stringify(currentFields(key,book));
+      const fields=currentFields(key,book);
+      const modified=!!last && last.fields!==JSON.stringify(fields);
       const imported=!!last && !modified;
+      // Breakfast and the other meals are separate charges. Editing one leaves the other in use.
+      const partial=key==='food'&&modified&&fields.some((value,i)=>value!==null&&last.prices?.[i]===value);
       const previous=last?.branch||'';
-      const stale=imported && (info?.signature!==last.signature || (key!=='flights' && previous!==branch));
-      if(imported&&key!=='flights') sourceBranches[key]=previous;
+      const stale=(imported||partial) && (info?.signature!==last.signature || (usesBranch(key) && previous!==branch));
+      if(imported&&usesBranch(key)) sourceBranches[key]=previous;
       if(stale) staleKeys.push(key);
       const [title,page]=sources[key];
       quotes[key]={title,page,amount:info?info.price/100:null,branch:selected,conflict,issue,imported,modified,stale};
+      if(key==='food') Object.assign(quotes.food,{breakfast:info?info.breakfast/100:null,meals:info?info.meals/100:null,
+        samples:info?.samples??null,partial,importedSamples:(imported||partial)&&validCount(last.samples)?last.samples:0});
       details[key]=info;
     }
-    return {summary:{branch,sourceBranches,blocked:rules.blocked,stale:!!staleKeys.length,staleKeys,planWarnings:planWarnings(rules,book),planKey:rules.key},quotes,details};
+    return {summary:{branch,sourceBranches,blocked:rules.blocked,stale:!!staleKeys.length,staleKeys,
+      foodSamples:quotes.food.importedSamples,foodPartial:quotes.food.partial,planWarnings:planWarnings(rules,book),planKey:rules.key},quotes,details};
   }
   // Read-only helper for the comparison page. Never add a source quote to the ledger.
   function inspect(line=XJ.line,date=XJ.date){
@@ -367,9 +390,13 @@
   const localSources=()=>checkSources(XJ.line,XJ.date,ledgers.estimate);
   const warningFor=status=>status.stale?status.staleKeys.map(k=>sources[k][0]).join('、')+
     '的旧报价待复核。原金额保留，请重新导入或核实后手填。':'';
+  const foodWarning=status=>status.foodSamples?(status.foodPartial?'餐费已部分手改，上次导入时':'预估餐费')+sampleNote(status.foodSamples):'';
+  const canKeep=quote=>quote.stale||quote.importedSamples>0;
   function drawSources(check=localSources()){
     const status=check.summary;
     drawResult(active(),result[view],status);
+    $('budget-food-estimate').hidden=!isEstimate()||!status.foodSamples;
+    show('budget-food-estimate',foodWarning(status));
     $('budget-itinerary').hidden=!isEstimate()||!activePlan.key;
     show('budget-route-title',status.blocked?'D7 返程待重排':'按当前行程核价');
     show('budget-route-note',activePlan.notices.join('')+'未使用的原报价会保留。共同退改损失填在接送一栏，个人损失填在各自的其他自选里。');
@@ -380,7 +407,9 @@
     if(!isEstimate()) return;
     $('quote-cards').innerHTML=Object.entries(sources).map(([key,[title,url]])=>{
       const info=check.details[key], last=ledgers.estimate.imports[key];
-      const {branch,conflict,modified,stale,issue}=check.quotes[key];
+      const quote=check.quotes[key];
+      const {branch,conflict,modified,stale,issue}=quote;
+      const sample=sampleNote(quote.samples);
       const state = issue || (conflict ? '行程为“'+branchName(status.branch)+'”，报价为“'+branchName(branch)+'”。请核对报价页，或另询后手填。' :
         !info ? (last?'原方案已清空或不完整，保留本页金额。':'先在报价页补齐本组数据。') :
         (last&&last.signature!==info.signature?'报价或所选方案已变，未自动更新。':last?'来源与上次导入一致。':'尚未导入。'));
@@ -388,9 +417,10 @@
         <h3><a href="${url}?line=${XJ.line}&amp;date=${XJ.date}">${title} ↗</a></h3>
         <span class="price">${info?money(info.price):conflict?'需复核':'待补齐'}</span>
         <p>${info?.detail || (key==='flights'?'配齐五人后在机票页保存本线路。':'完整报价才可导入。')}</p>
+        ${sample?'<p class="changed">'+sample+'</p>':''}
         <p class="${stale||modified||conflict?'changed':''}">${state}${modified?'本页金额或选项已手改。':''}</p>
-        <button type="button" data-import="${key}" ${info?'':'disabled'}>${last?'重新导入':'导入报价'}</button>
-        ${stale?`<button type="button" data-manual="${key}">已另核原金额，按手填保留</button>`:''}
+        <button type="button" data-import="${key}" ${info?'':'disabled'}>${sample?(last?'重新导入试算':'导入试算'):last?'重新导入':'导入报价'}</button>
+        ${canKeep(quote)?`<button type="button" data-manual="${key}">${key==='food'?'已核两项餐费，按手填保留':'已另核原金额，按手填保留'}</button>`:''}
       </article>`;
     }).join('');
   }
@@ -406,15 +436,17 @@
       show('import-note','来源已变动，请核对当前报价后再导入。');
       return;
     }
-    const previous=result.estimate.rows.filter(r=>({flight:'flights',hotel:'hotels',vehicle:'rental'})[r.category]===key);
+    const previous=result.estimate.rows.filter(r=>key==='food'?foodKeys.includes(r.key):
+      ({flight:'flights',hotel:'hotels',vehicle:'rental'})[r.category]===key);
     const touched=previous.some(r=>(b.values[r.key]||'').trim()) || (key==='rental' && b.values[info.mode+'All']);
     if(!confirmed && touched){
       pendingImport={key,signature:info.signature};
       const old=previous.map(r=>(r.owner===null?r.name:'第 '+(r.owner+1)+' 人')+' '+money(r.amount)).join('、');
       const next=key==='flights'?info.fares.map((fare,i)=>cities[info.origins[i]]+' '+money(fare)).join('、'):info.detail;
-      const note=key==='flights'?'按旅客编号替换五张机票，其他个人费用不动，请核对顺序。':
+      const note=key==='food'?sampleNote(info.samples)+'只替换预估账里的早餐和其余餐费，房费、接送和实付不动。':
+        key==='flights'?'按旅客编号替换五张机票，其他个人费用不动，请核对顺序。':
         key==='rental'?'将切换到含油路停车的用车总价，原来另列的费用不再计入。':'只替换六晚房费，早餐和其他费用不动。';
-      show('import-review','当前为 '+old+'。导入后为 '+next+'，合计 '+money(info.price)+'。'+note);
+      show('import-review','当前为 '+old+'。导入后为 '+next.replace(/。$/,'')+'，合计 '+money(info.price)+'。'+note);
       $('import-confirm').hidden=false;
       $('replace').focus();
       return;
@@ -422,16 +454,20 @@
     if(key==='flights'){
       b.origins=info.origins.slice();
       people.forEach(i=>{b.values['air'+i]=String(info.fares[i]/100);});
+    }else if(key==='food'){
+      for(const k of foodKeys) b.values[k]=String(info[k]/100);
     }else if(key==='hotels') b.values.hotel=String(info.price/100);
     else{
       b.mode=info.mode;b.road[b.mode]='all';
       b.values[b.mode+'All']=String(info.price/100);
     }
     result.estimate=accounting(b,true);
-    b.imports[key]={signature:info.signature,fields:JSON.stringify(currentFields(key,b)),branch:check.quotes[key].branch};
+    const fields=currentFields(key,b);
+    b.imports[key]={signature:info.signature,fields:JSON.stringify(fields),branch:check.quotes[key].branch};
+    if(key==='food') Object.assign(b.imports.food,{samples:info.samples,prices:fields});
     cancelImport();
     render();
-    show('import-note',sources[key][0]+'已导入预估账，合计 '+money(info.price)+'。');
+    show('import-note',sources[key][0]+'已导入预估账，合计 '+money(info.price)+'。'+sampleNote(info.samples));
   }
 
   function select(id,label,options,selected,unavailable=[]){
@@ -535,13 +571,15 @@
     }).join('');
   }
 
-  function drawCompare(stale){
+  function drawCompare(status){
+    const {stale}=status;
     const e=result.estimate,a=result.actual;
     const label = r=>r.known.length ? money(r.subtotal)+(r===e&&stale?'（待复核）':r.complete?'':'（未齐）') : '待填';
     const diff=(estimated,paid)=>stale || estimated===null || paid===null ? '—' :
       (paid>estimated?'+':paid<estimated?'−':'')+money(Math.abs(paid-estimated));
     show('budget-difference','预估 '+label(e)+'　·　实付 '+label(a)+'　·　'+
-      (stale?'先复核旧报价，再比较差额。':e.complete && a.complete ? '实付减预估 '+diff(e.subtotal,a.subtotal) : '两本账填齐后再比总差额。'));
+      (stale?'先复核旧报价，再比较差额。':e.complete && a.complete ? '实付减预估 '+diff(e.subtotal,a.subtotal)+'。' : '两本账填齐后再比总差额。')+
+      (isEstimate()?'':foodWarning(status)));
     // Collapse alternative room/vehicle/ticket layouts only where the service is the same.
     function auditKey(row){
       if(row.category==='vehicle') return 'vehicle';
@@ -600,7 +638,7 @@
       missing.map(r=>'<a href="#'+r.focus+'" data-find="'+r.focus+'">'+missingName(r)+'</a>').join('');
     const checked=complete?'合计':'已填小计';
     show('split-column',checked);
-    show('split-state',label()+'　'+books[view]+'账。'+(complete?'五人花费已填齐。':
+    show('split-state',label()+'　'+books[view]+'账。'+(isEstimate()?foodWarning(status):'')+(complete?'五人花费已填齐。':
       (stale?'仍含待复核的旧报价。':'还有 '+missing.length+' 项待核。')+'以下只分摊已填部分，不能据此结清。'));
     $('split-rows').innerHTML=people.map(i=>{
       const init=known.some(r=>r.owner===i);
@@ -619,7 +657,7 @@
     show('cash-result',balance ? '单独留出 '+money(reserve+deposit)+'。'+
       (complete && isEstimate()?'加上预估消费，五人需准备 '+money(subtotal+reserve+deposit)+'。':'这部分不进入消费合计。') :
       '资金占用待填。请核对备用金和押金，确定没有时填 0。这两项不影响花费是否填齐。');
-    drawCompare(status.stale);
+    drawCompare(status);
   }
 
   function estimateTotals(planned){
@@ -695,6 +733,7 @@
     if(isEstimate()){
       if(XJ.line==='B') lines.push('当前行程 · '+branchName(status.branch));
       lines.push(...activePlan.notices);
+      if(status.foodSamples) lines.push(foodWarning(status));
       if(status.stale) lines.push(warningFor(status));
       if(status.planWarnings.length) lines.push(...status.planWarnings);
     }
@@ -821,7 +860,7 @@
       dismiss();importQuote(d.import);
     }else if(d.manual && isEstimate() && own(sources,d.manual)){
       dismiss();
-      if(!localSources().quotes[d.manual].stale){drawSources();return;}
+      if(!canKeep(localSources().quotes[d.manual])){drawSources();return;}
       delete ledgers.estimate.imports[d.manual];
       update();
       show('import-note',sources[d.manual][0]+'按核实后的手填金额保留。本页金额未变。');
@@ -845,7 +884,7 @@
       $('request-clear').hidden=true;
       $('confirm-clear').hidden=false;
       $('cancel-clear').hidden=false;
-      show('clear-note','仅清空 '+label()+' 的预估和实付。机票、住宿、用车页的报价与其他组都保留。');
+      show('clear-note','仅清空 '+label()+' 的预估和实付。机票、住宿、用车、餐饮页的报价与其他组都保留。');
       $('cancel-clear').focus();
     }else if(id==='cancel-clear') resetClear();
     else if(id==='confirm-clear' && !button.hidden){
@@ -855,7 +894,7 @@
   });
   window.addEventListener('planchange',load);
   window.addEventListener('storage',event=>{
-    if(!event.key || /\/(flights|hotels|rental|days)$/.test(event.key)) refreshSources();
+    if(!event.key || /\/(flights|hotels|rental|food|days)$/.test(event.key)) refreshSources();
   });
   window.addEventListener('focus',refreshSources);
   window.addEventListener('pageshow',event=>{if(event.persisted) load();});

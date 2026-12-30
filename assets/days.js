@@ -20,6 +20,9 @@
           return {n:d.n,legs,lake,km};
         });
       },
+      mealKey(line,date) {
+        return window.XJWeek.read(line,date).map(d=>[d.n,d.origin,d.place,d.variant||'airport'].join('-')).join('/');
+      },
       stayKey(line,date) {
         return window.XJWeek.read(line,date).slice(0,6).map(d=>d.place).join('/');
       },
@@ -748,7 +751,8 @@
     const source = row.code ? link('maps.html?line='+plan.line+'&date='+plan.date+'#'+byID(row.code),byID(row.code)+' ↗') :
       row.log && d.lake.enter<1440 ? link('trip.html?date='+plan.date+'&amp;lake='+d.lake.enter+'&amp;pace='+
         Number(d.variant==='lite')+'&amp;moon='+Number(d.variant==='moon')+'#sayram','环湖详图 ↗') :
-      row.kind==='flight' ? link('flights.html?date='+plan.date,'核对航班 ↗') : '';
+      row.kind==='flight' ? link('flights.html?date='+plan.date,'核对航班 ↗') :
+      row.kind==='food' ? link('food.html?line='+plan.line+'&amp;date='+plan.date+'#menu-'+d.n,'看当日备餐 ↗') : '';
     return '<li class="event '+row.kind+(row.caution?' dark':'')+'"><div class="when">'+clock(row.start,d.n)+
       (row.end===row.start?'':'<span class="end-time">–'+clock(row.end,d.n)+'</span>')+'</div>'+
       '<div class="what"><strong>'+row.title+'</strong>'+(source?'<span class="source">'+source+'</span>':'')+

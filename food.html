@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七天怎么吃 · 新疆冬日路书</title>
+<meta name="description" content="看五人每天在哪儿用餐，按行程准备简餐、核实早餐时刻和春节营业，分别计算早餐与其他餐费。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.menu-jump{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:13px 0}
+.menu-jump a{padding:10px 12px;border:1px solid var(--line);background:white;border-radius:11px;text-decoration:none;font-weight:600;line-height:1.45}
+.menu-jump a small{display:block;font-weight:400}
+.menu-jump a:hover,.menu-day:target{outline:2px solid var(--pine)}
+.food-section{margin-top:25px}
+.menu-day{padding:18px 22px}
+.menu-day .row{justify-content:space-between}
+.menu-day h3{margin:0}
+.menu-day header{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.menu-day .slice{display:grid;grid-template-columns:minmax(143px,.85fr) minmax(200px,2.65fr) minmax(138px,.8fr);gap:20px;padding:15px 0;align-items:start}
+.menu-day .slice+.slice{border-top:1px dashed var(--line)}
+.slice strong{color:#124e51}
+.where{font-size:15px;line-height:1.66}
+.where small{display:block;margin-top:5px}
+.where a{margin-right:12px;font-weight:550;font-size:14px}
+.timing{font-size:14px;color:var(--pine);font-variant-numeric:tabular-nums}
+.timing b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
+.entry{font-size:13px;display:grid;gap:4px;min-width:0}
+.entry input{display:block;width:100%;padding:8px 10px}
+.entry output{color:var(--muted)}
+.entry input[aria-invalid=true]{border-color:var(--rust)}
+.menu-day .muted,.menu-day a{font-size:14px}
+.menu-day footer{margin:0;padding:6px 0 0;border-top:0}
+.food-stats{margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.food-stats div{background:var(--fog);padding:14px;border-radius:11px;font-size:14px}
+.food-stats strong{display:block;font-size:23px;color:var(--pine);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.area{padding:14px;border-radius:13px;background:var(--fog)}
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,253px),1fr));gap:12px}
+.zone-grid p,.zone-grid a,.zone-grid h3{font-size:15px}
+.zone-grid h3{font-size:17px}
+.zone-grid .area a{display:inline-block;margin:8px 10px 0 0}
+#backup h3{margin-top:18px}
+.snacks{display:grid;gap:12px;grid-template-columns:1fr minmax(138px,19%);margin:14px 0}
+.actions{margin-top:15px}
+#meal-status{margin-bottom:10px}
+.menu-day .timing span:first-of-type{display:block}
+#suggestion{margin-top:9px}
+#food-copy{margin-top:15px}
+@media(max-width:780px){
+ .menu-jump{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .menu-jump a{padding:9px 6px;font-size:14px}
+ .menu-jump a small{font-size:12px}
+ .menu-day{padding:17px}
+ .menu-day .slice{grid-template-columns:1fr minmax(114px,32%);gap:8px 12px}
+ .slice .where{grid-column:1/-1;grid-row:2}
+ .snacks,.food-stats{grid-template-columns:1fr;gap:8px}
+ .food-stats div{display:flex;align-items:center;justify-content:space-between;padding:9px 13px}
+ .food-stats strong{font-size:19px}
+ .snacks .entry{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+ .snacks .entry input{width:115px}
+}
+@media print{
+ .menu-day,.area,.slice{break-inside:avoid}
+ .menu-day{margin:6px 0;padding:10px}
+ .menu-day .slice{padding:6px 0;grid-template-columns:110px 1fr 88px;gap:12px}
+ .timing,.timing b,.entry,.where,.where small{font-size:10pt}
+ .entry input{padding:2px 5px}
+ .menu-day footer,.where a,.menu-jump{display:none}
+ .food-stats{display:flex;justify-content:space-around}
+}
+</style>
+<script src="assets/planner.js" defer></script>
+<script src="assets/sun.js" defer></script>
+<script src="assets/days.js" defer></script>
+<script src="assets/food.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+ <a href="index.html">← 新疆冬日路书</a>
+ <nav><a href="days.html">七天时间表</a><a href="hotels.html">问早餐</a><a href="packing.html">装行李</a><a href="budget.html">五人账本</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="eyebrow">五人同行　/　随当天路线切换</div>
+  <h1>七天怎么吃</h1>
+  <p>把需要前一晚备好的几餐先挑出来。再看在哪儿碰头、吃完几点走，最后核对五人一起付的钱。</p>
+ </section>
+ <noscript><p class="warn">餐次和费用需要 JavaScript。可以先看<a href="trip.html#tips">路书饮食建议</a>。</p></noscript>
+ <div id="plan-switch"></div>
+ <section class="panel" aria-labelledby="food-title">
+  <h2 id="food-title">备餐提醒</h2>
+  <p id="food-summary"></p>
+  <nav class="menu-jump" id="menu-days" aria-label="每天晚餐所在地和返程"></nav>
+  <p class="warn" id="meal-warning"></p>
+  <div class="row actions no-print"><a href="#areas">按片区找餐馆</a><a href="#meals">逐餐核对</a><a href="#bill">五人花费</a><a href="#backup">备餐与问店</a></div>
+ </section>
+ <section class="panel" id="areas">
+  <h2>到哪一带找吃的</h2>
+  <p class="muted">只列本次经过或过夜的片区。高德链接用于重新搜索，先核门牌、停车和营业时间。菜品是选餐建议，春节店价和菜单待核。</p>
+  <div class="zone-grid food-section" id="zones"></div>
+  <details class="food-section" id="other-food">
+   <summary>有些店不该为了吃饭专程绕路</summary>
+   <p><a href="stories.html#X17">X17 的春节经历</a>与<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/8116e001ae164682a4f531e67ce8b460ef4aa43f/trip.html#L924">旧稿摘记</a>提到霍城「88 号老美味」的爆炒羊杂和厚奶皮奶茶。<a href="https://www.amap.com/search?query=霍城88号老美味">按店名搜索</a>后还要核实分店、停车、春节营业与实际人均。</p>
+   <p><a href="maps.html#M20">那拉提至伊宁的返程</a>以回城验车为先，霍城没有排进 D6。赛湖日也不要为专程吃饭挤掉休息和回程时间。</p>
+  </details>
+ </section>
+ <section id="meals" class="food-section" aria-labelledby="menu-title">
+  <h2 id="menu-title">每天在哪儿碰头</h2>
+  <p class="muted">按<a href="days.html">每日时间表</a>和北京时间试排。早餐时段含集合，转场日标明可用的休息时间，具体停车点和开门时间待核。路线改动后只复用同一天、同一走法的金额。</p>
+  <p class="muted">每一项填五人共同承担的总额。房费或套餐含餐时只填补差，全含可填 0，未问清留空。各自付的机场餐另记在个人自选。</p>
+  <div id="menu"></div>
+ </section>
+ <section class="panel" id="bill" aria-labelledby="bill-title">
+  <h2 id="bill-title">五人餐费</h2>
+  <div class="snacks">
+   <div><h3>另购的干粮、热饮和水</h3><p class="muted">按七天总额填一次。已经算在午餐或个人开销里的不重计。司机的餐补记在<a href="rental.html#prices">包车未含费</a>。</p></div>
+   <label class="entry">合计 · 元<input id="supplies" inputmode="decimal" maxlength="11" placeholder="待填" autocomplete="off"><output id="supplies-info"></output></label>
+  </div>
+  <div class="food-stats">
+   <div>六次另付早餐<strong id="breakfast">待核</strong></div>
+   <div>其余用餐与补给<strong id="other">待核</strong></div>
+   <div>五人合计<strong id="total">待核</strong></div>
+  </div>
+  <p class="note" id="meal-status" role="status"></p>
+  <p class="muted" id="allowance"></p>
+  <details class="food-section">
+   <summary>还没有实价，想先分配餐费额度</summary>
+   <p id="suggestion"></p>
+   <div class="row actions"><button type="button" id="try-sample">只给空格填示例</button><button type="button" id="undo-sample">移除没改过的示例</button></div>
+   <p class="muted">示例用来试算预算，未查询店价。手填后会取消该项示例标记，移除示例不影响手填金额。</p>
+  </details>
+  <div class="row no-print actions">
+   <a class="btn primary" id="open-book" href="budget.html">到账本确认导入 →</a>
+   <button type="button" id="copy-food">复制行程与金额</button><button type="button" id="print-food">打印</button>
+   <span id="copy-status" role="status"></span>
+  </div>
+  <textarea hidden id="food-copy" rows="8" readonly aria-label="手动复制餐饮摘要"></textarea>
+ </section>
+ <section class="panel" id="backup">
+  <h2>晚到、封路和春节歇业</h2>
+  <div class="grid2">
+   <div><h3>提前一天分好五份</h3>
+    <p>先问住处能否供应早饭、打包和接热水。午餐选便携的主食，再带水和小份零食。先问五个人的忌口与过敏情况，餐食分袋标记，方便分组带走。</p>
+    <p><a href="trip.html#tips">路书里的备餐建议</a>　<a href="packing.html">五人采购与行李清单</a></p>
+   </div>
+   <div><h3>问店时直接说清楚</h3>
+    <p>我们五个人，春节这天几点开始营业、几点停止点单？能否坐一桌，有没有节日套餐或最低消费？有没有可停七座 SUV 的车位，车位怎么收费？如果路上晚到，能否改时间或打包？</p>
+    <p><a href="stories.html#X01">冬天店铺歇业的经历</a>　<a href="hotels.html">确认住处与早餐</a></p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><nav><a href="index.html">路书目录</a><a href="maps.html">驾驶路线</a><a href="stories.html?topic=吃住">吃住经验</a><a href="#plan-switch">回到选线 ↑</a></nav></footer>
+</body>
+</html>

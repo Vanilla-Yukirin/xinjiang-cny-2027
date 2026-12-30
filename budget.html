@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="2027 春节新疆五人自驾分账表。导入含税机票、六晚房费和用车报价，按路线核对门票，分开计算个人支出、共同分摊、押金和备用金。">
+<meta name="description" content="2027 春节新疆五人自驾分账表。导入含税机票、六晚房费、用车和餐费，按路线核对门票，分开计算个人支出、共同分摊、押金和备用金。">
 <title>五人预算与实付 · 新疆冬日路书</title>
 <link rel="stylesheet" href="assets/kit.css">
 <style>
@@ -73,7 +73,9 @@
 .ledger .audit td:first-child{min-width:150px}
 .ledger .audit td{padding-block:7px}
 .ledger #view-label{color:var(--pine)}
+@media(min-width:1080px){.ledger .bill{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:840px){
+ .ledger .bill{grid-template-columns:1fr}
  .ledger .card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
  .ledger .card p{grid-column:1/-1}
  .ledger .card .price{grid-column:1;grid-row:2}
@@ -116,7 +118,7 @@
 <body class="ledger">
 <header class="top wrap">
  <a href="index.html">← 路书目录</a>
- <nav aria-label="报价工具"><a href="flights.html">机票</a><a href="hotels.html">住宿</a><a href="rental.html">用车</a><a href="compare.html?mode=estimate">比较六套方案</a><a href="trip.html#budget">路书简版</a></nav>
+ <nav aria-label="报价工具"><a href="flights.html">机票</a><a href="hotels.html">住宿</a><a href="rental.html">用车</a><a href="food.html">餐饮</a><a href="compare.html?mode=estimate">比较六套方案</a><a href="trip.html#budget">路书简版</a></nav>
 </header>
 <main class="wrap">
  <section class="hero">
@@ -154,6 +156,7 @@
    </div>
   </div>
   <p id="view-label" class="guide"></p>
+  <p id="budget-food-estimate" class="warn" role="status" hidden></p>
   <div class="note" id="budget-itinerary" hidden>
    <strong id="budget-route-title"></strong>
    <p id="budget-route-note"></p>
@@ -189,8 +192,8 @@
  </section>
  <section class="panel" id="quotes" aria-labelledby="quotes-title">
   <h2 id="quotes-title">从同一组日期和路线导入</h2>
-  <p class="fine">请先在对应页面核对分段住宿和用车。变更行程后，原价保留供核对。若报价不适用，可重询再导入，或直接在下方手填。已扣除的退改损失只记一次。</p>
-  <div class="grid3 bill" id="quote-cards"></div>
+  <p class="fine">点击后只更新预估账。先核对分段住宿、用车和餐费，房费或套餐已含的餐食不用重复计费。变更行程后，可重新询价再导入，或在下方手填。实付账按实际支付另记。</p>
+  <div class="grid2 bill" id="quote-cards"></div>
   <div class="warn" id="import-confirm" hidden>
    <p id="import-review"></p>
    <div class="actions">

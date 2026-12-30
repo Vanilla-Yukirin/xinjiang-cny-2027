@@ -526,7 +526,7 @@
       const page=typeof q?.page==='string'&&/^[a-z0-9_-]+\.html$/i.test(q.page)?q.page:key+'.html';
       a.href=page+'?line='+XJ.line+'&date='+XJ.date;
       const label=Object.hasOwn(labels,key)?labels[key]:q?.title||key;
-      a.textContent=label+' · '+(mismatch?'待重核':ready?'已填齐':'待补');
+      a.textContent=label+' · '+(mismatch?'待重核':ready&&q?.samples>0?'含示例':ready?'已填齐':'待补');
       return a;
     }
     const links=[];
@@ -541,6 +541,7 @@
       else if(mismatch&&key==='rental') gaps.push('用车按实际地点、停车和接送范围重新询价。');
       else if(mismatch) gaps.push((labels[key]||q.title||key)+'报价或适用条件有变，请重新确认。');
       else if(!ready) gaps.push((labels[key]||q.title||key)+'报价待补。');
+      else if(key==='food'&&q.samples>0)gaps.push('有 '+q.samples+' 项示例餐费，按早餐、包车含餐与实际菜单重核。');
     }
     links.push(sourceLink('budget',null,budget?.complete===true,reviewed),
       sourceLink('packing',null,pack?.complete&&pack?.weightComplete,false));
@@ -588,7 +589,7 @@
       </article>`).join('');
     for(const a of document.querySelectorAll('header nav a,#check-steps a')){
       const file=a.getAttribute('href').split('?')[0];
-      if(/^(days|packing|rental|hotels|flights|budget)\.html$/.test(file)) a.setAttribute('href',file+'?line='+XJ.line+'&date='+XJ.date);
+      if(/^(days|packing|rental|hotels|flights|budget|food)\.html$/.test(file)) a.setAttribute('href',file+'?line='+XJ.line+'&date='+XJ.date);
     }
     $('check-vehicle').value=mode;
     quotes();

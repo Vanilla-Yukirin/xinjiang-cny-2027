@@ -7,7 +7,7 @@
   const types=['只看直飞','直飞 + 经停','接受中转'];
   const names={self:'全程自驾',mixed:'赛湖单日包车',charter:'全程包车'};
   const bookTitles={air:'试选机票',estimate:'我的预估',actual:'实付记录'};
-  const fields={flights:'机票',hotels:'住宿',rental:'用车'};
+  const fields={flights:'机票',hotels:'住宿',rental:'用车',food:'餐费'};
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const validCity=c=>typeof c==='string'&&Object.hasOwn(city,c);
   const normalize=x=>Array.from({length:5},(_,i)=>validCity(x?.[i])?x[i]:'');
@@ -66,6 +66,7 @@
       (!ready?'<dl>'+fares.map((f,i)=>row('第 '+(i+1)+' 人'+(cities[i]?' · '+city[cities[i]]:''),cities[i]&&!maybe(f)?'缺往返':money(f))).join('')+'</dl>':''),
       summary:ready?'最晚落地 '+fmt(date,last)+'，最早返程 '+fmt(date+6,first)+'，共同时间上限 '+duration(play)+'。':'',warnings};
   }
+  function xpField(k,q){return esc(fields[k]||q.title||k);}
   function ledger(item){
     const {line,date}=item, real=mode==='actual';
     const current=p.read('budget',line,date)||{};
@@ -81,12 +82,14 @@
     const consistent=Array.isArray(parts)&&parts.length===5&&parts.every(maybe)&&Math.abs(sum(parts)-amount)<.005;
     const ready=current.version===1&&(real?current.actualComplete:current.complete)&&consistent&&maybe(amount)&&!warnings.length;
     if(real && check.blocked) warnings.push('原返程已受阻。仅展示实付金额，先处理改签、续住和车辆。');
+    const examples=real?0:check.foodSamples||0;
+    if(examples) warnings.push(check.foodPartial?'餐费已部分手改，上次导入时含 '+examples+' 项规划示例。':'预估内还有 '+examples+' 项示例餐费，不能当成店家报价。');
     const source=real?null:p.read('flights',line,date);
     let stat='';
     if(!real) {
       for(const [key,q] of Object.entries(check.quotes)){
         const title=q.conflict?'行程不符':q.stale?'需重核':q.modified?'已手改':q.imported?'已导入':'报价';
-        stat+=row(fields[key]+' · '+title,(q.conflict||q.stale)?'待核':money(q.amount));
+        stat+=row(xpField(key,q)+' · '+(q.samples>0&&!q.stale&&!q.conflict?title+'含示例':title),(q.conflict||q.stale)?'待核':money(q.amount));
       }
       if(!check.blocked && source?.complete&&check.quotes.flights.amount!=null) {
         stat+=row('所存班次最晚落地',fmt(date,source.lastArrival))+row('所存班次最早返程',fmt(date+6,source.firstReturn))+
@@ -100,7 +103,7 @@
     const vehicle=Object.hasOwn(names,selected)?names[selected]:'待选';
     const body='<dl>'+row('账内用车',current.version===1?vehicle:'待选')+stat+'</dl>'+
       (consistent&&ready?details(parts,origin,'五人逐人分摊'):'');
-    return {...item,amount:ready?amount:null,origin,parts:ready?parts:[],tag:status,body,
+    return {...item,examples,amount:ready?amount:null,origin,parts:ready?parts:[],tag:status,body,
       summary:ready?vehicle+'，人均约 '+money(amount/5)+'。':status,warnings};
   }
   function title(r){
@@ -123,6 +126,7 @@
   function rank(list){
     if(mode==='actual')return '实付页只列账内金额和分摊，不按价格推荐路线。遇到行程变更，请在账本单列退改。';
     if(!list.length)return mode==='air'?(cities.every(Boolean)?'这档筛选没有五人都能往返的完整记录，可放宽条件或到机票页重新查票。':'五个出发地都选好后，再比较总价与共同时间。'):'暂无可比较的完整金额。点开账本补漏，单项报价不会自动计入。';
+    if(list.some(r=>r.examples))return '部分账本仍含餐费示例。先按酒店含早情况和实际菜单改价，再决定哪组更合适。';
     if(list.length===1)return '只有 '+title(list[0])+' 这一组金额完整。';
     const hasAll=list.every(r=>r.origin.every(Boolean));
     const same=hasAll&&list.every(r=>r.origin.slice().sort().join()===list[0].origin.slice().sort().join());
@@ -141,7 +145,7 @@
     document.querySelectorAll('#filter-air button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.type===level)));
     $('ledger-note').hidden=fare;
     $('ledger-note').textContent=mode==='actual'?'只看记入实付账的费用。未付项目不要提前填成 0。':
-      '车、房、机票显示各来源页的完整报价。只有存入预算并补齐其他项目才有总额。已失效的导入金额须重新核对。';
+      '车、房、机票和餐费显示各来源页的完整报价。只有存入预算并补齐其他项目才有总额。已失效的导入金额须重新核对。';
     $('copy-link').hidden=!fare;
     $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人的出发地未定，不代填。';
     $('offer-hint').textContent=fare?'点每组下方的票档核对具体班次和余票。往返耗时包括中转等待。调过的费率和手选航班请从机票页存入对应预算。':
