@@ -53,6 +53,8 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
  .shortcuts{gap:8px}.shortcuts a{padding:13px}.shortcuts b{font-size:16px}.shortcuts span{font-size:13px}
  .title{margin:22px 0 10px;flex-wrap:wrap;gap:6px}.title small{font-size:12px}.pair{margin:22px 0}
 }
+@media(max-width:380px){.shortcuts{grid-template-columns:1fr}.shortcuts a{padding:10px 14px}.shortcuts span{margin-top:2px}}
+@media print{.art,.start,.year{display:none}.lead{max-width:none;padding:8px}.lead p,.lead h1{color:var(--ink)}.shortcuts{grid-template-columns:repeat(3,1fr)}.shortcuts a{padding:8px}nav{break-inside:avoid}.title{margin-top:14px}.pair{margin:14px 0}}
 </style>
 </head>
 <body>
@@ -93,27 +95,34 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
    </div>
   </div>
  </section>
- <nav aria-label="春节路书章节">
-  <div class="title"><h2>直接看这一章</h2><small>2 月 8–14 日　/　2 月 9–15 日</small></div>
+ <nav aria-label="选路线">
+  <div class="title"><h2>先选路线和日期</h2><small>2 月 8–14 日　/　2 月 9–15 日</small></div>
   <div class="shortcuts">
-   <a href="flights.html#timing"><b>五人到齐时间</b><span>跨夜返程、换机场和价格变化</span></a>
-   <a href="days.html"><b>七天时间表</b><span>改出发时间、分开长途和封路重排</span></a>
+   <a href="compare.html"><b>三条线怎么选</b><span>两组日期的总价、请假和共同时间</span></a>
+   <a href="flights.html#timing"><b>五人到齐时间</b><span>选出发地，查航班、托运和跨夜返程</span></a>
+   <a href="days.html"><b>七天时间表</b><span>调出发时间，分开长途，模拟封路</span></a>
    <a href="maps.html"><b>自驾地图</b><span>36 段道路地形、日落和停靠提示</span></a>
-   <a href="compare.html"><b>三条线怎么选</b><span>对照两个日期、车房机票和一起玩的时间</span></a>
-   <a href="trip.html#sayram"><b>赛里木湖详图</b><span>9 段主线 + 月亮湾往返</span></a>
+   <a href="trip.html#sayram"><b>赛里木湖详图</b><span>东门进南门出，9 段主线与月亮湾往返</span></a>
    <a href="trip.html#nalati"><b>那拉提冬游</b><span>两条草原线与哈茵赛，模拟限行</span></a>
   </div>
  </nav>
  <nav aria-label="一起准备">
   <div class="title"><h2>一起准备</h2><small>选择和试算只保存在当前浏览器</small></div>
   <div class="shortcuts" id="tools">
-   <a href="checklist.html"><b>出发清单</b><span>五人分工、预约日、退订截止和路况电话</span></a>
-   <a href="stories.html"><b>冬游笔记与评论</b><span>按路线、春节经历和踩坑主题筛选</span></a>
-   <a href="budget.html"><b>五人预算</b><span>合并机票、车和房，区分预估与实付</span></a>
-   <a href="food.html"><b>七天怎么吃</b><span>查备餐时段和片区，按五人合计餐费</span></a>
-   <a href="packing.html"><b>五人行李表</b><span>量箱子、核重量，分配公用品</span></a>
-   <a href="rental.html"><b>自驾和包车</b><span>试装一辆车，比较三种用车方式</span></a>
+   <a href="rental.html"><b>自驾和包车</b><span>一辆七座 SUV，六座备选，另比包车</span></a>
    <a href="hotels.html"><b>六晚住宿</b><span>比较两间与三间，核对送机和退订</span></a>
+   <a href="food.html"><b>七天怎么吃</b><span>找用餐片区，核对 17 个用餐时段</span></a>
+   <a href="budget.html"><b>五人预算</b><span>导入机票、车房和餐费，分开估算与实付</span></a>
+   <a href="packing.html"><b>五人行李表</b><span>量箱子、核重量，分配公用品</span></a>
+   <a href="checklist.html"><b>出发清单</b><span>五人分工、预约日、退订截止和电话</span></a>
+  </div>
+ </nav>
+ <nav aria-label="行前核实">
+  <div class="title"><h2>行前再核对</h2><small>外链会实时更新，照着原始记录复核</small></div>
+  <div class="shortcuts">
+   <a href="stories.html"><b>冬游笔记与评论</b><span>按路线、主题和资料完整度回查原帖</span></a>
+   <a href="sources.html"><b>全部来源</b><span>搜索地名、航线和路段，跳转原文</span></a>
+   <a href="checklist.html#road-exit"><b>封路怎么办</b><span>查路网、景区和求助电话，先看退路</span></a>
   </div>
  </nav>
  <section class="pair" aria-labelledby="reference">
@@ -121,6 +130,6 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
   <div><a href="trip.html#review">查看审阅</a><a href="original.html">打开原案 →</a></div>
  </section>
 </main>
-<footer><span>资料核对日 2026 年 12 月 30 日　·　赛湖车程 12 月 31 日更新　·　票价为查询时的记录</span><a href="stories.html">小红书游记与评论 →</a></footer>
+<footer><span>2026 年 12 月 30–31 日整理　·　票价和车程为当时记录</span><a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip">下载全站离线包 ↓</a></footer>
 </body>
 </html>

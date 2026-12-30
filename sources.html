@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>来源与行前复核 · 2027 春节新疆路书</title>
+  <meta name="description" content="按路线与主题查找新疆路书引用的政府信息、景区票价、航班时刻、高德路线和旅行者笔记，区分原查询时点和重查入口。">
+  <link rel="stylesheet" href="assets/kit.css">
+  <style>
+    .ref-tools {display:grid;grid-template-columns:1.25fr 1.15fr 1.2fr 1fr;gap:14px}
+    .ref-tools label {font-weight:650;font-size:14px;min-width:0}
+    .ref-tools :is(input,select) {display:block;width:100%;margin-top:5px;min-height:44px;font-weight:400}
+    .ref-tools .ref-search {grid-column:1/-1}
+    .ref-quick {gap:8px;margin-top:15px}
+    .ref-quick button {min-height:41px}
+    .ref-quick #clear {margin-left:auto}
+    .ref-result {justify-content:space-between;margin-block:20px 12px}
+    .ref-result h2 {margin:0}
+    .ref-list {align-items:stretch;gap:13px}
+    .ref-list article.panel {padding:18px 20px;display:flex;flex-direction:column}
+    .ref-tags,.ref-pages {display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px}
+    .ref-tags {color:var(--muted)}
+    .ref-tags .review {margin-left:auto;color:#884114;font-weight:650}
+    .ref-list .ref-source {margin:10px 0 2px;line-height:1.55;font-size:18px}
+    .ref-source a {text-decoration:none}
+    .ref-source a:hover {text-decoration:underline}
+    .ref-meta {font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+    .ref-meta span {display:inline-block}
+    .ref-why {font-size:15px;padding-bottom:13px}
+    .ref-pages {border-top:1px solid var(--line);margin-top:auto;padding-top:9px;color:var(--muted)}
+    .ref-pages a {padding-block:4px}
+    .ref-actions {justify-content:center;margin:20px 0}
+    .ref-actions button {min-height:44px}
+    #method p {font-size:15px}
+    .ref-pending{font-size:14px}
+    .ref-pending h3{font-size:16px}
+    .ref-pending .grid3{margin-top:12px}
+    .ref-pending p{margin-bottom:9px}
+    .ref-pending summary{font-size:16px}
+    @media(max-width:800px){
+      .ref-tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .ref-quick #clear {margin-left:0}
+    }
+    @media(max-width:680px){
+      .ref-list {grid-template-columns:minmax(0,1fr)}
+      .ref-list article.panel {padding:15px}
+      .ref-tools select {padding-inline:6px}
+      .ref-quick button {flex:1 0 auto}
+      .ref-list .ref-source {font-size:17px}
+      .ref-meta span {display:block}
+      .ref-tags {gap:4px 7px}
+    }
+  </style>
+  <script defer src="assets/refs.js"></script>
+  <script defer src="assets/sources.js"></script>
+</head>
+<body>
+  <header class="wrap top" id="top">
+    <a href="index.html">← 新疆路书首页</a>
+    <nav aria-label="相关页面">
+      <a href="trip.html">完整路书</a>
+      <a href="flights.html">机票比选</a>
+      <a href="checklist.html">行前检查</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="eyebrow">2027 春节 · 新疆三条路线</div>
+      <h1 id="title">来源与行前复核</h1>
+      <p>先选路线，再看哪些事要在预订前、出发前和当天确认。点标题打开原网站，点「路书引用」回到采用这条资料的页面。<a href="#method">怎么看记录日期</a></p>
+    </section>
+    <noscript><p class="warn">索引需要 JavaScript。也可以从<a href="trip.html">完整路书</a>按章节查看引用。</p></noscript>
+    <details class="panel ref-pending" id="pending">
+      <summary>订票前要补的几件事</summary>
+      <div class="grid3">
+        <div><h3>五人在哪儿会合</h3>
+          <p>江西暂用南昌做参考。每人先选出发地，再看十程含税、托运和到家时间。12 月的单人票档不保证多人同价。</p>
+          <a href="compare.html">试选六套方案 →</a></div>
+        <div><h3>司机和车能不能走</h3>
+          <p>自驾先试一辆七座，六座备选。问雪地胎、四驱、第三排分折与进景区的条件。若包车按五名乘客加司机核算。</p>
+          <a href="rental.html#request">按实际行程询价 →</a></div>
+        <div><h3>封路时怎么回来</h3>
+          <p>核对酒店供暖、停车、退订期限和返程前一晚的位置。天气变化先重排住宿，山路不通不要赶飞机。</p>
+          <a href="checklist.html#road-exit">查道路和景区电话 →</a></div>
+      </div>
+    </details>
+    <section class="panel" id="filters" aria-label="筛选来源" hidden>
+      <div class="ref-tools">
+        <label class="ref-search">关键词
+          <input type="search" id="q" placeholder="搜天鹅泉、M03、X16 或杭州 伊宁" maxlength="100" autocomplete="off">
+        </label>
+        <label>路线
+          <select id="line">
+            <option value="">全部路线</option>
+            <option value="A">A · 乌鲁木齐</option>
+            <option value="B">B · 伊宁</option>
+            <option value="C">C · 阿勒泰</option>
+          </select>
+        </label>
+        <label>主题<select id="topic"><option value="">全部主题</option></select></label>
+        <label>资料类别<select id="kind"><option value="">全部类别</option></select></label>
+        <label>复核时间
+          <select id="when">
+            <option value="">全部时间</option>
+            <option>预订前</option>
+            <option>出发前</option>
+            <option>当天</option>
+            <option>仅作参考</option>
+          </select>
+        </label>
+      </div>
+      <div class="row ref-quick">
+        <button type="button" data-key="when" data-value="当天">当天要查</button>
+        <button type="button" data-key="kind" data-value="携程重查">携程重查</button>
+        <button type="button" data-key="kind" data-value="高德重算">高德重算</button>
+        <button type="button" data-key="topic" data-value="旅客经验">旅客经验</button>
+        <button type="button" data-key="topic" data-value="租车包车">租车与包车</button>
+        <button type="button" id="clear">清空筛选</button>
+      </div>
+      <p class="muted" style="margin-top:10px">选择路线时会保留通用资料。快捷筛选只保留当前路线。复核时间是行前建议，外链可用性和适用条件仍需自行确认。</p>
+    </section>
+    <section aria-labelledby="results">
+      <div class="row ref-result">
+        <h2 id="results">公开来源</h2>
+        <p id="count" class="muted" role="status" aria-live="polite"></p>
+      </div>
+      <p class="warn" id="empty" hidden>没有符合条件的来源。可以减少关键词或<a href="#filters" id="reset-link">清空筛选</a>。</p>
+      <p class="warn" id="failed" hidden>来源索引未加载。可以先从<a href="trip.html">完整路书</a>回查。</p>
+      <div class="grid2 ref-list" id="list"></div>
+      <div class="row ref-actions">
+        <button class="primary" type="button" id="more" hidden>查看更多</button>
+        <a href="#filters">返回筛选 ↑</a>
+      </div>
+    </section>
+    <section class="panel" id="method">
+      <h2>怎么看记录日期</h2>
+      <p><strong>机票按北京时间记录。</strong> 机票页保留 2026 年 12 月 30 日的携程样本。标题日期是出行日，卡片时间来自<a href="flights.html">机票比选页</a>，同一方向可能有多次采集。点外链会重新查票，无法还原当时的价格和余位。</p>
+      <p><strong>高德分两次记录。</strong> 12 月 30 日的 36 段常规路线取当时导航方案。12 月 31 日的 11 段赛湖数据取分时预测，含月亮湾往返两段。点外链会重新算路，可在<a href="trip.html#maps">路书地图</a>对照原记录。</p>
+      <p><strong>经验与规定分开看。</strong> 旅客笔记、求助、旧案和历史封路只提供线索。转载的车票、门票、车辆准入条件须回到运营方或主管部门确认。卡片未标日期的资料，索引无法确定独立查阅时间。</p>
+      <p><strong>离线保留原始记录。</strong>可<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip">下载全站压缩包</a>，解压后从 index.html 进入。原网站、在线地图和实时查票需联网。本地文件之间的存储可能隔离，出发前另存重要时刻和分工。</p>
+      <p class="muted">索引汇集 01–08 文档和公开子页引用的外链。同一网址合并，每个原页保留一个入口。文档链接指向 GitHub 对应行。动态拼接的搜索链接、应用内页面和线下询价可能未收录。分类按原文语境整理，具体含义请回看原页。</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="页尾导航"><a href="index.html">返回首页</a><a href="trip.html">完整路书</a><a href="#top">回到页首 ↑</a></nav>
+  </footer>
+</body>
+</html>

@@ -55,6 +55,8 @@
 
 ## 资料怎么查
 
+在[来源与复核页](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html)按路线、主题、日期和资料类型筛选。可搜 [M03](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html?q=M03)、[天鹅泉](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html?q=天鹅泉)或 [X16](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html?q=X16) 看资料和采用它的页面。点击高德导航、酒店或机票链接会发起新查询，结果可能变化。
+
 1. [四地往返、江西支线和日期选择](docs/01-flights.md)　先看每个人能否首日到、末日回，再选集合机场。
 2. [七天行程与遇雪改法](docs/02-days.md)　对照初三或初四两组日期，按住宿顺序看。
 3. [租车询问稿、预约、封路和电话](docs/03-driving.md)　交车前、每天出门前各看一次。
@@ -81,6 +83,18 @@
 原文链接紧随依据。高德路线和售票页会更新，小红书链接可能要求登录，另附标题搜索。未经证实的经验不当成规定，安排顺序、酒店片区及余量是本团的规划建议。
 
 改为留城、取消进山或提前回城时，六晚住宿跟随当天的落脚地。用车报价须按新路线复核。第六晚仍未回到机场城市，先安排续住和退改，原预估暂不参与比较，已付记录保留。
+
+## 离线与更新
+
+[下载整站 ZIP](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip)，完整解压后从 `index.html` 进入。地图图形和路书可离线查看。浏览器对本地文件的存储可能按页面隔离，跨页面导入请在同一浏览器的 Pages 站点使用。纸质备份可打印时间表、退改清单和分摊结果。压缩包不含浏览器里填写的资料。
+
+更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
+
+```powershell
+python tools/fare_preview.py --check
+python tools/collect_sources.py --check
+python tools/check_site.py
+```
 
 ## 添加独立页面
 
