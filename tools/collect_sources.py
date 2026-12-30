@@ -160,6 +160,10 @@ class PageLinks(HTMLParser):
             # A shared calculation alone does not make a citation visible on this page.
             if src in {"assets/days.js", "assets/budget.js"} and src[7:-3]+".html" != self.page:
                 continue
+            # The portable lake map reconstructs the same 11 routes as the main map.
+            # Its bare routing endpoint alone does not identify a valid journey.
+            if src == "assets/lake-card.js":
+                continue
             path = ROOT / src
             if not path.is_file():
                 continue
@@ -458,12 +462,16 @@ def collect():
                 if route_id:
                     refs.setdefault(page, route_id)
                     continue
+            if page == "days.html" and entry.get("script") in {"assets/contacts.js", "assets/travel-card.js"}:
+                refs.setdefault(page, "offline")
+                continue
             if entry.get("script") == "assets/budget.js":
                 refs.setdefault(page, "tickets" if row["topic"] == "景区与门票" else "quotes")
                 continue
             refs.setdefault(page, entry["anchor"])
         if row["kind"] == "高德重算" and any(e.get("lake") for e in entries):
             refs.setdefault("trip.html", "sayram")
+            refs.setdefault("days.html", "offline")
         if row["kind"] == "携程重查" and row["date"]:
             refs.setdefault("flights.html", "")
         if "trip.html" in refs:

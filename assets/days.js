@@ -721,6 +721,7 @@
       if(d.clock>=1440) alertDay(d,'活动已跨到次日，后一天会受影响。先减少游览或调整住宿。');
     }
     d.end = d.clock;
+    d.overnight = endName(d);
     if([...d.points].some(key=>!light(key,d.n))) alertDay(d,'部分日照数据暂不可用。出发前另核日出、日落、山区能见度和实际路况。');
     return d;
   }

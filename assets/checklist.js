@@ -61,8 +61,7 @@
   }
   const groupName = ()=>'2027 春节 · '+XJ.line+' 线 '+XJ.lines[XJ.line]+' · '+date(0)+'–'+date(6);
   const sources = {
-    rescue:['交通厅服务说明','https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202604/92ef37be1b8f4241a1ae1200846ddb39.shtml'],
-    route:['路书电话表','trip.html#drive'],
+    ...XJContacts.sources,
     holiday:['国办假期安排','https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html'],
     rail:['12306 预售期','https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0'],
     railTime:['车站起售时间','https://www.12306.cn/index/view/infos/sale_time.html'],
@@ -76,9 +75,7 @@
     pool:['天池停车换乘','https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202602/t20260212_964725.html'],
     museum:['新疆博物馆','https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/5dde59aa445a4fc0937af923da432b5b.shtml'],
     skiA:['南山雪场','https://www.wlmqx.gov.cn/wlmqx/c128455/202612/582bd700c5e04fdb808320192c29b192.shtml'],
-    lake:['赛湖自驾公告','https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335'],
     lakeMap:['环湖时间表','trip.html#sayram'],
-    valley:['那拉提公示','https://wlmq.bendibao.com/tour/20261228/69434.shtm'],
     skiB:['哈茵赛价表','https://wlmq.bendibao.com/tour/20261224/69420.shtm'],
     swan:['天鹅泉区间车','https://www.xjyn.gov.cn/xjyn/c113637/202612/0c7056b1c7e542a7a66845fa8fa8b335.shtml'],
     forest:['中沟冬季通行提示','https://www.ctnews.com.cn/dongtai/m/content/2026-12/22/content_195925.html'],
@@ -87,24 +84,11 @@
     city:['州博物馆公告','https://www.xjyl.gov.cn/xjylz/c116238/202508/da95febdd6134975b5e65e482ad555e7.shtml'],
     roadMap:['分段路线','maps.html'],
     park:['车型收费通报','https://www.xjboz.gov.cn/xjboz/c125795/202608/80097089e11f4d4db3e3fa1760c3e443.shtml'],
-    forestPhone:['景区电话页','https://you.ctrip.com/sight/gongliu1446369/134095.html'],
     village:['禾木冬季提示','https://i.ifeng.com/c/8x7M2YfpIUR'],
     mountain:['阿禾公路通告','https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015'],
     blocked:['上个春节封路案例','https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml']
   };
-  const phoneBook = {
-    all:[['高速救援','12122','rescue'],['交通路况咨询','12328','rescue']],
-    A:[['天山天池','400-8706-110','route']],
-    C:[]
-  };
-  function phones(){
-    if(!route.ili) return [...phoneBook.all,...phoneBook[XJ.line]];
-    const entries=[...phoneBook.all];
-    if(!route.cancel||route.east) entries.push(['赛里木湖','0909-7659990','lake']);
-    if(route.forest) entries.push(['库尔德宁','0999-7758580','forestPhone'],['库尔德宁','0999-7758590','forestPhone']);
-    else if(!route.city&&!route.blocked) entries.push(['那拉提','0999-5291888','valley']);
-    return entries;
-  }
+  const phones=()=>XJContacts.phones(XJ.line,route.week);
   function exits(){
     const [,d2,,d4,d5,d6]=route.week;
     if(XJ.line==='A') {

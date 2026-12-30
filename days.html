@@ -124,12 +124,26 @@
 #daylight summary{cursor:pointer;font-weight:700;margin:12px 0}
 #season{margin:12px 0}
 @media print{#sun-time{display:grid;grid-template-columns:1fr 1fr}#sun-time .bar{print-color-adjust:exact}}
+.save-card{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;margin-block:18px}
+.save-card .info{flex:1 1 350px}
+.save-card .info h2{font-size:21px;margin:0 0 6px}
+.save-card p{margin:0}
+.save-card .note-small{font-size:14px;color:#436063}
+.save-card a{padding:10px 14px;min-height:44px}
+.save-card a.primary{border-radius:12px;color:white;background:#075e59;text-decoration:none;font-weight:700}
+.save-card a.primary:hover{background:#004c49}
+@media print{.save-card{display:none}}
 </style>
 <script src="assets/planner.js" defer></script>
 <script src="assets/sun.js" defer></script>
 <script src="assets/roads.js" defer></script>
 <script src="assets/daylight.js" defer></script>
 <script src="assets/days.js" defer></script>
+<script src="assets/contacts.js" defer></script>
+<script src="assets/relief.js" defer></script>
+<script src="assets/road-figure.js" defer></script>
+<script src="assets/lake-card.js" defer></script>
+<script src="assets/travel-card.js" defer></script>
 </head>
 <body class="itinerary">
 <header class="top wrap">
@@ -176,6 +190,15 @@
     <span class="muted" role="status" id="copy-status"></span>
   </div>
   <textarea id="copy-box" rows="9" readonly hidden aria-label="待复制的行程"></textarea>
+  <section class="panel save-card" id="offline">
+    <div class="info">
+      <h2>没信号也能看</h2>
+      <p>把当前七天的站序、时刻、道路图、电话和遇雪改法存进一个文件。导航链接仍需联网。</p>
+      <p class="note-small" id="file-status" role="status">仅在本机生成，含所选日期和行程，不含账本或订单。分享前请核对。</p>
+    </div>
+    <a id="travel-preview" href="#offline" target="_blank" rel="noopener noreferrer">预览随车卡 ↗</a>
+    <a id="travel-file" class="primary" href="#offline" download>下载离线随车卡</a>
+  </section>
   <details class="panel explain">
     <summary>时间、用车和备选怎么算</summary>
     <ul>

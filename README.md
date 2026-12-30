@@ -86,13 +86,16 @@
 
 ## 离线与更新
 
+在[七天时间表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html#offline)选好日期和每天走法，点「下载离线随车卡」。打开保存的 HTML 就能看当天时刻、道路地形、环湖站序、备用安排和电话。离线版包含实际选择的行程日期，不含订单、旅客姓名、账本或行李明细。修改计划后请重新导出。电话和高德导航需要信号。
+
 [下载整站 ZIP](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip)，完整解压后从 `index.html` 进入。地图图形和路书可离线查看。浏览器对本地文件的存储可能按页面隔离，跨页面导入请在同一浏览器的 Pages 站点使用。纸质备份可打印时间表、退改清单和分摊结果。压缩包不含浏览器里填写的资料。
 
-更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
+更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改主路书的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
 
 ```powershell
 python tools/fare_preview.py --check
 python tools/collect_sources.py --check
+python tools/lake_card.py --check
 python tools/check_site.py
 ```
 
