@@ -54,6 +54,7 @@
   const dayLink = n => 'days.html?line='+XJ.line+'&amp;date='+XJ.date+'#d'+n;
   const lodgingPlan = () => {
     const week = window.XJWeek.read(XJ.line,XJ.date);
+    airportDays = [week[0],week[6]];
     const nights = week.slice(0,6).map(d=>d.place);
     return {nights, stayKey:nights.join('/'), stale:week[6].blocked===true};
   };
@@ -106,21 +107,59 @@
       return '<tr><th scope="row"><a href="#hotel-stay-'+s.i+'">'+city(s)+' · '+s.length+' 晚</a><br>'+stamp(s.start)+'–'+stamp(s.start+s.length)+'</th><td>'+links.join('<br>')+'</td><td>'+s.advice+'<br>'+stayReference(s)+'</td></tr>';
     }).join('');
   }
+  const minuteLimits = {exitMinutes:720,intoMinutes:1440,outMinutes:1440,earlyMinutes:720,buffer:2160};
+  const isMinutes = (n,max) => Number.isInteger(n) && n>=0 && n<=max;
+  const minute = time => Number(time.slice(0,2))*60 + Number(time.slice(3,5));
+  function at(day,minutes){
+    const shift = Math.floor(minutes/1440);
+    return stamp(day+shift)+' '+clock(minutes-shift*1440);
+  }
+  function readTiming(t){
+    const times = value => typeof value==='string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : '';
+    const result = {
+      arrivalDay:t.arrivalDay==='1'?'1':'0',arrival:times(t.arrival),departure:times(t.departure),
+      returnMode:t.returnMode==='total'||(!t.returnMode&&t.buffer)?'total':'parts'
+    };
+    for(const field of Object.keys(minuteLimits)){
+      const v = t[field];
+      result[field] = typeof v==='string' && /^-?\d{1,5}(?:\.\d{1,4})?$/.test(v)?v:'';
+    }
+    result.adopted = Array.isArray(t.adopted)?t.adopted.filter(k=>typeof k==='string'&&Object.hasOwn(result,k)):[];
+    return result;
+  }
   function flightTimes(){
-    const f=XJ.read('flights')||{};
-    if(!f.complete||!Number.isInteger(f.lastArrival)||f.lastArrival<0||f.lastArrival>=2880||
-       !Number.isInteger(f.firstReturn)||f.firstReturn<0||f.firstReturn>=1440)return null;
-    const arrival = {arrivalDay:String(Math.floor(f.lastArrival/1440)),arrival:clock(f.lastArrival%1440)};
-    return state.stale ? arrival : {...arrival,departure:clock(f.firstReturn)};
+    const f=XJ.read('flights');
+    if(f?.complete!==true || !isMinutes(f.lastArrival,2879) || !isMinutes(f.firstReturn,1439)) return null;
+    const values = {arrivalDay:String(Math.floor(f.lastArrival/1440)),arrival:clock(f.lastArrival%1440)};
+    if(!state.stale) values.departure=clock(f.firstReturn);
+    const fields = state.stale ? ['exitMinutes','intoMinutes'] : ['exitMinutes','intoMinutes','earlyMinutes','outMinutes'];
+    for(const field of fields){
+      if(isMinutes(f[field],minuteLimits[field])) values[field]=String(f[field]);
+    }
+    if(values.earlyMinutes!=null && values.outMinutes!=null) values.returnMode='parts';
+    return values;
   }
   function explainFlights(){
-    const f=flightTimes();
-    const same=f&&Object.keys(f).every(k=>state.timing[k]===f[k]);
+    const f=flightTimes(), t=state.timing;
+    const same=f&&Object.keys(f).every(k=>t[k]===f[k] && t.adopted.includes(k));
     el('hotel-use-air').hidden=!f||same;
     el('hotel-air-link').href='flights.html?line='+XJ.line+'&date='+pad(XJ.date);
-    text('hotel-use-air',state.stale?'仅采用落地时刻':'采用已选航班时刻');
-    text('hotel-air-note',!f?'可先在机票页把本组五人航班存入预算。':(same?'与已存时刻一致。':'已存航班时刻与表内不同。')+
-      '最晚 '+stamp(+f.arrivalDay)+' '+f.arrival+' 落地'+(state.stale?'。返程待改签。':'，最早 '+stamp(6)+' '+f.departure+' 起飞。'));
+    text('hotel-use-air',state.stale?'仅采用落地与进城数据':'采用已选航班时刻及接驳');
+    if(!f){
+      text('hotel-air-note','本组尚无完整的五人航班记录。可手填，或去机票页选好后存入预算。');
+      return;
+    }
+    const info = [same?'已采用机票页记录。':'机票页已有记录，尚未同步或已手填修改。'];
+    info.push('最晚 '+stamp(+f.arrivalDay)+' '+f.arrival+' 落地。');
+    if(f.exitMinutes!=null && f.intoMinutes!=null) info.push('出机场 '+f.exitMinutes+' 分，进城 '+f.intoMinutes+' 分。');
+    else info.push('缺少完整的抵达接驳。缺项保留表内值，请另核。');
+    if(state.stale) info.push('原返程接不上，不带入送机数据。');
+    else {
+      info.push('最早 '+stamp(6)+' '+f.departure+' 起飞。');
+      if(f.returnMode) info.push('送机 '+f.outMinutes+' 分，提前 '+f.earlyMinutes+' 分到机场。');
+      else info.push('缺少完整的返程接驳。请核对预留方式和手填值。');
+    }
+    text('hotel-air-note',info.join(''));
   }
   function showStayChoice(){
     const lastCity = city(stays[stays.length-1]);
@@ -144,7 +183,7 @@
       a===b?'两种分房总价一样。':(a<b?'三间':'两间')+'方案少 '+money(Math.abs(a-b))+'。';
     text('hotel-modes','按当前住宿地，六晚全住三间 '+(a===null?'待填':money(a))+'，全住两间 '+(b===null?'待核':money(b))+'。'+status);
   }
-  let stays, state, latest;
+  let stays, state, latest, airportDays;
 
   // The planner already separates dates and routes. A quote belongs to one
   // continuous booking. Never transplant a rate or cancellation to a shorter stay.
@@ -154,13 +193,10 @@
   function readPlan(plan){
     const raw = XJ.read('hotels');
     const saved = raw?.version===1 ? raw : {};
-    const t = saved.timing || {};
-    const times = value => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : '';
-    const codes = plan.nights.map(p=>hotelCode[p]);
-    state = {version:1, stayKey:plan.stayKey, stale:plan.stale, east:codes[1]==='east', timing:{
-      arrivalDay:t.arrivalDay==='1'?'1':'0', arrival:times(t.arrival), departure:times(t.departure),
-      buffer:typeof t.buffer==='string' && /^\d{1,4}$/.test(t.buffer)?t.buffer:''
-    }, stays:[], archive:{...saved.archive}, splits:{...saved.splits}, amount:null, complete:false};
+    const codes = plan.nights.map(d=>hotelCode[d]);
+    state = {version:1, stayKey:plan.stayKey, stale:plan.stale, east:codes[1]==='east',
+      timing:readTiming(saved.timing||{}), stays:[], archive:{...saved.archive},
+      splits:{...saved.splits}, amount:null, complete:false};
 
     // v1 used position-based groups and optional local destination switches.
     // Migrate both B layouts and all their alternative locations. Preserve a
@@ -290,24 +326,65 @@
 
   function timingInfo(){
     const t = state.timing;
-    let arrival = t.arrival ? stamp(Number(t.arrivalDay)) + ' ' + t.arrival + ' 落地' : '最晚落地时刻待定';
-    if(t.arrivalDay === '1' && !t.arrival) arrival = stamp(1) + ' 落地，时刻待定';
-    const first = arrival + '。首晚仍从 ' + stamp(0) + ' 订起，提前确认夜间前台、延误留房和分批入住。'
-      + (t.arrivalDay === '0' && t.arrival && t.arrival<'06:00' ? '凌晨到达请再核对是否应选择次日。' : '')
-      + (state.east ? '若跨日到伊宁，先核实驾驶员能否休息够再转场，提前问东门退改和伊宁续住。' : '');
-    if(state.stale) return {arrival,first,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
-    const flight = t.departure ? stamp(6) + ' ' + t.departure + ' 起飞' : '最早起飞时刻待定';
-    let pickup = '';
-    const buffer = Number(t.buffer);
-    if(t.departure && Number.isInteger(buffer) && buffer>=1 && buffer<=1440){
-      const [hour,minute] = t.departure.split(':').map(Number);
-      const leave = hour*60+minute-buffer;
-      pickup = stamp(leave<0 ? 5 : 6) + ' ' + clock((leave+1440)%1440);
+    const duration = key => {
+      const v = t[key];
+      return v!=='' && isMinutes(Number(v),minuteLimits[key]) ? Number(v) : null;
+    };
+    const saved = flightTimes();
+    const source = fields => {
+      const adopted = fields.filter(k=>t.adopted.includes(k));
+      if(!adopted.length) return '手填';
+      if(adopted.some(k=>t[k]!==saved?.[k])) return adopted.length===fields.length?'上次采用的机票记录':'上次采用的机票记录和手填';
+      return adopted.length===fields.length?'机票页已存方案':'机票页和手填';
+    };
+    const [d1,d7] = airportDays;
+    const arrival = t.arrival ? stamp(+t.arrivalDay)+' '+t.arrival+' 落地' :
+      (t.arrivalDay==='1'?stamp(1)+' 落地，时刻待定':'最晚落地时刻待定');
+    const exit = duration('exitMinutes'), into = duration('intoMinutes');
+    let first = arrival+'。', arriveAt = '';
+    if(t.arrival && exit!==null && into!==null){
+      const city = 1440*Number(t.arrivalDay)+minute(t.arrival)+exit+into;
+      const compare = Number.isInteger(d1.cityArrival) && (d1.config?.start ||
+        (saved?.exitMinutes!=null && saved?.intoMinutes!=null));
+      const later = compare ? Math.max(city,d1.cityArrival) : city;
+      first += '按'+source(['arrivalDay','arrival','exitMinutes','intoMinutes'])+'，出机场 '+exit+' 分，进城 '+into+' 分，预计 '+at(0,city)+' 到市区。';
+      if(compare && d1.cityArrival!==city){
+        first += '分时行程预计 '+at(0,d1.cityArrival)+' 到市区'+(d1.extra?'（含另等 '+d1.extra+' 分）':'')+'，按较晚时刻安排留房。';
+      }
+      arriveAt = at(0,later);
+      if(later>=1440) first += '到店已跨日。';
+      if(later>=2880) first += '已超出 D2，请重排前两晚和取车时间。';
+      if(exit===0||into===0) first += '有接驳项按 0 分钟试算，请向酒店核实。';
+    }else{
+      first += '填好落地时刻、出机场（0–720 分）和进城（0–1440 分）后估算到店时间。';
     }
-    const last = flight + '。' + (pickup ? '按预留的 '+buffer+' 分钟，计划 '+pickup+' 从酒店出发。' :
-      '填入起飞时刻和预留时间即可倒推出发时刻，预留时间填 1–1440 的整数。')
-      + (t.departure && t.departure<'10:00' ? '早班请在前一晚还车、约车，问好提前退房和打包早餐。' : '末晚确认退房、叫车和取行李时间。');
-    return {arrival,first,flight,last,pickup};
+    first += '首晚仍从 '+stamp(0)+' 订起，按实际住址确认到店时间、夜间前台和延误留房。'
+      + (t.arrivalDay==='0' && t.arrival && t.arrival<'06:00'?'凌晨到达请再核对是否应选择次日。':'')
+      + (state.east?'跨日到伊宁时，先保证驾驶员休息，再决定是否转场。':'');
+    if(state.stale) return {arrival,arriveAt,first,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
+    const flight = t.departure ? stamp(6)+' '+t.departure+' 起飞' : '最早起飞时刻待定';
+    const parts = t.returnMode==='parts', out=duration('outMinutes'), early=duration('earlyMinutes');
+    const total = parts ? (out!==null && early!==null ? out+early : null) : duration('buffer');
+    let last = flight+'。', pickup = '', lobby = '';
+    if(t.departure && total!==null){
+      const leave = minute(t.departure)-total;
+      const compare = Number.isInteger(d7.departHotel) && (d7.config?.start || saved?.returnMode);
+      const earlier = compare ? Math.min(leave,d7.departHotel) : leave;
+      pickup = at(6,earlier);
+      last += (parts?'按'+source(['departure','outMinutes','earlyMinutes'])+'，送机 '+out+' 分，提前 '+early+' 分到机场':'按手填总预留 '+total+' 分')+
+        '，倒推 '+at(6,leave)+' 离店。';
+      if(compare && d7.departHotel!==leave) last += '分时行程预计 '+at(6,d7.departHotel)+' 离店。按较早的 '+pickup+' 约车，请核对起飞时刻和酒店位置。';
+      if(compare && d7.extra){
+        lobby = at(6,earlier-d7.extra);
+        last += '分时行程另留 '+d7.extra+' 分钟下楼等车，建议 '+lobby+' 到大堂。';
+      }
+      if(earlier<0) last += '会在 D7 前离店，请核对末晚退改和前一天的行程。';
+      if((parts && (early===0||out===0)) || total===0) last += '有项目按 0 分钟试算。请先核实车程、值机截载和安检时间。';
+    }else{
+      last += parts?'填入起飞时刻、送机（0–1440 分）和提前量（0–720 分）后倒推离店。':'填入起飞时刻和总预留（0–2160 分）后倒推离店。';
+    }
+    last += t.departure && t.departure<'10:00'?'早班请提前还车、约车，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
+    return {arrival,arriveAt,first,flight,last,pickup,lobby};
   }
 
   function inquiry(s,t){
@@ -316,11 +393,15 @@
       room(s).ask+'。请问还有房吗？能否列出每晚每间的含税价、必付费用、五人总价和早餐份数？',
       '夜间如何供暖，热水是否有时段限制？一辆 SUV 停在哪里，能否早出晚归，停车收费吗？请告知免费取消的具体截止时间、之后的扣费和封路退改规则。'
     ];
-    if(s.start===0) parts.push('我们会分批到店，最后一班'+t.arrival+'。若航班延误或过了午夜，怎样保留首晚房间并办理入住？有分批接机服务吗？');
+    if(s.start===0) parts.push('我们会分批到店。最后一组 '+t.arrival+'。'+
+      (t.arriveAt?'预计 '+t.arriveAt+' 到市区酒店，请按贵店位置核对接机车程。':'到店时间待核，请告知接机车程。')+
+      '若航班延误或过了午夜，怎样保留 '+stamp(0)+' 的首晚房间并办理入住？有分批接机服务吗？');
     if(state.east && !state.stale && s.start===0) parts.push('若次日去赛湖的路受管制，能否临时续住两晚？请另列条件和房价。');
     if(state.east && s.start===2 && s.entry.place==='yin') parts.push('我们将从赛湖回城。如遇管制导致晚到或跨午夜，能否保留房间或改期？');
     if(s.start+s.length===6 && state.stale) parts.push('我们还没确定何时能离开当地。如需继续住，能否告知每晚房价、延住和提前退房规则？');
-    if(s.start+s.length===6 && !state.stale) parts.push('返程'+t.flight+'。'+(t.pickup ? '打算 '+t.pickup+' 离店。' : '')+'能否提前退房、打包早餐并安排送机？');
+    if(s.start+s.length===6 && !state.stale) parts.push('返程 '+t.flight+'。'+
+      (t.lobby?'计划 '+t.lobby+' 到大堂。':'')+(t.pickup?'预计 '+t.pickup+' 上车离店。':'')+
+      '能否提前退房、打包早餐并安排送机？');
     const extra = state.stale && s.entry.place==='east' ? '我们暂时留在东门。请告知今天的餐食、住宿、停车、供暖和明天续住安排。' : places[s.entry.place].ask;
     if(extra) parts.push(extra);
     parts.push('如有接送，烦请说明上下车地点、时段、五人带五份行李是否要分车，及分批接送费用。谢谢！');
@@ -431,6 +512,8 @@
     explainFlights();
     roomCompare();
     const timing = timingInfo();
+    el('hotel-return-parts').hidden = state.timing.returnMode!=='parts';
+    el('hotel-return-total').hidden = state.timing.returnMode!=='total';
     text('hotel-first-note',timing.first);
     text('hotel-last-note',timing.last);
     el('hotel-copy-box').hidden=true;
@@ -495,6 +578,8 @@
     text('hotel-flight-note',state.stale?'原返程时刻已不适用，仅保留最晚抵达和首晚留房信息。':examples[XJ.line]);
     el('hotel-arrival-day').innerHTML = '<option value="0">当天 '+stamp(0)+'</option><option value="1">次日 '+stamp(1)+'</option>';
     text('hotel-dep-label','D7 · '+stamp(6)+' 最早起飞');
+    el('hotel-first-day').href='days.html?line='+XJ.line+'&date='+XJ.date+'#d1';
+    el('hotel-last-day').href='days.html?line='+XJ.line+'&date='+XJ.date+'#d7';
     document.querySelectorAll('[data-timing]').forEach(input=>{input.value=state.timing[input.dataset.timing];});
     renderStays();
     refresh(false);
@@ -508,6 +593,7 @@
     const {timing,setting,night,room:r,check} = input.dataset;
     if(timing){
       state.timing[timing]=input.value;
+      state.timing.adopted=state.timing.adopted.filter(k=>k!==timing);
       refresh();
       return;
     }
@@ -568,6 +654,7 @@
     const f=flightTimes();
     if(!f){explainFlights();return;}
     Object.assign(state.timing,f);
+    state.timing.adopted=[...new Set([...state.timing.adopted,...Object.keys(f)])];
     document.querySelectorAll('[data-timing]').forEach(input=>{input.value=state.timing[input.dataset.timing];});
     refresh();
   });
@@ -577,8 +664,7 @@
       load();
       return;
     }
-    if(latest && nowStamp()!==latest.now) refresh(false);
-    else explainFlights();
+    refresh(false);
   }
   window.addEventListener('storage',e=>{
     if(!e.key || e.key.endsWith('/'+XJ.line+'/'+XJ.date+'/hotels')) load();
