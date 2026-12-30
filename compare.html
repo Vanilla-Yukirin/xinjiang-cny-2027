@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三条线、两个日期怎么选 · 新疆冬日路书</title>
+<meta name="description" content="五人从不同城市出发，比较伊宁、乌鲁木齐、阿勒泰两组春节日期的机票、共同游玩时间、假期、驾驶和实填预算。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.comparison h2{margin-bottom:7px}
+.comparison .bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:13px 0;font-size:14px;font-weight:600}
+.picker select{display:block;margin-top:4px;width:100%}
+#choice-note,#offer-hint,.sample-notes{margin-top:12px}
+#chart{margin:16px 0 20px;display:grid;gap:12px}
+.c-row{display:grid;grid-template-columns:9.4em 1fr 7.5em;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-width:0;font-size:15px}
+.c-row strong{text-align:right;white-space:nowrap}
+.c-row div{height:18px;background:#eef3ee;border-radius:5px}
+.c-row i{display:block;height:100%;border-radius:5px;background:#17746b}
+.c-row.a i{background:#557f9d}.c-row.c i{background:#b96336}
+.c-row:hover span{text-decoration:underline}
+.c-row span,.c-row strong{font-variant-numeric:tabular-nums}
+#matrix{font-size:15px}
+.board{grid-template-columns:repeat(3,minmax(0,1fr));display:grid;gap:14px;margin-top:16px}
+.board article{background:white;border-radius:16px;border:1px solid var(--line);overflow:hidden;min-width:0;display:flex;flex-direction:column;break-inside:avoid}
+.board header{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#165d59;color:white;padding:13px 18px}
+.board header.a{background:#315977}.board header.c{background:#91451d}
+.board h3{font-size:18px;margin:0}
+.board .small{font-size:13px}
+.board .summary{padding:17px 18px 14px;display:flex;flex-direction:column;flex:1}
+.board .figure{color:var(--ink);font-weight:720;font-size:26px;line-height:1.24;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.board .tip{min-height:3.1em;color:var(--muted);font-size:14px;margin-top:5px}
+.board dl{margin:12px 0;font-size:14px;line-height:1.55}
+.board dl>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #e3ede8;padding:6px 0}
+.board dt{color:var(--muted)}.board dd{margin:0;text-align:right;flex:1;min-width:max-content;font-weight:600;font-variant-numeric:tabular-nums}
+.board details{font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin:6px 0 12px}
+.board summary,.comparison summary{font-weight:650;color:var(--pine);cursor:pointer}
+.board .links{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:auto;font-size:14px;padding:5px 0}
+.board .warn{margin:7px 0;font-size:13px}
+.board .totals{margin-bottom:9px;font-size:14px}
+#scope{padding:8px 0}
+.sample-notes p,.sample-notes ul{font-size:14px}
+#today-air{margin-top:10px}
+#origin-actions button{font-weight:500;font-size:13px;padding:7px 10px}
+#origin-actions,#filter-air{gap:7px}
+#filter-air{margin-top:16px}
+#filter-air button{font-size:14px;padding:7px 10px}
+#missing-person{font-size:14px}
+#sample-invalid:empty{display:none}
+#ranking{margin:12px 0}
+.comparison h3 a{text-decoration:none}
+#methods{font-size:14px}
+@media(max-width:920px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .board{grid-template-columns:1fr}
+ .picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .picker label:last-child{grid-column:1/-1}
+ .c-row{font-size:13px;grid-template-columns:8.7em 1fr 5.5em;gap:6px}
+ .c-row div{height:12px}
+ #scope{gap:5px}#scope button{padding:7px 8px}
+ .board .tip{min-height:0}
+}
+@media print{
+ .board{display:grid;grid-template-columns:1fr 1fr}
+ .board header,.board header.a,.board header.c{background:white;color:black;border-bottom:1px solid #888}
+ .board .summary{padding:10px}
+ .c-row i{print-color-adjust:exact}
+ .board .links{display:none}
+ .board dl>div{padding:2px}
+}
+</style>
+<script src="assets/planner.js" defer></script>
+<script src="assets/budget.js" defer></script>
+<script src="assets/fare-preview.js" defer></script>
+<script src="assets/compare.js" defer></script>
+</head>
+<body class="comparison">
+<header class="wrap top"><a href="index.html">← 新疆冬日路书</a><nav><a href="flights.html">机票</a><a href="days.html">时间表</a><a href="budget.html">五人预算</a></nav></header>
+<main class="wrap">
+ <section class="hero">
+  <div class="eyebrow">五人同行　/　初三或初四　/　七天六晚</div>
+  <h1>三条线，哪天出发？</h1>
+  <p>先看五个人怎么飞、能一起玩多久。再拿车房报价和每人的花费，决定去哪里。</p>
+ </section>
+ <noscript><p class="warn">需要 JavaScript 试算。也可看<a href="trip.html#budget">三个方案的参考预算</a>。</p></noscript>
+ <section class="panel" aria-labelledby="view-title">
+  <div class="bar-top">
+   <h2 id="view-title">三个集合地，两组日期</h2>
+   <div id="scope" role="group" class="row" aria-label="对比内容">
+     <button type="button" data-mode="air" aria-pressed="true">试选机票</button>
+     <button type="button" data-mode="estimate" aria-pressed="false">我的预估</button>
+     <button type="button" data-mode="actual" aria-pressed="false">实付记录</button>
+   </div>
+  </div>
+  <div id="preview">
+   <p>每人单独选出发地。江西暂以南昌作为参照，上海含虹桥和浦东。可重复选择，未定就留空。</p>
+   <div id="choices" class="picker"></div>
+   <div id="origin-actions" class="row no-print">
+    <button type="button" id="apply-sample">试用五城各一人</button>
+    <button type="button" id="from-selected" hidden>用本机已存出发地</button>
+    <button type="button" id="clear-cities">全部改为待定</button>
+   </div>
+   <div class="row" id="filter-air" role="group" aria-label="十程都适用的航班筛选">
+    <button type="button" data-type="0">只看直飞</button>
+    <button type="button" data-type="1">直飞 + 经停</button>
+    <button type="button" data-type="2">接受中转</button>
+   </div>
+   <p id="choice-note" class="muted">按所选条件取<a href="flights.html">机票页</a>明确含 20 公斤托运的推荐票档。含机建和燃油估算，使用 2026 年 12 月 30 日记录，不读手动换班结果。选择只用于试算。</p>
+   <p id="sample-invalid" class="warn" role="status"></p>
+  </div>
+  <p class="muted" id="ledger-note" hidden></p>
+  <p class="note" id="ranking" role="status"></p>
+  <div id="chart" aria-label="五人合计"></div>
+  <div class="row no-print">
+   <button type="button" id="copy-choice">复制比较摘要</button>
+   <button type="button" id="copy-link">复制试选链接</button>
+   <button type="button" id="print-choice">打印</button>
+   <span class="muted" id="copy-msg" role="status"></span>
+  </div>
+  <textarea hidden id="plain-choice" readonly rows="7" aria-label="手动复制比较内容"></textarea>
+ </section>
+ <section id="results" aria-labelledby="result-heading">
+  <h2 id="result-heading">按出发日期对照</h2>
+  <p class="muted" id="offer-hint"></p>
+  <div id="matrix" class="board"></div>
+ </section>
+ <section class="panel" id="tradeoffs">
+  <h2>决定前，各看一个难点</h2>
+  <div class="grid3">
+   <div><h3><a href="days.html?line=B#d3">B · 伊宁的赛湖日 ↗</a></h3><p>若从伊宁当天往返，冬季行车留 7 小时 35 分至 8 小时 30 分。只有一人能开车，先比 D2 东门过夜与单日包车。东门住宿要先核实。</p></div>
+   <div><h3><a href="maps.html#M12">A · 乌市去吐鲁番 ↗</a></h3><p>少换飞机时优先查乌市。吐鲁番往返跨两天，出发和回程都要看风区预警，留好取消一晚住宿的余地。</p></div>
+   <div><h3><a href="maps.html#M18">C · 阿勒泰进出山 ↗</a></h3><p>住禾木两晚，布尔津到游客中心单向预留 3 小时 30 分至 4 小时，再核村内车位或接驳。不能直接从山里赶飞机。</p></div>
+  </div>
+ </section>
+ <details class="panel" id="methods">
+  <summary>机票、请假与预算的比较口径</summary>
+  <ul>
+   <li>初三 2 月 8–14 日，按<a href="https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html">国办安排</a>至少请 14 日一天。初四 9–15 日再加 15 日。按个人排班、到家和到岗时间复核。</li>
+   <li>试选用<a href="flights.html#rules">票价、托运与税费规则</a>。同号经停计一段，转机按两段估算。价格是单人档位相加，多人同航段要另核余位。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/fare_preview.py">预览数据算法</a></li>
+   <li>按 10:00–19:00、出机场 45 分、提前 120 分到机场、回家再加 60 分钟试排。城市接驳按<a href="trip.html#maps">分段导航</a>冬季预留长端。共同时间不扣游览、交通、休息和排队，属于可安排活动的上限。<a href="flights.html#timing">在机票页调整</a></li>
+   <li>本机预估与实付按<a href="budget.html">五人预算</a>分开。车房报价和机票单列便于核对，已导入预算的金额不会再加一遍。核价或换线后应重核所有费用，包括未导入的手填项和退改损失。</li>
+  </ul>
+ </details>
+</main>
+<footer class="wrap"><nav><a href="index.html">路书目录</a><a href="trip.html#budget">参考预算</a><a href="budget.html">填写预算</a><a href="#view-title">回到比较 ↑</a></nav></footer>
+</body>
+</html>

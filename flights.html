@@ -324,9 +324,9 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
   <p id="timeError" role="alert" hidden></p>
   <div id="meetingCards"></div>
   <p class="muted">落地跨度是最早与最晚抵达的差，可分批进城。共同时间从最后一人到市区算到第一人离开市区，只计每天设定时段，已扣机场交通，未扣行程内自驾、休息、排队或延误。</p>
-  <p class="muted">存入预算只更新对应线路和日期的五人机票估算，覆盖上次存入的机票。选班或改费率后需重新存入。余票和价格请在付款前重查。</p>
+  <p class="muted">点击「存入预算」会覆盖同线路、同日期的机票报价。再到五人账本确认导入。选班或改费率后要重存并复核。余票和价格请在付款前重查。</p>
   <p id="budgetMsg" role="status"></p>
-  <p id="savedTools" hidden><a id="openHotel">安排首晚和送机 →</a>　<a id="openDays">看本组七天时间表 →</a></p>
+  <p id="savedTools" hidden><a id="openBudget">导入五人账本 →</a>　<a id="openHotel">安排首晚和送机 →</a>　<a id="openDays">看本组七天时间表 →</a></p>
   <textarea class="manual-copy" id="budgetText" rows="3" readonly hidden aria-label="五人含税往返金额，选中后可手动复制"></textarea>
   <details id="homeDetails" open>
    <summary>预计到家和返工余量</summary>
@@ -423,7 +423,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
 </main>
 <footer class="wrap">
  <a href="index.html">← 返回路书目录</a>
- <a href="trip.html#budget">打开五人预算 →</a>
+ <a href="budget.html">打开五人预算 →</a>　<a href="compare.html">比较两组日期 →</a>
  <span>单独打开本页时可复制配票清单。跨页读取已存机票需要同一浏览器和站点。</span>
 </footer>
 <script src="assets/planner.js"></script>
@@ -526,7 +526,7 @@ const presets={
 const rates={fund:50,short:80,long:150};
 const choices=new Map();
 const initialDate=query.get('date')??window.XJ?.date;
-let active=Math.max(0,passengers.findIndex(Boolean)),previewCity='hgh',mode=2,bagMode=2,day=Number(initialDate)===9?'09':'08';
+let active=Math.max(0,passengers.findIndex(Boolean)),previewCity='hgh',mode=!query.has('fc')&&/^[012]$/.test(query.get('type'))?Number(query.get('type')):2,bagMode=2,day=Number(initialDate)===9?'09':'08';
 const typeLevel={'直':0,'经':1,'转':2};
 const hasBag=r=>r.path.includes('托运20kg');
 const noBag=r=>r.path.includes('无免费托运');

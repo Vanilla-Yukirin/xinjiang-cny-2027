@@ -4,6 +4,8 @@
 
 **首推 B 线，飞伊宁看赛里木湖和那拉提雪原。** 先比 2027 年 2 月 8–14 日，七天六晚。初三出发按调休请 2 月 14 日一天假，初四出发、15 日回要请两天。两组都遇到 14 日周日上班，跨日到家另核到岗时间。[国办假期安排](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html) · [农历对照](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1)
 
+**[对照三条线与两个日期](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html)**　先逐人选出发地和允许的中转方式。再把选中的[机票](flights.html)、[车辆](rental.html)和[客房](hotels.html)报价逐项导入[五人账本](https://vanilla-yukirin.github.io/xinjiang-cny-2027/budget.html)。六组方案各自保存，缺项不排总价。共享试选链接只含城市和筛选，不含个人账目。
+
 **[先算五人含税机票](flights.html)**　江西具体机场和五人分布待定。各自选出发地和去回航班，默认每人每程含 20 公斤托运，分列票价、机建和燃油估算。五地往返三个集合机场的两组日期共 60 组单程。筛选后缺任一人的往返报价，该目的地暂不合计。点“查票”重查余位和出票价。[四地航班与日期选择](docs/01-flights.md) · [三地列表起价与班次明细](docs/08-airports.md)
 
 **五人只用一辆车。** 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md)。

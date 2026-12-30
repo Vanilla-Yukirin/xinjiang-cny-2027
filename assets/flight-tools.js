@@ -155,9 +155,10 @@
     if(window.XJ?.write('flights',result,lines[b],Number(day))){
       const params='?line='+lines[b]+'&date='+Number(day);
       $('openHotel').href='hotels.html'+params+'#hotel-times';
+      $('openBudget').href='budget.html'+params+'#overview';
       $('openDays').href='days.html'+params;
       $('savedTools').hidden=false;
-      $('budgetMsg').textContent='已存入本机预算，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+'。未锁定票价或余位。';
+      $('budgetMsg').textContent='已保存本机机票报价，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+'。请到账本确认导入，尚未锁价或锁位。';
     }else{
       $('budgetMsg').textContent='本机未能持久保存。请复制下列五人含税估算，按第 1 至第 5 人顺序手动填入。';
       box.value=route+'\n'+result.fares.join('\t');
