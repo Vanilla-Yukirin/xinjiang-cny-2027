@@ -179,6 +179,66 @@ strong{color:#123840}
 
 #plan,#plan-c,[id^="drive-M"]{scroll-margin-top:8px}
 #plan-c{display:block;height:0}
+/* 那拉提 */
+#nalati{position:absolute;top:-10px;scroll-margin-top:12px}
+#nlt-panel{background:#fff;--nt:#075f59;border-block:1px solid var(--rule);color:#183f44}
+#nlt-panel[hidden]{display:none}
+#nlt-panel :is(h3,h4,p){margin:0;line-height:1.65}
+#nlt-panel h3{font-size:19px;color:#123c46}
+#nt-date{font-size:14px;color:#965427;margin-right:8px}
+#nlt-panel h4{font-size:15px}
+#nlt-panel p{font-size:14px;color:#3e5b60}
+#nlt-panel p+p{margin-top:5px}
+#nlt-panel a{color:#08625e;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+#nlt-panel :is(.nt-top,.nt-tools,.nt-group){display:flex;align-items:center;flex-wrap:wrap}
+#nlt-panel .nt-top{padding:15px 20px 6px;gap:12px;justify-content:space-between;font-size:14px}
+#nlt-panel .nt-top>div{flex:1 1 520px}
+#nlt-panel .nt-tools{gap:8px 14px;padding:9px 20px 16px}
+#nlt-panel .nt-group{gap:4px;margin-right:auto}
+#nlt-panel :is(.nt-tools button,input,select){border:1px solid #a9c5bd;border-radius:8px;background:white;color:var(--nt);font-family:inherit;font-weight:600;font-size:14px;line-height:1.5;padding:6px 9px;min-height:36px;cursor:pointer}
+#nlt-panel :is(input,select){max-width:100%;font-size:15px}
+#nlt-panel label{font-size:14px;white-space:nowrap}
+#nlt-panel .nt-group [aria-pressed=true]{background:var(--nt);color:#fff;border-color:var(--nt)}
+#nlt-panel #nt-late{color:#8c421e;border-color:#deb995}
+#nt-stats{background:#144b51;color:white;padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;font-size:14px}
+#nt-stats b{font-weight:700;font-size:16px;color:#ffe1ac}
+.nt-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(308px,36%);border-bottom:1px solid var(--rule)}
+.nt-left{background:#f1f7f4;display:flex;flex-direction:column}
+#nt-map{flex:1;display:grid;align-content:center;background:#e5f0eb}
+#nt-map svg{display:block;width:100%;height:auto}
+#nt-map [data-nt-point]{cursor:pointer}
+#nt-map [data-nt-point]:is(:hover,:focus-visible) circle{stroke:#e2a040;stroke-width:5}
+#nt-detail{padding:14px 18px;border-top:1px solid #c7ddd7}
+#nt-detail h4{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#nt-detail h4 a{font-size:13px}
+.nt-right{border-left:1px solid var(--rule);display:flex;flex-direction:column}
+#nt-legs-head{padding:11px 15px;color:var(--nt)}
+#nt-legs{display:flex;flex-direction:column;flex:1}
+#nlt-panel .nt-leg{border:none;border-top:1px solid #dbe7e2;background:#fff;text-align:left;display:grid;grid-template-columns:1fr auto;gap:1px 8px;padding:8px 15px;align-content:center;flex:1;color:#183f44;min-height:55px;line-height:1.55;font-size:14px;border-radius:0}
+#nlt-panel .nt-leg:hover{background:#edf6f2}
+#nlt-panel .nt-leg[aria-pressed=true]{background:#fff4df;box-shadow:inset 3px 0 #be6d2b}
+.nt-leg time{color:var(--nt);font-weight:700;font-variant-numeric:tabular-nums}
+.nt-leg small{grid-column:1/-1;font-size:12.5px;color:#486668}
+#nlt-panel .nt-bottom{padding:16px 20px}
+#nt-check{border-radius:8px;padding:10px 13px;background:#ecf5ef}
+#nt-check.warn{color:#793a1c;background:#fff2db}
+.nt-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:14px}
+#nlt-panel #nt-sources{padding:0;border:0;background:none;margin:0}
+#nlt-panel #nt-sources p{font-size:13px}
+#nt-sources summary{font-size:14px;color:var(--nt);cursor:pointer}
+@media(max-width:1010px){.nt-cols{display:block}.nt-right{border:0}#nt-legs{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+ #nlt-panel .nt-top,#nlt-panel .nt-bottom,#nt-detail,#nt-stats{padding:12px}
+ #nlt-panel .nt-tools{padding:0 12px 12px;gap:7px}
+ #nlt-panel .nt-group{width:100%}
+ #nlt-panel .nt-tools .nt-group button{flex:auto;font-size:13px;padding-inline:5px}
+ #nt-legs,.nt-notes{display:flex;flex-direction:column}
+ #nlt-panel p{font-size:13px}
+ #nlt-panel .nt-top h3{font-size:17px}
+ #nlt-panel .nt-top{gap:4px}
+ #plan .lake-tabs button{font-size:12px}
+ #plan .lake-tabs small{display:none}
+}
 /* D3 · 赛里木湖 */
 #plan :is(#lake-tabs,#lake-panel)[hidden],#plan.lake-open>.atlas,#plan.lake-open>.map-foot{display:none}
 #plan .lake-tabs,#plan .lake-options,#plan .lake-head,#plan .lake-guide,#plan .lake-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
@@ -503,6 +563,54 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
     <span id="sayram" aria-hidden="true"></span>
     <button type="button" data-lake="0" aria-pressed="true">伊宁全线</button>
     <button type="button" data-lake="1" aria-pressed="false">D3 赛里木湖环湖详图 <small>9 + 2 段</small></button>
+    <span id="nalati" aria-hidden="true"></span>
+    <button type="button" data-lake="2" aria-pressed="false">D4–5 那拉提冬游 <small>3 条线</small></button>
+  </div>
+  <div id="nlt-panel" hidden>
+    <header class="nt-top">
+      <div><h3><span id="nt-date">D4–5</span> 那拉提 · 一辆车选一条线</h3>
+      <p>从那拉提旅游风景区游客中心出发。先问今天能开到哪一站，再选目的地。景区内哈茵赛和那拉提机场旁的国际滑雪场分属两处，<a href="#drive-M08">从游客中心去国际滑雪场约 59.1 公里</a>。</p></div>
+      <a href="https://www.sina.cn/media/2043882691" target="_blank" rel="noopener noreferrer">查景区当日通告 ↗</a>
+    </header>
+    <div class="nt-tools">
+      <div class="nt-group" role="group" aria-label="那拉提景区线">
+        <button type="button" data-nt-line="air" aria-pressed="true">空中草原</button>
+        <button type="button" data-nt-line="river" aria-pressed="false">河谷草原</button>
+        <button type="button" data-nt-line="ski" aria-pressed="false">哈茵赛滑雪</button>
+      </div>
+      <label>可行至 <select id="nt-end"></select></label>
+      <label>出发 <input type="time" id="nt-start" value="10:30"></label>
+      <button type="button" id="nt-late">试算 16:00 晚到</button>
+    </div>
+    <div class="nt-result" id="nt-stats" aria-live="polite"></div>
+    <div class="nt-cols">
+      <div class="nt-left">
+        <div id="nt-map"></div>
+        <div id="nt-detail" aria-live="polite"></div>
+      </div>
+      <div class="nt-right">
+        <h4 id="nt-legs-head">往返安排</h4>
+        <div id="nt-legs"></div>
+      </div>
+    </div>
+    <div class="nt-bottom">
+      <p id="nt-check" aria-live="polite"></p>
+      <div class="nt-notes">
+        <div><h4>先确认七座准入</h4>
+          <p>12 月 28 日至次年 3 月 31 日，公示列 5、7 座自驾服务费 0 元，也写明“7座以下四驱车”、雪地胎、驾龄满 3 年。向 <a href="tel:09995291888">0999-5291888</a> 报具体车型和核载人数，确认可否入园。六座另问收费。</p>
+          <p>用微信“智游那拉提”实名约门票和自驾车票，入园后仅在指定区域停车。区间车另购，凭身份证到游客服务中心乘车处换乘。包车也要核实是否准入。<a href="https://wlmq.bendibao.com/tour/20261228/69434.shtm" target="_blank" rel="noopener noreferrer">冬季公示及区间车站序 ↗</a></p>
+        </div>
+        <div><h4>不能自驾时</h4>
+          <p id="nt-bus"></p>
+          <p>如果道路也关闭，区间车可能同停。D4 晚到先住镇上，D5 再选一项。D6 留给白天回伊宁。分组时车只跟一组，另一组先确认往返接驳，在游客中心定时会合。</p>
+        </div>
+      </div>
+      <details id="nt-sources"><summary>查询日期、通行范围与行程算法</summary>
+        <p><a href="https://www.sina.cn/news/detail/5381765892150657.html" target="_blank" rel="noopener noreferrer">12 月 30 日景区日报</a>记录当天河谷、空中草原和滑雪场道路均放行，草原线要求雪地胎。当天允许两驱不代表春节也放行。该日区间车 10:00 开售，18:00 停售检票，终点站 19:30 收车。哈茵赛日场 10:00–18:00，17:30 停魔毯和索道，夜场暂停。自驾进出时间另问。本站用 15:00 出发或预计 17:30 后返回作保守提醒，非自驾限时。</p>
+        <p><a href="https://www.sina.cn/news/detail/5371261859398814.html" target="_blank" rel="noopener noreferrer">降雪停运样本</a>。天界台和代格拉斯两处折返供模拟中途管制，放行范围以当天通告为准。盘龙谷道、雪莲谷不排进本次自驾。只在开放的指定区域停靠。</p>
+        <p id="nt-source-note">站序按冬季区间车公示整理，回程逐站反向列作辨向参考，按实际指引行驶。停留是本团假设。雪场采用 2026 年 12 月 30 日高德 M07、M27 两个方向的普通导航，均预留 15 分钟。草原分段暂无核实的白天驾车数据，不合计到站时刻。</p>
+      </details>
+    </div>
   </div>
   <div id="lake-panel" hidden>
     <div class="lake-head">
@@ -815,7 +923,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
               <tr>
                 <td>D5 · 2/12 周五</td>
                 <td><strong>哈茵赛滑雪或草原观景。</strong>一辆车优先全队选一项。要分组，先确认不随车的人能坐区间车或接驳往返，约好会合地点、时间和末班车。五人能成班时，初级日票、双板套装和两小时团体课共 <a href="#budget">¥700/人</a>，护具等另计。</td>
-                <td>去景区内的<a href="#drive-M07">哈茵赛</a>，从游客中心约 3.1 公里，含内部道路，先问能否自驾和怎么换乘。别选<a href="#drive-M08">机场旁的那拉提国际滑雪场</a>。看草原也先核当天开放线路。</td>
+                <td>去景区内的<a href="#drive-M07">哈茵赛</a>，从游客中心约 3.1 公里，含内部道路，先问能否自驾和怎么换乘。别选<a href="#drive-M08">机场旁的那拉提国际滑雪场</a>。看草原也先核当天开放线路。<a href="#nalati"><strong>看那拉提冬季线路 →</strong></a></td>
                 <td>那拉提镇</td>
               </tr>
               <tr>
@@ -1302,6 +1410,7 @@ const money=n=>'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:2});
 const lunar=['初三','初四','初五','初六','初七','初八','初九','初十'];
 
 function dates(){
+  $('nt-date').textContent='D4–5 · 2/'+(Number($('date').value)+3)+'–'+(Number($('date').value)+4);
   $('lake-date').textContent='D3 · 2/'+(Number($('date').value)+2);
   const first=Number($('date').value);
   $('leave').textContent=first===8?'请假 1 天 · 2 月 14 日周日调休班':'请假 2 天 · 2 月 14 日、15 日';
@@ -1785,18 +1894,179 @@ function lakeSchedule(){
  $('lake-return').innerHTML='<strong>东门至南门共 '+driveTime(t-start)+'。</strong>按 <a href="#drive-M02">M02 冬季预留</a>，出园后再开 2 小时 15 分至 2 小时 40 分，约 '+lakeClock(t+135)+'–'+lakeClock(t+160)+' 抵达伊宁。'+(late?'已晚于本团 17:00 出园参考，建议缩短行程或取消环湖。':slack===0?'正好到本团参考的 17:00，未留延误时间，建议少停几站。':slack<30?'距本团 17:00 出园参考只剩 '+slack+' 分钟余量，遇排队、慢行就缩短停留。':'另外给排队和路况留 30 分钟，时间紧就减少停留。')+'以上均按北京时间计算。';
  lakeSelect(stop);
 }
+// 那拉提：站序、车辆准入、里程与排程分别处理。
+const nalati = (() => {
+ const names={
+  v:['游客中心',0,'在那拉提旅游风景区游客中心确认车牌预约、当日道路、指定停车区及返程要求。'],
+  j:['天界台',20,'空中草原的折返点之一。沿途只用开放停车区，若只放到这里，按现场引导返回。'],
+  t:['天牧台',15,'在指定观景区短停看雪原。先问前往游牧人家的路是否仍开放。'],
+  m:['游牧人家',35,'本次空中草原的最远点。预留步行、拍照和取暖的时间，不继续上雪莲谷。'],
+  a:['塔吾萨尼',15,'河谷草原的第一站。确认能否停靠，车位未开放就沿指示通行。'],
+  w:['乌孙古迹',15,'跟随景区标志短停，积雪覆盖时不离开开放步道。'],
+  y:['依提根塞',15,'河谷中段。这里是区间车站名，不能据此断定自驾车可在站点停车。'],
+  d:['代格拉斯',25,'若通知只放行至这里，就按现场指挥折返。确认道路、能见度与返程时间后再做决定。'],
+  f:['森林公园',35,'本团河谷线最远点。只走开放区域，按现场指定道路返回，不把盘龙谷道当捷径。'],
+  s:['哈茵赛',240,'预留 4 小时给领装备、2 小时团体课、休息和归还雪具。按约课时间倒推，只有下午半天时先问最后开课时间。']
+ };
+ const lines={
+  air:{label:'空中草原',seq:['v','j','t','m'],short:'j',price:20,intro:'想看高处雪原，优先这条。山上封闭就回游客中心，不追雪莲谷。'},
+  river:{label:'河谷草原',seq:['v','a','w','y','d','f'],short:'d',price:24,intro:'想走河谷、看林地选这条。代格拉斯到森林公园可能单独管制。'},
+  ski:{label:'哈茵赛滑雪',seq:['v','s'],short:null,price:null,intro:'去景区内的哈茵赛。先问雪具大厅附近的停车和换乘，导航终点不能保证可把车开过去。'}
+ };
+ const roads={"vs":{"m":3100,"min":8,"reserve":15},"sv":{"m":3200,"min":6,"reserve":15}};
+ const coords={"v":["84.029772","43.319864","B0JD1C6VQO","070201","那拉提旅游风景区游客中心"],"s":["84.045825","43.299825","B0J3VSW3WJ","080106","那拉提哈茵赛滑雪度假区"]};
+ const lookup={"v":"https://www.amap.com/place/B0JD1C6VQO","s":"https://www.amap.com/place/B0J3VSW3WJ"};
+ const state={route:'air',end:'m',start:630,pick:0};
+ const point=id=>names[id][0];
+ const label=id=>id==='v'?'那拉提旅游风景区游客中心':id==='s'?'那拉提哈茵赛滑雪度假区':'那拉提旅游风景区'+point(id);
+ const anchor=(url,t)=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+t+' ↗</a>';
+ const nav=(a,b)=>{
+  if(!coords[a]||!coords[b])return '';
+  const url=new URL('https://www.amap.com/ssr/dir');
+  url.searchParams.set('type','0');
+  for(const [p,id] of [['f',a],['d',b]]){
+   const [x,y,poi,cat,text]=coords[id];
+   url.searchParams.set(p+'name',text||label(id));
+   url.searchParams.set(p+'lon',x);url.searchParams.set(p+'lat',y);
+   if(poi)url.searchParams.set(p+'id',poi);
+   if(cat)url.searchParams.set(p+'poitype',cat);
+  }
+  url.searchParams.set('policy',1);
+  return url.href;
+ };
+ function steps(){
+  const {route,end}=state;
+  const seq=lines[route].seq.slice(0,lines[route].seq.indexOf(end)+1);
+  if(seq.length<2)return [];
+  const path=seq.concat(seq.slice(0,-1).reverse());
+  return path.slice(1).map((b,i)=>{
+   const a=path[i],out=i<seq.length-1;
+   const leg=roads[a+b],stop=out?names[b][1]:0;
+   return {a,b,leg,stop,out};
+  });
+ }
+ function updateEnd(){
+  const r=lines[state.route];
+  $('nt-end').innerHTML='<option value="'+r.seq.at(-1)+'">'+point(r.seq.at(-1))+'（全线）</option>'+
+   (r.short?'<option value="'+r.short+'">'+point(r.short)+'折返</option>':'')+'<option value="v">暂不通行</option>';
+  state.end=r.seq.at(-1);
+ }
+ function routeDiagram(parts){
+  const {route,end,pick}=state,seq=lines[route].seq;
+  const size=seq.length,at=seq.indexOf(end);
+  const split=size===6;
+  const pos=split?[[80,103],[305,103],[530,103],[530,260],[305,260],[80,260]]:size===2?[[128,178],[488,178]]:[[106,103],[505,103],[505,264],[106,264]];
+  let svg='<svg viewBox="0 0 610 365" role="group" aria-label="按景区站序绘制的游览示意，非比例地图"><defs><linearGradient id="nSky" x2="0" y2="1"><stop stop-color="#d2e9e8"/><stop offset="1" stop-color="#f4f8ef"/></linearGradient></defs>'+
+   '<path fill="url(#nSky)" d="M0 0H610V365H0Z"/><circle cx="504" cy="70" r="44" fill="#ffe3b1"/>'+
+   '<path fill="#b9d4d5" d="M0 115L87 53l66 48 100-69 113 75 48-30 65 34 131-72v326H0Z"/><path fill="#f6fbf6" d="M47 82l40-29 54 40-44-20-11 11-13-10ZM168 91l85-59 84 56-57-23-12 12-23-12-25 14-5-7Z"/>'+
+   '<path fill="#e7f0e8" d="M0 235Q141 130 306 198T610 162V365H0Z"/>'+
+   '<text x="305" y="27" font-size="17" font-weight="600" text-anchor="middle" fill="#285854">游览顺序示意 · 不按比例</text>';
+  seq.forEach((id,i)=>{
+   if(!i)return;
+   const [x,y]=pos[i-1],[u,v]=pos[i],color=i>at?'#86999b':'#09645f';
+   const mx=(x+u)/2,my=(y+v)/2;
+   const path=x===u?'M'+x+' '+y+' C'+(x+42)+' '+(y+34)+' '+(x+42)+' '+(v-34)+' '+u+' '+v:
+     'M'+x+' '+y+' C'+mx+' '+(y-50)+' '+mx+' '+(y+50)+' '+u+' '+v;
+   svg+='<path d="'+path+'" stroke="white" stroke-width="14" fill="none"/><path d="'+path+'" stroke="'+color+'" stroke-width="7" fill="none" '+(i>at?'stroke-dasharray="6 7"':'')+'/>';
+   const leg=roads[seq[i-1]+id];
+   const dx=x===u?mx-55:mx;
+   if(leg&&i<=at)svg+='<rect x="'+(dx-68)+'" y="'+(my-16)+'" width="136" height="32" rx="14" fill="#075e59"/><text x="'+dx+'" y="'+(my+6)+'" text-anchor="middle" font-size="17" fill="white">'+(leg.m/1000).toFixed(1)+'km · '+leg.min+'分</text>';
+  });
+  seq.forEach((id,i)=>{
+   const [x,y]=pos[i],act=parts[pick]?.b===id;
+   const c=i>at?'#72858b':act?'#ae4a1a':'#095f5e';
+   svg+='<g role="button" tabindex="0" aria-label="'+point(id)+'" data-nt-point="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="21" fill="'+c+'" stroke="#fff" stroke-width="4"/><text x="'+x+'" y="'+(y+7)+'" font-weight="700" text-anchor="middle" font-size="20" fill="white">'+(i||'起')+'</text><text x="'+x+'" y="'+(y+52)+'" font-weight="700" text-anchor="middle" font-size="22" fill="'+(i>at?'#61757a':'#173f43')+'" stroke="#eff7f1" stroke-width="5" paint-order="stroke">'+point(id)+'</text></g>';
+  });
+  $('nt-map').innerHTML=svg+'<text x="305" y="348" font-size="17" fill="#31565a" text-anchor="middle">'+(at?'选站查看详情 · 返程按现场指引':'暂停通行 · 不进山')+'</text></svg>';
+ }
+ function renderPoint(id,entry){
+  const url=lookup[id]||'https://www.amap.com/search?query='+encodeURIComponent(label(id));
+  let txt='<h4>'+point(id)+anchor(url,'高德查点')+'</h4><p>'+names[id][2]+'</p>';
+  if(entry){
+   const {a,b,leg,stop,out}=entry;
+   const ref=nav(a,b);
+   const dest=leg?(leg.sample?'高德 '+leg.sample+' 预测':'12/30 普通导航参考')+' '+leg.m.toLocaleString('zh-CN')+' 米 · '+leg.min+' 分':'高德分段待核';
+   txt+='<p>'+point(a)+' → '+point(b)+' · '+dest+(stop?' · 停 '+stop+' 分':out?'':' · 回程')+(ref?'　'+anchor(ref,'高德路线'):'')+'</p>';
+  }
+  $('nt-detail').innerHTML=txt;
+ }
+ function select(i){
+  const parts=steps();
+  state.pick=i;
+  renderPoint(parts[i]?.b||'v',parts[i]);
+  $('nt-legs').querySelectorAll('button').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)));
+  routeDiagram(parts);
+ }
+ function draw(){
+  const {route,end,start}=state,r=lines[route],parts=steps(),open=!!parts.length;
+  const known=open&&parts.every(p=>p.leg);
+  const forecast=known&&parts.every(p=>p.leg.sample);
+  document.querySelectorAll('[data-nt-line]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.ntLine===route)));
+  let t=start,stop=0,metres=0,mins=0,cont=true;
+  $('nt-legs').innerHTML=parts.map(({a,b,leg,stop:pause,out},i)=>{
+   const text=leg?(leg.m/1000).toFixed(1)+' km · '+leg.min+' 分 · 预留 '+leg.reserve+' 分':'距离与车程待核';
+   if(!leg)cont=false;
+   if(leg){t+=leg.reserve;metres+=leg.m;mins+=leg.min}
+   const at=cont?lakeClock(t):'';
+   stop+=pause;t+=pause;
+   return '<button type="button" class="nt-leg" data-nt-leg="'+i+'" aria-controls="nt-detail"><b>'+point(a)+' → '+point(b)+'</b><time>'+at+'</time><small>'+text+(pause?' · 停 '+pause+' 分':out?'':' · 返程')+'</small></button>';
+  }).join('')||'<p style="padding:14px">先留在镇上。路况改善后，再向游客中心确认开放线路。</p>';
+  $('nt-legs-head').textContent=known?'往返安排 · 到站按冬季预留':'路线与停留建议';
+  $('nt-stats').innerHTML=!open?'<b>暂停通行</b><span>不计入行车与到站时间</span>':known?
+    '<span>往返 <b>'+(metres/1000).toFixed(1)+' km</b></span><span>'+(forecast?'高德白天':'导航参考')+' <b>'+mins+' 分</b></span><span>冬季行车 <b>'+(t-start-stop)+' 分</b></span><span>预计回到游客中心 <b>'+lakeClock(t)+'</b></span>':
+    '<b>'+r.label+' · 至'+point(end)+'</b><span>计划停留 '+stop+' 分，行车另计</span><span>缺分段数据，暂不报到站时间</span>';
+  const late=start>=900||known&&t>1050||start<600;
+  $('nt-check').classList.toggle('warn',!open||late);
+  $('nt-check').textContent=!open?'暂停通行时不沿导航绕过管制。不确定能否下山就提前调整行程。':(late?
+    (start<600?'早于样本中区间车售票和雪场日场的 10:00，先确认自驾入园时间。':'建议把完整游览移到 D5。晚到只在确认开放、返程和日照均有余量时选短线。'):r.intro)+' '+(open&&end===r.short?'这只模拟放行至中途的情况。不要把折返点当作允许自行掉头的位置。':'');
+  $('nt-bus').innerHTML=route==='ski'?'先问雪场当日接驳点和回程班次。冬季公示写明航空凭证免雪票不适用节假日，春节按付费规划。<a href="#budget">雪票和教学费另计</a>。':
+    r.label+'区间车往返 '+r.price+' 元/人，五人共 '+(r.price*5)+' 元。'+(route==='air'?'索道含指定区间车的组合另选，68 元/人，五人 340 元。':'')+'先确认当天班次和终点，不套用自驾车程。';
+  select(0);
+ }
+ $('nlt-panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-nt-line],[data-nt-leg],[data-nt-point]');
+  if(!b)return;
+  if(b.dataset.ntLine){state.route=b.dataset.ntLine;updateEnd();draw();return}
+  if(b.dataset.ntPoint){
+   const id=b.dataset.ntPoint,index=steps().findIndex(k=>k.b===id&&k.out);
+   select(index);
+   if(index<0)renderPoint(id);
+  }else{
+   select(+b.dataset.ntLeg);
+   if(matchMedia('(max-width:1010px)').matches)$('nt-detail').scrollIntoView({block:'center',behavior:'instant'});
+  }
+ });
+ $('nt-map').addEventListener('keydown',e=>{
+  const q=e.target.closest('[data-nt-point]');
+  if(q&&['Enter',' '].includes(e.key)){
+   e.preventDefault();q.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+   $('nt-map').querySelector('[data-nt-point="'+q.dataset.ntPoint+'"]')?.focus({preventScroll:true});
+  }
+ });
+ $('nt-end').addEventListener('change',e=>{state.end=e.target.value;draw()});
+ $('nt-start').addEventListener('change',e=>{
+  if(!e.target.value){e.target.value=lakeClock(state.start);return}
+  const [h,m]=e.target.value.split(':').map(Number);state.start=h*60+m;draw();
+ });
+ $('nt-late').addEventListener('click',()=>{state.start=960;$('nt-start').value='16:00';draw()});
+ updateEnd();
+ return {draw};
+})();
 function showLake(open){
- $('plan').classList.toggle('lake-open',open);
- $('lake-panel').hidden=!open;
+ const pane=Number(open);
+ $('plan').classList.toggle('lake-open',pane!==0);
+ $('lake-panel').hidden=pane!==1;
+ $('nlt-panel').hidden=pane!==2;
  document.querySelectorAll('[data-lake]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.lake===Number(open))));
- if(open)lakeSchedule();
+ if(pane===1)lakeSchedule();
+ if(pane===2)nalati.draw();
 }
 $('lake-tabs').addEventListener('click',e=>{
  const b=e.target.closest('[data-lake]');
  if(!b)return;
- const open=b.dataset.lake==='1';
- showLake(open);
- try{history.replaceState(null,'',open?'#sayram':'#plan')}catch{}
+ const pane=+b.dataset.lake;
+ showLake(pane);
+ try{history.replaceState(null,'',['#plan','#sayram','#nalati'][pane])}catch{}
 });
 $('lake-panel').addEventListener('click',e=>{
  const b=e.target.closest('[data-stop]'),pace=e.target.closest('[data-pace]');
@@ -1853,7 +2123,7 @@ function pickDrive(n){
   $('map-info').innerHTML='<div class="drive-meta"><b>'+trip.summary+' · '+driveKm(km)+' · '+driveTime(t)+'</b></div><p>'+trip.tip.replace('@DAY4@',driveTime(driveData[3].minutes+driveData[19].minutes))+'</p>';
  }
  if(driveState.line===1&&[0,1,2].includes(n)){
-  $('map-info').insertAdjacentHTML('beforeend','<a class="lake-jump" href="#sayram">看赛湖 9 段主线和月亮湾往返 · 东门至南门约 64.4 公里 →</a>');
+  $('map-info').insertAdjacentHTML('beforeend','<a class="lake-jump" href="#sayram">赛湖 · 9 段主线和月亮湾往返 →</a>　<a class="lake-jump" href="#nalati">那拉提 · 冬季线路选择 →</a>');
  }
  drawRoads();
 }
@@ -1892,7 +2162,7 @@ $('plot').addEventListener('keydown',e=>{
  }
 });
 document.addEventListener('click',e=>{
- if(e.target.closest('a[href="#sayram"]')&&location.hash==='#sayram')handleHash();
+ if(['#sayram','#nalati'].includes(location.hash)&&e.target.closest('a')?.hash===location.hash)handleHash();
 });
 $('plan').addEventListener('click',e=>{
  const via=e.target.closest('[data-via]');
@@ -1922,7 +2192,7 @@ if(typeof ResizeObserver!=='undefined'){
 
 function selectRoute(i){
   draw(i);
-  if(i!==1&&location.hash==='#sayram'){
+  if(i!==1&&['#sayram','#nalati'].includes(location.hash)){
     try{history.replaceState(null,'','#plan')}catch{}
   }
   document.querySelectorAll('.rcard').forEach(c=>c.classList.toggle('active',Number(c.dataset.route)===i));
@@ -2058,7 +2328,7 @@ function handleHash(){
   const id=location.hash.slice(1);if(!id)return;
   const el=$(id);if(!el)return;
   if(id==='plan-c')selectRoute(2);
-  if(id==='sayram'){selectRoute(1);showLake(true);el.scrollIntoView({block:'start',behavior:'instant'})}
+  if(id==='sayram'||id==='nalati'){selectRoute(1);showLake(id==='sayram'?1:2);el.scrollIntoView({block:'start',behavior:'instant'})}
   if(id==='plan')showLake(false);
   if(id==='review'&&$('review-box'))$('review-box').open=true;
   if(id==='social'&&$('social-box'))$('social-box').open=true;
