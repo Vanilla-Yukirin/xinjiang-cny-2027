@@ -1,6 +1,8 @@
-# 高德驾车实查 · 36 段
+# 高德驾车实查 · 36 段常规路线与 11 段赛湖白天预测
 
-2026 年 12 月 30 日在 EgoLite 逐段选定起终点，记录网页当时首条方案。点每行路程可重算，点地名可核对停车场或游客中心。公里、用时是当时单向估计，路况与推荐路线会变。住宿未定，使用市区固定参照点。[打开交互地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#plan) 可看分段冬季预留。未算取车、除雪、休息、找车位、景区换乘和游览。
+[跳到赛湖 11 段白天预测](#sayram-day)
+
+常规路线共 36 段。2026 年 12 月 30 日在 EgoLite 逐段选定起终点，记录网页当时首条方案。点每行路程可重算，点地名可核对停车场或游客中心。公里、用时是当时单向估计，路况与推荐路线会变。住宿未定，使用市区固定参照点。[打开交互地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#plan) 可看分段冬季预留。未算取车、除雪、休息、找车位、景区换乘和游览。
 
 ## A · 乌鲁木齐与吐鲁番
 
@@ -40,27 +42,43 @@
 
 M35 到达口进城与 M05 去机场分开计算，实际按指定上车点重算。M03 + M19 经天鹅泉到那拉提共 268.2 公里，M06 从伊宁直达那拉提 249.5 公里，二选一。M20 回伊宁 248.5 公里。M01 + M02 共 267.4 公里，两个门之间另算，南门按开放情况只出。M07 有内部道路，不等于私家车能开到雪具大厅。M09 只用于辨认机场旁雪场。M04 是另一条支线，不能用来推定从那拉提顺路。
 
+<a name="sayram-day"></a>
 ### 赛里木湖东门进、南门出
 
-[打开 D3 环湖地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#sayram)。M01、M02 仍只表示伊宁往返景区的 267.4 公里。下列九段为湖内估算，**没有计入 36 段高德导航**。从新游客中心接入环湖路，逆时针经东北岸、北岸、西岸走到南门，省去从南岸往返同一段路。不要在北门岔口驶出景区。
+[打开 D3 环湖地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#sayram)。从[东门新游客中心停车场](https://www.amap.com/place/B0LGACMSB5)接入环湖路，逆时针经东北岸、北岸和西岸到南门。M01、M02 只计伊宁往返景区的 267.4 公里。
 
-按北京时间 11:45 在东门办好入园手续出发。到站时刻按常规停留推算。每行的车程从上一站起算，停留时间从到达本站起算。
+**高德白天预测**取自 2026 年 12 月 31 日高德地图「未来用时」。按常规行程在各段预计出发时间附近选取 15 分钟档位，分别记录驾车距离和用时。点米数可重新打开对应起终点，网页按当前路况重算，夜间可能无方案。春节当天的路况与开放范围待确认。
 
-| 站次与目的地 | 路长约 | 车程预留 | 到站 | 常规停留 | 少停方案 | 看什么、怎么走 |
-|---|---:|---:|---:|---:|---:|---|
-| 1 [博尔罕山](https://www.amap.com/search?query=赛里木湖国家级风景名胜区博尔罕山景点) | 11.4 公里 | 30 分 | 12:15 | 15 分 | 10 分 | 经三台草原方向，在开放点看雪山与湖岸 |
-| 2 [东海听涛](https://www.openstreetmap.org/node/8993503065) | 5.9 公里 | 15 分 | 12:45 | 10 分 | 不停 | 经过[西域净海巨石碑](https://www.openstreetmap.org/node/12945937201)，选一处开放观景点 |
-| 3 [北门岔口](https://www.openstreetmap.org/way/1293826286) | 5.6 公里 | 15 分 | 13:10 | 不停 | 不停 | 辨向点，沿湖往西走 |
-| 4 [点将台](https://www.openstreetmap.org/node/8993503147) | 8.2 公里 | 20 分 | 13:30 | 30 分 | 25 分 | 经影视基地、可汗湾一带，休息并吃自带简餐 |
-| 5 [天鹅乐水](https://www.amap.com/search?query=赛里木湖国家级风景名胜区-天鹅乐水) | 11.3 公里 | 30 分 | 14:30 | 10 分 | 不停 | 远看水鸟，未必能看到天鹅 |
-| 6 [西海草原](https://www.amap.com/search?query=赛里木湖国家级风景名胜区西海草原停车场) | 4.0 公里 | 10 分 | 14:50 | 10 分 | 不停 | 冬季看雪原和山脊 |
-| 7 [克勒涌珠](https://www.openstreetmap.org/node/9169779114) | 3.3 公里 | 10 分 | 15:10 | 25 分 | 20 分 | 在开放岸线上看泉水、冰缘 |
-| 8 [松树头](https://www.openstreetmap.org/node/12946625301) | 11.9 公里 | 30 分 | 16:05 | 20 分 | 10 分 | 经金花紫卉方向，S 弯不占道停车，短停不登高 |
-| 9 [南门](https://www.amap.com/place/B0FFLAZCNW) | 2.0 公里 | 5 分 | 16:30 | 出园 | 出园 | 走 M02 回伊宁 |
+**冬季排程**从北京时间 11:45 办好入园手续算起。到站时间按每段冬季行车预留加前面各站的常规停留推算。查询出发时刻只用于读取高德预测。
 
-- **主线**合计约 63.6 公里，开车预留 2 小时 45 分。常规停留 2 小时，预计 16:30 出园、18:45–19:10 回伊宁。少停方案停留 65 分钟，预计 15:35 出园。上述时间均未计排队、停车场绕行和封路等待。
-- **月亮湾支线**在新东门接入岔口以南。[月亮湾停车场](https://www.amap.com/search?query=赛里木湖国家级风景名胜区月亮湾停车场)开放且允许折返时，再从岔口往返约 2.9 公里。预留行车 10 分钟、停留 15 分钟，后续各站顺延 25 分钟。遇单向通行或封闭，按现场指引走，不自行掉头。
-- **依据与估算**　道路取自 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)（ODbL），按[东门连接路](https://www.openstreetmap.org/way/986795581)、[东北岸](https://www.openstreetmap.org/way/1095623395)、[北门岔口](https://www.openstreetmap.org/way/1293826286)、[西岸至松树头](https://www.openstreetmap.org/way/80398275)、[南门出口](https://www.openstreetmap.org/way/971679678)拼接。按景点附近道路取点，沿折线逐段计算球面距离并取到 0.1 公里。以每小时 25 公里作排程假设，每段向上取整至 5 分钟。实际车速按路况、限速和交警指引。参考[游览顺序](https://travelnews.qunar.com/qa_strategy/bole-sailimuhu-travel-guide-7)、[停留建议](https://travelnews.qunar.com/qa_strategy/xinjiang-sailimuhu-around-lake-travel-guide)及[冬季路况反馈与评论](06-xiaohongshu.md)。地图地形取自 [Mapzen](https://registry.opendata.aws/terrain-tiles/)。
+| 上一站至本站 | 查询出发时刻 | 高德距离与车程 | 行车预留 | 到站 | 常规停留 | 少停方案 | 沿途安排 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1 [博尔罕山](https://www.amap.com/search?query=赛里木湖国家级风景名胜区博尔罕山景点) | 11:45 | [12,062 米 · 21 分](https://www.amap.com/ssr/dir?type=0&fname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E4%B8%9C%E9%97%A8%E6%96%B0%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%81%9C%E8%BD%A6%E5%9C%BA&flon=81.386762&flat=44.617101&fid=B0LGACMSB5&fpoitype=150904&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E5%8D%9A%E5%B0%94%E7%BD%95%E5%B1%B1%E6%99%AF%E7%82%B9&dlon=81.264341&dlat=44.666856&did=B0KAUHCZMC&policy=1) | 30 分 | 12:15 | 15 分 | 10 分 | 经三台草原方向，在开放点看雪山与湖岸 |
+| 2 [东海听涛](https://www.openstreetmap.org/node/8993503065) | 12:30 | [5,875 米 · 10 分](https://www.amap.com/ssr/dir?type=0&fname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E5%8D%9A%E5%B0%94%E7%BD%95%E5%B1%B1%E6%99%AF%E7%82%B9&flon=81.264341&flat=44.666856&fid=B0KAUHCZMC&dname=%E4%B8%9C%E6%B5%B7%E5%90%AC%E6%B6%9B%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&dlon=81.199685&dlat=44.691981&policy=1) | 15 分 | 12:45 | 10 分 | 不停 | 经过[西域净海巨石碑](https://www.openstreetmap.org/node/12945937201)，选一处开放观景点 |
+| 3 [北门岔口](https://www.openstreetmap.org/way/1293826286) | 13:00 | [5,630 米 · 8 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%B8%9C%E6%B5%B7%E5%90%AC%E6%B6%9B%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&flon=81.199685&flat=44.691981&dname=%E5%8C%97%E9%97%A8%E5%B2%94%E5%8F%A3%EF%BC%88%E7%8E%AF%E6%B9%96%E8%B7%AF%EF%BC%89&dlon=81.147557&dlat=44.726052&policy=1) | 15 分 | 13:10 | 不停 | 不停 | 辨向点，沿湖往西走 |
+| 4 [点将台](https://www.openstreetmap.org/node/8993503147) | 13:15 | [8,200 米 · 13 分](https://www.amap.com/ssr/dir?type=0&fname=%E5%8C%97%E9%97%A8%E5%B2%94%E5%8F%A3%EF%BC%88%E7%8E%AF%E6%B9%96%E8%B7%AF%EF%BC%89&flon=81.147557&flat=44.726052&dname=%E7%82%B9%E5%B0%86%E5%8F%B0%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&dlon=81.071096&dlat=44.687590&policy=1) | 20 分 | 13:30 | 30 分 | 25 分 | 经影视基地、可汗湾一带，休息并吃自带简餐 |
+| 5 [天鹅乐水](https://www.amap.com/search?query=赛里木湖国家级风景名胜区-天鹅乐水) | 14:00 | [11,165 米 · 16 分](https://www.amap.com/ssr/dir?type=0&fname=%E7%82%B9%E5%B0%86%E5%8F%B0%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&flon=81.071096&flat=44.687590&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA-%E5%A4%A9%E9%B9%85%E4%B9%90%E6%B0%B4&dlon=80.991715&dlat=44.614902&policy=1) | 30 分 | 14:30 | 10 分 | 不停 | 远看水鸟，未必能看到天鹅 |
+| 6 [西海草原](https://www.amap.com/search?query=赛里木湖国家级风景名胜区西海草原停车场) | 14:45 | [4,102 米 · 6 分](https://www.amap.com/ssr/dir?type=0&fname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA-%E5%A4%A9%E9%B9%85%E4%B9%90%E6%B0%B4&flon=80.991715&flat=44.614902&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E8%A5%BF%E6%B5%B7%E8%8D%89%E5%8E%9F%E5%81%9C%E8%BD%A6%E5%9C%BA&dlon=80.992293&dlat=44.578887&policy=1) | 10 分 | 14:50 | 10 分 | 不停 | 冬季看雪原和山脊 |
+| 7 [克勒涌珠](https://www.openstreetmap.org/node/9169779114) | 15:00 | [3,353 米 · 6 分](https://www.amap.com/ssr/dir?type=0&fname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E8%A5%BF%E6%B5%B7%E8%8D%89%E5%8E%9F%E5%81%9C%E8%BD%A6%E5%9C%BA&flon=80.992293&flat=44.578887&dname=%E5%85%8B%E5%8B%92%E6%B6%8C%E7%8F%A0%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&dlon=81.022121&dlat=44.561090&policy=1) | 10 分 | 15:10 | 25 分 | 20 分 | 在开放岸线上看泉水、冰缘 |
+| 8 [松树头](https://www.openstreetmap.org/node/12946625301) | 15:30 | [11,901 米 · 18 分](https://www.amap.com/ssr/dir?type=0&fname=%E5%85%8B%E5%8B%92%E6%B6%8C%E7%8F%A0%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&flon=81.022121&flat=44.561090&dname=%E6%9D%BE%E6%A0%91%E5%A4%B4%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&dlon=81.144065&dlat=44.503669&policy=1) | 30 分 | 16:05 | 20 分 | 10 分 | 经金花紫卉方向，S 弯不占道停车，短停不登高 |
+| 9 [南门](https://www.amap.com/place/B0FFLAZCNW) | 16:30 | [2,091 米 · 4 分](https://www.amap.com/ssr/dir?type=0&fname=%E6%9D%BE%E6%A0%91%E5%A4%B4%E9%99%84%E8%BF%91%E7%8E%AF%E6%B9%96%E8%B7%AF&flon=81.144065&flat=44.503669&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%28%E5%8D%97%E9%97%A8%29&dlon=81.162505&dlat=44.494659&did=B0FFLAZCNW&dpoitype=991400&policy=1) | 10 分 | 16:35 | 出园 | 出园 | 走 M02 回伊宁 |
+
+九段主线合计 **64,379 米，高德预测共 1 小时 42 分**。冬季行车留 2 小时 50 分，常规停留 2 小时，预计 **16:35 出南门、18:50–19:15 回伊宁**。少停方案停留 65 分钟，约 15:40 出园。排队、找车位、清雪和封路等待另计。
+
+#### 月亮湾往返 · 可选
+
+东门接入岔口在第 1 段途中。东门至岔口约 5 分钟，已包含在第 1 段行车预留里。开放且允许折返时，再从岔口向南去[月亮湾停车场](https://www.amap.com/search?query=赛里木湖国家级风景名胜区月亮湾停车场)。遇单向通行或封闭，按现场指引走，不自行掉头。
+
+| 方向 | 查询出发时刻 | 高德距离与车程 | 行车预留 | 计划出发 → 到达 |
+|---|---:|---:|---:|---|
+| 岔口 → 月亮湾停车场 | 11:45 | [1,314 米 · 2 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%B8%9C%E9%97%A8%E6%8E%A5%E5%85%A5%E5%B2%94%E5%8F%A3&flon=81.366631&flat=44.614971&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA&dlon=81.376214&dlat=44.606013&policy=1) | 5 分 | 11:50 → 11:55 |
+| 月亮湾停车场 → 岔口 | 12:15 | [1,291 米 · 2 分](https://www.amap.com/ssr/dir?type=0&fname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA&flon=81.376214&flat=44.606013&dname=%E4%B8%9C%E9%97%A8%E6%8E%A5%E5%85%A5%E5%B2%94%E5%8F%A3&dlon=81.366631&dlat=44.614971&policy=1) | 5 分 | 12:10 → 12:15 |
+
+往返共 **2,605 米，高德预测 4 分钟**。按冬季行车 10 分钟、停留 15 分钟安排，后续各站顺延 25 分钟。含支线共 66,984 米，按常规停留预计 17:00 出园，已没有排队余量。
+
+- **取点与算法**　高德各段距离先按米相加，再把总数四舍五入到 0.1 公里。冬季按每小时 25 公里折算，每段向上取整至 5 分钟。松树头至南门 2,091 米，折算略超 5 分钟，故留 10 分钟。实际车速按路况、限速和交警指引。
+- **对照道路**　图上路线按高德预测路径简化绘制。东海听涛、点将台、克勒涌珠、松树头取景点附近环湖路。岔口仅供辨向。对照 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)（ODbL）的[东门连接路](https://www.openstreetmap.org/way/986795581)、[东北岸](https://www.openstreetmap.org/way/1095623395)、[北门岔口](https://www.openstreetmap.org/way/1293826286)、[西岸至松树头](https://www.openstreetmap.org/way/80398275)、[南门出口](https://www.openstreetmap.org/way/971679678)。地形取自 [Mapzen](https://registry.opendata.aws/terrain-tiles/)。
+- **游览参考**　[游览顺序](https://travelnews.qunar.com/qa_strategy/bole-sailimuhu-travel-guide-7)、[停留建议](https://travelnews.qunar.com/qa_strategy/xinjiang-sailimuhu-around-lake-travel-guide)、[冬季路况反馈与评论](06-xiaohongshu.md)。
 - **当天核实**　按[景区冬季自驾公告](https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&if=33333333&of=30000000&refid=18024458&sid=1335)，南门只出，环湖路动态管制。出发前拨 0909-7659990 核实北岸、西岸和南门是否开放。只在指定点停车，不上冰、不下水。若线路不通，按现场引导调整，自驾路线不代表冬季通行许可。
 
 ## C · 阿勒泰与禾木
