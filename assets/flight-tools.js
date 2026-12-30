@@ -102,7 +102,10 @@
     const short=segments.filter(r=>r.wait<120);
     const crossed=legs.filter(r=>r.plus);
     const unconfirmed=legs.filter(r=>r.path.includes('抢订'));
+    const sameFare=legs.filter(r=>r.sameFare);
     if(segments.length)checks.push(segments.length+' 程换机，核联程或分票及误机保障'+(missingThrough?'，其中 '+missingThrough+' 程直挂待核':''));
+    if(sameFare.some(r=>r.sameFare==='transfer'))checks.push('同价产品只写代转运时，行李直挂仍需确认。选明示联程值机和直挂的产品');
+    if(sameFare.some(r=>r.sameFare==='baggage'))checks.push('杭州去伊宁同价产品有的无免费托运，核实 20kg 字样');
     if(short.length)checks.push(short.map(r=>r.num+' 中转 '+r.wait+' 分钟').join('、'));
     if(crossed.length)checks.push(crossed.length+' 程次日落地，核对首夜留房或返工交通');
     if(unconfirmed.length)checks.push(unconfirmed.length+' 程标抢订，能否出票待核');
