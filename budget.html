@@ -77,7 +77,9 @@
  .ledger .card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
  .ledger .card p{grid-column:1/-1}
  .ledger .card .price{grid-column:1;grid-row:2}
- .ledger .card button{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+ .ledger .card button{align-self:center;margin:0}
+ .ledger .card [data-import]{grid-column:2;grid-row:1/3}
+ .ledger .card [data-manual]{grid-column:1/-1;justify-self:start}
  .ledger .traveler .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:620px){
@@ -152,6 +154,15 @@
    </div>
   </div>
   <p id="view-label" class="guide"></p>
+  <div class="note" id="budget-itinerary" hidden>
+   <strong id="budget-route-title"></strong>
+   <p id="budget-route-note"></p>
+   <div class="actions">
+    <a href="days.html" id="budget-return">核对逐日行程</a>
+    <a href="#shared-cost">核房费与用车</a>
+    <a href="#transfers">填退改损失</a>
+   </div>
+  </div>
   <div class="stats" aria-live="polite" aria-atomic="true">
    <div>已填小计<strong id="known-amount">待填</strong></div>
    <div id="total-label">五人总花费<strong id="full-amount">待填</strong></div>
@@ -178,7 +189,7 @@
  </section>
  <section class="panel" id="quotes" aria-labelledby="quotes-title">
   <h2 id="quotes-title">从同一组日期和路线导入</h2>
-  <p class="fine">先到对应页面选好方案，再点这里的导入按钮。保留手填金额，除非你确认替换。以后报价有变化，会在这里提示。</p>
+  <p class="fine">请先在对应页面核对分段住宿和用车。变更行程后，原价保留供核对。若报价不适用，可重询再导入，或直接在下方手填。已扣除的退改损失只记一次。</p>
   <div class="grid3 bill" id="quote-cards"></div>
   <div class="warn" id="import-confirm" hidden>
    <p id="import-review"></p>
@@ -285,6 +296,8 @@
  </footer>
 </main>
 <script src="assets/planner.js"></script>
+<script src="assets/sun.js"></script>
+<script src="assets/days.js"></script>
 <script src="assets/budget.js"></script>
 </body>
 </html>

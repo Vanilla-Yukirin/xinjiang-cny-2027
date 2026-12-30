@@ -615,11 +615,11 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
   <div id="lake-panel" hidden>
     <div class="lake-head">
       <div><h3><span id="lake-date">D3</span> 东门进，逆时针到南门</h3>
-        <p>确认放行后沿东北岸到北门岔口，再沿西岸南下。11:45 是办完手续后从东门出发的模拟时刻。</p></div>
-      <label>东门出发 <input type="time" id="lake-start" value="11:45" required></label>
+        <p>确认放行后沿东北岸到北门岔口，再沿西岸南下。下方时刻从办完手续开上环湖路算起。可由七天时间表带入，单独打开时按 12:15 少停试排。</p></div>
+      <label>东门出发 <input type="time" id="lake-start" value="12:15" required></label>
     </div>
     <div class="lake-options">
-      <div role="group" aria-label="停留方案"><button type="button" data-pace="0" aria-pressed="true">常规停留</button><button type="button" data-pace="1" aria-pressed="false">少停几站</button></div>
+      <div role="group" aria-label="停留方案"><button type="button" data-pace="0" aria-pressed="false">常规停留</button><button type="button" data-pace="1" aria-pressed="true">少停几站</button></div>
       <label><input type="checkbox" id="lake-moon"> 加月亮湾往返 <b>+25 分</b></label>
       <span>图上标高德白天预测 · 到站按冬季预留</span>
     </div>
@@ -636,7 +636,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
     </div>
     <div class="lake-bottom">
       <p id="lake-return"></p>
-      <p><strong>先算到东门的时间。</strong>若 08:45 从伊宁出发，此时还没日出。<a href="#drive-M01">M01 冬季留 2 小时 30 分至 3 小时</a>，约 11:15–11:45 到，排队和办手续只剩 0–30 分钟。建议等天亮、确认路况后出发，按实际入园时间调整上方时刻，必要时选「少停几站」或取消环湖。17:00 只是本团出园参考，实际以景区通知和回程天光为准。</p>
+      <p><strong>先算到东门的时间。</strong>若 08:45 从伊宁出发，此时还没日出。<a href="#drive-M01">M01 冬季留 2 小时 30 分至 3 小时</a>，不含休息约 11:15–11:45 到。若想 11:45 入园，只剩 0–30 分钟。七天时间表按长端另加 15 分钟途中休息、15 分钟东门手续，试排 12:15 开上环湖路。建议等天亮、确认路况后出发，按实际入园时间调整上方时刻，必要时选「少停几站」或取消环湖。17:00 只是本团出园参考，实际以景区通知和回程天光为准。</p>
       <p><strong>月亮湾在岔口南侧。</strong>若开放且允许折返，进园后先去月亮湾停车场，沿原路回岔口再往北走。默认跳过。遇临时管制，按现场指引改道或退出，不在路上强行掉头。</p>
       <p><strong>出发前查开放范围。</strong>致电 <a href="tel:09097659990">0909-7659990</a> 确认北岸、西岸及南门通行情况。只在指定点停车，不上冰、不下水。<a href="https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335" target="_blank" rel="noopener noreferrer">景区冬季自驾公告 ↗</a></p>
       <details id="lake-basis"><summary>查看 11 段高德来源和冬季预留算法</summary>
@@ -913,7 +913,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
               <tr>
                 <td>D3 · 2/10 周三</td>
                 <td><strong>赛里木湖，东门进、南门出。</strong>以 08:45 从伊宁出发试算，此时仍在日出前。<a href="#drive-M01">去程冬季留 2.5–3 小时</a>，约 11:15–11:45 抵达东门，距 11:45 出发只剩 <strong>0–30 分钟</strong>排队、办手续。建议等天亮、确认果子沟和景区放行后再走。按实际入园时刻调整<a href="#sayram"><strong>环湖详图与到站时间 →</strong></a></td>
-                <td>城际 267.4 公里，湖内主线约 64.4 公里，合计约 331.8 公里。模拟 11:45 从东门出发，沿北岸转西岸，点将台简餐，16:35 出南门，约 18:50–19:15 回伊宁。<strong>17:00 是本团出园参考</strong>。迟到就少停，白天不够或路段关闭就取消环湖。</td>
+                <td>城际 267.4 公里，湖内主线约 64.4 公里，合计约 331.8 公里。按长端再加去程休息、入园手续各 15 分钟，模拟 12:15 东门出发。少停几站，点将台简餐，16:10 出南门，加回程 15 分钟休息约 19:05 到伊宁。<strong>按日落倒排，建议 16:30 左右前出园。</strong>白天不够就取消，或<a href="days.html?line=B#d3">比较 D2 住东门的安排</a>。</td>
                 <td>伊宁</td>
               </tr>
               <tr>
@@ -1771,7 +1771,17 @@ function lakeDirections(k){
 function lakeRouteLink(k,label){
  return '<a target="_blank" rel="noopener noreferrer" href="'+lakeDirections(k)+'">'+label+' ↗</a>';
 }
-const lakeState={pace:0,moon:false,stop:0,start:705,schedule:[]};
+const lakeParams=new URLSearchParams(location.search);
+const lakeState={pace:lakeParams.get('pace')==='0'?0:1,moon:lakeParams.get('moon')==='1',stop:0,start:735,schedule:[]};
+if(/^\d{1,4}$/.test(lakeParams.get('lake')) && +lakeParams.get('lake')<1440)lakeState.start=+lakeParams.get('lake');
+$('lake-start').value=lakeClock(lakeState.start);
+$('lake-moon').checked=lakeState.moon;
+function shareLake(){
+ if(location.hash!=='#sayram')return;
+ const url=new URL(location.href);
+ for(const [key,v] of Object.entries({date:$('date').value,lake:lakeState.start,pace:lakeState.pace,moon:+lakeState.moon}))url.searchParams.set(key,v);
+ try{history.replaceState(null,'',url);}catch{}
+}
 const lakeStops=[
  ['东门新游客中心','东门进',0,0,'先确认西岸与南门放行，再从新游客中心接环湖路。约 5 分钟到岔口，主线沿北门方向走。出发时间从办完入园手续后算起。','https://www.amap.com/place/B0LGACMSB5'],
  ['博尔罕山','博尔罕山',15,10,'取东北岸方向，沿三台草原一带往北。在开放观景点拍雪山和湖岸同框，风大就缩短停留。','赛里木湖国家级风景名胜区博尔罕山景点'],
@@ -1893,9 +1903,16 @@ function lakeSchedule(){
  }).join('');
  const summary=[['湖内里程',lakeKm(active)+' km'],['高德预测',driveTime(lakeSum(active,'minutes'))],['冬季行车',driveTime(lakeSum(active,'reserve'))],['停留合计',driveTime(dwell)],['预计出园',lakeClock(t)]];
  $('lake-summary').innerHTML=summary.map(([s,n])=>'<span>'+s+'<b>'+n.replace(/小时(?=\d)/,'<i>小</i>时')+'</b></span>').join('');
- const late=t>17*60,slack=17*60-t;
+ // Earlier of the route sunsets, rounded to the minute as in assets/sun.js.
+ const date=Number($('date').value),sunset=date===8?1195:1197;
+ const limit=Math.min(17*60,sunset-160-15-30),slack=limit-t;
+ const outlook=slack<0?'已比建议出园时刻晚 '+driveTime(-slack)+'，请减停或改走景区确认的短线。时间仍不够就取消环湖。':
+  slack===0?'已没有额外延误余量，建议先减停。':'还余 '+driveTime(slack)+'。排队、清雪和停车会占用这段时间。';
  $('lake-return').classList.toggle('warn',slack<=0);
- $('lake-return').innerHTML='<strong>东门至南门共 '+driveTime(t-start)+'。</strong>按 <a href="#drive-M02">M02 冬季预留</a>，出园后再开 2 小时 15 分至 2 小时 40 分，约 '+lakeClock(t+135)+'–'+lakeClock(t+160)+' 抵达伊宁。'+(late?'已晚于本团 17:00 出园参考，建议缩短行程或取消环湖。':slack===0?'正好到本团参考的 17:00，未留延误时间，建议少停几站。':slack<30?'距本团 17:00 出园参考只剩 '+slack+' 分钟余量，遇排队、慢行就缩短停留。':'另外给排队和路况留 30 分钟，时间紧就减少停留。')+'以上均按北京时间计算。';
+ $('lake-return').innerHTML='<strong>东门至南门共 '+driveTime(t-start)+'。</strong>按 <a href="#drive-M02">M02 冬季预留</a>，出园后行车 2 小时 15 分至 2 小时 40 分，另加 15 分钟休息，约 '+lakeClock(t+150)+'–'+lakeClock(t+175)+' 到伊宁。<br>'+
+ '<strong>按日照建议 '+lakeClock(limit)+' 前出南门。</strong>'+outlook+
+ '取沿线较早日落 '+lakeClock(sunset)+'，倒扣 2 小时 40 分车程、15 分钟休息和 30 分钟余量，再与 17:00 取较早值。仅供试排，山区可能更早变暗。'+
+ '<a href="days.html?line=B&amp;date='+date+'#d3">查看 D3 行程与日照 ↗</a>';
  lakeSelect(stop);
 }
 // 那拉提：站序、车辆准入、里程与排程分别处理。
@@ -2078,7 +2095,7 @@ $('lake-panel').addEventListener('click',e=>{
   lakeSelect(+b.dataset.stop);
   if(b.tagName==='BUTTON'&&matchMedia('(max-width:1010px)').matches)document.querySelector('.lake-left').scrollIntoView({behavior:'instant',block:'center'});
  }
- if(pace){lakeState.pace=+pace.dataset.pace;lakeSchedule()}
+ if(pace){lakeState.pace=+pace.dataset.pace;lakeSchedule();shareLake()}
 });
 $('lake-svg').addEventListener('keydown',e=>{
  const b=e.target.closest('[data-stop]');
@@ -2092,10 +2109,10 @@ $('lake-svg').addEventListener('keydown',e=>{
 $('lake-start').addEventListener('change',e=>{
  if(!e.target.value){e.target.value=lakeClock(lakeState.start);return}
  const [h,m]=e.target.value.split(':').map(Number);
- lakeState.start=h*60+m;lakeSchedule();
+ lakeState.start=h*60+m;lakeSchedule();shareLake();
 });
 $('lake-moon').addEventListener('change',e=>{
- lakeState.moon=e.target.checked;lakeState.stop=lakeState.moon?10:0;lakeSchedule();
+ lakeState.moon=e.target.checked;lakeState.stop=lakeState.moon?10:0;lakeSchedule();shareLake();
 });
 if(typeof ResizeObserver!=='undefined'){
  let lastLakeWidth=0;
@@ -2352,13 +2369,18 @@ if('IntersectionObserver' in window){
   secList.forEach(s=>io.observe(s));
 }
 
-$('date').addEventListener('change',()=>{dates();compareCity();});
-$('whenFly').addEventListener('change',()=>{$('date').value=$('whenFly').value;dates();compareCity();});
+function updateLakeDate(){
+ if(!$('lake-panel').hidden)lakeSchedule();
+ shareLake();
+}
+$('date').addEventListener('change',()=>{dates();compareCity();updateLakeDate();});
+$('whenFly').addEventListener('change',()=>{$('date').value=$('whenFly').value;dates();compareCity();updateLakeDate();});
 $('fromCity').addEventListener('change',()=>compareCity());
 $('fastFly').addEventListener('click',()=>compareCity(true));
 $('cheapFly').addEventListener('click',()=>compareCity(false));
 window.addEventListener('hashchange',handleHash);
 
+if(lakeParams.get('date')==='9') $('date').value='9';
 selectRoute(1);
 dates();
 compareFares();

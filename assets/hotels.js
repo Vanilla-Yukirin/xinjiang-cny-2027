@@ -41,32 +41,49 @@
     hmu: {name:'禾木', ref:routeLink('18','布尔津到禾木游客中心 153.1 公里') + '。另核进村车位与末班接驳，问清停车场到房门还要走多远。',
       ask:'民宿在老村、新村还是入口服务区？怎样办理进村车位？没约到车位时，五人带箱在哪换乘、末班几点、到房门还能接吗？封路能否退改或续住？'}
   };
-  // Each row is one continuous stay. Returning to the same town starts a new quote.
-  const routes = {
-    A: [
-      [3,['urc'],'首段可先看博物馆附近，问好夜间前台和次日取车地点。'],
-      [1,['tuf','urc'],'去回两天都要查风区。遇大风或管制就改留乌市，先确认能续住。'],
-      [2,['urc'],'还车后按最早一班返程选市区或北航站楼附近，复核送机时段。']
-    ],
-    B: [
-      [3,['yin'],'连住三晚，赛湖往返当天不换房。问清停车场能否早出晚归。'],
-      [2,['nlt','yin','kdn'],'雪大不进山可改留伊宁。若选森林分支，两晚都换到库尔德宁镇。'],
-      [1,['yin'],'D6 白天回城还车，再确认 D7 送机。回同一家酒店也要另问这一晚的价格。']
-    ],
-    C: [
-      [1,['aat'],'晚到直接进市区休息，第二天再取车去布尔津。'],
-      [1,['brz'],'进山前备好补给，先问如果次日封路能否续住。'],
-      [2,['hmu','brz'],'D3 无法进山时可改留布尔津。若已经在村里，先问延住与返程路况，别赶夜路。'],
-      [1,['brz'],'原计划 D5 出山。提前或延后出山时，连同前两晚一起核对退订和续住。'],
-      [1,['aat'],'D6 回到阿勒泰市区还车，末晚住市区，避免从山里直接赶飞机。']
-    ]
+  const hotelCode = {
+    urc:'urc', turpan:'tuf', yin:'yin', sayram:'east', nalati:'nlt',
+    kurd:'kdn', altay:'aat', buerjin:'brz', hemu:'hmu'
   };
-  const splitRoute = [
-    [1,['yin'],'首晚分批入住。若次日休息不足、取车晚或果子沟管制，就留在伊宁，先问还能否续住两晚。'],
-    [1,['east'],'这里只是找房范围，冬季营业和房态待查。问清检票口内外、D2 到店条件、夜间供暖、餐食和停车。住宿不能替代 D3 车辆预约。'],
-    [1,['yin'],'D3 东门入，南门按开放情况只出。另订回伊宁这一晚，确认回城晚到、跨午夜留房和封路退改。'],
-    ...routes.B.slice(1)
-  ];
+  const dayLinks = {
+    A: [[4,'吐鲁番或留乌市'],[5,'返回或续住'],[6,'末晚安排']],
+    B: [[2,'伊宁或赛湖东门'],[3,'赛湖返城'],[4,'那拉提、森林或留城'],[5,'提前返城'],[6,'末晚安排']],
+    C: [[2,'布尔津或留市区'],[3,'进村或留县城'],[4,'提前出山'],[5,'出山或续住'],[6,'末晚安排']]
+  };
+  const legacyLengths = {A:[3,1,2], B:[3,2,1], east:[1,1,1,2,1], C:[1,1,2,1,1]};
+  const dayLink = n => 'days.html?line='+XJ.line+'&amp;date='+XJ.date+'#d'+n;
+  const lodgingPlan = () => {
+    const week = window.XJWeek.read(XJ.line,XJ.date);
+    const nights = week.slice(0,6).map(d=>d.place);
+    return {nights, stayKey:nights.join('/'), stale:week[6].blocked===true};
+  };
+  function stayReference(s){
+    if(state.stale && s.entry.place==='east'){
+      return routeLink('01','伊宁至东门去程')+'仅作定位参考，东门返城路线和放行时间待核。';
+    }
+    return places[s.entry.place].ref;
+  }
+  function stayAdvice(s){
+    const {place} = s.entry;
+    const first = s.start===0, last = s.start+s.length===6;
+    const notes = [];
+    if(first) notes.push('分批入住，问清夜间前台、跨日留房和取车地点。');
+    if(place==='east') notes.push(state.stale ?
+      '暂留东门附近。先问能否续住、供暖餐食和停车，再确认返城放行。南门出发的 M02 不能代替东门返城路线。' :
+      '先问春节营业、D2 不买景区票能否到店、跨夜停车和餐食。住宿不能代替 D3 车辆预约。');
+    if(place==='nlt') notes.push('核对到镇时间、雪场接驳和退改。只住一晚时提前确认次日退房。');
+    if(place==='kdn') notes.push('按实际酒店位置核实中沟进出与下雪退改。');
+    if(place==='tuf') notes.push('去回两天都要查风区。遇管制先问续住或取消条件。');
+    if(place==='hmu') notes.push('核实车位、末班接驳和封路延住。');
+    if(place==='brz') notes.push('问清进出山管制时能否续住、改期和寄存行李。');
+    if(place==='yin' && s.start===2) notes.push('从赛湖返城可能晚到，问清留房时限。');
+    if(place==='yin' && s.start===4) notes.push('提前回伊宁，另核山里原订房的退费。');
+    if(s.length===6) notes.push('六晚都在城里，先查连续房态、停车和原转场订单的退改。');
+    if(last) notes.push(state.stale ?
+      '末晚未回机场城市，先核安全住处、延住和原房退改。' :
+      '按最早一班返程，确认退房、早餐和送机时段。');
+    return notes.join('');
+  }
   const checklist = {heat:'夜间供暖和热水',park:'停车、收费和进出',ride:'接驳、行李和费用',breakfast:'早餐人数和时段'};
   const eastChecks = {...checklist,winter:'春节营业和餐食',access:'D2 到店与跨夜停车条件',closure:'封路退改与延误留房'};
   const checksFor = place => place==='east' ? eastChecks : checklist;
@@ -86,62 +103,40 @@
   function areaTable() {
     el('hotel-areas').innerHTML=stays.map(s=>{
       const links=areas[s.entry.place].map(place=>'<a href="https://www.amap.com/search?query='+encodeURIComponent(place+' 附近酒店')+'" target="_blank" rel="noopener noreferrer">'+place+' ↗</a>');
-      return '<tr><th scope="row"><a href="#hotel-stay-'+s.i+'">'+city(s)+' · '+s.length+' 晚</a><br>'+stamp(s.start)+'–'+stamp(s.start+s.length)+'</th><td>'+links.join('<br>')+'</td><td>'+s.advice+'<br>'+places[s.entry.place].ref+'</td></tr>';
+      return '<tr><th scope="row"><a href="#hotel-stay-'+s.i+'">'+city(s)+' · '+s.length+' 晚</a><br>'+stamp(s.start)+'–'+stamp(s.start+s.length)+'</th><td>'+links.join('<br>')+'</td><td>'+s.advice+'<br>'+stayReference(s)+'</td></tr>';
     }).join('');
   }
   function flightTimes(){
     const f=XJ.read('flights')||{};
     if(!f.complete||!Number.isInteger(f.lastArrival)||f.lastArrival<0||f.lastArrival>=2880||
        !Number.isInteger(f.firstReturn)||f.firstReturn<0||f.firstReturn>=1440)return null;
-    return {arrivalDay:String(Math.floor(f.lastArrival/1440)),arrival:clock(f.lastArrival%1440),departure:clock(f.firstReturn)};
+    const arrival = {arrivalDay:String(Math.floor(f.lastArrival/1440)),arrival:clock(f.lastArrival%1440)};
+    return state.stale ? arrival : {...arrival,departure:clock(f.firstReturn)};
   }
   function explainFlights(){
     const f=flightTimes();
     const same=f&&Object.keys(f).every(k=>state.timing[k]===f[k]);
     el('hotel-use-air').hidden=!f||same;
-    el('hotel-air-link').href='flights.html?date='+pad(XJ.date);
+    el('hotel-air-link').href='flights.html?line='+XJ.line+'&date='+pad(XJ.date);
+    text('hotel-use-air',state.stale?'仅采用落地时刻':'采用已选航班时刻');
     text('hotel-air-note',!f?'可先在机票页把本组五人航班存入预算。':(same?'与已存时刻一致。':'已存航班时刻与表内不同。')+
-      '最晚 '+stamp(+f.arrivalDay)+' '+f.arrival+' 落地，最早 '+stamp(6)+' '+f.departure+' 起飞。');
-  }
-  function explainDays(){
-    el('hotel-east').hidden=XJ.line!=='B';
-    if(XJ.line!=='B') return;
-    const days=XJ.read('days');
-    const east=days?.[2]?.variant==='east';
-    const forest=days?.[4]?.variant==='kurd';
-    const later=stays.find(s=>s.start===3);
-    const kdn=later.entry.place==='kdn';
-    const mismatch=east!==state.east || forest!==kdn;
-    const hints=[];
-    if(east || state.east){
-      hints.push(east ? '行程 D2 已选东门过夜，'+(state.east?'住宿地点相符。':'当前房价仍按伊宁连住。') :
-        '住宿已选东门，行程 D2 尚未选东门过夜。');
-    }
-    if(forest || kdn){
-      hints.push(forest ? '行程 D4 已选库尔德宁，'+(kdn?'住宿地点相符。':'当前两晚仍住'+city(later)+'。') :
-        '住宿已选库尔德宁，行程 D4 尚未选森林分支。');
-    }
-    if(mismatch) hints.push('请分别核对行程和房价。页面不会自动换房或改价。');
-    el('hotel-day-match').hidden=!hints.length;
-    el('hotel-day-match').classList.toggle('warn',mismatch);
-    el('hotel-days-link').hidden=!forest&&!kdn;
-    el('hotel-days-link').href='#hotel-stay-'+later.i;
-    text('hotel-days-note',hints.join(''));
+      '最晚 '+stamp(+f.arrivalDay)+' '+f.arrival+' 落地'+(state.stale?'。返程待改签。':'，最早 '+stamp(6)+' '+f.departure+' 起飞。'));
   }
   function showStayChoice(){
-    explainDays();
-    if(XJ.line!=='B') return;
-    document.querySelectorAll('[data-east]').forEach(b=>{
-      b.setAttribute('aria-pressed',String((b.dataset.east==='yes')===state.east));
-    });
-    text('hotel-east-title','D2 · '+stamp(1)+' 住哪里');
-    text('hotel-east-plan',state.east?
-      '首晚住伊宁，D2 白天走果子沟到东门附近，D3 入园后回伊宁。先问春节营业、D2 不入园能否到店和退改。驾驶员休息不足、取车晚或遇管制就留伊宁。':
-      '默认 D1–D3 都住伊宁。若想把去赛湖的车程分到前一天，可单独询东门附近一晚，冬季营业、房态和通行均待核。');
+    const lastCity = city(stays[stays.length-1]);
+    text('hotel-days-note',stays.map(s=>dayLabel(s)+' '+city(s)+' '+s.length+' 晚').join('，')+'。');
+    el('hotel-days-links').innerHTML = dayLinks[XJ.line].map(([n,label])=>
+      '<a class="btn" href="'+dayLink(n)+'">D'+n+' '+label+' ↗</a>').join('');
+    el('hotel-blocked').hidden = !state.stale;
+    text('hotel-blocked',state.stale ? 'D6 结束仍在'+lastCity+'，D7 原航班接不上。请先重排返程、联系住处续住和处理原订单。下方单独记录临时询价，暂停送机倒推和预算导入。' : '');
+    text('hotel-times',state.stale?'先保留首晚，返程待重排':'先约好首晚留房、末晚送机');
+    for(const id of ['hotel-return-fields','hotel-transfer-note']) el(id).hidden = state.stale;
+    el('hotel-last-note').classList.toggle('warn',state.stale);
   }
   function roomCompare(){
+    if(state.stale){text('hotel-modes','现有返程未接通，临时询价只供核对各段，不合计六晚。');return;}
     const totalFor=mode=>{
-      const all=stays.map(s=>evaluate({...s,entry:{...s.entry,mode}},latest.now));
+      const all=stays.map(s=>evaluate({...s,entry:{...s.entry,quotes:{...s.entry.quotes},mode}},latest.now));
       return all.some(r=>r.pending||r.missing)?null:sum(all.map(r=>r.subtotal));
     };
     const a=totalFor('221'), b=totalFor('23');
@@ -151,47 +146,94 @@
   }
   let stays, state, latest;
 
-  function readPlan(){
+  // The planner already separates dates and routes. A quote belongs to one
+  // continuous booking. Never transplant a rate or cancellation to a shorter stay.
+  function bookingKey(start,length,place,east,blocked){
+    return [blocked?'held':'trip',east?'east':'usual',iso(start),iso(start+length),place].join('/');
+  }
+  function readPlan(plan){
     const raw = XJ.read('hotels');
-    const saved = raw?.version === 1 ? raw : {};
+    const saved = raw?.version===1 ? raw : {};
     const t = saved.timing || {};
     const times = value => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : '';
-    state = {version:1, east:XJ.line==='B' && saved.east===true, timing:{
-      arrivalDay: t.arrivalDay === '1' ? '1' : '0', arrival:times(t.arrival), departure:times(t.departure),
-      buffer: typeof t.buffer === 'string' && /^\d{1,4}$/.test(t.buffer) ? t.buffer : ''
-    }, stays:[], amount:null, complete:false};
-    // Older v1 plans have no east flag. Their stays are always the original route.
-    stays = makeStays(state.east,saved.stays);
-    state.stays = stays.map(s=>s.entry);
-    if(XJ.line==='B') state.alternateStays = makeStays(!state.east,saved.alternateStays).map(s=>s.entry);
-  }
-  function makeStays(east,entries){
-    let offset = 0;
-    const route = east ? splitRoute : routes[XJ.line];
-    return route.map(([length,options,advice],i) => {
-      const old = Array.isArray(entries) ? entries[i] : null;
-      const entry = {place:options.includes(old?.place) ? old.place : options[0],
-        mode:types.includes(old?.mode) ? old.mode : '221', quotes:{}};
-      for(const place of options) for(const mode of types){
-        const key = place + mode;
-        const q = old?.quotes?.[key];
-        if(q && typeof q === 'object') entry.quotes[key] = quoteData(length,mode,place,q);
-      }
-      const stay = {i, start:offset, length, options, advice, entry};
-      offset += length;
-      return stay;
-    });
-  }
+    const codes = plan.nights.map(p=>hotelCode[p]);
+    state = {version:1, stayKey:plan.stayKey, stale:plan.stale, east:codes[1]==='east', timing:{
+      arrivalDay:t.arrivalDay==='1'?'1':'0', arrival:times(t.arrival), departure:times(t.departure),
+      buffer:typeof t.buffer==='string' && /^\d{1,4}$/.test(t.buffer)?t.buffer:''
+    }, stays:[], archive:{...saved.archive}, splits:{...saved.splits}, amount:null, complete:false};
 
-  function switchStayPlan(east){
-    if(XJ.line!=='B'||state.east===east) return;
-    const next = makeStays(east,state.alternateStays);
-    state.alternateStays = state.stays;
-    state.stays = next.map(s=>s.entry);
-    state.east = east;
-    stays = next;
-    renderStays();
-    refresh();
+    // v1 used position-based groups and optional local destination switches.
+    // Migrate both B layouts and all their alternative locations. Preserve a
+    // manually split booking even when adjoining segments are in the same city.
+    function collect(entries,east,blocked,legacy){
+      if(!Array.isArray(entries)) return;
+      const lengths = legacyLengths[east?'east':XJ.line];
+      let offset = 0;
+      const oldCodes = [], breaks = [], alternatives = [];
+      entries.forEach((entry,index)=>{
+        const start = legacy ? offset : entry?.start;
+        const length = legacy ? lengths[index] : entry?.length;
+        if(!Number.isInteger(start)||!Number.isInteger(length)||length<1||start<0||start+length>6) return;
+        offset = start + length;
+        if(!entry || !Object.hasOwn(places,entry.place)) return;
+        oldCodes.push(...Array(length).fill(entry.place));
+        if(index) breaks.push(start);
+        for(const place of legacy?Object.keys(places):[entry.place]){
+          const quotes = {};
+          for(const mode of types){
+            const id = place+mode;
+            const q = entry.quotes?.[id];
+            if(q && typeof q==='object') quotes[id] = quoteData(length,mode,place,q);
+          }
+          if(Object.keys(quotes).length){
+            const key = bookingKey(start,length,place,east,blocked);
+            state.archive[key] = {mode:entry.mode,quotes};
+            if(legacy && place!==entry.place) alternatives.push({start,length,place});
+          }
+        }
+      });
+      if(legacy && oldCodes.length===6){
+        const remember = codes => {
+          if(breaks.some(i=>codes[i-1]===codes[i])) state.splits[codes.join('/')] = breaks;
+        };
+        remember(oldCodes);
+        for(const {start,length,place} of alternatives){
+          remember(oldCodes.slice().fill(place,start,start+length));
+        }
+      }
+    }
+    const legacy = !saved.stayKey;
+    collect(saved.stays,!!saved.east,!!saved.stale,legacy);
+    if(legacy && XJ.line==='B') collect(saved.alternateStays,!saved.east,false,true);
+
+    stays = [];
+    const boundaries = state.splits[codes.join('/')];
+    codes.forEach((place,start)=>{
+      const previous = stays[stays.length-1];
+      if(previous && previous.entry.place===place && !(Array.isArray(boundaries)&&boundaries.includes(start))){
+        previous.length++;
+      }else{
+        stays.push({i:stays.length,start,length:1,entry:{place}});
+      }
+    });
+    for(const s of stays){
+      const {start,length,entry} = s;
+      const key = bookingKey(start,length,entry.place,state.east,state.stale);
+      // Old B quotes for the two D2 options may differ. Keep both if present.
+      const matching = XJ.line==='B' && start>=3 && !state.stale ?
+        state.archive[bookingKey(start,length,entry.place,!state.east,false)] : null;
+      const old = state.archive[key] || matching;
+      delete state.archive[key];
+      Object.assign(entry,{start,length,mode:types.includes(old?.mode)?old.mode:'221',quotes:{}});
+      for(const mode of types){
+        const id = entry.place+mode;
+        const q = old?.quotes?.[id];
+        if(q && typeof q==='object') entry.quotes[id] = quoteData(length,mode,entry.place,q);
+      }
+      s.advice = stayAdvice(s);
+      state.stays.push(entry);
+    }
+    return raw;
   }
   function quoteData(length,mode,place,q = {}){
     return {
@@ -241,7 +283,7 @@
     const pending = rows.filter(r=>r.pending);
     const count = sum(stays.map(s=>s.length * room(s).names.length));
     const total = missing ? null : sum(nights);
-    state.complete = total !== null && !pending.length;
+    state.complete = !state.stale && total !== null && !pending.length;
     state.amount = state.complete ? total/100 : null;
     return {now, rows, missing, pending, count, total, filled:nights.filter(n=>n!==null).length};
   }
@@ -253,6 +295,7 @@
     const first = arrival + '。首晚仍从 ' + stamp(0) + ' 订起，提前确认夜间前台、延误留房和分批入住。'
       + (t.arrivalDay === '0' && t.arrival && t.arrival<'06:00' ? '凌晨到达请再核对是否应选择次日。' : '')
       + (state.east ? '若跨日到伊宁，先核实驾驶员能否休息够再转场，提前问东门退改和伊宁续住。' : '');
+    if(state.stale) return {arrival,first,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
     const flight = t.departure ? stamp(6) + ' ' + t.departure + ' 起飞' : '最早起飞时刻待定';
     let pickup = '';
     const buffer = Number(t.buffer);
@@ -274,10 +317,11 @@
       '夜间如何供暖，热水是否有时段限制？一辆 SUV 停在哪里，能否早出晚归，停车收费吗？请告知免费取消的具体截止时间、之后的扣费和封路退改规则。'
     ];
     if(s.start===0) parts.push('我们会分批到店，最后一班'+t.arrival+'。若航班延误或过了午夜，怎样保留首晚房间并办理入住？有分批接机服务吗？');
-    if(state.east && s.start===0) parts.push('若次日去赛湖的路受管制，能否临时续住两晚？请另列条件和房价。');
-    if(state.east && s.start===2) parts.push('我们将从赛湖回城。如遇管制导致晚到或跨午夜，能否保留房间或改期？');
-    if(s.start+s.length===6) parts.push('返程'+t.flight+'。'+(t.pickup ? '打算 '+t.pickup+' 离店。' : '')+'能否提前退房、打包早餐并安排送机？');
-    const extra = places[s.entry.place].ask;
+    if(state.east && !state.stale && s.start===0) parts.push('若次日去赛湖的路受管制，能否临时续住两晚？请另列条件和房价。');
+    if(state.east && s.start===2 && s.entry.place==='yin') parts.push('我们将从赛湖回城。如遇管制导致晚到或跨午夜，能否保留房间或改期？');
+    if(s.start+s.length===6 && state.stale) parts.push('我们还没确定何时能离开当地。如需继续住，能否告知每晚房价、延住和提前退房规则？');
+    if(s.start+s.length===6 && !state.stale) parts.push('返程'+t.flight+'。'+(t.pickup ? '打算 '+t.pickup+' 离店。' : '')+'能否提前退房、打包早餐并安排送机？');
+    const extra = state.stale && s.entry.place==='east' ? '我们暂时留在东门。请告知今天的餐食、住宿、停车、供暖和明天续住安排。' : places[s.entry.place].ask;
     if(extra) parts.push(extra);
     parts.push('如有接送，烦请说明上下车地点、时段、五人带五份行李是否要分车，及分批接送费用。谢谢！');
     return parts.join('\n');
@@ -297,18 +341,13 @@
         ${inputs}<output id="hotel-night-${i}-${d}" aria-label="${stamp(n)} 当晚合计"></output>
       </div>`;
     }).join('');
-    const sites = s.options.length>1 ? `<label>本段住哪里
-      <select data-setting="place" id="hotel-place-${i}">${s.options.map((p,j)=>
-        `<option value="${p}">${places[p].name}${j===0?' · 原计划':' · 备选'}</option>`).join('')}
-      </select></label>` : '';
     return `<article class="panel hotel-stay" id="hotel-stay-${i}" data-stay="${i}" aria-labelledby="hotel-title-${i}">
       <div class="hotel-spread">
         <h3 id="hotel-title-${i}">${dayLabel(s)} · ${city(s)}　${length} 晚</h3>
         <span class="pill">${span(s)}</span>
       </div>
-      <p class="hotel-ref">${places[entry.place].ref} ${s.advice}</p>
+      <p class="hotel-ref">${stayReference(s)} ${s.advice}</p>
       <div class="hotel-fields">
-        ${sites}
         <label>本段分房<select data-setting="mode" id="hotel-mode-${i}">${types.map(key=>
           `<option value="${key}">${roomTypes[key].label}</option>`).join('')}</select></label>
         <label>酒店公开名称（选填）<input type="text" autocomplete="off" maxlength="60" id="hotel-name-${i}" data-setting="name" placeholder="只记店名，不填订单和个人信息"></label>
@@ -346,7 +385,6 @@
   }
   function populate(s){
     const i = s.i, q = quote(s);
-    if(s.options.length>1) el('hotel-place-'+i).value = s.entry.place;
     el('hotel-mode-'+i).value = s.entry.mode;
     el('hotel-name-'+i).value = q.name;
     if(s.entry.mode==='23') el('hotel-triple-'+i).checked = q.triple;
@@ -368,14 +406,15 @@
     });
   }
   function showSummary(result){
-    const {now,rows,missing,pending,count,total,filled} = result;
+    const {now,rows,missing,pending,count,filled} = result;
+    const total = state.stale ? null : result.total;
     const check = pending.length ? pending.map(r=>dayLabel(r.s)+' '+city(r.s)).join('、')+' 尚未确认三人同住。' : '';
     const average = total===null ? '' : (total%5?'约 ':'')+money(Math.round(total/5));
     text('hotel-rooms',count+' 间夜');
     text('hotel-progress',filled+' / 6 晚');
-    text('hotel-amount',total===null ? '待补齐' : (pending.length?'试算 ':'')+money(total));
-    text('hotel-average',total===null ? '待补齐' : (pending.length?'试算 ':'')+average);
-    const status = (missing ? '还差 '+missing+' 间夜的有效价格，暂不合计。' : '')+check+
+    text('hotel-amount',state.stale?'暂停合计':total===null ? '待补齐' : (pending.length?'试算 ':'')+money(total));
+    text('hotel-average',state.stale?'暂停分摊':total===null ? '待补齐' : (pending.length?'试算 ':'')+average);
+    const status = state.stale ? '返程待重排。当前为临时询价，原报价已单独保留。请先确认哪些房间要续住或取消。'+check : (missing ? '还差 '+missing+' 间夜的有效价格，暂不合计。' : '')+check+
       (state.complete?'六晚报价已齐，预算按当前分房和房价计算。付款前请再核对房态和退订条件。':
         pending.length&&!missing?'确认后才会计入住宿预算。':'');
     text('hotel-status',status);
@@ -423,8 +462,8 @@
     const timing = timingInfo();
     const lines = ['2027 春节新疆住宿 · '+XJ.line+' 线 · '+stamp(0)+'–'+stamp(6)+' · 五位成人',
       latest.final,'首晚 '+timing.first,'返程 '+timing.last];
-    if(state.east) lines.push('东门备选 · 先核实春节营业、D2 到店和过夜停车。D3 入园须另约车辆，果子沟管制时改留伊宁。');
-    if(XJ.line==='B' && !el('hotel-day-match').hidden) lines.push(el('hotel-days-note').textContent);
+    if(state.east && !state.stale) lines.push('东门过夜 · 核实春节营业、D2 到店和过夜停车。D3 入园须另约车辆，果子沟管制时改留伊宁。');
+    lines.push(el('hotel-days-note').textContent);
     latest.rows.forEach(({s,q,nights,subtotal,cancel,pending})=>{
       const lodging = q.name.trim() ? ' · '+q.name.trim() : '';
       lines.push('',dayLabel(s)+' '+city(s)+lodging+'　'+span(s)+'　'+room(s).label,
@@ -444,7 +483,7 @@
   }
 
   function load(){
-    readPlan();
+    const prior = readPlan(lodgingPlan());
     text('hotel-heading',XJ.line+' 线 · 六晚分房');
     text('hotel-range','2027 年 '+stamp(0)+'–'+stamp(6));
     const examples = {
@@ -453,12 +492,15 @@
       B: '温州方向有 22:30 抵达伊宁的组合。返程 MU2364 可早至 07:30 起飞，先问清晨送机。',
       C: '上海方向有 22:20 抵达雪都机场的班次。返程有 08:40 起飞的中转组合，末晚留在阿勒泰市区。'
     };
-    text('hotel-flight-note',examples[XJ.line]);
+    text('hotel-flight-note',state.stale?'原返程时刻已不适用，仅保留最晚抵达和首晚留房信息。':examples[XJ.line]);
     el('hotel-arrival-day').innerHTML = '<option value="0">当天 '+stamp(0)+'</option><option value="1">次日 '+stamp(1)+'</option>';
     text('hotel-dep-label','D7 · '+stamp(6)+' 最早起飞');
     document.querySelectorAll('[data-timing]').forEach(input=>{input.value=state.timing[input.dataset.timing];});
     renderStays();
     refresh(false);
+    // Save a blocked return even on first use so other pages see the hold.
+    // Opening an untouched, unblocked plan need not create any quote.
+    if((prior || state.stale) && JSON.stringify(prior)!==JSON.stringify(state)) XJ.write('hotels',state);
   }
   function change(e){
     const input = e.target;
@@ -472,7 +514,7 @@
     const card = input.closest('[data-stay]');
     if(!card) return;
     const s = stays[Number(card.dataset.stay)], q = quote(s);
-    if(setting==='place' || setting==='mode'){
+    if(setting==='mode'){
       s.entry[setting] = input.value;
       renderStays();
       el(input.id).focus({preventScroll:true});
@@ -506,8 +548,7 @@
     const b = e.target.closest('button');
     if(!b) return;
     const {allRooms,fill:index,copy} = b.dataset;
-    if(b.dataset.east!==undefined) switchStayPlan(b.dataset.east==='yes');
-    else if(allRooms){
+    if(allRooms){
       stays.forEach(s=>{s.entry.mode=allRooms;});
       renderStays();
       refresh();
@@ -530,15 +571,21 @@
     document.querySelectorAll('[data-timing]').forEach(input=>{input.value=state.timing[input.dataset.timing];});
     refresh();
   });
+  function sync(){
+    const plan = lodgingPlan();
+    if(plan.stayKey!==state.stayKey || plan.stale!==state.stale){
+      load();
+      return;
+    }
+    if(latest && nowStamp()!==latest.now) refresh(false);
+    else explainFlights();
+  }
   window.addEventListener('storage',e=>{
-    if(!e.key || e.key.endsWith('/flights')) explainFlights();
-    if(!e.key || e.key.endsWith('/days')) explainDays();
+    if(!e.key || e.key.endsWith('/'+XJ.line+'/'+XJ.date+'/hotels')) load();
+    else if(/\/(flights|days|rental)$/.test(e.key)) sync();
   });
   window.addEventListener('planchange',load);
   window.addEventListener('pageshow',event=>{if(event.persisted) load();});
-  window.addEventListener('focus',()=>{
-    explainDays();
-    if(latest && nowStamp()!==latest.now) refresh(false);
-  });
+  window.addEventListener('focus',sync);
   load();
 })();

@@ -6,11 +6,41 @@
   const layouts = { '232':'七座 2+3+2', '223':'七座 2+2+3', '222':'六座 2+2+2' };
   const onLake = () => plan.line === 'B';
   const storedModes = () => onLake() ? ['self','mixed','charter'] : ['self','charter'];
-  const modes = () => east ? ['self','charter'] : storedModes();
+  const modes = () => canSplit() ? storedModes() : ['self','charter'];
   const date = day => '2 月 ' + (plan.date + day - 1) + ' 日';
   const money = cents => plan.money(cents / 100);
   const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
-  let state, groups, east, kurd;
+  let state, groups, east, kurd, hasLake, week;
+  const canSplit = () => onLake() && !east && hasLake;
+  function carIssue(){
+    if(week[6].blocked) return '第六晚仍未回到机场城市。暂停市区还车和原行程比价，先确认续住、延租、改签及安全返程。';
+    if(state.endDay===5 && week[5].drive>0) return 'D6 仍有行车路段。改为 D6 还车或另约往返接送，再核用车总价。';
+    return '';
+  }
+  function adjustedRoute(original) {
+    const days=week.slice(1,6).filter(d=>d.n<=state.endDay || d.drive>0);
+    const places={urc:'乌市',turpan:'吐鲁番',yin:'伊宁',sayram:'赛湖东门',kurd:'库尔德宁',nalati:'那拉提',altay:'阿勒泰',buerjin:'布尔津',hemu:'禾木'};
+    const items=days.map(d=>{
+      const parts=d.rows.filter(row=>row.kind==='road' && !row.taxi).map(r=>{
+        if(r.log)return '东门进南门出'+(d.variant==='moon'?'（含月亮湾）':'');
+        if(r.code===12 && d.variant==='short')return '乌市 → 吐鲁番住宿地';
+        if(r.code===14 && d.variant!=='canal')return '吐鲁番住宿地 → 乌市';
+        return r.title;
+      });
+      const text=parts.length?parts.join('、'):(d.choices[d.variant]||'当地机动');
+      return date(d.n)+text+'，当晚在'+places[d.place];
+    });
+    const km=window.XJWeek.drives(week).reduce((n,d)=>n+d.km,0);
+    const path='调整后 · '+items.join('。');
+    let ask='请按调整后的实际地点、用车日和返还地点重报。城市内接送、暂缓转场和退改各怎么计费？';
+    if(hasLake) ask+=original.plate+(east?'请确认东门过夜停车和次日接送。':'');
+    if(week.some(d=>d.place==='nalati')) ask+='那拉提请确认核载、冬季准入、车辆费用及替代接驳。';
+    if(week.some(d=>d.place==='kurd')) ask+='库尔德宁请确认中沟通行和换乘。';
+    if(week.some(d=>d.place==='hemu')) ask+='请核对禾木进村条件、停车和换乘。';
+    return {...original,days:items,path,
+      km:km?'已量取的参照路段约 '+km.toFixed(1)+' 公里，酒店、市内、园内及实际端点偏移另量':'没有已量取的城际路段，市内交通和变更费用另核',
+      ask,risk:'只列调整后的路段。先核实道路、停车和能否如期还车，再确认报价。遇管制不自行绕行。'};
+  }
 
   function branch() {
     const days = onLake() ? plan.read('days') : null;
@@ -22,10 +52,15 @@
     if (!onLake()) return;
     $('east-state').textContent = east ? 'D2 取车后住赛湖东门，D3 环湖回伊宁' : 'D2 住伊宁，D3 伊宁往返赛湖';
     $('kurd-state').textContent = kurd ? 'D4–6 库尔德宁两晚，中沟进出' : 'D4–6 那拉提两晚，去程按经天鹅泉询价';
+    if(!hasLake) $('east-state').textContent=east?'D2 东门过夜，D3 暂留东门':'D2–3 留在伊宁，不环湖';
+    if(state.carKey) $('kurd-state').textContent=week.slice(3,6).map(d=>'D'+d.n+' '+(d.choices[d.variant]||d.short)).join(' · ');
     $('east-link').href = 'days.html?line=B&date='+plan.date+'#d2';
     $('kurd-link').href = 'days.html?line=B&date='+plan.date+'#d4';
-    $('nalati-policy').hidden = kurd;
-    $('kurd-policy').hidden = !kurd;
+    $('nalati-policy').hidden = !week.some(d=>d.place==='nalati');
+    $('kurd-policy').hidden = !week.some(d=>d.place==='kurd');
+    $('gate-closure').hidden=hasLake;
+    $('gate-closure').textContent='本次不按原计划环湖，D3 赛湖单日包车和湖内自驾费暂停计入。原金额保留。';
+    $('branch-note').hidden=!hasLake;
     $('branch-note').textContent = east ?
       '东门过夜后，D3 若另包车，原租车会留在东门，没人把车开回伊宁。本组不另配司机，仅比较全程自驾和全程包车。此前单日包车的金额保留，暂不计入。' :
       'D3 可另询伊宁往返的单日包车。原租车当天留在伊宁，先确认停车地点、费用和取回时间。';
@@ -72,7 +107,7 @@
         risk: '按布尔津进出安排。问清车辆能否进村及两晚停车、接驳费用。遇封山就调整住宿，别把出山放在飞回当天。'
       }
     };
-    return trips[plan.line];
+    return state.carKey ? adjustedRoute(trips[plan.line]) : trips[plan.line];
   }
 
   function drawSeats() {
@@ -113,6 +148,9 @@
     for (const line of ['A','B','C']) $('references-'+line).hidden = plan.line !== line;
     $('route-info').textContent = plan.line+' 线 · '+r.path+'。按路书'+r.km+'。';
     $('route-advice').textContent = r.risk;
+    $('change-route').href='days.html?line='+plan.line+'&date='+plan.date;
+    $('route-block').hidden=!carIssue();
+    $('route-block').textContent=carIssue();
     $('pick-date').textContent = date(2)+'取车';
     $('drop-date').textContent = date(state.endDay)+'还车';
     $('return-choice').hidden = plan.line !== 'A';
@@ -122,7 +160,7 @@
     $('duration').textContent = m === null ? '请补全取还车时刻' : '实际租期 '+elapsed(m);
     $('billing').textContent = m === null ? '' : '，合 '+Math.floor(m/1440)+' 天'+(m%1440 ? '又 '+elapsed(m%1440) : '')+'。若不足一天按一天计，折合 '+Math.ceil(m/1440)+' 天。';
     $('price-scope').textContent = plan.line+' 线 · '+(m === null ? '取还时刻待填' : period())+'。'+
-      (east ? '东门过夜，M01 计入 D2。D3 只计湖内和 M02 回伊宁，单日包车不参与比价。' :
+      (onLake() && !hasLake ? '已取消环湖，不计赛湖单日用车。' : east ? '东门过夜，M01 计入 D2。D3 只计湖内和 M02 回伊宁，单日包车不参与比价。' :
         onLake() ? '单日包车时，原租车停用一天，仍收整段租金。只把 D3 自驾费用换成当天的包车费用。' : '自驾与包车分别按整段行程询价。');
     drawLetter();
   }
@@ -134,9 +172,9 @@
       b.hidden = !modes().includes(b.dataset.kind);
       b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind));
     });
-    const unavailable = !oneDay && duration() === null;
+    const unavailable = !!carIssue() || (!oneDay && duration() === null);
     $('copy-letter').disabled = unavailable;
-    $('copy-status').textContent = unavailable ? '请先补全取还车时刻。' : '仅复制，请自行核对后发送。';
+    $('copy-status').textContent = unavailable ? carIssue() || '请先补全取还车时刻。' : '仅复制，请自行核对后发送。';
     const location = plan.lines[plan.line];
     const head = self ? '五人含司机，在'+location+'市区同店租还一辆车，按一人驾驶计划。' :
       '五名乘客，想包一辆带司机的车，共六人。请提供有资质的承运方、车辆及司机信息。';
@@ -148,7 +186,7 @@
     $('letter').value = unavailable ? '' : [
       '您好，想问 2027 年春节用车，时间按北京时间。'+head,
       time,
-      oneDay ? '往返含湖内主线约 331.8 公里，开放范围以当天为准。' : r.days.filter(Boolean).join('。\n')+'。\n预估'+r.km+'。',
+      oneDay ? (week[2].variant==='moon'?'往返含月亮湾约 334.4 公里，先确认岔口能否折返。':'往返含湖内主线约 331.8 公里，开放范围以当天为准。') : r.days.filter(Boolean).join('。\n')+'。\n预估'+r.km+'。',
       vehicle,
       oneDay ? r.plate+' 请确认包车能否入园、司机是否另购票和不能入园时的接驳。' : r.ask,
       fee,
@@ -171,7 +209,7 @@
     }
     return {
       shared: quote('self','整段租金'),
-      local: road('local',east ? '自驾 · 除 D3 外，含 D2 去东门' : onLake() ? '自驾 · 除 D3 外' : '自驾 · 整段',onLake() ? '其余自驾日' : '自驾'),
+      local: road('local',east && hasLake ? '自驾 · 除 D3 外，含 D2 去东门' : hasLake ? '自驾 · 除 D3 外' : '自驾 · 整段',hasLake ? '其余自驾日' : '自驾'),
       lake: road('lake',east ? 'D3 自驾 · 环湖和回伊宁' : 'D3 自驾去赛湖','D3 自驾'),
       day: quote('day','单日包车价'),
       dayRoad: road('day','D3 包车未含交通费','D3 包车'),
@@ -180,15 +218,15 @@
     };
   }
   const visible = key => ({
-    self:['shared','local',...(onLake() ? ['lake'] : [])],
+    self:['shared','local',...(hasLake ? ['lake'] : [])],
     mixed:['day','dayRoad'], charter:['full','fullRoad']
   })[key];
   const counted = key => key === 'mixed' ? ['shared','local','day','dayRoad'] : visible(key);
   const fields = ids => ids.flatMap(id => groups[id].fields);
   // Keep the original signature for ordinary itineraries, including legacy quotes.
-  function signature(key, routeKey = state.branch) {
+  function signature(key, routeKey = state.branch, itinerary = state.carKey) {
     const base = key === 'mixed' ? state.layout : [state.layout,state.pickup,state.endDay,state.dropoff].join('|');
-    return routeKey ? base+'|'+routeKey : base;
+    return base+(routeKey ? '|'+routeKey : '')+(itinerary ? '~'+itinerary : '');
   }
   function stale(key) {
     return !!state.basis[key] && state.basis[key] !== signature(key);
@@ -201,6 +239,7 @@
   function price(key) {
     const missing = [];
     if (duration() === null) missing.push('取还时刻');
+    if(carIssue()) missing.push('先调整行程和还车时间');
     const owners = key === 'mixed' ? ['self','mixed'] : [key];
     for (const owner of owners) if (stale(owner)) missing.push('重核'+names[owner]+'报价');
     let sum = 0, count = 0;
@@ -241,7 +280,7 @@
   }
   function drawTotals() {
     const results = {};
-    $('branch-review').hidden = !onLake() || !modes().some(stale);
+    $('branch-review').hidden = !modes().some(stale);
     for (const key of modes()) {
       let invalid = false;
       for (const field of fields(visible(key))) {
@@ -288,7 +327,7 @@
       ['model','核对实际车型','行驶证核载、四驱、座椅布局和可替换配置写入订单。临时更换不合要求，先问能否取消。'],
       ['bags','按实际人数试装行李','五人自驾含司机，包车加司机共六人。试第三排分折、系安全带、固定行李，留出视线和出口。'],
       ['winter','查看冬季装备','核四条合格雪地胎、匹配防滑链和安装方法、除雪刷、警示牌、防冻液、玻璃水、雨刮和除霜。'],
-      ['plate','落实车牌和通行条件',plan.line === 'B' ? ili :
+      ['plate','落实车牌和通行条件',state.carKey ? route().ask : plan.line === 'B' ? ili :
         plan.line === 'C' ? '确认禾木车牌、停车位、接驳与行李安排，出发前再查进出山管制。' :
         '问车行是否限制山区、是否需登记车牌。查天池换乘停车和去回吐鲁番两天的风区预警。'],
       ['plan','留足休息和封路改期时间','开车前与回程前查路况。问清封路延还、替代接驳、异地救援、取消和退费条件。']
@@ -319,7 +358,7 @@
     const complete = selected.complete;
     // The budget imports only a fully costed plan, including all three road expense categories.
     plan.write('rental',{
-      ...state, amount:complete ? selected.sum/100 : null, complete,
+      ...state, stale:!!carIssue() || stale(state.mode) || (state.mode==='mixed' && stale('self')), amount:complete ? selected.sum/100 : null, complete,
       includesFuel:complete, includesTolls:complete, includesParking:complete
     });
   }
@@ -329,17 +368,21 @@
   function load() {
     const data = plan.read('rental') || {};
     const current = branch();
+    week=window.XJWeek.read();
+    hasLake=!!week[2].lake;
+    const carKey=window.XJWeek.carKey();
+    const previousCar=typeof data.carKey==='string'&&/^[a-z-]{1,68}$/.test(data.carKey)?data.carKey:'';
     const previous = ['east','kurd','east+kurd'].includes(data.branch) ? data.branch : '';
     east = current.includes('east');
     kurd = current.includes('kurd');
     // Parking the rental at the east gate would leave it behind after a one-day charter.
     // Preserve those fields and the prior choice while that option is unavailable.
     const mixedChoice = key => onLake() && (data[key] === 'mixed' || data.suspended?.[key] === true);
-    const choice = key => mixedChoice(key) ? (east ? 'self' : 'mixed') : modes().includes(data[key]) ? data[key] : 'self';
+    const choice = key => mixedChoice(key) ? (canSplit() ? 'mixed' : 'self') : modes().includes(data[key]) ? data[key] : 'self';
     const validTime = (s,fallback) => typeof s === 'string' && (s === '' || clock.test(s)) ? s : fallback;
     state = {
       mode:choice('mode'), kind:choice('kind'),
-      branch:current, suspended:{mode:east && mixedChoice('mode'), kind:east && mixedChoice('kind')},
+      branch:current, carKey, suspended:{mode:!canSplit() && mixedChoice('mode'), kind:!canSplit() && mixedChoice('kind')},
       layout:typeof data.layout === 'string' && Object.hasOwn(layouts,data.layout) ? data.layout : '232',
       pickup:validTime(data.pickup,'10:00'), dropoff:validTime(data.dropoff,'18:00'),
       endDay:plan.line === 'A' && data.endDay === 5 ? 5 : 6,
@@ -350,14 +393,15 @@
     for (const key of storedModes()) {
       const stored = data.checks?.[key];
       state.checks[key] = Array.isArray(stored) ? permittedChecks.filter(k => stored.includes(k)) : [];
-      if (previous !== current) state.checks[key] = state.checks[key].filter(k => !['plate','plan','cover','service'].includes(k));
+      if (previous !== current || carKey!==previousCar) state.checks[key] = state.checks[key].filter(k => !['plate','plan','cover','service'].includes(k));
       const stamp = data.basis?.[key];
-      if (typeof stamp === 'string' && /^[\d:|]{3,20}(?:\|(?:east(?:\+kurd)?|kurd))?$/.test(stamp)) state.basis[key] = stamp;
-      for (const field of fields(visible(key))) {
+      if (typeof stamp === 'string' && /^[\d:|]{3,20}(?:\|(?:east(?:\+kurd)?|kurd))?(?:~[a-z-]{1,68})?$/.test(stamp)) state.basis[key] = stamp;
+      const savedGroups=key==='self' && onLake() ? ['shared','local','lake'] : visible(key);
+      for (const field of fields(savedGroups)) {
         const raw = data.values?.[field.id];
         if (cents(raw) !== null) {
           state.values[field.id] = raw;
-          state.basis[key] ||= signature(key, previous);
+          state.basis[key] ||= signature(key, previous, previousCar);
         }
       }
     }
@@ -435,7 +479,7 @@
     drawLetter();
   }
   function refreshBranch() {
-    if (state.branch === branch()) return;
+    if (state.branch === branch() && state.carKey===window.XJWeek.carKey()) return;
     load();
     window.dispatchEvent(new Event('rentalroutechange'));
   }

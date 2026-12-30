@@ -36,15 +36,11 @@
 .hotel-spread :is(h2,h3,p){margin:0}
 .hotel-actions{gap:8px}
 .hotel-actions button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
-.lodging .hotel-east{margin-top:15px;padding:14px 16px;background:var(--faint);border-radius:12px;font-size:14px}
-.hotel-east .hotel-actions{margin-bottom:8px}
-.hotel-east .hotel-actions .btn{min-height:42px}
-.hotel-east .hotel-actions strong{margin-right:4px}
-.hotel-east .hotel-day-match{margin-top:8px}
-.hotel-east .hotel-day-match p{display:inline}
-.hotel-east .hotel-day-match a{margin-left:6px}
-.hotel-east .hotel-day-match.warn{color:#773311}
-.hotel-east .hotel-fine{margin-top:6px}
+.lodging .hotel-plan{margin-top:15px;padding:14px 16px;background:var(--faint);border-radius:12px;font-size:14px}
+.hotel-plan .hotel-actions{margin-top:10px}
+.hotel-plan .hotel-actions .btn{min-height:42px}
+.hotel-plan .hotel-fine{margin-top:6px}
+.hotel-plan .warn{margin-top:10px}
 .hotel-checks{margin:12px 0;font-size:14px}
 .hotel-stay{position:relative}
 .hotel-stay h3{font-size:clamp(20px,2vw,25px)}
@@ -77,9 +73,8 @@
  .lodging .hero p{max-width:none;padding-bottom:80px}
  .lodging .hotel-art{width:220px}
  .lodging .hotel-stay button,.lodging .hotel-actions .btn{min-height:42px}
- .lodging .hotel-east{padding:12px}
- .hotel-east .hotel-actions strong{flex-basis:100%}
- .hotel-east .hotel-actions .btn{flex:1 1 auto;padding:8px}
+ .lodging .hotel-plan{padding:12px}
+ .hotel-plan .hotel-actions .btn{flex:1 1 auto;padding:8px}
  .hotel-summary .hotel-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .hotel-strip li:last-child:nth-child(odd){grid-column:1/-1}
  .hotel-summary .hotel-totals{grid-template-columns:1fr 1fr;gap:12px}
@@ -103,14 +98,14 @@
 <body class="lodging">
 <nav class="wrap top" aria-label="路书导航">
  <a href="index.html">← 路书目录</a>
- <a href="trip.html#days">七日行程</a>
+ <a href="days.html">分时行程</a>
  <a href="flights.html">机票对比</a>
 </nav>
 <main class="wrap">
  <header class="hero">
   <div class="eyebrow">2027 春节　/　五人住宿</div>
   <h1>六晚住哪里</h1>
-  <p>先看最后一班抵达和最早一班返程，再按每段连住日期向酒店询价。五人的行李也要算进接送安排。</p>
+  <p>六晚住宿跟随分时行程。改道后先核实原房退改，再按新的入住、退房日期询价。</p>
   <svg class="hotel-art" viewBox="0 0 460 190" aria-hidden="true">
    <defs><path id="hotel-fir" d="M0-82-17-46-9-49-24-20-12-24-31 1H31L12-24 24-20 9-49 17-46Z"/></defs>
    <circle cx="339" cy="47" r="30" fill="#ffdfa6"/>
@@ -138,18 +133,12 @@
    <h2 id="hotel-heading">六晚分房</h2>
    <span id="hotel-range" class="pill"></span>
   </div>
-  <div class="hotel-east" id="hotel-east" hidden>
-   <div class="hotel-actions" role="group" aria-label="B 线第二晚的住宿地点">
-    <strong id="hotel-east-title">第二晚住哪里</strong>
-    <button type="button" class="btn" data-east="no" aria-pressed="true">伊宁连住三晚</button>
-    <button type="button" class="btn" data-east="yes" aria-pressed="false">改住赛湖东门一晚</button>
-   </div>
-   <p id="hotel-east-plan"></p>
-   <p class="muted hotel-fine">两套报价分开保存，共用接送时刻。预算只能导入当前选中的完整报价。切换前后都要另查原房退订和改住库存，页面不会代订或退房。</p>
-   <div id="hotel-day-match" class="hotel-day-match" hidden>
-    <p id="hotel-days-note" role="status"></p>
-    <a id="hotel-days-link" href="#hotel-quotes">核对 D4–D5 住宿</a>
-   </div>
+  <div class="hotel-plan">
+   <strong>按每天结束时所在城市排房</strong>
+   <p id="hotel-days-note" role="status"></p>
+   <p class="warn" id="hotel-blocked" hidden></p>
+   <nav class="hotel-actions" id="hotel-days-links" aria-label="在分时行程中调整住宿地点"></nav>
+   <p class="muted hotel-fine">点上方日期去分时行程改路线。各段房价、核对项和退改条件按地点、入住日、退房日及分房方式分别保存。连住天数改变要重新询价，恢复原计划可找回原记录。页面不会预订或退房。</p>
   </div>
   <ol class="hotel-strip" id="hotel-strip" aria-label="按入住顺序查看每段报价"></ol>
   <div class="hotel-actions" role="group" aria-label="统一切换六晚的分房方式">
@@ -158,7 +147,7 @@
    <button type="button" class="btn" data-all-rooms="23">2 + 3　住两间</button>
    <span class="muted" id="hotel-rooms"></span>
   </div>
-  <p class="muted hotel-fine">各段可以单独换房型。两种分房和备选住宿地的报价分别保留，切回即可比较。</p>
+  <p class="muted hotel-fine">各段可以单独换房型。同一城市分两次入住，按两笔订单分别询价。</p>
   <div class="hotel-totals" aria-live="polite" aria-atomic="true">
    <div>报价进度<strong id="hotel-progress">待填</strong></div>
    <div>五人六晚<strong id="hotel-amount">待填</strong></div>
@@ -177,7 +166,7 @@
  <section class="panel hotel-timing" aria-labelledby="hotel-times">
   <h2 id="hotel-times">先约好首晚留房、末晚送机</h2>
   <p id="hotel-flight-note"></p>
-  <p class="muted hotel-fine">上面是<a id="hotel-air-link" href="flights.html">机票页</a>的候选时刻。请按五人实际航班填写北京时间，以下时间只用于安排住宿。</p>
+  <p class="muted hotel-fine">在<a id="hotel-air-link" href="flights.html">机票页</a>核对五人的实际航班，以下时刻都按北京时间填写，只用于安排住宿。</p>
   <div class="row"><button type="button" id="hotel-use-air" hidden>采用已选航班时刻</button><span id="hotel-air-note" class="muted" role="status"></span></div>
   <div class="hotel-fields">
    <label>最后一人落地日期
@@ -186,14 +175,14 @@
    <label>最晚落地时刻<input type="time" id="hotel-arrival" data-timing="arrival"></label>
   </div>
   <p id="hotel-first-note" class="note" aria-live="polite"></p>
-  <div class="hotel-fields">
+  <div class="hotel-fields" id="hotel-return-fields">
    <label><span id="hotel-dep-label">D7 最早起飞</span><input type="time" id="hotel-departure" data-timing="departure"></label>
    <label>从酒店出发到起飞共预留多少分钟
     <input type="number" inputmode="numeric" min="1" max="1440" step="1" id="hotel-buffer" data-timing="buffer" placeholder="含等车、车程、值机和安检">
    </label>
   </div>
   <p id="hotel-last-note" class="note" aria-live="polite"></p>
-  <p class="muted hotel-fine">按酒店门口到出发层重算。先问清首班接驳、上车点、五人加行李能否坐下和分批用车的费用。包车若需另付司机住宿，单列在用车预算里。</p>
+  <p class="muted hotel-fine" id="hotel-transfer-note">按酒店门口到出发层重算。先问清首班接驳、上车点、五人加行李能否坐下和分批用车的费用。包车若需另付司机住宿，单列在用车预算里。</p>
  </section>
 
  <section id="hotel-offers" class="panel" aria-labelledby="hotel-offers-title">
@@ -206,7 +195,7 @@
  <section id="hotel-quotes" aria-labelledby="hotel-quotes-title">
   <h2 id="hotel-quotes-title">按连住日期询价</h2>
   <p>每格填一间房当晚的含税价，含必要加床费等必付费用。空白表示待询。若只拿到整段总价，先问清逐晚拆分和取消条件。</p>
-  <p class="muted hotel-fine">按北京时间记录。同段多间房的退订规则不一时，取最早截止时间，有一间不可退就标明。更换住宿地只调整本页报价，请另核车程、原房退订和改住库存。</p>
+  <p class="muted hotel-fine">按北京时间记录。同段多间房的退订规则不一时，取最早截止时间，有一间不可退就标明。若换了同城酒店，请重新填写这段报价和退订条件。</p>
   <div id="hotel-stays"></div>
  </section>
 
@@ -229,6 +218,8 @@
  </footer>
 </main>
 <script src="assets/planner.js"></script>
+<script src="assets/sun.js"></script>
+<script src="assets/days.js"></script>
 <script src="assets/hotels.js"></script>
 </body>
 </html>

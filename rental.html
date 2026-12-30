@@ -91,6 +91,8 @@
 </style>
 <script src="assets/planner.js" defer></script>
 <script src="assets/roads.js" defer></script>
+<script src="assets/sun.js" defer></script>
+<script src="assets/days.js" defer></script>
 <script src="assets/trunk.js" defer></script>
 <script src="assets/rental.js" defer></script>
 <script src="assets/fuel.js" defer></script>
@@ -133,8 +135,8 @@
     <div class="row"><strong id="east-state"></strong><a id="east-link" href="days.html?line=B&amp;date=8#d2">去 D2 改住宿地点 →</a></div>
     <div class="row"><strong id="kurd-state"></strong><a id="kurd-link" href="days.html?line=B&amp;date=8#d4">去 D4 改目的地 →</a></div>
     <p class="note" id="branch-note"></p>
-    <p class="warn" id="branch-review" role="status" hidden>用车条件与原报价不一致。手填费用已保留，<a href="#prices">按当前行程复核报价</a>后才可用于预算。</p>
-    <p class="muted">这里只同步七天行程里“东门过夜”和“库尔德宁两晚”两个选项，可同时选。天气调整、入园范围和实际接送地点请另告知车行。</p>
+    <p class="warn" id="gate-closure" hidden></p>
+    <p class="muted">按七天时间表更新询价路线。入园范围、实际接送地点、临时封路补救和退费请再和车行确认。</p>
   </section>
 
   <section class="panel" id="space" aria-labelledby="space-title">
@@ -173,6 +175,9 @@
   <section class="panel" id="request" aria-labelledby="request-title">
     <h2 id="request-title">按同一段行程询价</h2>
     <p id="route-info"></p>
+    <p class="warn" id="branch-review" role="status" hidden>用车条件与原报价不一致。手填费用已保留，<a href="#prices">按当前行程复核报价</a>后才可用于预算。</p>
+    <p class="warn" id="route-block" role="status" hidden></p>
+    <a href="days.html" id="change-route">按放行情况调整每日路线 →</a>
     <p class="note" id="route-advice"></p>
     <p class="muted">D1 到达、D7 返程，机场接送另计。以下北京时间仅为询价示例，按实际取还时刻修改。五人确认尺寸后，整程询价稿会带上各规格件数。</p>
     <div class="time-row">
@@ -213,7 +218,7 @@
       </div>
       <div class="row" id="fuel-ili">
         <label id="swan-option"><input type="checkbox" id="swan-km" checked>D4 经天鹅泉</label>
-        <label><input type="checkbox" id="moon-km">月亮湾往返</label>
+        <label id="moon-option"><input type="checkbox" id="moon-km">月亮湾往返</label>
         <label id="ski-option"><input type="checkbox" id="ski-km">哈茵赛往返</label>
       </div>
       <p class="muted" id="fuel-branch" hidden></p>

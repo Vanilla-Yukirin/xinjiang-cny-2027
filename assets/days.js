@@ -1,7 +1,42 @@
-(() => {
+(function schedule(plan) {
   'use strict';
   const $ = id => document.getElementById(id);
-  const plan = window.XJ;
+  // A fresh, read-only calculation for the meal planner and other companions.
+  // It uses the same route options and delays without changing the active day.
+  if (plan === window.XJ) {
+    window.XJWeek = Object.freeze({
+      read(line=plan.line,date=plan.date) {
+        if (!Object.hasOwn(plan.lines,line) || ![8,9].includes(+date)) throw new Error('Invalid itinerary');
+        return schedule({line,date:+date,read:part=>plan.read(part,line,+date)});
+      },
+      drives(week) {
+        // Exclude airport/taxi legs and optional in-park ski access from base car mileage.
+        const both = week[3].variant==='full' && week[4].variant==='canal';
+        return week.slice(1,6).map(d=>{
+          const rows=d.rows.filter(r=>r.code && !r.taxi && ![7,27].includes(r.code) && (r.code!==15 || both));
+          const legs=rows.map(r=>r.code);
+          const lake=d.rows.find(r=>r.log)?.km || 0;
+          const km=rows.reduce((n,r)=>n+(r.km || window.XJRoads?.[r.code]?.km || 0),lake);
+          return {n:d.n,legs,lake,km};
+        });
+      },
+      stayKey(line,date) {
+        return window.XJWeek.read(line,date).slice(0,6).map(d=>d.place).join('/');
+      },
+      carKey(line=plan.line,date=plan.date) {
+        const days=window.XJWeek.read(line,date).slice(1,6);
+        // Existing quotes already distinguish the gate and forest branches.
+        // A shorter visit to the same stop does not change the vehicle booking.
+        const typical={
+          A:[['full','short'],['ski','short'],['full'],['canal'],['city','rest']],
+          B:[['old','museum','rest','east'],['lite','main'],['via','kurd'],['ski','forest'],['back']],
+          C:[['go'],['go'],['village','short'],['go'],['back','mount']]
+        }[line];
+        return days.every((d,i)=>typical[i].includes(d.variant))?'':days.map(d=>d.variant||'local').join('-');
+      }
+    });
+    if (!$('day-cards')) return;
+  }
   const roots = { A:'urc', B:'yin', C:'altay' };
   const names = {
     urc:'乌鲁木齐', tianchi:'天山天池', nanshan:'水西沟', turpan:'吐鲁番',
@@ -239,7 +274,7 @@
     if (d.clock<t) add(d,title,t-d.clock,'这段可用于消化排队、补给和交通延误。','rest');
   }
   function roadLight(d,row,from,to,taxi=false) {
-    const ends=window.XJLight.route(row.code,row.log);
+    const ends=window.XJLight?.route(row.code,row.log);
     const actualFrom=ends?.[0]||from,actualTo=ends?.[1]||to;
     d.points.add(actualFrom);
     d.points.add(actualTo);
@@ -269,7 +304,7 @@
     const minutes = d.config.fast ? lo : hi;
     const description = km+' 公里，冬季行车留 '+span(minutes)+'。'+
       (pause ? '途中另留 '+pause+' 分钟休息，先找可用的服务区或停车场。' : '')+note;
-    const row = add(d,(taxi?'打车 · ':'')+title,minutes+pause,description,'road',{code,km,pause,minutes});
+    const row = add(d,(taxi?'打车 · ':'')+title,minutes+pause,description,'road',{code,km,pause,minutes,taxi});
     if(taxi) d.taxi += minutes;
     else {
       d.drive += minutes;
@@ -662,6 +697,14 @@
     });
   }
 
+  if (plan !== window.XJ) {
+    settings=readSettings();
+    flights=readFlights();
+    rental=plan.read('rental');
+    buildWeek();
+    return week;
+  }
+
   function selectOptions(choices,selected) {
     return Object.entries(choices).map(([key,label])=>'<option value="'+key+'"'+(key===String(selected)?' selected':'')+'>'+label+'</option>').join('');
   }
@@ -699,11 +742,13 @@
       '<tr><td>'+x.name+'</td><td>'+clock(x.arrive,d.n)+'</td><td>'+(x.stay ? x.stay+' 分' : x.name==='南门'?'出园':'不停')+'</td><td>'+clock(x.leave,d.n)+'</td></tr>'
     ).join('');
     return '<details open><summary>环湖各站到离时刻</summary><div class="table-wrap"><table><thead><tr><th>地点</th><th>到达</th><th>停留</th><th>离开</th></tr></thead><tbody>'+
-      entries+'</tbody></table></div><p>封闭点不停留。排队、找车位、临时管制需另算。打开环湖图后，请把东门时刻改为 '+clock(d.lake.enter,d.n)+' 并选同一停留方案。</p></details>';
+      entries+'</tbody></table></div><p>封闭点不停留。排队、找车位、临时管制需另算。'+(d.lake.enter>=1440?'预计入园已跨日，原计划失效。':'环湖详图已带入本页的 '+clock(d.lake.enter,d.n)+' 出发和停留安排。')+'</p></details>';
   }
   function eventHTML(d,row) {
     const source = row.code ? link('maps.html?line='+plan.line+'&date='+plan.date+'#'+byID(row.code),byID(row.code)+' ↗') :
-      row.log ? link('trip.html#sayram','环湖详图 ↗') : row.kind==='flight' ? link('flights.html','核对航班 ↗') : '';
+      row.log && d.lake.enter<1440 ? link('trip.html?date='+plan.date+'&amp;lake='+d.lake.enter+'&amp;pace='+
+        Number(d.variant==='lite')+'&amp;moon='+Number(d.variant==='moon')+'#sayram','环湖详图 ↗') :
+      row.kind==='flight' ? link('flights.html?date='+plan.date,'核对航班 ↗') : '';
     return '<li class="event '+row.kind+(row.caution?' dark':'')+'"><div class="when">'+clock(row.start,d.n)+
       (row.end===row.start?'':'<span class="end-time">–'+clock(row.end,d.n)+'</span>')+'</div>'+
       '<div class="what"><strong>'+row.title+'</strong>'+(source?'<span class="source">'+source+'</span>':'')+
@@ -882,4 +927,4 @@
   active=hashDay() || 1;
   load();
   if(hashDay()) jump(active,false);
-})();
+})(window.XJ);

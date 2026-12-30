@@ -73,31 +73,92 @@
   const isEstimate = () => view==='estimate';
   const courseCount = b => b.ski.filter(choice=>choice==='course').length;
 
-  function tripRules(line=XJ.line,days=XJ.read('days')){
-    if(line!=='B') return {key:''};
-    const east=days?.[2]?.variant==='east';
-    const noLake=['stay','stuck'].includes(days?.[3]?.variant);
-    const stop=east&&noLake;
-    const d4=days?.[4]?.variant;
-    const forest=d4==='kurd';
-    const town=d4==='stay';
-    const noSwan=forest||town||d4==='direct'||stop;
-    const noSki=forest||town||stop||['early','rest'].includes(days?.[5]?.variant);
-    const key=(east?'E':'')+(noLake?'L':'')+(forest?'F':town?'T':noSwan?'D':'')+(noSki?'R':'');
-    return {key,east,noLake,stop,forest,town,noSwan,noSki,noMixed:east||noLake,loss:key?'changeLoss'+key:''};
+  const placeNames={urc:'乌鲁木齐',turpan:'吐鲁番',yin:'伊宁',sayram:'赛湖东门',nalati:'那拉提镇',
+    kurd:'库尔德宁镇',altay:'阿勒泰市',buerjin:'布尔津',hemu:'禾木村'};
+  // Use the effective week. A closure can change later days without changing their saved choices.
+  function tripRules(line=XJ.line,date=XJ.date){
+    const week=window.XJWeek.read(line,date);
+    const [,d2,d3,d4,d5,d6,d7]=week;
+    const blocked=!!d7.blocked;
+    const stayKey=window.XJWeek.stayKey(line,date);
+    const carKey=window.XJWeek.carKey(line,date);
+    const notices=[];
+    const r={line,blocked,stayKey,carKey,notices,drivingD6:d6.drive>0};
+    let key='';
+    if(line==='A'){
+      const visits=Number(d2.variant!=='stay')+Number(d6.variant==='tianchi');
+      r.noPool=visits===0;
+      r.secondPool=visits===2;
+      r.noSki=d3.variant==='stay';
+      r.noAncient=d4.variant!=='full';
+      r.noWell=d5.variant!=='canal';
+      if(r.noPool) notices.push('取消天池，原门票和区间车不计。');
+      if(r.secondPool) notices.push('D2 和 D6 都去天池，第二次入园需另核票价。');
+      if(d6.variant==='tianchi'&&!r.secondPool) notices.push('天池改到 D6，核对用车和预约日期。');
+      if(r.noSki) notices.push('D3 留城，南山滑雪费用另核退改。');
+      if(d4.variant==='stay') notices.push('取消吐鲁番，交河和坎儿井不计，核对乌市续住。');
+      else {
+        if(r.noAncient) notices.push('D4 直接入住，暂不计交河故城。');
+        if(r.noWell) notices.push('D5 未游坎儿井，原票暂不计。');
+        if(d5.variant==='stuck') notices.push('D5 滞留吐鲁番，核对续住、返程和延还车费用。');
+      }
+      key=(r.noPool?'P':d6.variant==='tianchi'?(r.secondPool?'Q':'M'):'')+(r.noSki?'S':'')+
+        (d4.variant==='stay'?'T':r.noAncient?'J':'')+(d5.variant==='stuck'?'X':r.noWell?'W':'');
+    }else if(line==='C'){
+      const nights=week.slice(0,6).filter(day=>day.place==='hemu').length;
+      r.noVillage=!nights;
+      r.longVillage=nights>2;
+      if(r.noVillage) notices.push((d2.variant==='stay'?'D2 起留阿勒泰。':'D3 留布尔津。')+'取消进禾木，全域票和进村接驳暂不计。');
+      if(nights===1) notices.push('D4 提前出山，第二晚改住布尔津，核对住宿与接驳退改。');
+      if(r.longVillage) notices.push('在禾木连住 '+nights+' 晚，已跨三日票期，确认续住、票期和换乘补差。');
+      if(nights!==2) notices.push('若另订了雪票或观光缆车，请按实际停留地点重核个人费用。');
+      key=(r.noVillage?(d2.variant==='stay'?'A':'B'):nights===1?'E':r.longVillage?'H'+nights:'')+
+        (d6.variant==='buer'?'U':d6.variant==='recover'?'R':'');
+    }else{
+      const east=d2.variant==='east';
+      const noLake=!d3.lake;
+      const stop=east&&noLake;
+      const forest=d4.variant==='kurd';
+      const town=d4.variant==='stay';
+      const noSwan=d4.variant!=='via';
+      const noSki=d5.variant!=='ski';
+      const noVisit=town||stop||['early','rest'].includes(d5.variant);
+      Object.assign(r,{east,noLake,stop,forest,town,noSwan,noSki,noVisit,noMixed:east||noLake});
+      if(east) notices.push('D2 住赛湖东门，需改订住宿和整段用车。');
+      if(d3.variant==='moon') notices.push('D3 加月亮湾，重新核对里程和车辆费用。');
+      if(noLake) notices.push((stop?'D3 暂留东门，后续转场待核。':'D3 不环湖。')+'原入园和车辆费用暂不计。');
+      if(town) notices.push('D4 留伊宁，取消那拉提两晚。');
+      if(forest) notices.push('D4 改走库尔德宁，原那拉提和雪课不计。');
+      if(d4.variant==='direct') notices.push('D4 直达那拉提，不计天鹅泉。');
+      if(d5.variant==='early') notices.push('D5 提前回伊宁，核对第二晚住宿、景区和雪课退改。');
+      if(d5.variant==='rest'&&!town&&!stop) notices.push('D5 留在住处，暂不计原景区和雪课。');
+      if(d5.variant==='field') notices.push('D5 改游草原，原滑雪费用暂不计。');
+      // Preserve existing v1 loss keys for the original east/forest branches.
+      key=(east?'E':'')+(noLake?'L':'')+(forest?'F':town?'T':noSwan?'D':'')+(noSki?'R':'')+
+        (d5.variant==='early'?'A':d5.variant==='field'?'G':d5.variant==='rest'?'N':'')+(d3.variant==='moon'?'M':'');
+    }
+    if(blocked){
+      key+='Z';
+      r.returnNote='D6 仍在'+placeNames[d6.place]+'，D7 原送机和返程不成立。请先核对改签、续住和还车，调整行程后再比较预估。';
+    }
+    r.key=key;
+    r.loss=key?'changeLoss'+key:'';
+    return r;
   }
   function planWarnings(r,b){
     if(!r.key) return [];
     const warnings=[];
-    if(r.stop) warnings.push('D3 暂留东门，后续转场、住宿和返程需重新安排。');
+    if(r.blocked) warnings.push(r.returnNote);
     if(r.noMixed && b.mode==='mixed') warnings.push((r.east?'D2 已开到东门':'D3 取消环湖')+'，请把单日包车改成全程自驾或全程包车。');
     if(r.noSwan && b.swan!=='skip') warnings.push('D4 不经过天鹅泉，请把购票方式改为“本次不去”。');
-    if(r.forest && !['custom','skip'].includes(b.valley)) warnings.push('改走库尔德宁，请选择手填森林费用或本次不进景区。');
-    if(r.forest && b.valley==='custom' && cents(b.values.forestPrice)===null) warnings.push('库尔德宁需另核门票和换乘总价。');
-    if(r.town && b.valley!=='skip') warnings.push('D4 留伊宁，请将那拉提改为“本次不去”。');
+    if(r.forest && !r.noVisit && !['custom','skip'].includes(b.valley)) warnings.push('改走库尔德宁，请选择手填森林费用或本次不进景区。');
+    if(r.forest && !r.noVisit && b.valley==='custom' && cents(b.values.forestPrice)===null) warnings.push('库尔德宁需另核门票和换乘总价。');
+    if(r.noVisit && b.valley!=='skip') warnings.push('本次不进'+(r.forest?'库尔德宁':'那拉提')+'景区，请核对退改并选择不去。');
     const skiers=people.filter(i=>['course','own'].includes(b.ski[i])).map(i=>i+1);
-    if(r.noSki && skiers.length) warnings.push('D5 没有哈茵赛日场，请将第 '+skiers.join('、')+' 人改为不滑雪，个人退改损失另记。');
+    if(r.noSki && skiers.length) warnings.push((r.line==='A'?'D3 不去南山':'D5 没有哈茵赛日场')+'，请将第 '+skiers.join('、')+' 人改为不滑雪，个人退改损失另记。');
     if(cents(b.values[r.loss])===null) warnings.push('请核对共同退改损失，全部可退或未预订时填 0。');
+    if(r.secondPool && cents(b.values.poolAgain)===null) warnings.push('请核实第二次天池入园及区间车费用。');
+    if(r.longVillage && cents(b.values.villageExtension)===null) warnings.push('请核实超过三日票期的补差和换乘。');
     return warnings;
   }
 
@@ -128,21 +189,24 @@
     }
     add('transfer','集体接送机','daily',{help:'新疆落地、返程共同用车。个人叫车另记。'});
     add('other','其他共同支出','daily',{help:'市内打车、另付接驳和共同活动等。'});
+    if(r.blocked) add('returnBlocked','D7 返程待重排','daily',{invalid:true,focus:'budget-return'});
     if(r.loss) add(r.loss,'本次调整的共同退改损失','daily',{help:'核对房费、车辆、门票和活动的不可退部分。只填其他栏未计的损失，没有填 0。个人损失记在各自的其他自选。'});
     const ticket = (key,name,help,reference=null,extra={})=>add(key,name,'tickets',{help,reference,...extra});
     if(XJ.line==='A'){
-      ticket('pool','天山天池','(45 + 60) × 5，含区间车，索道另算。'+links.pool,525);
-      ticket('ancient','交河故城','95 × 5，门票和区间车。'+links.ancient,475);
-      ticket('well','坎儿井乐园','40 × 5，认准乐园。'+links.well,200);
+      if(!r.noPool) ticket('pool','天山天池','(45 + 60) × 5，含区间车，索道另算。'+links.pool,525);
+      if(r.secondPool) ticket('poolAgain','D6 再次入园及换乘','先问原票是否仍有效，再填这次五人另付的部分。');
+      if(!r.noAncient) ticket('ancient','交河故城','95 × 5，门票和区间车。'+links.ancient,475);
+      if(!r.noWell) ticket('well','坎儿井乐园','40 × 5，认准乐园。'+links.well,200);
     }else if(XJ.line==='C'){
-      ticket('village','禾木冬季全域票','100 × 5，三日票。'+links.village,500);
-      ticket('shuttle','停车场至村内接驳','请向住宿方核价。收费停车只计一次。');
+      if(!r.noVillage){
+        ticket('village','禾木冬季全域票','100 × 5，三日票。'+links.village,500);
+        ticket('shuttle','停车场至村内接驳','请向住宿方核价。收费停车只计一次。');
+        if(r.longVillage) ticket('villageExtension','超过三日票期的补差','请向景区核实因封路延住的票期和接驳。只填另外产生的费用，无需补差时填 0。');
+      }
     }else{
       if(!r.noLake){
         ticket('lakePass','赛里木湖门票','35 × 5。'+links.lake,175);
         ticket('lakeCar','赛湖车辆或换乘费','六座、七座车均按一辆 180 元。包价已含填 0，改乘区间车按五人实际填。'+links.car,180);
-      }else if(r.stop){
-        ticket('lakeBlocked','东门滞留待重排','行程尚未恢复，需先确认后续计划。',null,{invalid:true,focus:'ticket-guide'});
       }
       if(r.noSwan && book.swan!=='skip'){
         ticket('swanConflict','天鹅泉安排待改','原价保留，本次不计。',null,{invalid:true,focus:'choose-swan'});
@@ -151,9 +215,9 @@
         ticket('swanBus','天鹅泉区间车','10 × 5，单买当日通乘。'+links.swan,50);
       }else if(book.swan==='bundle') ticket('swanBundle','天鹅泉含车套票','只填一次五人含车总价。'+links.swan);
       else ticket('swanSkip','天鹅泉','本次不去。',null,{fixed:0});
-      if(r.forest&&book.valley==='custom'){
+      if(r.forest&&!r.noVisit&&book.valley==='custom'){
         ticket('forestPrice','库尔德宁景区合计','单独核对五人门票、车辆和接驳。原那拉提手填价已保留。<a href="trip.html#drive">景区与车辆要求</a>');
-      }else if((r.forest||r.town||r.stop)&&book.valley!=='skip'){
+      }else if((r.forest||r.noVisit)&&book.valley!=='skip'){
         ticket('valleyConflict',r.forest?'库尔德宁安排待选':'那拉提安排待改','原价保留，本次不计。',null,{invalid:true,focus:'choose-valley'});
       }else if(!estimate || book.valley==='custom'){
         ticket('valleyPrice','那拉提或替代景区','填门票、车辆或换乘合计。改走森林分支时核对实际报价。'+links.valley);
@@ -206,6 +270,32 @@
     const value=source?.branch||'';
     return typeof value==='string'&&own(branches,value)?value:'unknown';
   }
+  // Only old quotes without stayKey used fixed-length stays. New quotes follow each night.
+  function legacyStayKey(line,source){
+    const lengths=line==='A'?[3,1,2]:line==='C'?[1,1,2,1,1]:source.east?[1,1,1,2,1]:[3,2,1];
+    const places={urc:'urc',tuf:'turpan',yin:'yin',east:'sayram',nlt:'nalati',kdn:'kurd',aat:'altay',brz:'buerjin',hmu:'hemu'};
+    if(!Array.isArray(source.stays)||source.stays.length!==lengths.length) return '';
+    return source.stays.flatMap((s,i)=>Array(lengths[i]).fill(places[s?.place]||'')).join('/');
+  }
+  function sourceIssue(key,source,rules){
+    if(!source) return '';
+    if(rules.blocked) return {flights:'D7 赶不上原送机安排，请先核改签。',hotels:'D7 返程待重排，请先核续住和退改。',rental:'D7 返程待重排，请先核延租和还车。'}[key];
+    if(key==='hotels'){
+      const path=source.stayKey||legacyStayKey(rules.line,source);
+      if(path!==rules.stayKey){
+        const required=rules.stayKey.split('/');
+        const nights=typeof path==='string'?path.split('/'):[];
+        const i=required.findIndex((place,n)=>nights[n]!==place);
+        return (i>=0?'D'+(i+1)+' 应住'+placeNames[required[i]]+'，':'')+'请按实际过夜地点重核六晚房费。';
+      }
+    }
+    if(key==='rental'){
+      if(rules.line==='A' && source.endDay===5 && rules.drivingD6) return '原约 D5 还车，D6 仍要用车。请改约 D6 还车或另询往返接送。';
+      if(rules.noMixed && source.mode==='mixed') return '当天不适用赛湖单日包车，请改用车方案。';
+      if((source.carKey||'')!==rules.carKey) return '用车日期或路段已变，请按实际行程重核里程和报价。';
+    }
+    return source.stale===true?'原报价已失效，请先在报价页复核，或按新价格手填。':'';
+  }
   function sourceInfo(key,source,line,branch){
     if(source?.complete!==true || (key!=='flights'&&sourceBranch(line,key,source)!==branch)) return null;
     if(key==='flights'){
@@ -224,12 +314,13 @@
     const option=line==='B'?branchName(branch)+' · ':'';
     if(key==='hotels'){
       const stays=Array.isArray(source.stays)?source.stays.map(s=>[s?.place,s?.mode]):[];
-      return {price,detail:option+'五人六晚的住宿报价',signature:signature([price,stays])};
+      const changed=source.stayKey&&source.stayKey!==legacyStayKey(line,source);
+      return {price,detail:option+'五人六晚的住宿报价',signature:signature([price,stays,...(changed?[source.stayKey]:[])])};
     }
     const mode=source.mode;
     if(!allowedModes(line).includes(mode) || [source.includesFuel,source.includesTolls,source.includesParking].includes(false)) return null;
     return {price,mode,detail:option+modes[mode]+'，含油费、通行费和停车费',
-      signature:signature([price,mode,source.layout,source.pickup,source.dropoff,source.endDay])};
+      signature:signature([price,mode,source.layout,source.pickup,source.dropoff,source.endDay,...(source.carKey?[source.carKey]:[])])};
   }
   function currentFields(key,book){
     const value=id=>cents(book.values[id]);
@@ -240,15 +331,13 @@
     return [book.mode,layout,...keys.map(suffix=>value(book.mode+suffix))];
   }
   function checkSources(line,date,book){
-    const days=XJ.read('days',line,date);
-    const rules=tripRules(line,days);
-    const branch=line==='B'?branchKey(days?.[2]?.variant==='east',days?.[4]?.variant==='kurd'):'';
+    const rules=tripRules(line,date);
+    const branch=line==='B'?branchKey(rules.east,rules.forest):'';
     const quotes={}, details={}, sourceBranches={}, staleKeys=[];
     for(const key of Object.keys(sources)){
       const source=XJ.read(key,line,date);
       const selected=sourceBranch(line,key,source);
-      const issue=key==='rental'&&rules.noMixed&&source?.mode==='mixed'?'当天不适用赛湖单日包车，请改用车方案。':
-        key==='hotels'&&rules.town&&Array.isArray(source?.stays)&&source.stays.some(s=>s?.place==='nlt')?'D4 留伊宁，住宿报价仍包含那拉提。请先核对留城房费。':'';
+      const issue=sourceIssue(key,source,rules);
       const conflict=!!issue || (!!source && key!=='flights' && selected!==branch);
       const info=issue?null:sourceInfo(key,source,line,branch);
       const last=book.imports[key];
@@ -258,17 +347,18 @@
       const stale=imported && (info?.signature!==last.signature || (key!=='flights' && previous!==branch));
       if(imported&&key!=='flights') sourceBranches[key]=previous;
       if(stale) staleKeys.push(key);
-      quotes[key]={amount:info?info.price/100:null,branch:selected,conflict,issue,imported,modified,stale};
+      const [title,page]=sources[key];
+      quotes[key]={title,page,amount:info?info.price/100:null,branch:selected,conflict,issue,imported,modified,stale};
       details[key]=info;
     }
-    return {summary:{branch,sourceBranches,stale:!!staleKeys.length,staleKeys,planWarnings:planWarnings(rules,book),planKey:rules.key},quotes,details};
+    return {summary:{branch,sourceBranches,blocked:rules.blocked,stale:!!staleKeys.length,staleKeys,planWarnings:planWarnings(rules,book),planKey:rules.key},quotes,details};
   }
   // Read-only helper for the comparison page. Never add a source quote to the ledger.
   function inspect(line=XJ.line,date=XJ.date){
     const saved=XJ.read('budget',line,date);
     const book=readBook(saved?.version===1?saved.ledgers?.estimate:null,true,line);
     const {summary,quotes}=checkSources(line,date,book);
-    if(!saved?.ledgers?.estimate) summary.planWarnings=[];
+    if(!saved?.ledgers?.estimate) summary.planWarnings=summary.blocked?summary.planWarnings.slice(0,1):[];
     else if((saved.planKey||'')!==summary.planKey&&!summary.planWarnings.length){
       summary.planWarnings.push('行程已调整，请打开预算页重算原有报价和退改损失。');
     }
@@ -279,6 +369,11 @@
     '的旧报价待复核。原金额保留，请重新导入或核实后手填。':'';
   function drawSources(check=localSources()){
     const status=check.summary;
+    drawResult(active(),result[view],status);
+    $('budget-itinerary').hidden=!isEstimate()||!activePlan.key;
+    show('budget-route-title',status.blocked?'D7 返程待重排':'按当前行程核价');
+    show('budget-route-note',activePlan.notices.join('')+'未使用的原报价会保留。共同退改损失填在接送一栏，个人损失填在各自的其他自选里。');
+    $('budget-return').href='days.html?line='+XJ.line+'&date='+XJ.date+(activePlan.stop?'#d3':status.blocked?'#d6':'');
     const alert=$('budget-stale');
     alert.hidden=!isEstimate()||(!status.stale&&!status.planWarnings.length);
     alert.textContent=warningFor(status)+status.planWarnings.join('');
@@ -291,7 +386,7 @@
         (last&&last.signature!==info.signature?'报价或所选方案已变，未自动更新。':last?'来源与上次导入一致。':'尚未导入。'));
       return `<article class="card">
         <h3><a href="${url}?line=${XJ.line}&amp;date=${XJ.date}">${title} ↗</a></h3>
-        <span class="price">${info?money(info.price):conflict?'分支不符':'待补齐'}</span>
+        <span class="price">${info?money(info.price):conflict?'需复核':'待补齐'}</span>
         <p>${info?.detail || (key==='flights'?'配齐五人后在机票页保存本线路。':'完整报价才可导入。')}</p>
         <p class="${stale||modified||conflict?'changed':''}">${state}${modified?'本页金额或选项已手改。':''}</p>
         <button type="button" data-import="${key}" ${info?'':'disabled'}>${last?'重新导入':'导入报价'}</button>
@@ -362,22 +457,25 @@
     const r=isEstimate()?activePlan:{};
     const tickets=rows.filter(r=>r.category==='tickets');
     const fields=items=>'<div class="fields">'+items.map(priceRow).join('')+'</div>';
-    $('fill-tickets').hidden=!isEstimate();
+    const references=tickets.filter(row=>row.reference!==null);
+    $('fill-tickets').hidden=!isEstimate()||!references.length;
     const notes={
-      A:'天池、交河、坎儿井三项五人参考共 1,200 元。取消吐鲁番可在后两项填 0，再核对住宿和车辆。',
+      A:references.length?references.map(row=>row.name).join('、')+'，五人参考共 '+money(total(references.map(row=>row.reference))*100)+'。'+
+        (r.secondPool?'D6 再次入园需另询。':''):'本次不去天池、交河和坎儿井。',
       B:(r.noLake?'D3 不环湖，原赛湖门票和车辆报价留存，暂不计入。':'赛湖六座或七座自驾参考共 355 元。包车报价若已含景区用车费，相应一栏填 0。')+
         (r.noSwan?'本次不经过天鹅泉，先核退改，再选本次不去。':'天鹅泉门票与区间车按所购票种二选一。'),
-      C:'全域票五人参考共 500 元，另问进村接驳。吉克普林、将军山和观光缆车按个人选择填。'
+      C:r.noVillage?'本次不进禾木，原全域票和进村接驳不计。':'全域票五人参考共 500 元，另问进村接驳。吉克普林、将军山和观光缆车按个人选择填。'
     };
-    show('ticket-guide',(isEstimate()?'参考价只补空格，手填金额保留。':'按实际付款填，未去的项目填 0。')+notes[XJ.line]);
+    show('ticket-guide',isEstimate()?(references.length?'参考价只补空格，手填金额保留。':'')+notes[XJ.line]:
+      '按实际付款填。取消后仍被扣款时填实际损失，确认未付或已全退才填 0。');
     if(XJ.line!=='B'){
       $('ticket-fields').innerHTML=fields(tickets);
       return;
     }
     const swan=select('choose-swan','天鹅泉购票方式',{single:'门票和区间车分开买',bundle:'套票已含区间车',skip:'本次不去'},b.swan,r.noSwan?['single','bundle']:[]);
-    const other=r.town||r.stop||r.forest;
+    const other=r.noVisit||r.forest;
     const choices=r.forest?{...travel,pending:'待核对',custom:'手填库尔德宁报价',skip:'本次不进景区'}:travel;
-    const unavailable=other?Object.keys(travel).filter(k=>k!=='skip'&&!(r.forest&&k==='custom')):[];
+    const unavailable=other?Object.keys(travel).filter(k=>k!=='skip'&&!(r.forest&&!r.noVisit&&k==='custom')):[];
     const valley=isEstimate()?select('choose-valley',r.forest?'库尔德宁安排':'那拉提通行方式',choices,b.valley,unavailable):'';
     const verify=isEstimate() && !other && own(rides,b.valley)?
       `<label class="check"><input type="checkbox" id="confirm-valley" ${b.confirmed?'checked':''}>
@@ -385,7 +483,7 @@
     $('ticket-fields').innerHTML=fields(tickets.filter(r=>r.key.startsWith('lake')))+
       '<div class="fields">'+swan+tickets.filter(r=>r.key.startsWith('swan')).map(priceRow).join('')+'</div>'+
       '<div class="fields">'+valley+tickets.filter(row=>row.key.startsWith('valley')||row.key==='forestPrice').map(priceRow).join('')+'</div>'+
-      (other?'<p class="guide">原那拉提费用不计入本次预估。退订后仍需承担的费用，请在共同退改损失或个人其他自选里记录。</p>':
+      (other?'<p class="guide">原景区费用不计入本次预估。退订后仍需承担的费用，请在共同退改损失或个人其他自选里记录。</p>':
       '<p class="guide">'+links.valley+'。免票自驾须落实车辆准入，七座先问景区，六座别预设免费。按五人计，空中草原 100 元、河谷 120 元、索道含车 340 元，只选一项。其他人数或组合请手填。</p>')+verify;
   }
   function sharedFields(b,rows){
@@ -413,7 +511,7 @@
     $('join-course').hidden=!classAllowed||!!noSki;
     const count=courseCount(b);
     if(noSki){
-      show('ski-guide','当前行程没有哈茵赛日场，请逐人核对退改后选择不滑雪。原滑雪选项和金额保留，暂不计入本次预估。不可退部分请记入个人其他自选。');
+      show('ski-guide',(XJ.line==='A'?'D3 不去南山':'D5 没有哈茵赛日场')+'，请逐人核对退改后选择不滑雪。原滑雪选项和金额保留，暂不计入本次预估。不可退部分请记入个人其他自选。');
     }else if(XJ.line==='B'){
       const cost = count>=4 ? count+' 人按团课试算，三项每人 700 元，合计 '+money(count*70000)+'。成班和水平要先确认。':
         count ? count+' 人上课，只计每人 360 元的票和雪具。教学费需按当前人数另询，逐人填入。':'四至五人选双板团课才按每人 340 元试算教学费。';
@@ -437,13 +535,13 @@
     }).join('');
   }
 
-  function drawCompare(){
+  function drawCompare(stale){
     const e=result.estimate,a=result.actual;
-    const label = r=>r.known.length ? money(r.subtotal)+(r.complete?'':'（未齐）') : '待填';
-    const diff=(estimated,paid)=>estimated===null || paid===null ? '—' :
+    const label = r=>r.known.length ? money(r.subtotal)+(r===e&&stale?'（待复核）':r.complete?'':'（未齐）') : '待填';
+    const diff=(estimated,paid)=>stale || estimated===null || paid===null ? '—' :
       (paid>estimated?'+':paid<estimated?'−':'')+money(Math.abs(paid-estimated));
     show('budget-difference','预估 '+label(e)+'　·　实付 '+label(a)+'　·　'+
-      (e.complete && a.complete ? '实付减预估 '+diff(e.subtotal,a.subtotal) : '两本账填齐后再比总差额。'));
+      (stale?'先复核旧报价，再比较差额。':e.complete && a.complete ? '实付减预估 '+diff(e.subtotal,a.subtotal) : '两本账填齐后再比总差额。'));
     // Collapse alternative room/vehicle/ticket layouts only where the service is the same.
     function auditKey(row){
       if(row.category==='vehicle') return 'vehicle';
@@ -475,29 +573,35 @@
     }).join('');
   }
   const missingName = r=>(r.owner===null?'':'第 '+(r.owner+1)+' 人 · ')+r.name;
-  function drawResult(b,calc){
-    const {known,missing,complete,shared,personal,shares,individual,subtotal}=calc;
-    const sharedDone=!missing.some(r=>r.owner===null);
+  function drawResult(b,calc,status){
+    const {known,missing,shared,personal,shares,individual,subtotal}=calc;
+    const stale=isEstimate()&&status.stale;
+    const complete=calc.complete&&!stale;
+    const sharedDone=!missing.some(r=>r.owner===null)&&!(stale&&status.staleKeys.some(key=>key!=='flights'));
+    const pending=stale?'待复核':'待补齐';
     show('known-amount',known.length?money(subtotal):'待填');
-    show('full-amount',complete?money(subtotal):'待补齐');
-    show('average',complete?average(subtotal):'待补齐');
-    show('shared-average',sharedDone?average(shared):'待补齐');
+    show('full-amount',complete?money(subtotal):pending);
+    show('average',complete?average(subtotal):pending);
+    show('shared-average',sharedDone?average(shared):pending);
     show('shared-tag','含门票 · '+(sharedDone?'合计 ':'已填 ')+(known.some(r=>r.owner===null)?money(shared):'待填'));
     show('personal-tag',(missing.some(r=>r.owner!==null)?'已填 ':'自付合计 ')+(known.some(r=>r.owner!==null)?money(total(personal)):'待填'));
     const entered=known.filter(r=>r.category==='tickets');
     const absent=missing.filter(r=>r.category==='tickets');
-    show('ticket-result',(absent.length?'门票已填小计 ':'门票五人合计 ')+(entered.length?money(calc.categories.tickets):'待填')+
+    show('ticket-result',!entered.length&&!absent.length?'没有安排上述景点，原票价保留，未计入预估。':
+      (absent.length?'门票已填小计 ':'门票五人合计 ')+(entered.length?money(calc.categories.tickets):'待填')+
       (absent.length?'。待核 '+absent.map(r=>r.name).join('、')+'。':'。'));
     const breakdown=Object.entries(calc.categories).filter(([,n])=>n>0);
     $('breakdown').hidden=!breakdown.length;
     $('cost-bar').innerHTML=breakdown.map(([k,n])=>'<span style="flex:'+n+';background:'+categories[k][1]+'"></span>').join('');
     $('cost-legend').innerHTML=breakdown.map(([k,n])=>'<span><i style="background:'+categories[k][1]+'"></i>'+categories[k][0]+' '+money(n)+'</span>').join('');
     $('budget-missing').hidden=complete;
-    show('missing-label','还差 '+missing.length+' 项，展开定位空格和待确认条件');
-    $('missing-links').innerHTML=missing.map(r=>'<a href="#'+r.focus+'" data-find="'+r.focus+'">'+missingName(r)+'</a>').join('');
+    show('missing-label',stale?'旧报价待复核'+(missing.length?'，另有 '+missing.length+' 项待填':''):'还差 '+missing.length+' 项，展开定位空格和待确认条件');
+    $('missing-links').innerHTML=(stale?'<a href="#quotes">核对报价</a>':'')+
+      missing.map(r=>'<a href="#'+r.focus+'" data-find="'+r.focus+'">'+missingName(r)+'</a>').join('');
     const checked=complete?'合计':'已填小计';
     show('split-column',checked);
-    show('split-state',label()+'　'+books[view]+'账。'+(complete?'五人花费已填齐。':'还有 '+missing.length+' 项待核。以下只分摊已填部分，不能据此结清。'));
+    show('split-state',label()+'　'+books[view]+'账。'+(complete?'五人花费已填齐。':
+      (stale?'仍含待复核的旧报价。':'还有 '+missing.length+' 项待核。')+'以下只分摊已填部分，不能据此结清。'));
     $('split-rows').innerHTML=people.map(i=>{
       const init=known.some(r=>r.owner===i);
       const remain=missing.filter(r=>r.owner===i).length;
@@ -515,7 +619,7 @@
     show('cash-result',balance ? '单独留出 '+money(reserve+deposit)+'。'+
       (complete && isEstimate()?'加上预估消费，五人需准备 '+money(subtotal+reserve+deposit)+'。':'这部分不进入消费合计。') :
       '资金占用待填。请核对备用金和押金，确定没有时填 0。这两项不影响花费是否填齐。');
-    drawCompare();
+    drawCompare(status.stale);
   }
 
   function estimateTotals(planned){
@@ -557,7 +661,6 @@
     all('[data-amount]').forEach(n=>{
       n.setAttribute('aria-invalid',String(n.value.trim()!=='' && cents(n.value)===null));
     });
-    drawResult(active(),result[view]);
     const check=localSources();
     drawSources(check);
     if(save) XJ.write('budget',exported(check.summary));
@@ -584,25 +687,25 @@
 
   function summary(){
     const b=active(), c=result[view];
+    const status=isEstimate()?localSources().summary:null;
+    const complete=c.complete&&!status?.stale;
     const title='2027 春节新疆 · '+label()+' · '+books[view]+'分摊';
-    const lines=[title,c.complete?'五人总花费 '+money(c.subtotal)+'，平均每人 '+average(c.subtotal):
-      '已填小计 '+(c.known.length?money(c.subtotal):'待填')+'，尚有 '+c.missing.length+' 项，暂不结清。'];
+    const lines=[title,complete?'五人总花费 '+money(c.subtotal)+'，平均每人 '+average(c.subtotal):
+      '已填小计 '+(c.known.length?money(c.subtotal):'待填')+(c.missing.length?'，尚有 '+c.missing.length+' 项':'')+'，暂不结清。'];
     if(isEstimate()){
-      const status=localSources().summary;
       if(XJ.line==='B') lines.push('当前行程 · '+branchName(status.branch));
-      if(activePlan.noLake) lines.push(activePlan.stop?'D3 暂留东门，后续转场待核。':'D3 取消环湖。');
-      if(activePlan.noSwan) lines.push(activePlan.town?'D4 留伊宁。':'D4 不经天鹅泉。');
+      lines.push(...activePlan.notices);
       if(status.stale) lines.push(warningFor(status));
       if(status.planWarnings.length) lines.push(...status.planWarnings);
     }
     const shared=c.known.filter(r=>r.owner===null);
-    lines.push('',modes[b.mode]+' · 共同开销'+(c.complete?'合计 ':'已填 ')+(shared.length?money(c.shared):'待填'));
+    lines.push('',modes[b.mode]+' · 共同开销'+(complete?'合计 ':'已填 ')+(shared.length?money(c.shared):'待填'));
     shared.forEach(r=>lines.push(r.name+' '+money(r.amount)));
-    lines.push('','五人分摊'+(c.complete?'':'（已填部分）'));
+    lines.push('','五人分摊'+(complete?'':'（已填部分）'));
     for(const i of people){
       const own=c.known.some(r=>r.owner===i);
       lines.push(partyName(b,i)+'　自付 '+(own?money(c.personal[i]):'待填')+'，公摊 '+
-        (shared.length?money(c.shares[i]):'待填')+'，'+(c.complete?'合计 ':'小计 ')+(own||shared.length?money(c.individual[i]):'待填'));
+        (shared.length?money(c.shares[i]):'待填')+'，'+(complete?'合计 ':'小计 ')+(own||shared.length?money(c.individual[i]):'待填'));
     }
     if(c.missing.length) lines.push('','待核　'+c.missing.map(missingName).join('、'));
     lines.push('','押金和预授权 '+money(cents(b.values.deposit))+'，应急备用金 '+money(cents(b.values.reserve))+'，均不计消费。');

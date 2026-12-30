@@ -73,12 +73,14 @@
     const origin=normalize(book.origins);
     const check=XJBudget.inspect(line,date);
     const warnings=real?[]:[...(check.planWarnings||[])];
+    if(!real && check.blocked && !warnings.length) warnings.push('原还车和送机安排无法执行，先重排回城。');
     if(!real&&check.stale) warnings.push(check.staleKeys.map(k=>fields[k]).join('、')+'原报价已变，需重核。');
     const parts=real?current.actualIndividual:current.individual;
     const amount=real?current.actualAmount:current.amount;
     const subtotal=real?current.actualSubtotal:current.subtotal;
     const consistent=Array.isArray(parts)&&parts.length===5&&parts.every(maybe)&&Math.abs(sum(parts)-amount)<.005;
     const ready=current.version===1&&(real?current.actualComplete:current.complete)&&consistent&&maybe(amount)&&!warnings.length;
+    if(real && check.blocked) warnings.push('原返程已受阻。仅展示实付金额，先处理改签、续住和车辆。');
     const source=real?null:p.read('flights',line,date);
     let stat='';
     if(!real) {
@@ -86,13 +88,13 @@
         const title=q.conflict?'行程不符':q.stale?'需重核':q.modified?'已手改':q.imported?'已导入':'报价';
         stat+=row(fields[key]+' · '+title,(q.conflict||q.stale)?'待核':money(q.amount));
       }
-      if(source?.complete&&check.quotes.flights.amount!=null) {
+      if(!check.blocked && source?.complete&&check.quotes.flights.amount!=null) {
         stat+=row('所存班次最晚落地',fmt(date,source.lastArrival))+row('所存班次最早返程',fmt(date+6,source.firstReturn))+
           row('共同时间上限',duration(source.playMinutes));
       }
       if(check.quotes.flights.modified)warnings.push('机票金额已手改，班次时刻来自上次存入的配票。');
     }
-    const status=ready?'平均每人约 '+money(amount/5):!real&&(check.stale||check.planWarnings?.length)?'已有项目需重核，暂不排名。':
+    const status=ready?'平均每人约 '+money(amount/5):!real&&(check.blocked||check.stale||check.planWarnings?.length)?'已有项目需重核，暂不排名。':
       maybe(subtotal)&&subtotal>0?'已填小计 '+money(subtotal)+'，还有项目待填。':'尚无完整账目。';
     const selected=real?current.actualMode:current.mode;
     const vehicle=Object.hasOwn(names,selected)?names[selected]:'待选';
@@ -119,6 +121,7 @@
       r.tag+'</p>'+r.body+(r.warnings.length?'<p class="warn">'+esc(r.warnings.join(' '))+'</p>':'')+links+'</div></article>';
   }
   function rank(list){
+    if(mode==='actual')return '实付页只列账内金额和分摊，不按价格推荐路线。遇到行程变更，请在账本单列退改。';
     if(!list.length)return mode==='air'?(cities.every(Boolean)?'这档筛选没有五人都能往返的完整记录，可放宽条件或到机票页重新查票。':'五个出发地都选好后，再比较总价与共同时间。'):'暂无可比较的完整金额。点开账本补漏，单项报价不会自动计入。';
     if(list.length===1)return '只有 '+title(list[0])+' 这一组金额完整。';
     const hasAll=list.every(r=>r.origin.every(Boolean));
@@ -145,7 +148,8 @@
       '已填小计未包含未报价的项目。本机数据不会跟普通网页链接传给其他人。';
     document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     cards=all().map(fare?airline:ledger);
-    const ordered=cards.filter(r=>maybe(r.amount)).sort((a,b)=>a.amount-b.amount);
+    const ordered=cards.filter(r=>maybe(r.amount));
+    if(mode!=='actual')ordered.sort((a,b)=>a.amount-b.amount);
     $('matrix').innerHTML=cards.map(card).join('');
     $('ranking').textContent=rank(ordered);
     const max=Math.max(1,...ordered.map(r=>r.amount));
