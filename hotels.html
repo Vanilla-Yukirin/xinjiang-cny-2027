@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六晚住哪里 · 新疆春节自驾</title>
+<meta name="description" content="五人春节新疆自驾六晚住宿询价。切换乌鲁木齐、伊宁、阿勒泰和出行日期，逐晚比较分房、退订和接送安排。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.lodging{--pine:#105e57;--faint:#f1f7f4;--edge:#d0e0db;--rust:#98411b}
+.lodging .hero p{max-width:57%}
+.lodging .hotel-art{position:absolute;bottom:0;right:0;width:min(42%,450px);pointer-events:none}
+.lodging [hidden]{display:none!important}
+.lodging :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #de8745;outline-offset:3px}
+.lodging :is(section,article){scroll-margin-top:18px}
+.lodging :is(.hotel-stay,.hotel-timing,.hotel-summary) :is(input,select,textarea){display:block;min-width:0;max-width:100%;width:100%;margin-top:5px;padding:9px 10px;font:inherit;font-size:16px;line-height:1.4;color:inherit;background:white;border:1px solid #9fbab2;border-radius:8px;box-sizing:border-box}
+.lodging input[aria-invalid=true]{border-color:var(--rust);background:#fff4eb}
+.lodging .hotel-stay input[type=checkbox]{flex:none;width:19px;height:19px;margin:2px 0 0;padding:0;accent-color:var(--pine)}
+.lodging .hotel-choice{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
+.lodging .hotel-stay .hotel-triple{background:#fff4e5;color:#733819;border-radius:9px;padding:10px 13px;margin:10px 0}
+.lodging .hotel-triple:has(input:checked){background:var(--faint);color:var(--pine)}
+.hotel-summary .hotel-strip{display:flex;gap:6px;margin:14px 0 20px;list-style:none;padding:0}
+.hotel-strip li{flex:1;min-width:0;margin:0}
+.hotel-strip a{display:block;height:100%;box-sizing:border-box;background:var(--faint);color:var(--pine);border-radius:10px;padding:10px;text-align:center;text-decoration:none}
+.hotel-strip a:hover{box-shadow:inset 0 0 0 2px var(--pine)}
+.hotel-strip li:nth-child(even) a{background:#f9efdf;color:#80491a}
+.hotel-strip :is(small,strong){display:block}
+.hotel-strip strong{font-size:17px}
+.hotel-strip small{font-size:13px}
+.lodging .hotel-fields{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}
+.lodging .hotel-fields label{font-size:14px;font-weight:600;min-width:0}
+.lodging .hotel-fields input,.lodging .hotel-fields select{font-weight:400;min-height:44px}
+.lodging .hotel-fields{align-items:end}
+.hotel-spread,.hotel-checks,.hotel-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.hotel-spread{justify-content:space-between}
+.hotel-spread :is(h2,h3,p){margin:0}
+.hotel-actions{gap:8px}
+.hotel-actions button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.hotel-checks{margin:12px 0;font-size:14px}
+.hotel-stay{position:relative}
+.hotel-stay h3{font-size:clamp(20px,2vw,25px)}
+.hotel-ref{margin:9px 0 15px;font-size:14px}
+.lodging .hotel-prices{padding:12px 14px;margin:14px 0;border-radius:12px;background:var(--faint);font-variant-numeric:tabular-nums}
+.hotel-prices .hotel-spread{margin-bottom:8px}
+.hotel-night{display:grid;grid-template-columns:88px repeat(var(--rooms),minmax(0,1fr)) minmax(85px,.65fr);gap:10px;align-items:center;margin:5px 0}
+.hotel-night output,.hotel-night>span:last-child{text-align:right}
+.hotel-night output{font-weight:650;overflow-wrap:anywhere}
+.hotel-night small{display:block;font-size:13px}
+.hotel-head{font-size:13px;font-weight:650;color:#3c635f}
+.lodging .hotel-prices input{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.lodging .hotel-stay .hotel-prompt,.lodging .hotel-summary textarea{font-size:15px;line-height:1.65;resize:vertical}
+.hotel-promptbox{border-top:1px solid var(--edge);padding-top:10px}
+.lodging #hotel-summary-note,.lodging #hotel-quotes-title{margin-top:14px}
+.hotel-promptbox summary{font-weight:650;color:var(--pine);cursor:pointer}
+.hotel-promptbox textarea{margin-bottom:10px}
+.hotel-sum{font-size:19px;font-weight:700;color:var(--pine)}
+.hotel-fine{font-size:14px}
+.hotel-summary .hotel-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.hotel-totals>div{border-left:3px solid var(--edge);padding-left:12px}
+.hotel-totals strong{display:block;font-size:clamp(20px,2.4vw,27px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lodging .hotel-alert{color:var(--rust);font-size:14px;font-weight:600}
+.lodging .hotel-alert:empty{display:none}
+.lodging .hotel-bottom{margin:22px 0 42px}
+@media(min-width:820px){
+ .lodging .hotel-fields:has(>label:nth-child(3)){grid-template-columns:1fr 1fr 1.5fr}
+}
+@media(max-width:690px){
+ .lodging .hero p{max-width:none;padding-bottom:80px}
+ .lodging .hotel-art{width:220px}
+ .lodging .hotel-stay button,.lodging .hotel-actions .btn{min-height:42px}
+ .hotel-summary .hotel-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hotel-strip li:last-child:nth-child(odd){grid-column:1/-1}
+ .hotel-summary .hotel-totals{grid-template-columns:1fr 1fr;gap:12px}
+ .hotel-totals>div:first-child{grid-column:1/-1}
+ .lodging .hotel-prices{padding:10px;margin-inline:-4px}
+ .hotel-night{grid-template-columns:50px repeat(var(--rooms),minmax(0,1fr));gap:5px;padding:5px 0;border-bottom:1px solid var(--edge)}
+ .hotel-night>output{grid-column:2/-1;font-size:14px}
+ .hotel-night>output::before{content:"当晚 ";font-weight:400}
+ .hotel-night>span:last-child{display:none}
+ .hotel-night :is(b,small){font-size:13px}
+ .lodging .hotel-prices input{padding:9px 4px}
+ .lodging .hotel-fields{grid-template-columns:minmax(0,1fr);gap:8px}
+ .hotel-spread{gap:6px 12px}
+}
+@media print{
+ .lodging :is(.top,#plan-switch,button,.hotel-promptbox,.hotel-bottom,.hotel-art){display:none!important}
+ .hotel-stay{break-inside:avoid}
+}
+</style>
+</head>
+<body class="lodging">
+<nav class="wrap top" aria-label="路书导航">
+ <a href="index.html">← 路书目录</a>
+ <a href="trip.html#days">七日行程</a>
+ <a href="flights.html">机票对比</a>
+</nav>
+<main class="wrap">
+ <header class="hero">
+  <div class="eyebrow">2027 春节　/　五人住宿</div>
+  <h1>六晚住哪里</h1>
+  <p>先看最后一班抵达和最早一班返程，再按每段连住日期向酒店询价。五人的行李也要算进接送安排。</p>
+  <svg class="hotel-art" viewBox="0 0 460 190" aria-hidden="true">
+   <defs><path id="hotel-fir" d="M0-82-17-46-9-49-24-20-12-24-31 1H31L12-24 24-20 9-49 17-46Z"/></defs>
+   <circle cx="339" cy="47" r="30" fill="#ffdfa6"/>
+   <path d="M5 175 150 70 187 99 270 36 385 117 434 80 460 96V190H5Z" fill="#75a49d"/>
+   <path d="m225 70 45-34 75 53-42-17-15 3-21-18-20 21-5-10-35 17Z" fill="#e5f1e9"/>
+   <path d="M45 183 175 104 239 142 306 102 339 120 460 64V190H45Z" fill="#356f6e"/>
+   <g fill="#113f44"><use href="#hotel-fir" transform="translate(375 155) scale(1.05)"/><use href="#hotel-fir" transform="translate(443 170) scale(1.35)"/><use href="#hotel-fir" transform="translate(145 160) scale(.91)"/><use href="#hotel-fir" transform="translate(100 169) scale(.64)"/></g>
+   <path d="M18 190Q163 127 320 154T460 140V190Z" fill="#b6d9ce"/>
+   <path d="M188 163V115L227 77 267 115V163Z" fill="#874828"/>
+   <path d="M267 115H354V163H267Z" fill="#4b3429"/>
+   <path d="M228 76H320L360 117H267Z" fill="#b6d9ce"/>
+   <path d="M300 86V65H312V99Z" fill="#683e2d"/>
+   <path d="M178 119 226 72H322L366 119H264L226 85 188 121Z" fill="#f4f8ec"/>
+   <path d="M218 163V130H235V163Z" fill="#392f29"/>
+   <path d="M196 128h13v17h-13zm48 0h13v17h-13zm36 0h19v17h-19zm30 0h19v17h-19zm-89-26h11v11h-11z" fill="#ffd48b"/>
+   <path d="M93 190Q228 146 309 165T460 145V190Z" fill="#e9f2eb"/>
+   <use href="#hotel-fir" transform="translate(398 179) scale(1.22)" fill="#154b4a"/>
+   <path d="M113 190Q265 177 223 163Q291 172 207 190Z" fill="#9dc8c0"/>
+  </svg>
+ </header>
+ <div id="plan-switch"></div>
+ <noscript><p class="panel">请启用 JavaScript 使用询价表。也可以直接查看<a href="trip.html#days">六晚住宿顺序</a>。</p></noscript>
+ <section class="panel hotel-summary" aria-labelledby="hotel-heading">
+  <div class="hotel-spread">
+   <h2 id="hotel-heading">六晚分房</h2>
+   <span id="hotel-range" class="pill"></span>
+  </div>
+  <ol class="hotel-strip" id="hotel-strip" aria-label="按入住顺序查看每段报价"></ol>
+  <div class="hotel-actions" role="group" aria-label="统一切换六晚的分房方式">
+   <strong>全程分房</strong>
+   <button type="button" class="btn" data-all-rooms="221">2 + 2 + 1　住三间</button>
+   <button type="button" class="btn" data-all-rooms="23">2 + 3　住两间</button>
+   <span class="muted" id="hotel-rooms"></span>
+  </div>
+  <p class="muted hotel-fine">各段可以单独换房型。两种分房和备选住宿地的报价分别保留，切回即可比较。</p>
+  <div class="hotel-totals" aria-live="polite" aria-atomic="true">
+   <div>报价进度<strong id="hotel-progress">待填</strong></div>
+   <div>五人六晚<strong id="hotel-amount">待填</strong></div>
+   <div>每人分摊<strong id="hotel-average">待填</strong></div>
+  </div>
+  <p id="hotel-status" class="note"></p>
+  <p id="hotel-modes" class="muted hotel-fine"></p>
+  <p id="hotel-deadlines" class="hotel-alert"></p>
+  <div class="hotel-actions">
+   <a class="btn primary" href="#hotel-quotes">填逐晚房价</a>
+   <a href="#hotel-offers">住宿候选</a>
+   <a href="#hotel-summary">复制汇总</a>
+  </div>
+ </section>
+
+ <section class="panel hotel-timing" aria-labelledby="hotel-times">
+  <h2 id="hotel-times">先约好首晚留房、末晚送机</h2>
+  <p id="hotel-flight-note"></p>
+  <p class="muted hotel-fine">上面是<a id="hotel-air-link" href="flights.html">机票页</a>的候选时刻。请按五人实际航班填写北京时间，以下时间只用于安排住宿。</p>
+  <div class="row"><button type="button" id="hotel-use-air" hidden>采用已选航班时刻</button><span id="hotel-air-note" class="muted" role="status"></span></div>
+  <div class="hotel-fields">
+   <label>最后一人落地日期
+    <select id="hotel-arrival-day" data-timing="arrivalDay"></select>
+   </label>
+   <label>最晚落地时刻<input type="time" id="hotel-arrival" data-timing="arrival"></label>
+  </div>
+  <p id="hotel-first-note" class="note" aria-live="polite"></p>
+  <div class="hotel-fields">
+   <label><span id="hotel-dep-label">D7 最早起飞</span><input type="time" id="hotel-departure" data-timing="departure"></label>
+   <label>从酒店出发到起飞共预留多少分钟
+    <input type="number" inputmode="numeric" min="1" max="1440" step="1" id="hotel-buffer" data-timing="buffer" placeholder="含等车、车程、值机和安检">
+   </label>
+  </div>
+  <p id="hotel-last-note" class="note" aria-live="polite"></p>
+  <p class="muted hotel-fine">按酒店门口到出发层重算。先问清首班接驳、上车点、五人加行李能否坐下和分批用车的费用。包车若需另付司机住宿，单列在用车预算里。</p>
+ </section>
+
+ <section id="hotel-offers" class="panel" aria-labelledby="hotel-offers-title">
+  <h2 id="hotel-offers-title">先看哪一片，按哪几晚询价</h2>
+  <p class="muted">以下地标用于找位置，按本团路线筛选。春节库存、每晚含税价格和免费取消截止时间，需按入住人数与日期向酒店核实。候选持证经营、客房和停车情况待逐家确认。</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">连住段</th><th scope="col">查附近酒店</th><th scope="col">这段先确认</th></tr></thead><tbody id="hotel-areas"></tbody></table></div>
+  <p class="note">看差评时先找冬天入住、同房型、相似人数的评论。反复提到暖气不足、洗澡热水间歇、雪后接送不到门、说好免费停车却另收费的，先向店方问清具体处理办法。这里只列筛选标准。</p>
+ </section>
+
+ <section id="hotel-quotes" aria-labelledby="hotel-quotes-title">
+  <h2 id="hotel-quotes-title">按连住日期询价</h2>
+  <p>每格填一间房当晚的含税价，含必要加床费等必付费用。空白表示待询。若只拿到整段总价，先问清逐晚拆分和取消条件。</p>
+  <p class="muted hotel-fine">按北京时间记录。同段多间房的退订规则不一时，取最早截止时间，有一间不可退就标明。更换住宿地只调整本页报价，请另核车程、原房退订和改住库存。</p>
+  <div id="hotel-stays"></div>
+ </section>
+
+ <section class="panel hotel-summary" id="hotel-summary" aria-labelledby="hotel-final-title">
+  <div class="hotel-spread">
+   <h2 id="hotel-final-title">六晚住宿汇总</h2>
+   <button type="button" class="btn primary" id="hotel-copy-summary">复制汇总</button>
+  </div>
+  <p id="hotel-summary-note"></p>
+  <p id="hotel-copy-message" role="status"></p>
+  <textarea id="hotel-copy-box" rows="8" aria-label="手动复制住宿汇总" hidden readonly></textarea>
+  <p class="muted hotel-fine">报价和勾选只保存在当前浏览器，按路线和日期分开。不要填姓名、电话、证件或订单号。换设备前请复制汇总。页面不会预订、发消息或定时提醒。</p>
+ </section>
+ <footer class="hotel-spread hotel-bottom">
+  <a href="index.html">← 返回路书目录</a>
+  <a href="trip.html#plan">查看驾车地图</a>
+  <a href="trip.html#drive">核对景区与停车要求</a>
+  <a href="#plan-switch">回到日期和路线 ↑</a>
+ </footer>
+</main>
+<script src="assets/planner.js"></script>
+<script src="assets/hotels.js"></script>
+</body>
+</html>
