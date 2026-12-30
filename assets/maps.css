@@ -1,0 +1,85 @@
+.map-card{display:grid;grid-template-columns:minmax(290px, .86fr) minmax(0,1.65fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px #234c4607;background:white}
+#map-intro{padding-block:clamp(19px,2.8vw,32px)}
+#map-intro h1{font-size:clamp(29px,4vw,43px)}
+#zones{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+#zones button{border:0;background:#dfebe6;color:#235652;letter-spacing:.02em;border-radius:24px}
+#zones button[aria-pressed=true]{color:white;background:var(--pine)}
+#map-start{height:0;scroll-margin-top:90px;outline:0}
+.map-control{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0;padding:clamp(18px,2.6vw,30px)}
+.map-control>.row:first-child,.section-head,.map-legend,#neighbours{justify-content:space-between}
+.map-control label{font-size:18px;font-weight:700}
+#road-id{font-size:15px;width:100%;text-overflow:ellipsis}
+#reverse,#copy-map{font-size:13px;padding:5px 9px}
+#route-links{font-size:14px;gap:5px;padding-block:8px;border-block:1px dashed #d1e3dc;align-items:start;flex-direction:column}
+#route-links a{display:block;padding-block:3px;overflow-wrap:anywhere}
+#share-area{margin-top:auto}
+#share-state{margin-inline-start:5px}
+#via{font-size:15px}
+.map-control p+p{margin-top:0}
+.distances{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.distances>div{padding:10px 12px;border-radius:10px;background:var(--fog)}
+.distances b{display:block;font-size:clamp(17px,1.6vw,22px);font-variant-numeric:tabular-nums}
+.distances small{font-size:13px}
+.distances>div:last-child{grid-column:1/-1;background:#fef3dc;color:#814117}
+.distances>div:last-child small{color:inherit}
+.map-drawing{margin:0;border-left:1px solid var(--line);min-width:0}
+.map-drawing svg{display:block;width:100%;height:auto}
+.map-drawing figcaption{padding:4px 20px 17px;font-size:13px}
+#road-graphic{background:#eaedeb;overflow:hidden}
+#profile{padding-inline:13px;cursor:crosshair}
+#profile svg{touch-action:pan-y}
+#ground-legend{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#ground-legend i{width:1em;height:.75em;border:1px solid #133e421a}
+.map-legend{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;padding:10px 20px 0;font-size:12px;color:var(--muted)}
+.map-slider{display:grid;grid-template-columns:auto minmax(100px,1fr) auto;align-items:center;gap:12px;padding:0 20px 3px;font-size:14px;color:var(--pine);font-weight:650}
+.map-slider input{padding:0;width:100%;height:32px;cursor:ew-resize}
+.map-slider output{font-variant-numeric:tabular-nums}
+.drive-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:12px}
+.drive-options label{font-weight:600;font-size:14px;min-width:0}
+.drive-options :is(input,select){box-sizing:border-box;margin-top:6px;display:block;width:100%;height:42px;background:white}
+.section-head h2{margin:0}
+#road-days{margin-bottom:7px}
+#road-intro{font-size:17px}
+#stop-notes{margin-block:16px}
+#stop-notes h4{font-size:17px;margin:14px 0 6px}
+#stop-notes p,#stop-notes ul{font-size:15px}
+#neighbours{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+#map-method summary{cursor:pointer;color:var(--pine);font-weight:700}
+#road-list a{display:grid;grid-template-columns:3.4em minmax(0,1fr) 6em 11em;gap:4px 10px;align-items:center;padding:10px 5px;text-decoration:none;font-size:14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#road-list a:hover,#road-list [aria-current=true]{background:var(--pale)}
+#road-list a small{font-size:13px}
+@media(max-width:875px){
+ .map-card{display:block}
+ .map-drawing{border:0}
+ .map-control{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+ .map-control :is(.distances,#route-links,#share-area){grid-column:1/-1}
+ .distances{grid-template-columns:1fr 1fr 1.6fr}
+ .distances>div:last-child{grid-column:auto}
+ #route-links{flex-direction:row;gap:6px 16px}
+ #share-area{margin:0}
+}
+@media(max-width:615px){
+ .map-control{display:flex;gap:10px;padding:15px}
+ .distances{grid-template-columns:1fr 1fr;gap:6px}
+ .distances>div{padding:7px 10px}
+ .distances b{font-size:17px}
+ .distances>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+ #zones{gap:5px}
+ #zones button{padding:7px 10px;font-size:13px}
+ .map-legend,.map-slider,.map-drawing figcaption{padding-inline:13px}
+ .map-slider{grid-template-columns:1fr auto;gap:0}
+ .map-slider input{grid-row:2;grid-column:1/-1}
+ .map-legend{font-size:11.5px}
+ #profile{padding-inline:2px}
+ .drive-options{grid-template-columns:1fr 1fr;gap:10px}
+ .drive-options label:last-child{grid-column:1/-1}
+ #road-list a{grid-template-columns:3em minmax(0,1fr) auto;font-size:13px}
+ #road-list a small{grid-column:2/-1}
+}
+@media print{
+ .map-card{display:block}
+ .map-control{padding:12px;gap:6px}
+ .map-drawing{max-width:15cm;margin:auto;break-inside:avoid}
+ .map-slider input,#reverse,#road-index,#neighbours{display:none!important}
+ #on-road{break-before:auto}
+}

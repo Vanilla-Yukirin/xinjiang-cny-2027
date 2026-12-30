@@ -666,6 +666,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
   </div>
   <div class="map-foot">
     <span>高德驾车 · 2026/12/30 复查，路线已简化，重叠处错开显示。冬季预留为计划值，不含游览、换乘或封路等待。</span>
+    <a class="more" href="maps.html">分段地形、补给与日落余量 →</a>
     <a class="more" href="#maps">所有导航链接 →</a>
     <span>地形数据来自 <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener noreferrer">Mapzen Terrain Tiles</a>（2026/12/30） · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener noreferrer">数据署名</a> · 空心点表示从该段起点算起的约数，点地名查高德位置</span>
   </div>
@@ -1174,6 +1175,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
     <article class="card-sec">
       <div class="sec-kicker">07 · 高德实测导航</div>
       <h1 class="sec-h">36 段驾车路线与冬季预留</h1>
+      <p><a href="maps.html#road-index"><strong>逐段看地形、日落时间和沿途停靠 →</strong></a></p>
       <p class="lead">点击里程可直接唤起高德重算最新路况，点击地名核对准确停车场或游客中心入口。2026 年 12 月 30 日按高德当时的首条方案记录。<strong>冬季预留是计划值</strong>，另计加油、休息和游览时间。反向车程单独查询，市区以表内地标为准。另见<a href="#sayram">赛湖 11 段白天车程</a>。</p>
 
       <h2>A 线 · 乌鲁木齐与吐鲁番</h2>
@@ -2117,7 +2119,7 @@ function pickDrive(n){
    [33,34].includes(n)?'以将军山 A 区停车场作参照。还车后可打车，按实际入口重算。':
    [35,36].includes(n)?'用国内到达口和市区地标估算，实际乘车请按现场指引到指定上车点。':
    [8,9].includes(n)?'这里是机场旁的国际滑雪场，与景区内的哈茵赛不同。':'';
-  $('map-info').innerHTML='<div class="drive-meta"><b>'+title+' · '+driveTime(minutes)+'</b><a href="'+r.url+'" target="_blank" rel="noopener noreferrer">高德重算 ↗</a></div><p>'+driveKm(km)+'  ·  冬季预留 '+r.buffer+'<br>途经 '+roads.replaceAll(' ','、')+'。'+detail+'</p>';
+  $('map-info').innerHTML='<div class="drive-meta"><b>'+title+' · '+driveTime(minutes)+'</b><a href="'+r.url+'" target="_blank" rel="noopener noreferrer">高德重算 ↗</a></div><p>'+driveKm(km)+'  ·  冬季预留 '+r.buffer+'<br>途经 '+roads.replaceAll(' ','、')+'。'+detail+'　<a href="maps.html?date='+$('date').value+'#M'+String(n).padStart(2,'0')+'">沿途停靠、地形和日落余量 →</a></p>';
  }else{
   const {minutes:t,km}=totalDrive(trip.key);
   $('map-info').innerHTML='<div class="drive-meta"><b>'+trip.summary+' · '+driveKm(km)+' · '+driveTime(t)+'</b></div><p>'+trip.tip.replace('@DAY4@',driveTime(driveData[3].minutes+driveData[19].minutes))+'</p>';

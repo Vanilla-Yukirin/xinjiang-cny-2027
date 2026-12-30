@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>36 段自驾路线与沿途停靠 · 新疆冬日路书</title>
+<meta name="description" content="按高德路线看伊宁、乌鲁木齐、阿勒泰三条冬日自驾线的去回车程、地形、日落余量、预约和不能通行时的改法。">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/maps.css">
+<script src="assets/planner.js" defer></script>
+<script src="assets/sun.js" defer></script>
+<script src="assets/roads.js" defer></script>
+<script src="assets/relief.js" defer></script>
+<script src="assets/roadnotes.js" defer></script>
+<script src="assets/maps.js" defer></script>
+</head>
+<body>
+<header class="wrap top">
+ <a href="index.html">← 新疆冬日路书</a>
+ <nav aria-label="地图入口"><a href="trip.html#plan">三线总图</a><a href="trip.html#sayram">赛里木湖环湖</a><a href="trip.html#nalati">那拉提冬游</a><a href="rental.html#fuel">油费试算</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero" id="map-intro">
+  <div class="eyebrow">2027 春节　/　36 段高德导航</div>
+  <h1>今天开哪一段？</h1>
+  <p>选方向，沿公路看地形起伏。再试一次晚出发，看看日落前还剩多少时间。</p>
+ </section>
+ <div id="plan-switch"></div>
+ <noscript><p class="warn">需要 JavaScript 绘图。也可使用<a href="trip.html#maps">分段导航表</a>。</p></noscript>
+ <nav id="zones" aria-label="按目的地选路"></nav>
+ <div id="map-start" tabindex="-1"></div>
+ <section class="map-card" aria-label="路线图">
+  <div class="map-control">
+   <div class="row">
+    <label for="road-id">路段与方向</label>
+    <button type="button" id="reverse" hidden>看反向</button>
+   </div>
+   <select id="road-id" aria-describedby="map-advice"></select>
+   <div class="distances" aria-live="polite">
+    <div><small>公路距离</small><b id="km"></b></div>
+    <div><small>高德导航</small><b id="duration"></b></div>
+    <div><small>冬季行车预留</small><b id="winter"></b></div>
+   </div>
+   <p id="via"></p>
+   <p class="muted" id="map-advice">当时首选路线，去回分开查。点高德可重算，另留除雪、休息、停车和等候。</p>
+   <div id="route-links" class="row"></div>
+   <div class="row no-print"><a id="drive-live" class="btn primary" target="_blank" rel="noopener noreferrer">高德重查此段 ↗</a><a id="other-leg">看原始记录</a></div>
+   <div id="share-area" class="no-print">
+    <button id="copy-map" type="button">复制本段链接</button>
+    <span id="share-state" role="status" class="muted"></span>
+    <textarea hidden readonly id="map-url" aria-label="路段分享链接"></textarea>
+   </div>
+  </div>
+  <figure class="map-drawing">
+   <div id="road-graphic"></div>
+   <div class="map-legend"><span>北向上 · 等高色带</span><span id="ground-legend"></span></div>
+   <div id="profile"></div>
+   <div class="map-slider">
+    <label for="at-point">沿路线查看</label>
+    <input type="range" id="at-point" min="0" max="1000" value="500">
+    <output id="readout" for="at-point"></output>
+   </div>
+   <figcaption class="muted">地形起伏仅作参考。公路上的点与下方剖面联动，里程按轨迹比例分配。<a href="#map-method">看地形来源和误差</a></figcaption>
+  </figure>
+ </section>
+ <section class="panel" id="when">
+  <div class="row section-head"><h2>这段赶得上日落吗？</h2><a href="trip.html#days" id="to-day">看整天安排 →</a></div>
+  <div class="drive-options">
+    <label>行驶日<select id="road-date"></select></label>
+    <label>出发时刻<input type="time" id="road-time" required></label>
+    <label>另留停靠和休息（分）<input id="road-rest" type="number" min="0" max="720" step="1" required inputmode="numeric"></label>
+  </div>
+  <p id="road-forecast" aria-live="polite" class="note"></p>
+  <p class="muted" id="sun-explain"></p>
+ </section>
+ <section class="panel" id="on-road">
+  <p class="eyebrow" id="road-days"></p>
+  <h2 id="notes-title"></h2><p id="road-intro"></p>
+  <div id="stop-notes"></div>
+  <div class="row" id="neighbours"></div>
+ </section>
+ <details id="map-method" class="panel">
+  <summary>路线、通行费和地形是怎么来的</summary>
+  <ul>
+   <li><a href="trip.html#maps">36 段导航原表</a>是 2026 年 12 月 30 日在高德逐段核对的首条路线。线路图按当时的轨迹绘制，图形作了简化。页面提供的导航链接会按打开时的路况重算。</li>
+   <li>冬季预留、休息分钟和出发时刻是本组计划。遇到大雪、结冰或道路管制，这些时间不再适用。先查<a href="trip.html#drive">道路和景区的当天通知</a>。不跟导航绕行封闭路段。</li>
+   <li>颜色按每张图的局部高差分级。灰色空白表示缺格网数据。<a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> 第 9 级 Terrarium 格网每像素约 200 多米，取整到 25 米，经过近似坐标校正与平滑。<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">数据署名</a> · <a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/prepare_routes.py">里程和高程取样</a> · <a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/relief.py">地形分层</a>。</li>
+   <li>剖面采样周边地面，含隧道上方和桥面下方的地形，不能用来判断路面坡度或精确海拔。日出、日落由平地天文模型估计，山影和天气会缩短可用时间。市区参考点、景区入口和实际住宿地有距离。</li>
+  </ul>
+ </details>
+ <section class="panel" id="road-index">
+   <h2 id="all-roads">路段索引</h2>
+   <p class="muted">按所选线路列出全部去回方向。点一行切换地图。</p>
+   <div id="road-list"></div>
+ </section>
+</main>
+<footer class="wrap"><nav><a href="index.html">路书目录</a><a href="trip.html#drive">预约与路况</a><a href="trip.html#maps">全部高德原始链接</a><a href="#plan-switch">回到地图 ↑</a></nav></footer>
+</body>
+</html>
