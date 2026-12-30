@@ -33,7 +33,7 @@ h1{font:700 clamp(34px,5.4vw,61px)/1.3 "STSong","SimSun",serif;margin:10px 0 14p
 .title{margin:28px 0 13px}
 h2{font-size:20px;font-weight:650}
 .title small,footer{color:var(--mute);font-size:14px}
-.shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.shortcuts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .shortcuts a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none}
 .shortcuts a:hover{border-color:var(--green);background:#eff7f3}
 .shortcuts b{color:var(--ink);font-size:18px}
@@ -43,6 +43,7 @@ h2{font-size:20px;font-weight:650}
 .pair p{font-size:15px;margin-top:4px;color:var(--mute)}
 .pair div:last-child{display:flex;gap:22px;white-space:nowrap}
 footer{margin:0 auto 36px;flex-wrap:wrap}
+@media(max-width:990px){.shortcuts a:last-child{grid-column:1/-1}.shortcuts{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:830px){.shortcuts{grid-template-columns:repeat(2,1fr)}.lead{max-width:72%;padding:32px}.pair{align-items:start;flex-direction:column}}
 @media(max-width:610px){
  header{padding:18px 0;font-size:15px}.art{height:198px;width:100%}
@@ -99,6 +100,7 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
    <a href="trip.html#days"><b>逐日安排</b><span>三条路线与六晚住宿</span></a>
    <a href="trip.html#plan"><b>自驾地图</b><span>36 段高德路线</span></a>
    <a href="trip.html#budget"><b>五人预算</b><span>个人开销与共同分摊</span></a>
+   <a href="trip.html#sayram"><b>赛里木湖详图</b><span>东门到南门 · 9 段车程</span></a>
   </div>
  </nav>
  <section class="pair" aria-labelledby="reference">
