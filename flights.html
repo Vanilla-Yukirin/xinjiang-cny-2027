@@ -52,7 +52,42 @@ h2{font-size:21px;line-height:1.38}
 .preset-bar button.primary-act{background:var(--mint);border-color:#93bdb5;color:var(--teal-d);font-weight:650;margin-left:auto}
 .preset-bar button.primary-act:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
 #copyMsg{font-size:13px;color:var(--teal);font-weight:600}
-#copyText{display:block;width:100%;margin:0 0 14px;padding:10px 12px;border:1px solid var(--teal);border-radius:8px;background:var(--fog);font:inherit;color:inherit;resize:vertical}
+#copyText,.manual-copy{display:block;width:100%;margin:0 0 14px;padding:10px 12px;border:1px solid var(--teal);border-radius:8px;background:var(--fog);font:inherit;color:inherit;resize:vertical}
+.selection-tools{margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.selection-tools .preset-bar{margin:0}
+.selection-tools a{margin-left:auto;font-size:14px}
+.selection-tools p,#timing .muted,#timing [role=status]{margin-top:6px;font-size:13.5px}
+#selectionMsg,#budgetMsg{color:var(--teal-d);font-weight:600}
+#timing{scroll-margin-top:12px}
+#timing summary{cursor:pointer;font-weight:600;color:var(--teal-d);font-size:14px}
+#timingSettings{border-radius:10px;background:var(--fog);padding:10px 14px;margin:12px 0}
+#timingSettings input{width:76px;border:1px solid #a2bcb7;border-radius:6px;background:white;padding:4px 6px;margin-left:4px}
+#timingSettings input[type=time]{width:110px}
+#timingSettings input:invalid{border-color:var(--orange)}
+#timingSettings input:focus-visible{outline:2px solid #e69148;outline-offset:2px}
+.timing-options{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13.5px;margin:10px 0}
+.timing-options label{white-space:nowrap}
+.timing-options span{font-weight:600}
+#meetingCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.meet-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.meet-card h3{font-size:17px}
+.meet-card .top{align-items:baseline}
+.meet-card .top b{font-size:13px;color:var(--teal-d);font-weight:600}
+.meet-card p,.meet-card dl{font-size:13.5px;line-height:1.6}
+.meet-card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:0}
+.meet-card dt{color:var(--muted)}
+.meet-card dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.meet-card .play{padding:7px 10px;background:var(--mint);color:var(--teal-d);border-radius:8px}
+.meet-card .save-area{margin-top:auto}
+.meet-card button{width:100%;font-size:14px;white-space:normal}
+.meet-card button:enabled{background:var(--teal);color:white;border-color:var(--teal)}
+.meet-card button:enabled:hover{background:var(--teal-d)}
+.meet-card button:disabled{background:var(--fog)}
+#homeDetails{margin-top:14px}
+#homeDetails .tablebox{margin-top:8px}
+#homeDetails th,#homeDetails td{font-size:13.5px;text-align:left;vertical-align:top}
+#homeDetails td span{display:block;font-size:12.5px}
+#timeError,#timing .risk{color:var(--orange)}
 .tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
 th,td{padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -136,13 +171,31 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
   .panel{padding:14px}.bagbar .rule-link{margin-left:0}.preset-bar button.primary-act{margin-left:0}
   th,td{padding:8px 7px;font-size:13.5px}table select{min-width:78px;font-size:15px}
   tfoot tr.total td strong{font-size:16px}.leg select{font-size:15px}.missing{min-height:unset}
+  #meetingCards{grid-template-columns:1fr}.selection-tools a{margin-left:0}
+  .timing-options{gap:8px 12px}.timing-options>span{flex-basis:100%}
+  .timing-options label{display:flex;align-items:center;justify-content:space-between;flex:auto}
 }
 @media print{
-  .panel:first-of-type,.preset-bar,nav,#peopleNav,#reset,.rate,footer,.return{display:none!important}
+  .panel:first-of-type,.preset-bar,nav,#peopleNav,#reset,.rate,footer,.return,.selection-tools,.save-area,.manual-copy{display:none!important}
   #cards{grid-template-columns:repeat(3,1fr)}.wrap{width:100%}
   header{background:#fff;color:#000;border-bottom:2px solid #000}.intro svg{display:none}.intro p,.kicker{color:#222}
   .ticket,.panel{break-inside:avoid;box-shadow:none}
 }
+#alternatives .choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,183px),1fr));gap:10px 16px;margin-block:16px}
+#alternatives :is(select,input){display:block;width:100%;margin-top:5px;font-size:16px;border-radius:8px;padding:8px;border:1px solid #adc5c0}
+#alternatives .choice-grid label{font-size:14px;font-weight:600;min-width:0}
+#alternatives .choice-grid :is(input,select){font-weight:400}
+#alternatives .option-more{border-top:1px solid #dce6df;margin-top:14px;padding-top:14px}
+#alternatives summary{font-weight:700;cursor:pointer}
+#alternatives p{margin:8px 0}
+#alternatives .jx-list{padding-inline-start:20px}
+#alternatives #with-result{padding:12px 15px;background:#eaf4ef;border-radius:10px}
+#alternatives .opt-route{display:grid;grid-template-columns:1fr 2fr 2fr;gap:10px;align-items:start;border-top:1px solid #dce6df;padding:10px 0;font-size:14px}
+#alternatives .opt-route span{display:block;color:#536f6e}
+#alternatives #watch-list{padding-inline-start:24px}
+#alternatives [hidden]{display:none!important}
+@media(max-width:670px){#alternatives .opt-route{display:block}#alternatives .opt-route div{margin-top:8px}#alternatives .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#alternatives .choice-grid label{font-size:13px}#alternatives .choice-grid input{font-size:16px;padding:8px 5px}}
+@media print{#alternatives{break-inside:auto}#alternatives .opt-route{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -217,7 +270,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
      <tr>
       <th scope="col">旅客</th>
       <th scope="col">出发地</th>
-      <th scope="col">乌鲁木齐 URC<small>A 线 · 直飞省心</small></th>
+      <th scope="col">乌鲁木齐 URC<small>A 线 · 少中转</small></th>
       <th scope="col">伊宁 YIN<small>B 线 · 冬日首推</small></th>
       <th scope="col">阿勒泰 AAT<small>C 线 · 禾木雪村</small></th>
      </tr>
@@ -227,6 +280,64 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
    </table>
   </div>
   <div id="caveat" aria-live="polite"></div>
+  <div class="selection-tools" data-flight-tools hidden>
+   <div class="preset-bar">
+    <button type="button" id="saveSelection">保存当前配票</button>
+    <button type="button" id="loadSelection">恢复已存配票</button>
+    <button type="button" id="shareSelection">复制匿名配置链接</button>
+    <a href="#detail">逐人换航班 ↓</a>
+    <a href="#alternatives">改机场或接火车 ↓</a>
+    <a href="#price-log">记录核价 ↓</a>
+   </div>
+   <p class="muted">本机只保留一份配票。保存会覆盖旧记录，恢复会替换当前设置。链接包含出发城市、日期、筛选、所选班次、费率和时间预留，不含姓名、地址或订单。</p>
+   <p id="selectionMsg" role="status"></p>
+   <textarea class="manual-copy" id="selectionLink" rows="3" readonly hidden aria-label="匿名配置链接，选中后可手动复制"></textarea>
+  </div>
+ </section>
+
+ <section class="panel" id="timing" aria-labelledby="timingTitle" data-flight-tools hidden>
+  <div class="head">
+   <div>
+    <h2 id="timingTitle">什么时候能到齐，哪天要早走？</h2>
+    <p id="timingScope"></p>
+   </div>
+   <a href="#homeDetails">每个人到家和返工时间 ↓</a>
+  </div>
+  <details id="timingSettings">
+   <summary id="timingSummary">调整活动时段、接驳和返工时间</summary>
+   <div class="timing-options">
+    <label>每天开始<input type="time" id="playFrom" value="10:00" required></label>
+    <label>每天结束<input type="time" id="playUntil" value="19:00" required></label>
+    <label>落地到出机场（分）<input type="number" id="exitMinutes" min="0" max="720" value="45" required></label>
+    <label>提前到机场（分）<input type="number" id="earlyMinutes" min="0" max="720" value="120" required></label>
+   </div>
+   <div id="airportRides"></div>
+   <div id="homeRides" class="timing-options"></div>
+   <div class="timing-options">
+    <label>返程起飞次日到岗<input type="time" id="workAt" value="09:00" required></label>
+    <label>希望到家后至少留（分）<input type="number" id="restMinutes" min="0" max="1440" value="480" required></label>
+    <button type="button" id="resetTiming">恢复时间默认值</button>
+   </div>
+   <p>出机场包含等行李，两头都扣。新疆机场往返市区默认采用<a href="trip.html#drive-M36">乌市</a>、<a href="trip.html#drive-M35">伊宁</a>、<a href="trip.html#drive-M16">阿勒泰</a>冬季预留上限，按实际酒店和车程调整。返家另加各人接驳，含候车及跨城交通。</p>
+   <p>到岗时间和所需余量仅用于提醒。余量含休息和上班通勤，按各自班表核实。机场提前量按航司截载及托运要求另核。</p>
+  </details>
+  <p id="timeError" role="alert" hidden></p>
+  <div id="meetingCards"></div>
+  <p class="muted">落地跨度是最早与最晚抵达的差，可分批进城。共同时间从最后一人到市区算到第一人离开市区，只计每天设定时段，已扣机场交通，未扣行程内自驾、休息、排队或延误。</p>
+  <p class="muted">存入预算只更新对应线路和日期的五人机票估算，覆盖上次存入的机票。选班或改费率后需重新存入。余票和价格请在付款前重查。</p>
+  <p id="budgetMsg" role="status"></p>
+  <p id="savedTools" hidden><a id="openHotel">按本组时刻安排首晚和送机 →</a></p>
+  <textarea class="manual-copy" id="budgetText" rows="3" readonly hidden aria-label="五人含税往返金额，选中后可手动复制"></textarea>
+  <details id="homeDetails" open>
+   <summary>预计到家和返工余量</summary>
+   <div class="tablebox">
+    <table aria-label="逐人返程落地、预计到家和到岗前余量">
+     <thead><tr><th scope="col">旅客</th><th scope="col">A · 乌鲁木齐</th><th scope="col">B · 伊宁</th><th scope="col">C · 阿勒泰</th></tr></thead>
+     <tbody id="homeRows"></tbody>
+    </table>
+   </div>
+   <p class="muted" id="homeHint"></p>
+  </details>
  </section>
 
  <section class="panel" id="detail" aria-labelledby="caption">
@@ -260,13 +371,62 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
    <li><strong>订票核对提醒</strong>：点卡片右上角「查票 ↗」直达携程对应日期，下单时核对多机场城市（如虹桥/浦东、首都/大兴）与同订单行李直挂条款。<a href="https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202103/t20210315_206814.html" target="_blank" rel="noopener noreferrer">民航局运输规定</a> · <a href="https://help.ctrip.com/?hotCqId=2" target="_blank" rel="noopener noreferrer">携程票价说明</a></li>
   </ul>
  </details>
+ <section class="panel" id="alternatives" aria-labelledby="option-title">
+  <div class="head">
+    <h2 id="option-title">换机场或接火车，最多能省多少？</h2>
+    <a href="#group">改五人出发地 ↑</a>
+  </div>
+  <p>先按含 20 公斤托运的票档比机票差价，再扣异地交通、转站、额外住宿和异地还车等增量。沿用上方日期与筛选。单人可比较从杭州改去上海等方案，五人可比较飞乌市后接火车或不同城市进出。</p>
+  <div class="choice-grid">
+    <label>比较范围<select id="with-who"></select></label>
+    <label>原定往返城市<select id="with-base"></select></label>
+    <label id="with-origin-field" hidden>改从哪里出发和回家<select id="with-origin"></select></label>
+    <label>备选飞抵<select id="with-in"></select></label>
+    <label>备选回程从哪飞<select id="with-out"></select></label>
+  </div>
+  <div id="with-lines"></div>
+  <div class="choice-grid">
+    <label>另付费用合计（元）<input id="with-cost" inputmode="decimal" type="number" step=".01" min="0" max="1000000" placeholder="铁路、接驳、住宿等"></label>
+    <label>落地至集合地（分钟）<input id="with-time-in" type="number" inputmode="numeric" min="0" max="2880" placeholder="含出机场、候车和乘车"></label>
+    <label>集合地至起飞（分钟）<input id="with-time-out" type="number" inputmode="numeric" min="0" max="2880" placeholder="含转站、候车和值机"></label>
+  </div>
+  <div id="with-result" role="status"></div>
+  <p class="muted">输入只用于本次比较，改日期或方案后清空。早到者等待最晚一人，返程按最早航班倒推。铁路和飞机分开买时，误车、误机、行李和改签分别处理。异地还车先问合同和调车费，不用两辆车补缺口。</p>
+  <details class="option-more">
+   <summary>乌市接火车、周边机场与江西其他出发点</summary>
+   <p>本组先核乌鲁木齐到伊宁或阿勒泰的到达日和站名，再对照上方最晚落地、最早起飞。若去程要第二天才到，原 D2 取车和游玩都要顺延。返程不建议从景区直接赶跨城联运。</p>
+   <p>按<a href="https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0" target="_blank" rel="noopener noreferrer">12306 含当天 15 天预售期</a>倒推，若临时调整以铁路新公告为准。下表按实际乘车日计算。<a href="https://www.12306.cn/index/view/infos/sale_time.html" target="_blank" rel="noopener noreferrer">查上车站起售时刻 ↗</a>　<a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">核车次、票价与余票 ↗</a></p>
+   <p id="rail-dates"></p>
+   <p>周边出发先比温州改杭州、杭州改上海，或从江西所在地到南昌。按自己的住处分别查去回车票、机场换乘和末班，上海航班要分清虹桥和浦东。以下仅是江西支线查询方向，尚未确认春节实际票价，不能直接加进五人总额。</p>
+   <ul class="jx-list">
+    <li><a href="https://jx.ifeng.com/c/8xC2FxB6Hcm">赣州黄金</a>先查经北京大兴的 <a href="https://flyteam.jp/flightnumber/CZ5878">CZ5878</a>、<a href="https://flyteam.jp/flightnumber/CZ6902">CZ6902</a>，另核回程。<a href="https://jx.ifeng.com/c/8xF7Bh8ktyq">瑞金</a>单列。</li>
+    <li><a href="https://jx.ifeng.com/c/8xWu1fF8qRD">上饶</a>经首都、<a href="https://i.ifeng.com/c/8x5QCgyNhrN">井冈山</a>经天府，注意换机场和过夜。</li>
+    <li><a href="https://mh.jdz.gov.cn/zwzx/gzdt/t1111243.shtml">景德镇</a>、<a href="https://aviability.com/zh-hans/airport/jiu-jiujiang-lushan/destinations">九江</a>、<a href="https://aviability.com/zh-hans/airport/yic-yichun-yichun-mingyueshan/destinations">宜春</a>先复核西安等同场中转，旧换季表只作线索。</li>
+   </ul>
+  </details>
+  <details class="option-more" id="price-log">
+    <summary>记录同一组航班的价格变化</summary>
+    <p class="muted">选齐五人后，按同一日期、城市、出发地顺序和十程航班分开保存。复查价应为五人往返含税及 20 公斤托运的总额。这里不改上方 12 月 30 日的历史票档和预算，也不自动查票。</p>
+    <div class="choice-grid">
+     <label>到达城市<select id="watch-city"></select></label>
+     <label>五人复查价（元）<input type="number" id="watch-price" step=".01" min=".01" max="1000000" inputmode="decimal" placeholder="只填已核含税合计"></label>
+     <label>核价渠道<select id="watch-source"><option>携程</option><option>航司</option><option>其他平台</option></select></label>
+    </div>
+    <p id="watch-label"></p>
+    <button type="button" id="watch-save" disabled>记录本次核价</button>
+    <button type="button" id="watch-undo" hidden>撤回上一笔</button>
+    <p id="watch-status" role="status"></p>
+    <ol id="watch-list"></ol>
+  </details>
+ </section>
  <noscript>需要启用 JavaScript 才能交互比价。<a href="trip.html#compare">查看路书内静态比价表</a></noscript>
 </main>
 <footer class="wrap">
  <a href="index.html">← 返回路书目录</a>
  <a href="trip.html#budget">打开五人预算 →</a>
- <span>日期和机票不会自动带入。请先复制清单，到路书选好日期和线路，再手动填入每人的含税往返价。</span>
+ <span>单独打开本页时可复制配票清单。跨页读取已存机票需要同一浏览器和站点。</span>
 </footer>
+<script src="assets/planner.js"></script>
 <script type="application/json" id="fares">
 {
 "aat-can14": {"time":"02:52","rows":[{"num":"CZ5834","type":"直","fare":3990,"start":"13:25","end":"19:00","plus":0,"mins":335,"apt":"","path":["白云T2","托运20kg"],"wait":0},{"num":"9C6620+9C7396","type":"转","fare":2820,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","无免费托运"],"wait":135},{"num":"9C6620+9C7396","type":"转","fare":3150,"start":"15:00","end":"23:35","plus":0,"mins":515,"apt":"","path":["转兰州 2h15m","白云T3","托运20kg","含行李档"],"wait":135}]},
@@ -346,7 +506,7 @@ const fmtDay=d=>({8:'2/8 周一（初三）',9:'2/9 周二（初四）',14:'2/14
 
 const query=new URLSearchParams(location.search);
 const passengers=Array(5).fill('');
-if(query.has('p')||query.has('from')){
+if(!query.has('fc')&&(query.has('p')||query.has('from'))){
   const origins=query.has('p')?query.get('p').split(','):[query.get('from')];
   origins.slice(0,5).forEach((value,i)=>{
     const c=value.trim().toLowerCase();
@@ -365,7 +525,8 @@ const presets={
 };
 const rates={fund:50,short:80,long:150};
 const choices=new Map();
-let active=Math.max(0,passengers.findIndex(Boolean)),previewCity='hgh',mode=2,bagMode=2,day=query.get('date')==='09'?'09':'08';
+const initialDate=query.get('date')??window.XJ?.date;
+let active=Math.max(0,passengers.findIndex(Boolean)),previewCity='hgh',mode=2,bagMode=2,day=Number(initialDate)===9?'09':'08';
 const typeLevel={'直':0,'经':1,'转':2};
 const hasBag=r=>r.path.includes('托运20kg');
 const noBag=r=>r.path.includes('无免费托运');
@@ -409,13 +570,21 @@ function trip(i,b,d=day){
   return tripFor(passengers[i],b,i,d);
 }
 
+function connectionCheck(r){
+  if(r.type!=='转')return '';
+  const ticket=r.path.includes('标通程')?'标通程，核实同一订单和误机保障':'联程或分票待核，确认误机保障';
+  const bag=r.path.includes('直挂')?'票档标明直挂，出票前复核':r.path.includes('行李代转运')?'标行李代转运，另核交接手续':'直挂待核，问清是否需提取再托运';
+  return ticket+'。'+bag;
+}
+
 function warnings(t){
   const list=[];
   t.r.forEach((r,j)=>{
     if(!r)return;
     const tag=j?'返程':'去程';
     if(r.plus)list.push(tag+'次日 2/'+(Number(t.keys[j].slice(-2))+r.plus)+' '+r.end+' 才落地');
-    if(r.type==='转'&&r.wait<120)list.push(tag+'转机时间不足 2 小时，略紧');
+    if(r.type==='转'&&r.wait<120)list.push(tag+'中转仅 '+r.wait+' 分钟，先核换楼、托运和衔接条件');
+    if(r.path.includes('抢订'))list.push(tag+'有抢订标记，需确认能否出票');
     if(r.type==='直')return;
     const direct=candidates(t.keys[j]).find(f=>f.type==='直'&&!f.plus&&charge(f).price<=charge(r).price+250&&r.mins-f.mins>=120);
     if(direct){
@@ -463,7 +632,7 @@ function leg(k,back,b,r,origin,isPreview){
     const low=raw.rows.find(f=>f.num===r.num&&noBag(f)&&f.fare<r.fare);
     if(low)notes.push('已含 20kg 行李（比裸票高 '+money(r.fare-low.fare)+'）');
   }else if(noBag(r)){notes.push('不含免费托运，冬装大箱需另买行李额');}
-  if(r.type==='转')notes.push(fee.short?'按 1 长段 + 1 疆内短段计税':'按 2 段长程计税');
+  if(r.type==='转')notes.push(fee.short?'按 1 长段 + 1 疆内短段计税':'按 2 段长程计税',connectionCheck(r));
   if(notes.length)html+='<div class="note">'+notes.join(' · ')+'</div>';
   if(hiddenUnknown)html+='<div class="hidden-tip">另有 '+hiddenUnknown+' 班未标托运档的白班航班，<button type="button" data-bag="1">点此一并对比</button></div>';
   return html+'</div>';
@@ -557,17 +726,17 @@ function group(){
         total.fare+=r.fare;total.tax+=fee.fund+fee.fuel;
         if(r.plus)flags.push((idx?'返':'去')+'跨日');
         if(r.type==='转'&&r.wait<120)flags.push('短转机');
+        if(r.path.includes('抢订'))flags.push('抢订待核');
         if(noBag(r))flags.push('无免费托运');
         else if(!hasBag(r))flags.push('托运待核');
-        const qty=(products.get(r)||0)+1;
-        products.set(r,qty);
-        const seats=r.path.join(' ').match(/(?:余|剩)(\d+)张/);
+        if(!products.has(r))products.set(r,{j,qty:0});
+        const qty=++products.get(r).qty;
         if(r.path.includes('限最多4人')&&qty>4)limited.add(r.num+' 特惠档单笔最多 4 人，需另核第 5 人票价');
-        if(seats&&Number(seats[1])<qty)limited.add(r.num+' 查询时低价档仅剩 '+seats[1]+' 张，多人同乘可能顺延至高一档');
         r.num.split('+').forEach(f=>{
           const key=[b,idx,f].join('/');
-          if(shared.has(key)&&shared.get(key)!==r)limited.add((idx?'返程':'去程')+'不同票档共用航班 '+f+'，请一起核对余位');
-          shared.set(key,r);
+          if(!shared.has(key))shared.set(key,{j,idx,f,rows:new Set(),count:0});
+          const item=shared.get(key);
+          item.count++;item.rows.add(r);
         });
       });
       const uniq=[...new Set(flags)];
@@ -575,6 +744,20 @@ function group(){
     });
   });
 
+  products.forEach(({j,qty},r)=>{
+    const seats=r.path.join(' ').match(/(?:余|剩)(\d+)张/);
+    if(!seats||qty<=Number(seats[1]))return;
+    bookingWarnings[j].add(r.num+' 选了 '+qty+' 人，查询时'+(r.path.some(s=>s.includes('部分档'))?'部分档':'此档')+'仅余 '+seats[1]+' 张，需核实多人同价或重选');
+  });
+  destinations.forEach((_,j)=>{
+    const matching=[...shared.values()].filter(s=>s.j===j&&s.count>1);
+    if(!matching.length)return;
+    const groups=['去程','返程'].map((label,idx)=>{
+      const legs=matching.filter(s=>s.idx===idx).map(s=>s.f+'（'+s.count+' 人）');
+      return legs.length?label+legs.join('、'):'';
+    }).filter(Boolean);
+    bookingWarnings[j].add(groups.join('，')+'，共用航段按人数核实同价余票'+(matching.some(s=>s.rows.size>1)?'，不同组合的余票不能相加':''));
+  });
   const baseTotal=totals[0].missing?null:totals[0].price;
   const totalLabel=n===5?'五人含税合计':n?n+' 人含税小计':'待选出发地';
   const rowsHtml=[];
@@ -611,6 +794,7 @@ function copyLeg(r,back,city){
   const notes=r.path.filter(s=>s!==terminal&&s!=='含行李档');
   if(!hasBag(r)&&!noBag(r))notes.push('托运待核');
   if(r.type==='转'&&r.wait<120)notes.push('转机不足2小时');
+  if(r.type==='转')notes.push(connectionCheck(r));
   const end=r.plus?'2/'+(Number(day)+(back?6:0)+r.plus)+' '+r.end:r.end;
   return (back?'返程到':'去程从')+airport+(back?'':'出发')+' '+r.num+' '+r.start+'–'+end+'（'+notes.join('、')+'）';
 }
@@ -679,6 +863,8 @@ function paint(){
   document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',String(mode===Number(b.dataset.mode))));
   document.querySelectorAll('#bags button').forEach(b=>b.setAttribute('aria-pressed',String(bagMode===Number(b.dataset.bag))));
   drawCards();group();updateDateDiff();
+  window.FlightTools?.render();
+  window.FlightOptions?.render();
 }
 
 $('people').innerHTML=passengers.map((c,i)=>
@@ -740,5 +926,7 @@ $('defaults').onclick=()=>{
 };
 paint();
 </script>
+<script src="assets/flight-tools.js"></script>
+<script src="assets/connections.js"></script>
 </body>
 </html>
