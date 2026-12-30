@@ -12,6 +12,7 @@
 <script src="assets/roads.js" defer></script>
 <script src="assets/relief.js" defer></script>
 <script src="assets/roadnotes.js" defer></script>
+<script src="assets/days.js" defer></script>
 <script src="assets/maps.js" defer></script>
 </head>
 <body>
@@ -46,7 +47,7 @@
    <div id="route-links" class="row"></div>
    <div class="row no-print"><a id="drive-live" class="btn primary" target="_blank" rel="noopener noreferrer">高德重查此段 ↗</a><a id="other-leg">看原始记录</a></div>
    <div id="share-area" class="no-print">
-    <button id="copy-map" type="button">复制本段链接</button>
+    <button id="copy-map" type="button">复制路线和出发时间</button>
     <span id="share-state" role="status" class="muted"></span>
     <textarea hidden readonly id="map-url" aria-label="路段分享链接"></textarea>
    </div>
@@ -65,6 +66,7 @@
  </section>
  <section class="panel" id="when">
   <div class="row section-head"><h2>这段赶得上日落吗？</h2><a href="days.html" id="to-day">看整天安排 →</a></div>
+  <div class="row"><span id="road-source" class="muted"></span><button id="reset-road" type="button" hidden>恢复出发安排</button></div>
   <div class="drive-options">
     <label>行驶日<select id="road-date"></select></label>
     <label>出发时刻<input type="time" id="road-time" required></label>

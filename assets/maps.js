@@ -35,10 +35,47 @@
       return a===d&&b===c;
     });
   }
-  function replaceHash(i) {
+  let shared=new URLSearchParams(location.search).get('drive'), activeSlot=null;
+  function readSlot(value) {
+    if(!/^\d{1,2}\.[1-7]\.-?\d{1,5}\.\d{1,3}$/.test(value||''))return null;
+    const [code,sourceDay,start,pause]=value.split('.').map(Number);
+    const shift=Math.floor(start/1440);
+    const day=sourceDay+shift;
+    return code===n && pause<=720 && day>=1 && day<=7 ?
+      {day,sourceDay,start,shift,at:time(start-shift*1440),pause} : null;
+  }
+  function localSlot() {
+    for(const d of XJWeek.read()) {
+      const row=d.rows.find(row=>row.kind==='road'&&row.code===n);
+      if(row)return readSlot(XJWeek.roadParam(d.n,row));
+    }
+    return null;
+  }
+  function setSlot(slot,fromLink) {
+    activeSlot=slot;
+    $('road-date').selectedIndex=(slot?.day||order[n])-1;
+    $('road-time').value=slot?.at||suggested[n]||'10:30';
+    $('road-rest').value=String(slot?.pause??(r.winter[1]>=200?30:r.winter[1]>=100?15:0));
+    $('reset-road').hidden=!fromLink;
+    text('road-source',slot?(fromLink?'链接带入':'按本机分时行程')+' D'+slot.sourceDay+
+      (slot.shift?'，跨日后实际在 D'+slot.day+' 出发。':' 出发安排。')+
+      '改时间只试算本段。':'本段未列入当前日程，先用示例时刻。');
+  }
+  function drivingTime(){
+    const day=$('road-date').selectedIndex+1;
+    const value=$('road-time').value;
+    const pause=$('road-rest').valueAsNumber;
+    if(!day||!value||!$('road-time').validity.valid||!Number.isInteger(pause)||!$('road-rest').validity.valid)return '';
+    const [h,m]=value.split(':').map(Number);
+    const slot=activeSlot?.day===day?activeSlot:null;
+    return [n,slot?.sourceDay||day,h*60+m+(slot?.shift||0)*1440,pause].join('.');
+  }
+  function replaceHash(i,drive='') {
     const u=new URL(location.href);
     u.searchParams.set('line',p.line);
     u.searchParams.set('date',p.date);
+    if(drive)u.searchParams.set('drive',drive);
+    else u.searchParams.delete('drive');
     u.hash=pin(i);
     try { history.replaceState(null,'',u); } catch {}
   }
@@ -143,14 +180,19 @@
   }
   function forecast() {
     const day=Number($('road-date').value);
-    $('to-day').href='days.html?line='+p.line+'&date='+p.date+'#d'+(day-p.date+1);
+    const daily=day-p.date+1;
+    const source=activeSlot?.day===daily?activeSlot.sourceDay:daily;
+    $('to-day').href='days.html?line='+p.line+'&date='+p.date+'#d'+source;
+    text('to-day','看 D'+source+' 整天安排 →');
+    $('copy-map').disabled=!drivingTime();
+    $('map-url').hidden=true;text('share-state','');
     const value=$('road-time').value, rest=$('road-rest').valueAsNumber;
     const [here,there]=refsFor(n);
     const origin=sun.lookup(here,day),dest=sun.lookup(there,day);
     const [from,to]=points(n);
     const out=$('road-forecast');
     text('sun-explain','北京时间。'+from+'日出约 '+time(origin.rise)+'，'+to+'日落约 '+time(dest.set)+'。按冬季上限、另填休息和本团额外 30 分钟余量倒推。山影、能见度和道路管制优先。');
-    if(!value||!Number.isInteger(rest)||!$('road-rest').validity.valid){
+    if($('copy-map').disabled){
       out.className='warn';
       out.textContent='请补全出发时刻和 0 至 720 分钟的休息时间。';
       return;
@@ -191,10 +233,9 @@
     $('drive-live').href=r.href[2];
     $('other-leg').href='trip.html#drive-'+segment;
     $('road-date').innerHTML=Array.from({length:7},(_,k)=>'<option value="'+(p.date+k)+'">D'+(k+1)+' · 2/'+(p.date+k)+'</option>').join('');
-    const split=i===1 && p.read('days')?.[2]?.variant==='east';
-    $('road-date').selectedIndex=split?1:order[i]-1;
-    $('road-time').value=split?'12:55':suggested[i]||'10:30';
-    $('road-rest').value=String(r.winter[1]>=200?30:r.winter[1]>=100?15:0);
+    const slot=readSlot(shared);
+    setSlot(slot||localSlot(),!!slot);
+    shared=null;
     text('road-days',group.line+' 线 · '+group.days);
     text('notes-title',group.title);
     text('road-intro',group.intro);
@@ -202,8 +243,7 @@
     $('neighbours').innerHTML=group.legs.map(k=>'<button type="button" data-road="'+k+'" aria-pressed="'+(i===k)+'">'+pin(k)+' · '+points(k).join(' → ')+'</button>').join('');
     text('all-roads',group.line+' · '+p.lines[group.line]+'　'+legs.length+' 段导航');
     $('road-list').innerHTML=legs.map(k=>'<a href="#'+pin(k)+'" data-road="'+k+'"'+(k===n?' aria-current="true"':'')+'><b>'+pin(k)+'</b><span>'+points(k).join(' → ')+'</span><b>'+roads[k].km.toFixed(1)+' km</b><small>冬季 '+range(roads[k].winter)+'</small></a>').join('');
-    if(swap)replaceHash(n);
-    $('map-url').hidden=true;text('share-state','');
+    if(swap)replaceHash(n,slot?drivingTime():'');
     graph();
     forecast();
   }
@@ -246,15 +286,28 @@
     if(el.dataset.road)jump();
     else $('zones').querySelector('[data-zone="'+group.id+'"]')?.focus({preventScroll:true});
   });
-  ['road-time','road-rest','road-date'].forEach(id=>$(id).addEventListener('input',forecast));
+  ['road-time','road-rest','road-date'].forEach(id=>$(id).addEventListener('input',()=>{
+    text('road-source','仅试算这段路，分时行程保持原安排。');
+    $('reset-road').hidden=false;
+    replaceHash(n,drivingTime());
+    forecast();
+  }));
+  $('reset-road').addEventListener('click',()=>{
+    setSlot(localSlot(),false);
+    replaceHash(n);
+    forecast();
+  });
   $('copy-map').addEventListener('click',async()=>{
     const link=new URL('maps.html','https://vanilla-yukirin.github.io/xinjiang-cny-2027/');
     link.searchParams.set('line',p.line);
     link.searchParams.set('date',p.date);
+    const params=drivingTime();
+    if(!params)return;
+    link.searchParams.set('drive',params);
     link.hash=pin(n);
     const old=n;
     const ok=await p.copy(link.href,$('map-url'));
-    if(old===n)text('share-state',ok?'已复制路线与日期。':'已选中链接。');
+    if(old===n&&params===drivingTime())text('share-state',ok?'已复制本段、日期、时间和休息时长。':'已选中链接。');
   });
   const initial=byHash();
   if(initial)openRoute(initial);

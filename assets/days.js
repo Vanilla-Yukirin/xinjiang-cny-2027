@@ -9,6 +9,10 @@
         if (!Object.hasOwn(plan.lines,line) || ![8,9].includes(+date)) throw new Error('Invalid itinerary');
         return schedule({line,date:+date,read:part=>plan.read(part,line,+date)});
       },
+      roadParam(day,row) {
+        // Travel times can cross midnight. Keep the source day and signed minutes together.
+        return row.kind==='road' && row.code ? [row.code,day,row.start,row.pause||0].join('.') : '';
+      },
       drives(week) {
         // Exclude airport/taxi legs and optional in-park ski access from base car mileage.
         const both = week[3].variant==='full' && week[4].variant==='canal';
@@ -748,7 +752,8 @@
       entries+'</tbody></table></div><p>封闭点不停留。排队、找车位、临时管制需另算。'+(d.lake.enter>=1440?'预计入园已跨日，原计划失效。':'环湖详图已带入本页的 '+clock(d.lake.enter,d.n)+' 出发和停留安排。')+'</p></details>';
   }
   function eventHTML(d,row) {
-    const source = row.code ? link('maps.html?line='+plan.line+'&date='+plan.date+'#'+byID(row.code),byID(row.code)+' ↗') :
+    const drive = XJWeek.roadParam(d.n,row);
+    const source = row.code ? link('maps.html?line='+plan.line+'&amp;date='+plan.date+(drive?'&amp;drive='+drive:'')+'#'+byID(row.code),byID(row.code)+' ↗') :
       row.log && d.lake.enter<1440 ? link('trip.html?date='+plan.date+'&amp;lake='+d.lake.enter+'&amp;pace='+
         Number(d.variant==='lite')+'&amp;moon='+Number(d.variant==='moon')+'#sayram','环湖详图 ↗') :
       row.kind==='flight' ? link('flights.html?date='+plan.date,'核对航班 ↗') :
