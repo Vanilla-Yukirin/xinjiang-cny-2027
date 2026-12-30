@@ -1,0 +1,388 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const plan = window.XJ;
+  const names = { self:'全程自驾', mixed:'自驾＋赛湖单日包车', charter:'全程包车' };
+  const layouts = { '232':'七座 2+3+2', '223':'七座 2+2+3', '222':'六座 2+2+2' };
+  const onLake = () => plan.line === 'B';
+  const modes = () => onLake() ? ['self','mixed','charter'] : ['self','charter'];
+  const date = day => '2 月 ' + (plan.date + day - 1) + ' 日';
+  const money = cents => plan.money(cents / 100);
+  const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
+  let state, groups;
+
+  function route() {
+    const lake = date(3) + '伊宁往返赛里木湖，经果子沟。拟东门进、南门出，按实际放行调整';
+    const plate = date(0) + '起查赛湖自驾预约，何时能给车牌？若临时换车，能否补录或改约？';
+    const trips = {
+      A: {
+        path: '乌鲁木齐 → 天山天池往返 → 南山往返 → 交河故城 → 坎儿井乐园 → 乌鲁木齐',
+        km: '约 637.7 公里，含交河至坎儿井两点间里程，另算酒店绕行和市内交通',
+        days: [date(2)+'乌鲁木齐往返天山天池', date(3)+'往返水西沟南山雪场',
+          date(4)+'经达坂城到吐鲁番，住一晚', date(5)+'坎儿井乐园后回乌鲁木齐',
+          state.endDay === 6 ? date(6)+'乌鲁木齐机动' : ''],
+        ask: '请确认天池停车换乘和南山停车点。若达坂城风区预警取消吐鲁番，费用怎么调？',
+        risk: '分别查去回程风况。遇大风预警或管制，取消吐鲁番，重问缩线价。'
+      },
+      B: {
+        path: '伊宁市内 → 赛湖往返 → 经天鹅泉去那拉提 → 哈茵赛或草原 → 伊宁',
+        km: '约 848.5 公里，含赛湖主线，另算市内、那拉提景区内和酒店绕行',
+        days: [date(2)+'伊宁市内', lake, date(4)+'经英塔木天鹅泉到那拉提镇，连住两晚',
+          date(5)+'哈茵赛或草原', date(6)+'白天直接回伊宁'],
+        ask: plate+' 那拉提的 5、7 座优惠与冬季“7 座以下四驱车”的准入表述有歧义，请分别确认本车准入、收费和替代接驳。',
+        risk: 'D3 赛湖往返含湖内主线约 331.8 公里，冬季仅驾驶就要留 7 小时 35 分至 8 小时 30 分。单人开车先评估体力，另询这一天包车的价格。'+date(0)+'起查赛湖车牌预约。',
+        lake, plate
+      },
+      C: {
+        path: '阿勒泰 → 布尔津 → 禾木两晚 → 布尔津 → 阿勒泰',
+        km: '约 526.8 公里，按布尔津至禾木游客中心直达往返，另算进村换乘、市内和酒店绕行',
+        days: [date(2)+'阿勒泰市到布尔津', date(3)+'沿 S232 方向到禾木游客中心，按预约换乘或进村',
+          date(4)+'住禾木，不安排跨村行车', date(5)+'返回布尔津', date(6)+'白天返回阿勒泰市'],
+        ask: '请确认进禾木的车型和车牌要求、村内停车预约、游客中心换乘及行李接驳。若封山不能进出，费用怎么调？',
+        risk: '按布尔津进出安排。问清车辆能否进村及两晚停车、接驳费用。遇封山就调整住宿，别把出山放在飞回当天。'
+      }
+    };
+    return trips[plan.line];
+  }
+
+  function drawSeats() {
+    XJTrunk.load(state.layout, state.kind);
+    const rows = Array.from(state.layout, Number);
+    $('layout').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout)));
+    $('seating').innerHTML = [5,6].map(people => {
+      let n = 0;
+      const seats = rows.map(count => '<div class="seat-row">' + Array.from({length:count}, () => {
+        const css = n === 0 ? 'driver' : n >= people ? 'spare' : '';
+        n++;
+        return '<i class="'+css+'"></i>';
+      }).join('')+'</div>').join('');
+      const last = people - rows[0] - rows[1];
+      const note = !last ? '前两排坐五人。确认第三排能整排放倒。' :
+        n === people ? '第三排坐两人。六座坐满，只能用剩余行李空间。' :
+        '第三排坐'+(last === 1 ? '一' : '两')+'人。确认能否单独放倒剩余座位。';
+      return '<div class="seats"><div class="car" aria-hidden="true">'+seats+'</div><div><strong>'+
+        (people === 5 ? '自驾 · 五人含司机' : '包车 · 五人加司机')+'</strong><p>'+note+'</p></div></div>';
+    }).join('');
+  }
+  function minutes(t) {
+    const [h,m] = t.split(':').map(Number);
+    return h * 60 + m;
+  }
+  function duration() {
+    if (!clock.test(state.pickup) || !clock.test(state.dropoff)) return null;
+    return (state.endDay - 2)*1440 + minutes(state.dropoff) - minutes(state.pickup);
+  }
+  function elapsed(m) {
+    return Math.floor(m/60)+' 小时'+(m%60 ? ' '+(m%60)+' 分' : '');
+  }
+  function period() {
+    return date(2)+' '+state.pickup+' 至 '+date(state.endDay)+' '+state.dropoff;
+  }
+  function drawTrip() {
+    const r = route();
+    for (const line of ['A','B','C']) $('references-'+line).hidden = plan.line !== line;
+    $('route-info').textContent = plan.line+' 线 · '+r.path+'。按路书'+r.km+'。';
+    $('route-advice').textContent = r.risk;
+    $('pick-date').textContent = date(2)+'取车';
+    $('drop-date').textContent = date(state.endDay)+'还车';
+    $('return-choice').hidden = plan.line !== 'A';
+    for (const option of $('end-day').options) option.textContent = 'D'+option.value+' · '+date(+option.value);
+    $('end-day').value = String(state.endDay);
+    const m = duration();
+    $('duration').textContent = m === null ? '请补全取还车时刻' : '实际租期 '+elapsed(m);
+    $('billing').textContent = m === null ? '' : '，合 '+Math.floor(m/1440)+' 天'+(m%1440 ? '又 '+elapsed(m%1440) : '')+'。若不足一天按一天计，折合 '+Math.ceil(m/1440)+' 天。';
+    $('price-scope').textContent = plan.line+' 线 · '+(m === null ? '取还时刻待填' : period())+'。'+
+      (onLake() ? '单日包车时，原租车停用一天，仍收整段租金。只把 D3 自驾费用换成当天的包车费用。' : '自驾与包车分别按整段行程询价。');
+    drawLetter();
+  }
+  function drawLetter() {
+    const r = route();
+    const self = state.kind === 'self';
+    const oneDay = state.kind === 'mixed';
+    $('letters').querySelectorAll('button').forEach(b => {
+      b.hidden = !modes().includes(b.dataset.kind);
+      b.setAttribute('aria-pressed', String(b.dataset.kind === state.kind));
+    });
+    const unavailable = !oneDay && duration() === null;
+    $('copy-letter').disabled = unavailable;
+    $('copy-status').textContent = unavailable ? '请先补全取还车时刻。' : '仅复制，请自行核对后发送。';
+    const location = plan.lines[plan.line];
+    const head = self ? '五人含司机，在'+location+'市区同店租还一辆车，按一人驾驶计划。' :
+      '五名乘客，想包一辆带司机的车，共六人。请提供有资质的承运方、车辆及司机信息。';
+    const time = oneDay ? '只问'+r.lake+'。市区酒店接送，请建议出发、休息和返程时间。' :
+      period()+'，'+(self ? '预计租 '+elapsed(duration())+'。' : '用车首日接、末日送，均在'+location+'市区。')+'不含机场接送。';
+    const vehicle = '想要'+layouts[state.layout]+' 四驱 SUV，四条雪地胎，配套防滑链和除雪工具。请确认具体配置、行驶证核载、第三排能否分折，并提供'+(self ? '五' : '六')+'人坐好后的后备厢实拍和尺寸。'+(oneDay ? '当天随身行李量另确认。' : XJTrunk.letter());
+    const fee = self ? '请分列整段租金、计费天数、超时费、冬季装备、基本和补充保障、额外驾驶员登记及收费、免赔额、轮胎玻璃和底盘、单方事故与雪地拖救责任。押金、预授权及退还时间请单列。' :
+      '请报'+(oneDay ? '单日往返' : '整段')+'总价，写明司机食宿、乘客保障、每天用车和休息安排、限时限公里、等候及超时超公里费用。';
+    $('letter').value = unavailable ? '' : [
+      '您好，想问 2027 年春节用车，时间按北京时间。'+head,
+      time,
+      oneDay ? '往返含湖内主线约 331.8 公里，开放范围以当天为准。' : r.days.filter(Boolean).join('，')+'。预估'+r.km+'。',
+      vehicle,
+      oneDay ? r.plate+' 请确认包车能否入园、司机是否另购票和不能入园时的接驳。' : r.ask,
+      fee,
+      '请逐项说明油费、通行费、停车费是否包含。景区门票、区间车和车辆入园费用请单列。请确认以上路线能写进合同、车牌预约由谁办理，以及缺车换车、封路延误和取消的处理方式。谢谢！'
+    ].join('\n\n');
+    $('letter').scrollTop = 0;
+  }
+
+  // Fees are held in cents. The original rental remains payable on the charter day.
+  function formGroups() {
+    const road = (key, title, name) => ({
+      title, fields:[['Fuel','油费'],['Tolls','通行费'],['Parking','停车费']].map(([suffix,label]) =>
+        ({id:key+suffix, label, note:name+label}))
+    });
+    function quote(key, label) {
+      return {fields:[
+        {id:key+'Base',label,note:label,base:true},
+        {id:key+'Extra',label:'其他未含费',note:({self:'自驾',day:'赛湖包车',full:'全程包车'})[key]+'其他未含费'}
+      ]};
+    }
+    return {
+      shared: quote('self','整段租金'),
+      local: road('local',onLake() ? '自驾 · 除 D3 外' : '自驾 · 整段',onLake() ? '其余自驾日' : '自驾'),
+      lake: road('lake','D3 自驾去赛湖','D3 自驾'),
+      day: quote('day','单日包车价'),
+      dayRoad: road('day','D3 包车未含交通费','D3 包车'),
+      full: quote('full','全程包车价'),
+      fullRoad: road('full','全程包车未含交通费','全程包车')
+    };
+  }
+  const visible = key => ({
+    self:['shared','local',...(onLake() ? ['lake'] : [])],
+    mixed:['day','dayRoad'], charter:['full','fullRoad']
+  })[key];
+  const counted = key => key === 'mixed' ? ['shared','local','day','dayRoad'] : visible(key);
+  const fields = ids => ids.flatMap(id => groups[id].fields);
+  const signature = key => key === 'mixed' ? state.layout :
+    [state.layout,state.pickup,state.endDay,state.dropoff].join('|');
+  function stale(key) {
+    return !!state.basis[key] && state.basis[key] !== signature(key);
+  }
+  function cents(v) {
+    if (typeof v !== 'string' || !/^\d{1,8}(?:\.\d{1,2})?$/.test(v)) return null;
+    const [yuan, fraction=''] = v.split('.');
+    return Number(yuan)*100 + Number(fraction.padEnd(2,'0'));
+  }
+  function price(key) {
+    const missing = [];
+    if (duration() === null) missing.push('取还时刻');
+    const owners = key === 'mixed' ? ['self','mixed'] : [key];
+    for (const owner of owners) if (stale(owner)) missing.push('重核'+names[owner]+'报价');
+    let sum = 0, count = 0;
+    for (const field of fields(counted(key))) {
+      const fee = cents(state.values[field.id]);
+      if (fee === null || (field.base && fee === 0)) missing.push(field.note);
+      else { sum += fee; count++; }
+    }
+    return {sum, count, missing, complete:!missing.length};
+  }
+  function drawFields() {
+    const tips = {
+      self:'整段租金含全部租期。未含的保障、冬胎、防滑链、超时等合并填入其他未含费。',
+      mixed:'只填赛湖单日包车。另付的司机餐费、超时费及原租车当天留停费填入其他未含费。原租金和其余自驾日费用取自自驾栏。',
+      charter:'只填带司机的整段包车价。未含的司机食宿、超时超公里、补充保障等合并填入其他未含费。'
+    };
+    $('quotes').innerHTML = modes().map(key => {
+      const title = key === 'mixed' ? '赛湖单日包车' : names[key];
+      const contents = visible(key).map(id => {
+        const group = groups[id];
+        return (group.title ? '<p class="group-title">'+group.title+'</p>' : '')+
+          '<div class="fields'+(group.title ? ' road' : '')+'">'+group.fields.map(field =>
+            '<label>'+field.label+'<input id="fee-'+field.id+'" data-field="'+field.id+'" data-owner="'+key+'" '+
+            'type="text" inputmode="decimal" placeholder="待核" autocomplete="off" aria-label="'+field.note+'，元" aria-describedby="amount-guide error-'+key+'"></label>'
+          ).join('')+'</div>';
+      }).join('');
+      return '<article class="quote" id="quote-'+key+'"><h3>'+title+'</h3><p class="muted">'+tips[key]+'</p>'+contents+
+        '<p id="error-'+key+'" class="warn" hidden>报价须大于 0，其他费用可填 0。只输入数字，最多两位小数。</p>'+
+        '<div id="review-'+key+'" hidden><p class="warn">用车条件已改，旧报价待复核。</p>'+
+        '<button type="button" data-review="'+key+'">已按新条件核过本栏费用</button></div>'+
+        '<p id="sub-'+key+'" class="muted"></p></article>';
+    }).join('');
+    $('quotes').querySelectorAll('input').forEach(input => { input.value = state.values[input.dataset.field] || ''; });
+    $('totals').innerHTML = modes().map(key =>
+      '<article class="result" id="result-'+key+'"><label class="choice"><input type="radio" name="budget-mode" value="'+key+'">'+
+      '<strong>'+names[key]+'</strong></label><div id="line-'+key+'"></div><a href="#quote-'+key+'">查看报价 ↑</a></article>'
+    ).join('');
+  }
+  function drawTotals() {
+    const results = {};
+    for (const key of modes()) {
+      let invalid = false;
+      for (const field of fields(visible(key))) {
+        const input = $('fee-'+field.id);
+        const fee = cents(input.value.trim());
+        const bad = input.value !== '' && (fee === null || (field.base && fee === 0));
+        input.setAttribute('aria-invalid',String(bad));
+        invalid ||= bad;
+      }
+      $('error-'+key).hidden = !invalid;
+      $('review-'+key).hidden = !stale(key);
+      const current = results[key] = price(key);
+      const {sum,complete,count,missing} = current;
+      const selected = key === state.mode;
+      $('result-'+key).classList.toggle('active',selected);
+      $('result-'+key).querySelector('input').checked = selected;
+      const detail = complete ? '每人约 '+money(sum/5) :
+        (count ? '已填小计 '+money(sum)+'。' : '')+'待核 '+missing.join('、');
+      $('line-'+key).innerHTML = '<span class="money">'+(complete ? money(sum) : '总价待核')+
+        '</span><p class="'+(complete ? '' : 'gap')+'">'+detail+'</p>';
+      $('sub-'+key).textContent = names[key]+(complete ? '共 '+money(sum)+'，人均约 '+money(sum/5) : '尚有 '+missing.length+' 项待核');
+    }
+    const selected = results[state.mode];
+    $('compare-note').textContent = '已选'+names[state.mode]+'。'+(selected.complete ?
+      '用车合计 '+money(selected.sum)+'，每人约 '+money(selected.sum/5)+'。已计入油费、通行费、停车费，做总预算时不要重复添加。' :
+      '仍缺 '+selected.missing.length+' 项，预算中的用车总价留空。');
+    const ready = modes().filter(key => results[key].complete).sort((a,b) => results[a].sum - results[b].sum);
+    const best = ready[0];
+    $('comparison').textContent = ready.length < 2 ? '至少两项方案填齐后显示价差。' :
+      '仅比较已填齐的方案。'+ready.slice(1).map(key => {
+        const delta = results[key].sum - results[best].sum;
+        return delta ? names[key]+'比'+names[best]+'多 '+money(delta)+'，人均约多 '+money(delta/5)+'。' :
+          names[key]+'与'+names[best]+'同价。';
+      }).join('');
+    return selected;
+  }
+
+  function checks() {
+    const items = [
+      ['model','核对实际车型','行驶证核载、四驱、座椅布局和可替换配置写入订单。临时更换不合要求，先问能否取消。'],
+      ['bags','按实际人数试装行李','五人自驾含司机，包车加司机共六人。试第三排分折、系安全带、固定行李，留出视线和出口。'],
+      ['winter','查看冬季装备','核四条合格雪地胎、匹配防滑链和安装方法、除雪刷、警示牌、防冻液、玻璃水、雨刮和除霜。'],
+      ['plate','落实车牌和通行条件',plan.line === 'B' ?
+        date(0)+'起查'+date(3)+'赛湖车牌名额，问换车补录和南门放行。那拉提 5、7 座优惠和“7 座以下四驱车”准入需分开问。七座先确认能进，六座另核收费。' :
+        plan.line === 'C' ? '确认禾木车牌、停车位、接驳与行李安排，出发前再查进出山管制。' :
+        '问车行是否限制山区、是否需登记车牌。查天池换乘停车和去回吐鲁番两天的风区预警。'],
+      ['plan','留足休息和封路改期时间','开车前与回程前查路况。问清封路延还、替代接驳、异地救援、取消和退费条件。']
+    ];
+    if (state.mode !== 'charter') items.push(
+      ['cover','确认自驾保障和免赔额','核基本及补充保障、第三者、轮胎玻璃、底盘、单方事故、雪地拖救和报案流程，问清合同允许路段。'],
+      ['inspect','记录交车状况与计费','拍外观、轮胎、玻璃、里程和油量。问清超时、押金、预授权退还和验车手续。']
+    );
+    if (state.mode !== 'self') items.push(
+      ['provider','核对承运方和司机','核实经营资质、车辆、司机资格、保险和乘客保障。确认每日行驶与休息时间、车牌预约责任及不能进景区的替代方式。'],
+      ['service','书面约定接送范围','核实用车时段、等候、司机食宿、超时超公里、油路停车、封路变更和退费。'+
+        (state.mode === 'mixed' ? '另确认赛湖当天原租车停在哪里、停车怎么收。' : '')]
+    );
+    return items;
+  }
+  function progress() {
+    const items = checks();
+    $('progress').textContent = names[state.mode]+' · '+items.filter(([key]) => state.checks[state.mode].includes(key)).length+' / '+items.length;
+  }
+  function drawChecks() {
+    $('checklist').innerHTML = checks().map(([key,title,detail]) =>
+      '<label class="check"><input type="checkbox" value="'+key+'"'+(state.checks[state.mode].includes(key) ? ' checked' : '')+
+      '><span><b>'+title+'</b><small>'+detail+'</small></span></label>'
+    ).join('');
+    progress();
+  }
+  function save(selected) {
+    const complete = selected.complete;
+    // The budget imports only a fully costed plan, including all three road expense categories.
+    plan.write('rental',{
+      ...state, amount:complete ? selected.sum/100 : null, complete,
+      includesFuel:complete, includesTolls:complete, includesParking:complete
+    });
+  }
+  function update() {
+    save(drawTotals());
+  }
+  function load() {
+    const data = plan.read('rental') || {};
+    const choice = key => modes().includes(data[key]) ? data[key] : 'self';
+    const validTime = (s,fallback) => typeof s === 'string' && (s === '' || clock.test(s)) ? s : fallback;
+    state = {
+      mode:choice('mode'), kind:choice('kind'),
+      layout:typeof data.layout === 'string' && Object.hasOwn(layouts,data.layout) ? data.layout : '232',
+      pickup:validTime(data.pickup,'10:00'), dropoff:validTime(data.dropoff,'18:00'),
+      endDay:plan.line === 'A' && data.endDay === 5 ? 5 : 6,
+      values:{}, checks:{}, basis:{}
+    };
+    groups = formGroups();
+    const permittedChecks = ['model','bags','winter','plate','plan','cover','inspect','provider','service'];
+    for (const key of modes()) {
+      const stored = data.checks?.[key];
+      state.checks[key] = Array.isArray(stored) ? permittedChecks.filter(k => stored.includes(k)) : [];
+      const stamp = data.basis?.[key];
+      if (typeof stamp === 'string' && /^[\d:|]{3,20}$/.test(stamp)) state.basis[key] = stamp;
+      for (const field of fields(visible(key))) {
+        const raw = data.values?.[field.id];
+        if (cents(raw) !== null) state.values[field.id] = raw;
+      }
+    }
+    $('pickup').value = state.pickup;
+    $('dropoff').value = state.dropoff;
+    drawSeats();
+    drawTrip();
+    drawFields();
+    drawChecks();
+    update();
+  }
+  $('layout').addEventListener('click', e => {
+    const b = e.target.closest('button[data-layout]');
+    if (!b || state.layout === b.dataset.layout) return;
+    state.layout = b.dataset.layout;
+    drawSeats();
+    drawLetter();
+    update();
+  });
+  $('letters').addEventListener('click', e => {
+    const b = e.target.closest('button[data-kind]');
+    if (!b || !modes().includes(b.dataset.kind)) return;
+    state.kind = b.dataset.kind;
+    drawLetter();
+    update();
+  });
+  function setTimes() {
+    state.pickup = $('pickup').value;
+    state.dropoff = $('dropoff').value;
+    state.endDay = plan.line === 'A' && $('end-day').value === '5' ? 5 : 6;
+    drawTrip();
+    update();
+  }
+  $('pickup').addEventListener('input',setTimes);
+  $('dropoff').addEventListener('input',setTimes);
+  $('end-day').addEventListener('change',setTimes);
+  $('copy-letter').addEventListener('click', async () => {
+    const box = $('letter');
+    const copied = await plan.copy(box.value,box);
+    $('copy-status').textContent = copied ? '询价稿已复制。' : '已选中文本，请长按或按 Ctrl+C 复制。';
+  });
+  $('quotes').addEventListener('input',e => {
+    const {field,owner} = e.target.dataset;
+    if (!field) return;
+    const input = e.target.value.trim();
+    if (cents(input) === null) delete state.values[field];
+    else state.values[field] = input;
+    if (fields(visible(owner)).some(f => Object.hasOwn(state.values,f.id))) {
+      state.basis[owner] ||= signature(owner);
+    } else delete state.basis[owner];
+    update();
+  });
+  $('quotes').addEventListener('click',e => {
+    const key = e.target.dataset.review;
+    if (!key || !modes().includes(key)) return;
+    state.basis[key] = signature(key);
+    update();
+  });
+  $('totals').addEventListener('change',e => {
+    if (!modes().includes(e.target.value)) return;
+    state.mode = e.target.value;
+    drawChecks();
+    update();
+  });
+  $('checklist').addEventListener('change',() => {
+    state.checks[state.mode] = Array.from($('checklist').querySelectorAll('input:checked'), input => input.value);
+    progress();
+    update();
+  });
+  function refreshBags() {
+    XJTrunk.load(state.layout, document.querySelector('[data-trunk][aria-pressed=true]')?.dataset.trunk);
+    drawLetter();
+  }
+  window.addEventListener('pageshow',e=>{ if(e.persisted) refreshBags(); });
+  window.addEventListener('storage',e=>{ if(e.key?.endsWith('/packing')) refreshBags(); });
+  window.addEventListener('planchange',load);
+  load();
+})();

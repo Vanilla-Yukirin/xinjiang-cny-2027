@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五人租车与包车比价 · 新疆冬日路书</title>
+<meta name="description" content="按春节七天行程生成租车和包车询价稿，核对五人行李空间、实际租期和冬季装备，比较全程自驾、赛湖单日包车与全程包车。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.rental [hidden]{display:none!important}
+.rental :is(section,article,fieldset,div,label){min-width:0}
+.rental :is(section,article){scroll-margin-top:1rem}
+.rental .car-hero{position:relative;isolation:isolate;overflow:hidden}
+.rental .car-hero p{max-width:min(31em,62%)}
+.rental .car-hero::after{display:none}
+.rental .car-hero svg{position:absolute;right:1%;bottom:0;width:38%;max-height:100%;z-index:-1}
+.rental .quick,.rental .choices,.rental .action{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.rental .quick{gap:8px 22px;margin:16px 0;font-size:.94rem}
+.rental .quick a{font-weight:600;text-underline-offset:4px}
+.rental .choices button{font:inherit;font-size:.93rem;font-weight:600;min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid #c8d8d4;color:#204849;background:#fff;cursor:pointer}
+.rental .choices button[aria-pressed=true]{border-color:#145a55;color:#fff;background:#145a55}
+.rental :is(button,input,textarea,select,a):focus-visible{outline:3px solid #c68333;outline-offset:3px}
+.rental .pair,.rental .time-row,.rental .totals,.rental .quote-grid,.rental .fields{display:grid;gap:14px;align-items:start}
+.rental .pair,.rental .time-row,.rental .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rental .pair,.rental .totals,.rental .quote-grid{margin:16px 0}
+.rental .seats{display:flex;align-items:center;gap:clamp(12px,2vw,22px);padding:16px;background:#f2f7f4;border-radius:14px}
+.rental .seats p{margin:.4em 0;font-size:.93rem}
+.rental .car{flex:none;border:2px solid #9abbb4;border-top:6px solid #9abbb4;border-radius:24px 24px 15px 15px;padding:10px 7px 8px;width:100px;background:white}
+.rental .seat-row{display:flex;justify-content:space-around;gap:3px;margin:4px 0}
+.rental .seat-row i{display:block;flex:1;height:20px;background:#236963;border-radius:5px;border-bottom:3px solid #104d49}
+.rental .seat-row .driver{background:#ecaf65;border-color:#b66c35}
+.rental .seat-row .spare{background:#f9fbf9;border:1px dashed #79a097}
+.rental .time-row{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end;margin-top:12px}
+.rental #letters{margin-top:16px}
+.rental .time-row label,.rental .fields label{display:block;font-weight:600;font-size:.92rem}
+.rental :is(#request,.time-row,.fields) :is(input:not([type=checkbox]),select),.rental #letter{min-width:0;box-sizing:border-box;width:100%;border:1px solid #b7ccc7;border-radius:9px;background:white;color:#163b3c;font:inherit;font-weight:400;font-size:16px;padding:9px 10px;margin-top:5px;min-height:44px}
+.rental #letter{padding:14px;line-height:1.72;resize:vertical;min-height:220px;margin:12px 0}
+.rental .hour-summary{padding:12px 15px;background:#e8f3ef;color:#144c49;border-radius:10px;margin:12px 0 6px}
+.rental .hour-summary b{font-variant-numeric:tabular-nums}
+.rental .quote-grid,.rental .totals{grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));align-items:stretch}
+.rental .quote,.rental .result{box-sizing:border-box;border-radius:14px;border:1px solid #cbded9;padding:16px;background:#fff;overflow-wrap:anywhere}
+.rental .quote h3,.rental .result strong{margin:0;font-size:1.06rem}
+.rental .quote p,.rental .result p{font-size:.9rem;margin:7px 0}
+.rental .quote .fields{margin:12px 0 0;gap:10px}
+.rental .fields.road{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rental .fields.road label{font-size:.86rem}
+.rental .quote .fields input{padding:7px}
+.rental .quote .fields input[aria-invalid=true]{border:2px solid #a14129;background:#fff6ef}
+.rental .group-title{font-weight:650;border-top:1px solid #e1e9e5;padding-top:12px;margin-top:14px!important}
+.rental .check,.rental .choice{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.rental .choice{min-height:38px}
+.rental :is(input[type=checkbox],input[type=radio]){padding:0;margin:3px 0 0;width:18px;height:18px;flex:none;accent-color:#145a55}
+.rental .result.active{border:2px solid #14615a;background:#f2f8f4;padding:15px}
+.rental .result .money{display:block;font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:700;line-height:1.3;margin-top:12px;font-variant-numeric:tabular-nums}
+.rental .result .gap{color:#814120}
+.rental .check{border-top:1px solid #e0e8e4;padding:13px 0}
+.rental .check small{display:block;font-size:.91rem;margin-top:4px;color:#486362}
+.rental .sources{font-size:.9rem;display:flex;gap:8px 18px;flex-wrap:wrap;margin:18px 0 32px}
+.rental #luggage{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.rental #luggage .choices{margin-bottom:12px}
+.rental #trunk-result{margin:12px 0 0}
+.rental #trunk-figure{align-self:center}
+.rental #trunk-figure svg{display:block;max-height:330px;width:100%;background:var(--fog);border-radius:12px}
+.rental #trunk-figure ol{font-size:14px;padding-left:1.7em;columns:2;column-width:12rem;column-gap:24px}
+.rental #trunk-figure li{break-inside:avoid}
+.rental .dim-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:15px}
+.rental .dim-fields input{width:100%;padding:8px;margin-top:5px}
+.rental #trunk-figure:empty{display:none}
+.rental #trunk-grid:not(:has(svg)){display:block}
+@media(max-width:800px){
+ .rental .car-hero p{max-width:65%}
+ .rental .pair{grid-template-columns:1fr}
+ .rental .time-row{grid-template-columns:1fr 1fr}
+ .rental #return-choice{grid-column:1/-1;grid-row:1}
+}
+@media(max-width:590px){
+ .rental .car-hero svg{width:140px;right:8px;opacity:.86}
+ .rental .car-hero p{max-width:none;padding-bottom:52px}
+ .rental .choices{gap:6px}
+ .rental .choices button{font-size:.86rem;padding:8px 9px}
+ .rental .seats,.rental .quote,.rental .result{padding:13px}
+ .rental .result.active{padding:12px}
+ .rental .seats p{font-size:.88rem}
+ .rental .car{width:78px}
+ .rental .quote .fields{gap:7px}
+ .rental .fields label{font-size:.87rem}
+}
+</style>
+<script src="assets/planner.js" defer></script>
+<script src="assets/roads.js" defer></script>
+<script src="assets/trunk.js" defer></script>
+<script src="assets/rental.js" defer></script>
+<script src="assets/fuel.js" defer></script>
+</head>
+<body class="rental">
+<header class="wrap top">
+  <a href="index.html">← 新疆冬日路书</a>
+  <a href="trip.html#days">七天行程</a>
+</header>
+<main class="wrap">
+  <section class="hero car-hero" aria-labelledby="rental-title">
+    <div class="eyebrow">2027 春节 · 五人同行</div>
+    <h1 id="rental-title">租车还是包车？</h1>
+    <p>五个人只用一辆车。先看坐好后还能放多少行李，再拿同一段行程问价。</p>
+    <svg aria-hidden="true" viewBox="0 0 420 186" fill="none">
+      <circle cx="303" cy="59" r="34" fill="#f5ba76"/>
+      <path d="M0 145 114 30l60 53L250 7l88 91 82-53v141H0Z" fill="#447374"/>
+      <path d="m75 70 39-40 43 38-38-14-17 15-4-12Zm124-12 51-51 49 51-45-21-12 17-15-9Z" fill="#e2f0e9"/>
+      <path d="M0 169 92 99l93 27 96-52 139 72v40H0Z" fill="#275953"/>
+      <path d="M0 186q37-42 142-35t161-4q67-13 117 15v24Z" fill="#d0e6dd"/>
+      <g transform="translate(89 91)">
+        <path d="M7 49 18 12q1-6 9-6h89q10 0 16 7l29 22 35 6 8 11v17H6Z" fill="#f6d392"/>
+        <path d="m23 16-5 19h34V16Zm36 0v19h41V16Zm48 0v19h41l-27-19Z" fill="#214747"/>
+        <path d="M29 2h87M8 63h197" stroke="#14393d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M190 48h11v7h-11z" fill="#fff9ed"/>
+        <g stroke="#16383a" fill="#b3c9c4" stroke-width="9"><circle cx="43" cy="67" r="14"/><circle cx="161" cy="67" r="14"/></g>
+      </g>
+    </svg>
+  </section>
+  <div id="plan-switch"></div>
+  <noscript><p class="warn">启用 JavaScript 后可切换路线、复制询价稿和试算费用。也可直接查看<a href="trip.html#drive">自驾与预约</a>。</p></noscript>
+  <nav class="quick" aria-label="用车页目录">
+    <a href="#space">看座位</a><a href="#luggage">试放行李</a><a href="#request">复制询价稿</a><a href="#rental-offers">查报价</a>
+    <a href="#prices">填金额</a><a href="#compare">看合计</a><a href="#check">验车清单</a>
+  </nav>
+
+  <section class="panel" id="space" aria-labelledby="space-title">
+    <h2 id="space-title">五份行李放得下吗？</h2>
+    <p>首选七座四驱 SUV，优先试 2+3+2，六座备选。司机有限，不安排两辆车。自驾按一人驾驶留休息时间，车程超出把握就缩短路线或改包车。</p>
+    <div class="choices" id="layout" role="group" aria-label="座椅布局，影响询价稿">
+      <button type="button" data-layout="232" aria-pressed="true">七座 2+3+2</button>
+      <button type="button" data-layout="223" aria-pressed="false">七座 2+2+3</button>
+      <button type="button" data-layout="222" aria-pressed="false">六座 2+2+2</button>
+    </div>
+    <div class="pair" id="seating" aria-live="polite"></div>
+    <p class="muted">橙色为司机，青色为乘客，虚线为空座。空座能否放倒看实车。把五份行李的尺寸报给车行，索要对应坐法的后备厢实拍与尺寸，交车时试装。容积数字不能保证装得下。</p>
+    <div id="luggage">
+      <h3>按实车尺寸，试排一层行李</h3>
+      <p class="muted">先在<a href="packing.html#bags">五人行李表</a>列齐托运、随身包和雪具。请门店实测乘员全部坐好后能用的连续长方体，量窄处和关门后的净尺寸，扣掉轮拱、斜背、固定带和安全余量。</p>
+      <div class="pair" id="trunk-grid">
+        <div>
+          <div id="trunk-mode" class="choices" role="group" aria-label="试装载客方式">
+            <button type="button" data-trunk="self" aria-pressed="true">自驾 · 5 人</button>
+            <button type="button" data-trunk="charter" aria-pressed="false">包车 · 6 人</button>
+          </div>
+          <p id="trunk-hint"></p>
+          <div class="dim-fields">
+            <label>纵深 cm<input id="trunk-length" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
+            <label>净宽 cm<input id="trunk-width" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
+            <label>净高 cm<input id="trunk-height" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
+          </div>
+          <p id="trunk-result" class="note" aria-live="polite"></p>
+          <p class="muted">按每件含轮外廓、允许换面摆放、不叠放、不挤压。只试几种靠边摆法，还要确认尾门开口、行李方向限制和绑扎条件。未找到摆法时请门店试装、合并软包或改问带司机的大行李厢车型。</p>
+        </div>
+        <div id="trunk-figure"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="request" aria-labelledby="request-title">
+    <h2 id="request-title">按同一段行程询价</h2>
+    <p id="route-info"></p>
+    <p class="note" id="route-advice"></p>
+    <p class="muted">D1 到达、D7 返程，机场接送另计。以下北京时间仅为询价示例，按实际取还时刻修改。五人确认尺寸后，整程询价稿会带上各规格件数。</p>
+    <div class="time-row">
+      <label><span id="pick-date">D2 取车</span><input type="time" id="pickup" value="10:00" required></label>
+      <label id="return-choice" hidden>还车日期<select id="end-day"><option value="5">D5</option><option value="6" selected>D6</option></select></label>
+      <label><span id="drop-date">D6 还车</span><input type="time" id="dropoff" value="18:00" required></label>
+    </div>
+    <div class="hour-summary" aria-live="polite"><b id="duration"></b><span id="billing"></span></div>
+    <p class="muted">租期按两时刻相减。超时、取整、保障另计等规则要问门店。包车另问每日出车时长和等候上限。</p>
+    <div class="choices" id="letters" role="group" aria-label="询价对象">
+      <button type="button" data-kind="self" aria-pressed="true">自驾租车</button>
+      <button type="button" data-kind="mixed" aria-pressed="false">赛湖单日包车</button>
+      <button type="button" data-kind="charter" aria-pressed="false">全程包车</button>
+    </div>
+    <textarea id="letter" rows="9" readonly aria-label="可复制的询价稿"></textarea>
+    <div class="action">
+      <button class="btn primary" type="button" id="copy-letter">复制询价稿</button>
+      <span id="copy-status" role="status" class="muted">仅复制，请自行核对后发送。</span>
+    </div>
+  </section>
+
+  <section class="panel" id="rental-offers" aria-labelledby="offers-title">
+    <h2 id="offers-title">春节用车报价</h2>
+    <p>暂未确认这组日期的成交价和库存。拿到书面报价后，在下方分别填整段总价和未含费用。</p>
+  </section>
+
+  <section class="panel" id="prices" aria-labelledby="prices-title">
+    <h2 id="prices-title">填车行给的总报价</h2>
+    <p id="price-scope"></p>
+    <p class="note" id="amount-guide">全部按一辆车的人民币金额填。已含或确认不发生的费用填 0，尚未询到就留空。可退押金和预授权单独了解，不计支出。景区门票、区间车与自驾服务费在景点预算中单列，若包价含这些项目，先请对方拆分。</p>
+    <details id="fuel" class="panel">
+      <summary>用路书公里数估算油费，核对高德通行费样本</summary>
+      <p class="muted">先核同款车冬季油耗和实际加油单价。里程来自<a href="trip.html#maps">路书去回两方向</a>，不含 D1、D7 接送、市区绕行和酒店偏移。通行费取 2026 年 12 月 30 日高德首条路线有显示的金额。未标价路段不按免费算，春节另查免费时段、车型和收费站。</p>
+      <div class="dim-fields">
+        <label>油耗 L/百公里<input id="litres" type="number" min="0.1" max="100" step="0.1" placeholder="待核" inputmode="decimal"></label>
+        <label>油价 元/L<input id="petrol" type="number" min="0.01" max="100" step="0.01" placeholder="待核" inputmode="decimal"></label>
+        <label>另加公里<input id="local-km" type="number" min="0" max="10000" step="0.1" value="0" inputmode="decimal"></label>
+      </div>
+      <div class="row" id="fuel-ili">
+        <label><input type="checkbox" id="swan-km" checked>D4 经天鹅泉</label>
+        <label><input type="checkbox" id="moon-km">月亮湾往返</label>
+        <label><input type="checkbox" id="ski-km">哈茵赛往返</label>
+      </div>
+      <div id="fuel-parts" aria-live="polite"></div>
+      <p class="muted">油费 = 公里数 × 百公里油耗 × 单价 ÷ 100。这里只做试算，不改车行报价。若包车已含油费，不要再计入。另加公里都放在普通自驾日，赛湖单日包车时请另核司机实际用车里程。</p>
+    </details>
+    <div id="quotes" class="quote-grid"></div>
+    <p class="muted">仅在本浏览器按路线、出发日分别记录金额、选项和核对进度。变更车型或用车时段后需复核原报价。此处不填写车牌、订单或个人资料。</p>
+  </section>
+
+  <section class="panel" id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">五人合计与分摊</h2>
+    <p>点选一项用于预算。金额填齐后才比较价差，费用由五名同行者平摊。</p>
+    <div id="totals" class="totals"></div>
+    <div class="note" role="status" id="compare-note"></div>
+    <p class="muted" id="comparison"></p>
+    <a href="#prices">回到报价输入区 ↑</a>
+  </section>
+
+  <section class="panel" id="check" aria-labelledby="check-title">
+    <h2 id="check-title">下单和取车前核对 <span class="pill" id="progress"></span></h2>
+    <p>按选中的用车方案分别记录。费用填齐后，仍要逐项确认能坐、能装、能进景区。</p>
+    <div id="checklist"></div>
+    <p class="muted">出车前、返程前分别看路况和景区通知。驾驶员疲劳、装备不符或遇管制就调整行程。<a href="trip.html#drive">查景区规则和电话</a> · <a href="trip.html#maps">重算分段路线</a></p>
+    <p class="muted" id="references-B"><a href="https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335" target="_blank" rel="noopener noreferrer">赛湖冬季自驾公告 ↗</a> · <a href="https://wlmq.bendibao.com/tour/20261228/69434.shtm" target="_blank" rel="noopener noreferrer">那拉提冬季公示 ↗</a> · <a href="trip.html#sayram">赛湖环湖排程</a></p>
+    <p class="muted" id="references-A" hidden><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202602/f1d03abf9af946cf964d520b2fd6e865.shtml" target="_blank" rel="noopener noreferrer">达坂城风区往年提示 ↗</a></p>
+    <p class="muted" id="references-C" hidden><a href="https://i.ifeng.com/c/8x7M2YfpIUR" target="_blank" rel="noopener noreferrer">禾木冬季提示转载 ↗</a> · <a href="https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml" target="_blank" rel="noopener noreferrer">上个春节的封路案例 ↗</a></p>
+  </section>
+</main>
+<footer class="wrap sources">
+  <a href="index.html">回路书目录</a>
+  <a href="https://jtyst.xinjiang.gov.cn/xjjtysj/gfxwj/202610/5690335ab0b149aaa2325fa23747ac93.shtml" target="_blank" rel="noopener noreferrer">新疆交通厅租车服务要求 ↗</a>
+  <a href="https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202408/b2891d9a2c0f405388845f90152fee4d.shtml" target="_blank" rel="noopener noreferrer">市场监管局租车提示 ↗</a>
+  <a href="https://www.yining.gov.cn/yining/wtjjgzf/202601/6483289efc7e4de1a969878c5c7da9c6.shtml" target="_blank" rel="noopener noreferrer">伊宁市冬季出行提示 ↗</a>
+  <a href="https://www.1hai.cn/Help/HelpContent?isLimitRules=False&amp;menuId=53" target="_blank" rel="noopener noreferrer">租车计费示例 ↗</a>
+</footer>
+</body>
+</html>

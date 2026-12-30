@@ -10,6 +10,8 @@
 
 ## 三条线只选一条
 
+[五人行李表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/packing.html) · [自驾和包车比价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html) · [核座位与试放行李](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html#luggage)　同一浏览器、同一站点、同一路线与日期可以联动。只保存本机试算，请勿填写证件、订单和支付信息。解压后离线使用时，浏览器可能将不同本地页面的存储隔离。
+
 | 先想清楚最想玩什么 | 七天怎么排 | 主要取舍 |
 |---|---|---|
 | **B · 首推赛湖和伊犁雪原** | 伊宁集合 → 市内热身 → 赛湖往返 → 经天鹅泉到那拉提 → 哈茵赛或草原 → 白天直返伊宁 → 飞回 | 多地需换机。赛湖日车程长，入园晚就少停。那拉提七座车优惠和准入条件要分别确认 |

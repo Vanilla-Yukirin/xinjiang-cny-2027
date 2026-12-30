@@ -1,0 +1,84 @@
+/* Public Pages and unpacked copies use the same six route/date combinations.
+   Store selections in this browser only. No contact, booking or payment details. */
+(() => {
+  'use strict';
+  const lines = { B: '伊宁', A: '乌鲁木齐', C: '阿勒泰' };
+  const prefix = 'xinjiang-cny-2027/v1/';
+  const memory = new Map();
+  function readKey(k) {
+    try {
+      const value = memory.has(k) ? memory.get(k) : localStorage.getItem(prefix + k);
+      return value == null ? null : JSON.parse(value);
+    } catch { return null; }
+  }
+  function writeKey(k, value) {
+    const json = JSON.stringify(value);
+    try {
+      if (value == null) localStorage.removeItem(prefix + k);
+      else localStorage.setItem(prefix + k, json);
+      memory.delete(k);
+      return true;
+    } catch {
+      memory.set(k, json);
+      const alert = document.getElementById('storage-message');
+      if (alert) alert.hidden = false;
+      return false;
+    }
+  }
+  const hasLine = value => Object.hasOwn(lines, value);
+  const hasDate = value => [8,9].includes(Number(value));
+  const current = readKey('choice') || {};
+  const search = new URLSearchParams(location.search);
+  let line = hasLine(search.get('line')) ? search.get('line') : hasLine(current.line) ? current.line : 'B';
+  let date = hasDate(search.get('date')) ? Number(search.get('date')) : hasDate(current.date) ? +current.date : 8;
+  function key(part, route, day) {
+    if (!hasLine(route) || !hasDate(day) || !/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(part)) throw new Error('Invalid plan key');
+    return route + '/' + Number(day) + '/' + part;
+  }
+  const switcher = document.getElementById('plan-switch');
+  function paint() {
+    if (!switcher) return;
+    switcher.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.line === line || Number(button.dataset.date) === date));
+    });
+  }
+  function choose(route, day) {
+    if (!hasLine(route) || !hasDate(day)) return;
+    const changed = route !== line || +day !== date;
+    line = route;
+    date = Number(day);
+    writeKey('choice', {line, date});
+    if (!changed) return;
+    const url = new URL(location.href);
+    url.searchParams.set('line',line);
+    url.searchParams.set('date',date);
+    try { history.replaceState(null, '', url); } catch {}
+    paint();
+    window.dispatchEvent(new CustomEvent('planchange', {detail:{line,date}}));
+  }
+  window.XJ = Object.freeze({
+    get line(){return line;}, get date(){return date;},
+    lines:Object.freeze(lines), choose,
+    read(part, route=line, day=date){return readKey(key(part,route,day));},
+    write(part, obj, route=line, day=date){return writeKey(key(part,route,day),obj);},
+    money(value){return Number.isFinite(value)?'¥'+value.toLocaleString('zh-CN',{maximumFractionDigits:2}):'待填';},
+    async copy(text, box) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch {
+        if (box) { box.value=text; box.hidden=false; box.focus(); box.select(); }
+        return false;
+      }
+    }
+  });
+  if (switcher) {
+    switcher.innerHTML = '<div role="group" aria-label="集合地">'+Object.entries(lines).map(([k,v])=>'<button type="button" data-line="'+k+'">'+k+' · '+v+'</button>').join('')+'</div>'+
+      '<div role="group" aria-label="出行日期"><button type="button" data-date="8">初三 · 2/8–14</button><button type="button" data-date="9">初四 · 2/9–15</button></div>'+
+      '<p class="warn" id="storage-message" hidden>浏览器未允许保存。当前页可以试算，刷新或换页前请另存结果。</p>';
+    switcher.addEventListener('click', e => {
+      const b=e.target.closest('button');
+      if(b) choose(b.dataset.line||line, b.dataset.date||date);
+    });
+    paint();
+    writeKey('choice', {line,date});
+  }
+})();
