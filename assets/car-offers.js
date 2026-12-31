@@ -25,7 +25,7 @@
     {"id":"C9l","sampled":"2026-12-31 11:00","model":"理想L9","seats":6,"bags":2,"drive":"双电机四驱","area":"新疆维吾尔自治区","store":"自然出行","company":"自然序列(新疆)国际贸易有限公司","pickup":"2027-02-10 10:00","drop":"2027-02-14 18:00","deposit":[8000,2000],"grace":"24","deadline":"02月09日 10:00","loss":["30","100"],"months":"6","rent":4150,"daily":[830,830,830,830,830],"basic":250,"out":0,"back":0,"fee":20,"discount":581,"total":3839,"window":"8","up":[40,100],"age":"3年内车龄","counter":false,"insurance":false},
     {"id":"C9p","sampled":"2026-12-31 11:00","model":"丰田普拉多(进口)","seats":7,"bags":0,"drive":"前置四驱","area":"中国大陆","store":"森旅租车","company":"阿勒泰森旅汽车服务有限公司","pickup":"2027-02-10 10:00","drop":"2027-02-14 18:00","deposit":[8000,2000],"grace":"24","deadline":"02月09日 10:00","loss":["30","100"],"months":"6","rent":4355,"daily":[899,899,899,829,829],"basic":600,"out":0,"back":0,"fee":30,"discount":0,"total":4985,"window":"8","up":[40,100],"age":"5年以上车龄","counter":false,"insurance":false}
   ];
-  const cities={B:'伊宁',A:'乌鲁木齐',C:'阿勒泰'};
+  let current;
   const sites={B:'伊宁机场停车场',A:'乌鲁木齐天山国际机场',C:'阿勒泰机场'};
   const when=d=>+d===8?'初三':'初四';
   const amount=v=>plan.money(v);
@@ -78,8 +78,7 @@
       '<div class="rate-links"><a href="'+source()+'" target="_blank" rel="noopener noreferrer">携程租车 · '+txt(q.sampled)+' 查 ↗</a>'+
       '<button type="button" data-ask-car="'+q.id+'">复制这辆车的询价内容</button></div></div></details></article>';
   }
-  function sitesByTime(){
-    const pick=$('pickup').value,drop=$('dropoff').value;
+  function sitesByTime(pick,drop){
     let count=0;
     for(const group of document.querySelectorAll('[data-car-sites]')){
       group.hidden=group.dataset.carSites!==plan.line;
@@ -94,16 +93,17 @@
     $('car-site-alert').textContent=!pick||!drop?' · 请补全时刻':count?' · '+count+' 个网点有时间冲突':'';
   }
   function times(){
-    sitesByTime();
+    const {pickup,dropoff,endDay}=current.vehicle;
+    sitesByTime(pickup,dropoff);
     const q=group(plan.line,plan.date)[0];
-    const changes=$('end-day').value!=='6'||$('pickup').value!==q.pickup.slice(-5)||$('dropoff').value!==q.drop.slice(-5);
+    const changes=endDay!==6||pickup!==q.pickup.slice(-5)||dropoff!==q.drop.slice(-5);
+    $('shop-window').textContent='当前询价时段为 2/'+(plan.date+1)+' '+(pickup||'待填')+' 至 2/'+(plan.date+endDay-1)+' '+(dropoff||'待填')+'。';
     const whenText=plan.line==='A'&&plan.date===9?'实际 4 天 5 小时 30 分，平台计 4 天 6 小时。':'实际 4 天 '+q.window+' 小时。';
     $('offer-window').textContent=sites[plan.line]+'取还 · '+period(q)+'。'+whenText+
       'D1、D7 机场接送另算，市区到取还车点的交通及办理时间也要另留。'+(changes?' 当前询价时段不同，请按实际门店和时间重查。':'');
   }
   function render(){
     const line=plan.line,d=plan.date,results=group(line,d).filter(show).sort(priceSort);
-    $('offer-area').innerHTML=Object.entries(cities).map(([k,n])=>'<button type="button" data-car-area="'+k+'" aria-pressed="'+(line===k)+'">'+k+' '+n+'</button>').join('');
     $('offer-dates').innerHTML=[8,9].map(day=>{
       const dated=group(line,day), cars=dated.filter(show).sort(priceSort);
       const seven=cars.find(q=>q.seats===7);
@@ -127,11 +127,10 @@
   $('rental-offers').addEventListener('click',async e=>{
     const b=e.target.closest('button');
     if(!b)return;
-    if(b.dataset.carArea||b.dataset.carDay){
-      plan.choose(b.dataset.carArea||plan.line,Number(b.dataset.carDay||plan.date));
-      const active=b.dataset.carArea?'#offer-area':'#offer-dates';
-      document.querySelector(active+' [aria-pressed=true]')?.focus({preventScroll:true});
-      $('rental-offers').scrollIntoView({block:'start'});
+    if(b.dataset.carDay){
+      plan.choose(plan.line,Number(b.dataset.carDay));
+      $('offer-dates').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+      $('rental-offers').scrollIntoView?.({block:'start'});
     }else if(b.dataset.askCar){
       const q=offers.find(row=>row.id===b.dataset.askCar);
       if(!q)return;
@@ -142,11 +141,20 @@
       $('offer-copy').textContent=ok?'已复制 '+q.model+' 的询价内容。再附上实际路线和行李尺寸。':'请手动复制下框，再附上路线和行李尺寸。';
     }
   });
-  $('quote-seven').addEventListener('change',render);
-  $('quote-four').addEventListener('change',render);
-  for (const id of ['pickup','dropoff','end-day'])$(id).addEventListener(id==='end-day'?'change':'input',times);
-  $('align-slot').addEventListener('click',times);
-  window.addEventListener('planchange',render);
-  window.addEventListener('rentalroutechange',times);
-  render();
+  for(const key of ['seven','four']){
+    const input=$('quote-'+key);
+    input.checked=new URLSearchParams(location.search).get(key)==='1';
+    input.addEventListener('change',()=>{
+      const url=new URL(location.href);
+      if(input.checked)url.searchParams.set(key,'1');
+      else url.searchParams.delete(key);
+      try{history.replaceState(null,'',url)}catch{}
+      render();
+    });
+  }
+  XJVehicle.observe(next=>{
+    const same=current?.line===next.line&&current.date===next.date;
+    current=next;
+    if(same)times();else render();
+  });
 })();

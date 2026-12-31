@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五人包车试算 · 新疆冬日路书</title>
+<meta name="description" content="比较整段包车和伊宁赛湖单日包车。按每天的接送时段与里程分别算超额费，参考价不写入预算。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.offer-foot,.offer-top{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+.offer-top{justify-content:space-between;margin-bottom:12px}
+.offer-top h2{margin:0}
+.offer-label{color:var(--pine);font-weight:650;font-size:.87rem;letter-spacing:.06em;margin-bottom:5px}
+.offer-method summary{font-size:.94rem;padding-block:6px}
+.rate-side{font-size:.87rem;color:var(--muted)}
+.offer-method p{margin:9px 0}
+article{min-width:0;scroll-margin-top:15px}
+article:target,details:target{outline:2px solid var(--pine);outline-offset:3px}
+#charter-offers{font-variant-numeric:tabular-nums}
+#charter-offers h3{line-height:1.45;margin:20px 0 4px}
+#charter-offers h4{font-size:1.02rem;margin:0 0 4px}
+#charter-offers p{margin:9px 0;line-height:1.7}
+#charter-offers .offer-foot{margin:9px 0 0;gap:6px 17px;font-size:.91rem}
+.hire-pair,.hire-day{display:flex;justify-content:space-between;gap:8px 16px;align-items:center}
+.hire-pair{flex-wrap:wrap}
+.hire-card{border:1px solid #c8ddd9;padding:15px 17px 13px;border-radius:15px;margin:10px 0;background:#fbfefd;break-inside:avoid}
+.hire-price{display:grid;text-align:right}
+.hire-price b{font-size:1.35rem;color:#106a60}
+@media(min-width:1000px){
+ #charter-offers #hire-single{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #hire-single .hire-price{display:flex;align-items:baseline;gap:11px;text-align:left}
+ #hire-single .hire-pair>div:first-child{flex:1 0 100%}
+}
+#hire-dates::after{content:" · 切换 ↑"}
+.hire-price span{font-size:.9rem}
+.hire-rows summary{color:#14645a;cursor:pointer;text-decoration:underline;text-underline-offset:.19em}
+.hire-math,.hire-day,.hire-rows{font-size:.91rem}
+.hire-day{border-top:1px dashed #d5e1df;padding:8px 0;line-height:1.6}
+.hire-day>div{display:grid}
+.hire-day>b{white-space:nowrap}
+.hire-day small{font-size:.88rem;color:#8b481e}
+#hire-short{margin-top:14px}
+#hire-long,#hire-single{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,407px),1fr));gap:0 14px;align-items:start}
+#hire-short-ok>.note{background:#eef5f3;border-color:#a5c8c0}
+@media(max-width:535px){
+ .hire-card{padding:13px}
+ .hire-price{display:flex;align-items:baseline;gap:11px;text-align:left}
+ #charter-offers .hire-pair>div:first-child{flex:1 0 100%}
+}
+@media print{.hire-card{padding:8px;margin:5px 0}.hire-card .offer-foot{display:none}}
+</style>
+<script src="assets/planner.js" defer></script>
+<script src="assets/roads.js" defer></script>
+<script src="assets/sun.js" defer></script>
+<script src="assets/nalati.js" defer></script>
+<script src="assets/days.js" defer></script>
+<script src="assets/vehicle.js" defer></script>
+<script src="assets/charter.js" defer></script>
+</head>
+<body class="vehicle-prices">
+<header class="wrap top">
+  <a href="rental.html">← 用车方案</a>
+  <nav aria-label="用车与行程"><a href="car-prices.html">租车实价</a><a href="days.html">七天行程</a><a href="budget.html">五人预算</a></nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">五人同行　/　价格依据</div>
+    <h1>五人包车试算</h1>
+    <p>比较整段包车和伊宁赛湖单日包车。按每天的接送时段与里程分别算超额费，参考价不写入预算。</p>
+  </section>
+  <div id="plan-switch"></div>
+  <noscript><p class="warn">请启用 JavaScript 查看对应日期的报价。也可以查阅<a href="docs/03-driving.md">车价与计算依据</a>。</p></noscript>
+  <section class="panel" id="charter-offers" aria-labelledby="charter-heading">
+    <div class="offer-top">
+      <div><div class="offer-label">携程包车游 · 2026/12/31 查询</div>
+        <h2 id="charter-heading">五人加司机，包车多少钱？</h2></div>
+      <a href="#plan-switch" id="hire-dates">换路线与出发日</a>
+    </div>
+    <p>按<a id="hire-days" href="days.html">当前行程</a>的每日接送时段和已量里程，试算一辆车的基础价与超时超公里费，由五人平摊。逐站路线、四驱雪地胎、行李空间和景区准入需下单前与司导确认。</p>
+    <p class="warn" id="hire-daylight" hidden></p>
+    <div id="hire-short" hidden>
+      <h3 id="hire-mode">只包赛湖当天</h3>
+      <p id="hire-short-block" class="warn" hidden></p>
+      <div id="hire-short-ok">
+        <p id="hire-span"></p>
+        <p class="note"><strong>只带当天用的包。</strong>原租车留在伊宁，租金照付，大箱留在连住的酒店。<a href="assets/charter/lake-bags.png" target="_blank" rel="noopener noreferrer">线路商务七座行李说明</a>列 6 位乘客、4 件标准行李。按 24 寸计，超过 24 寸每箱算两件，五人各一箱会超限。</p>
+        <p class="muted">下面三项只比较当天的包车费，采用路书时长。固定线路能否按这条路线走，先问承运方。</p>
+        <div id="hire-single"></div>
+        <p><strong>线路包车</strong>含燃油、停车、高速、路桥及跨城费。<a id="hire-lake-8" href="https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/prd-detail?dptCnm=%E4%BC%8A%E5%AE%81%E5%B8%82&amp;dptCid=529&amp;dptDate=2027-02-10&amp;dptTime=00%3A00&amp;queryType=1&amp;dptBizType=32&amp;title=1%E6%97%A5%E6%B8%B8%C2%B7%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%2B%E6%9E%9C%E5%AD%90%E6%B2%9F%E5%A4%A7%E6%A1%A5&amp;skuId=4933076&amp;lineId=91617&amp;lineType=204&amp;lineCode=204-91617&amp;lineCityId=529" data-date="2026-12-31" data-route="B" target="_blank" rel="noopener noreferrer">2 月 10 日线路详情</a><a id="hire-lake-9" href="https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/prd-detail?dptCnm=%E4%BC%8A%E5%AE%81%E5%B8%82&amp;dptCid=529&amp;dptDate=2027-02-11&amp;dptTime=00%3A00&amp;queryType=1&amp;dptBizType=32&amp;title=1%E6%97%A5%E6%B8%B8%C2%B7%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%2B%E6%9E%9C%E5%AD%90%E6%B2%9F%E5%A4%A7%E6%A1%A5&amp;skuId=4933076&amp;lineId=91617&amp;lineType=204&amp;lineCode=204-91617&amp;lineCityId=529" data-date="2026-12-31" data-route="B" target="_blank" rel="noopener noreferrer">2 月 11 日线路详情</a>写的是伊宁市区往返赛里木湖和果子沟大桥，三段合计约 364.6 公里。请先确认能否东门进、南门出，是否跑完所选湖岸，变更线路可能加价。</p>
+        <p><strong>按小时包车</strong>含燃油和司机服务，另付停车、高速、路桥及跨城费用。两类均要核对门票、车辆进景区费用和司机票，不能只看总价。</p>
+      </div>
+    </div>
+    <h3 id="hire-title">整段包车</h3>
+    <div id="hire-long"></div>
+    <p id="hire-guide"></p>
+    <a id="hire-change" href="rental.html#return-choice" hidden>调整乌市用车截止日 →</a>
+    <details class="offer-method" id="hire-alt" hidden>
+      <summary>伊宁五日包车还有 ¥4,820 的套餐，为什么暂不采用？</summary>
+      <p>两组日期的商务七座 <a href="assets/charter/small.png" target="_blank" rel="noopener noreferrer">10 小时 150 公里档</a>均为 ¥4,820。<a href="assets/charter/small-fees.png" target="_blank" rel="noopener noreferrer">超额规则</a>对每公里和每半小时都列 ¥119.50，图为初四组。等商家书面确认单位、实际费率和跨城条件后再比较。每天的额度不能挪到另一天。</p>
+    </details>
+    <details class="offer-method">
+      <summary>哪些钱没算？怎样重查和退订？</summary>
+      <p>整段包车按小时产品试算。含车辆、司机服务和燃油，另问跨城、高速、路桥、停车、接送范围、司机食宿、夜间和改线。餐食、门票及讲解另计。只看市区出发再送回市区，D1、D7 机场接送另算。</p>
+      <p>逐日计算，超出的里程向上取整至公里，超时按半小时向上取整。限行和等候可能占服务时间，页面的免费等候 30 分钟不抵超时。酒店偏移、市区、未量路段都需要再确认。超出页面免费取消时限后，样本均列扣订单全额。春节封路退款须另核。</p>
+      <p>打开<a href="https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/home" target="_blank" rel="noopener noreferrer" data-topic="租车包车" data-date="2026-12-31" data-route="ABC">携程包车游</a>，选当前上车城市和实际用车首日。按小时套餐需在详情页改天数和每日公里数，再看「费用 → 全部计费规则」内的商务七座一栏。价格截图均来自当次页面，不锁车。</p>
+    </details>
+    <div class="offer-foot">
+      <a href="rental.html#request">按路线复制询价稿 →</a>
+      <a href="rental.html#prices">填书面确认价 →</a>
+      <a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/03-driving.md#当地包车怎么算" target="_blank" rel="noopener noreferrer">原始价格与算例 ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><nav><a href="rental.html#request">按行程询价</a><a href="rental.html#prices">填写确认价</a><a href="rental.html#compare">看五人分摊</a><a href="index.html">回路书目录</a></nav></footer>
+</body>
+</html>

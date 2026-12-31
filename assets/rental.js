@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  if(!$('quotes')||window.XJVehicle?.redirected)return;
   const plan = window.XJ;
   const names = { self:'全程自驾', mixed:'自驾＋赛湖单日包车', charter:'全程包车' };
   const layouts = { '232':'七座 2+3+2', '223':'七座 2+2+3', '222':'六座 2+2+2' };
@@ -12,11 +13,7 @@
   const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
   let state, groups, east, kurd, hasLake, week, times;
   const canSplit = () => onLake() && !east && hasLake;
-  function carIssue(key=state.mode){
-    if(week[6].blocked) return '第六晚仍未回到机场城市。暂停原定车辆交接和比价，先确认续住、用车延期、改签及安全返程。';
-    if(state.endDay===5 && week[5].drive>0) return 'D6 仍有行车路段。改为 D6 还车或另约往返接送，再核用车总价。';
-    return times[key]?.issue||'';
-  }
+  const carIssue=(key=state.mode)=>XJVehicle.issue(week,state.endDay,times[key]);
   function adjustedRoute(original) {
     const days=week.slice(1,6).filter(d=>d.n<=state.endDay || d.drive>0);
     const places={urc:'乌市',turpan:'吐鲁番',yin:'伊宁',sayram:'赛湖东门',kurd:'库尔德宁',nalati:'那拉提',altay:'阿勒泰',buerjin:'布尔津',hemu:'禾木'};
@@ -272,20 +269,7 @@
     // Preview may differ from the budget mode. Use the quoted driver's
     // handoff times, exclude taxis and limit one-day service to D3.
     const days=key===state.mode?week:XJWeek.read(plan.line,plan.date,{...state,mode:key});
-    const warnings=[];
-    for(const {n} of times[key].service) {
-      const d=days[n-1],sun=d.lake?.daylight;
-      const notes=d.rows.filter(r=>r.kind==='road' && !r.taxi && r.caution).map(r=>r.title+'，'+r.caution);
-      if(sun && sun.margin<=0) {
-        const shortest=sun.liteMargin<=0;
-        const late=-(shortest?sun.liteMargin:sun.margin);
-        notes.push('按冬季车程上限，'+(sun.start===sun.rise?'等到日出 ':'')+hmDay(sun.start)+' 出发，'+(shortest?'即使少停':'照此停留')+
-          (late?'仍比 '+hmDay(d.lake.outBy)+' 出园目标晚 '+late+' 分钟。':'出园已无机动时间。'));
-      }
-      if(d.nt?.margin<=0)notes.push('预计 '+hmDay(d.nt.back)+' 回游客中心，距 17:30 返程提醒线已无余量。');
-      if(notes.length)warnings.push('D'+n+' '+notes.join(''));
-    }
-    return warnings.length?'这些时段仅供询价。'+warnings.join('')+'请另报白天能走完的缩线方案，说明道路管制时如何改线或取消。':'';
+    return XJVehicle.daylight(days,times[key]);
   }
   function timingNotice(daylight) {
     const key=state.kind,slot=times[key],issue=carIssue(key);
@@ -304,11 +288,11 @@
   function drawTrip() {
     week=XJWeek.read(plan.line,plan.date,state);
     times=Object.fromEntries(modes().map(key=>[key,timing(key)]));
-    if(window.XJCharter){
-      const issues=Object.fromEntries(modes().map(key=>[key,carIssue(key)]));
-      XJCharter.draw({line:plan.line,date:plan.date,endDay:state.endDay,times,mixed:canSplit(),
-        issues,warning:daylightNote('charter'),week});
-    }
+    const base={A:[2334,1974],B:[2475,2395],C:[5055,4985]}[plan.line][plan.date-8];
+    const hire={A:state.endDay===5?3552:4440,B:6326,C:6025}[plan.line];
+    const city=plan.lines[plan.line]+' · ';
+    $('car-base').textContent=city+'D2–D6 七座 SUV '+plan.money(base)+' 起';
+    $('charter-base').textContent=city+'商务七座 '+(state.endDay-1)+' 天 '+plan.money(hire)+' 起';
     const r = route();
     for (const line of ['A','B','C']) $('references-'+line).hidden = plan.line !== line;
     $('route-info').textContent = plan.line+' 线 · '+r.path+'。按路书'+r.km+'。';
@@ -575,13 +559,11 @@
     // Preserve those fields and the prior choice while that option is unavailable.
     const mixedChoice = key => onLake() && (data[key] === 'mixed' || data.suspended?.[key] === true);
     const choice = key => mixedChoice(key) ? (canSplit() ? 'mixed' : 'self') : modes().includes(data[key]) ? data[key] : 'self';
-    const validTime = (s,fallback) => typeof s === 'string' && (s === '' || clock.test(s)) ? s : fallback;
     state = {
       mode:choice('mode'), kind:choice('kind'),
       branch:current, carKey, suspended:{mode:!canSplit() && mixedChoice('mode'), kind:!canSplit() && mixedChoice('kind')},
       layout:typeof data.layout === 'string' && Object.hasOwn(layouts,data.layout) ? data.layout : '232',
-      pickup:validTime(data.pickup,week[1].carStart<1440&&!week[1].extra?hm(week[1].carStart):'10:00'), dropoff:validTime(data.dropoff,'18:00'),
-      endDay:plan.line === 'A' && data.endDay === 5 ? 5 : 6,
+      ...XJVehicle.slot(data,week),
       values:{}, checks:{}, basis:{}, bagBasis:{}, limits:{}, duty:{}, checkedDuty:{}
     };
     groups = formGroups();

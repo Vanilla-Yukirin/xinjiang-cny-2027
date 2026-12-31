@@ -12,7 +12,7 @@
 
 [第五人从哪里出发](docs/08-airports.md#第五人从哪里出发)　四地各一人时，对照第五人五种出发地的含税总额。也可在[试选页](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html)任意留一个人待定，展开两张表切换城市。不同城市可能共用同一段航班，超出当时余位或单笔限购的组合只作试算。
 
-**五人只用一辆车。** 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md#当地包车怎么算)。[按分时行程算包车费](rental.html?line=B&date=8#charter-offers)，区分固定线路、按小时和整段包车。[对照 19 份机场租车明细](rental.html#rental-offers)，按两组日期核对实际取还、基础保障、送取车、押金与取消时间。
+**五人只用一辆车。** 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md#当地包车怎么算)。[按分时行程算包车费](charter.html?line=B&date=8#charter-offers)，区分固定线路、按小时和整段包车。[对照 19 份机场租车明细](car-prices.html#rental-offers)，按两组日期核对实际取还、基础保障、送取车、押金与取消时间。
 
 ## 按用途打开
 
@@ -23,6 +23,8 @@
 | 看线路与日程 | [三线总图](trip.html) · [伊宁](ili.html) · [乌鲁木齐](urumqi.html) · [阿勒泰](altay.html) · [七日时间表](days.html) |
 | 查景区和道路 | [赛里木湖](sayram.html) · [那拉提](nalati.html) · [地图与补给](maps.html) · [预约与电话](entry.html) |
 | 分开查交通 | [每人选票](flights.html) · [到齐、早走与返工](arrival.html) · [周边机场、火车与站场接驳](rail.html) |
+| 比较用车 | [选车、试装和分摊](rental.html) · [租车实价与门店](car-prices.html) · [当地包车](charter.html) |
+| 安排食宿和开销 | [六晚住宿](hotels.html) · [七天餐饮](food.html) · [五人账本](budget.html) |
 | 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工和应急](checklist.html) |
 | 回看原始材料 | [小红书与评论](stories.html) · [来源](sources.html) · [元旦原案](original.html) · [逐项审阅](review.html) · [12 月 31 日合订版](book.html) |
 

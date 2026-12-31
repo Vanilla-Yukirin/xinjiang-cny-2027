@@ -61,15 +61,15 @@
 
 ## 一辆车怎么选
 
-2026 年 12 月 31 日用 EgoLite 在[携程租车](https://m.ctrip.com/xtaro/car/home)查询两组实际取还日期，共 [19 份报价与六张结果页截取](../rental.html?line=B&date=8#rental-offers)。价格是查阅时的平台合计，交车时的驱动、座椅布局、冬胎及景区道路保障要再与门店确认。预授权押金不计入租金。不同日期、地点、租期的总价不可直接当作日租比价。
+2026 年 12 月 31 日用 EgoLite 在[携程租车](https://m.ctrip.com/xtaro/car/home)查询两组实际取还日期，共 [19 份报价与六张结果页截取](../car-prices.html?line=B&date=8#rental-offers)。价格是查阅时的平台合计，交车时的驱动、座椅布局、冬胎及景区道路保障要再与门店确认。预授权押金不计入租金。不同日期、地点、租期的总价不可直接当作日租比价。
 
-- [伊宁初三组](../rental.html?line=B&date=8#rental-offers)唐 2,475 元、汉兰达 2,762 元。[初四组](../rental.html?line=B&date=9#rental-offers)同两款分别为 2,475、2,395 元。配置页若同时列两驱与四驱，按未锁定四驱处理。六座仅作备选，不能默认把第三排全放平。
-- [乌市](../rental.html?line=A&date=8#rental-offers)和[阿勒泰](../rental.html?line=C&date=8#rental-offers)可在同页切换日期，查看费用、押金与退改。禾木进山另按上文冬季提示核验。
+- [伊宁初三组](../car-prices.html?line=B&date=8#rental-offers)唐 2,475 元、汉兰达 2,762 元。[初四组](../car-prices.html?line=B&date=9#rental-offers)同两款分别为 2,475、2,395 元。配置页若同时列两驱与四驱，按未锁定四驱处理。六座仅作备选，不能默认把第三排全放平。
+- [乌市](../car-prices.html?line=A&date=8#rental-offers)和[阿勒泰](../car-prices.html?line=C&date=8#rental-offers)可在同页切换日期，查看费用、押金与退改。禾木进山另按上文冬季提示核验。
 - [四人和六人实装记录](../stories.html#X13)只能帮助判断要问哪些问题。自驾共五人，优先 2+3+2 七座 SUV，第二排坐三人，第三排全部放倒。包车要按五名乘客加司机试装，先核第三排占座、行李舱尺寸和雪具，再比较全程包车与只包环湖日的实际费用。
 
 ## 当地包车怎么算
 
-2026 年 12 月 31 日通过 EgoLite 打开[携程包车游](https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/home)，核了 2027 年 2 月两组出发日。下表按一辆车、五名乘客另加司机。点日期可看当时的七座价格，点费率可看对应车型栏。按小时套餐的临时询价地址不宜分享，复查时选上车城市、下表首日，在「按小时包车」详情修改天数、公里数，查看「全部计费规则」。[路书按当天安排逐日重算](../rental.html?line=B&date=8#charter-offers)。
+2026 年 12 月 31 日通过 EgoLite 打开[携程包车游](https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/home)，核了 2027 年 2 月两组出发日。下表按一辆车、五名乘客另加司机。点日期可看当时的七座价格，点费率可看对应车型栏。按小时套餐的临时询价地址不宜分享，复查时选上车城市、下表首日，在「按小时包车」详情修改天数、公里数，查看「全部计费规则」。[路书按当天安排逐日重算](../charter.html?line=B&date=8#charter-offers)。
 
 |上车和回程城市|初三飞抵组|初四飞抵组|商务七座基础价|每日套餐|按默认已量部分试算|
 |---|---|---|---:|---|---:|

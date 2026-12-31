@@ -118,5 +118,14 @@
     }
     rows.append(card(daily(1266,10,300,'按小时 · 商务七座',prefix+'day'),times.mixed,issues.mixed));
   }
-  window.XJCharter=Object.freeze({draw});
+  if(!$('hire-long'))return;
+  XJVehicle.observe(({line,date,vehicle,mixed,week})=>{
+    const {endDay}=vehicle, times={},issues={};
+    for(const mode of mixed?['mixed','charter']:['charter']){
+      times[mode]=XJWeek.carTime(line,date,{...vehicle,mode});
+      issues[mode]=XJVehicle.issue(week,endDay,times[mode]);
+    }
+    const warning=XJVehicle.daylight(XJWeek.read(line,date,{...vehicle,mode:'charter'}),times.charter);
+    draw({line,date,endDay,times,mixed,issues,warning,week});
+  });
 })();
