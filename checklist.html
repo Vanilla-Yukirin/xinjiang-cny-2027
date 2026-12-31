@@ -17,7 +17,7 @@
 .check-page .check-links{font-size:14px;gap:10px 17px}
 .check-page .check-buttons button,.check-page .check-filter button{min-height:42px}
 .check-page :is(.check-team,.check-next,.check-toolbar,.check-filter,.check-sub,.check-sources,.check-save,.check-links){margin-top:14px}
-.check-page :is(.check-sub,.check-sources,.check-entry p,.check-members p,.check-mode,.hotline span,.check-print){font-size:14px;color:var(--muted)}
+.check-page :is(.check-sub,.check-sources,.check-entry p,.check-members p,.check-mode,.check-print){font-size:14px;color:var(--muted)}
 .check-page .check-sub{margin-bottom:10px}
 .check-page .check-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px}
 .check-page .check-time{color:var(--pine);font-size:14px;letter-spacing:.02em}
@@ -46,16 +46,6 @@
 .check-page .check-sources{display:flex;flex-wrap:wrap;gap:8px 17px}
 .check-page .check-sources a{padding:5px 0}
 .check-page .check-print{display:none}
-.check-page .check-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
-.check-page .hotlines{display:grid;gap:10px}
-.check-page .hotline{background:#eef6f2;border-radius:10px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
-.check-page .hotline .number{font-size:19px;line-height:1.35;font-weight:700;text-decoration:none;white-space:nowrap}
-.check-page .hotline span{display:block}
-.check-page .hotline .evidence{font-size:13px}
-.check-page .check-exit{font-size:14px}
-.check-page .check-exit ol{padding-left:20px}
-.check-page .check-exit li+li{margin-top:9px}
-.check-page .check-exit p{margin-top:10px}
 .check-page .check-stage{padding:0;position:relative}
 .check-page .stage-label{padding:15px 21px;background:#e7f2ee;border-radius:15px 15px 0 0;color:#174d4c}
 .check-page .stage-label h3{font-size:18px}
@@ -85,7 +75,6 @@
 .check-page .check-danger{color:var(--rust)}
 .check-page #check-results{font-size:14px;color:var(--muted)}
 @media(max-width:780px){
- .check-page .check-grid{grid-template-columns:1fr}
  .check-page .check-team{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .check-page .check-team button{padding:10px}
  .check-page .check-entry{grid-template-columns:1fr;gap:8px}
@@ -116,7 +105,7 @@
  .check-page .check-entry[hidden]{display:grid!important}
  .check-page .one-person[hidden]{display:flex!important}
  .check-page :is(.check-stage,.panel){break-inside:auto;padding:0;border:none;margin:8px 0}
- .check-page :is(.check-entry,.check-members,.hotline,.check-exit){break-inside:avoid}
+ .check-page :is(.check-entry,.check-members,#print-help-summary){break-inside:avoid}
  .check-page .stage-label{border-block:1px solid #777;padding:4px 0;break-after:avoid}
  .check-page .check-entry{grid-template-columns:1fr auto;padding:4px 0;gap:8px}
  .check-page .check-members{padding:4px 0}
@@ -127,10 +116,7 @@
  .check-page :is(.check-entry.done label,.one-person.done)::before{content:"☑"}
  .check-page .check-entry.skipped label::before{content:"—"}
  .check-page .check-entry p{margin:1px 0 0 18px}
- .check-page :is(.check-entry p,.check-members p,.check-entry strong,.one-person,.hotline span,.hotline .number,.check-exit,.check-fine){font-size:9.5pt;line-height:1.4;color:#111}
- .check-page .check-grid{grid-template-columns:1fr 1.4fr;gap:12px}
- .check-page .hotlines{gap:4px}
- .check-page .hotline{padding:4px 0}
+ .check-page :is(.check-entry p,.check-members p,.check-entry strong,.one-person,.check-fine){font-size:9.5pt;line-height:1.4;color:#111}
  .check-page .stage-label h3{font-size:12pt}
 }
 </style>
@@ -138,7 +124,7 @@
 <body class="check-page">
 <header class="wrap top">
  <a href="index.html">← 路书目录</a>
- <nav aria-label="出发准备"><a href="days.html">七日安排</a><a href="packing.html">打包行李</a><a href="budget.html">五人预算</a></nav>
+ <nav aria-label="出发准备"><a id="road-exit" href="detour.html#road-exit"><strong>封路与求助 →</strong></a><a href="days.html">七日安排</a><a href="packing.html">打包行李</a><a href="budget.html">五人预算</a></nav>
 </header>
 <main class="wrap">
  <section class="hero">
@@ -182,27 +168,16 @@
   <nav class="check-links" aria-label="清单跳转">
    <a href="#assignments">五人分工</a><a href="#cutoffs">住宿退改</a>
    <a href="#timeline">预约时间线</a>
-   <a href="#road-exit">封路与电话</a>
+   <a id="hotlines" href="detour.html#hotlines">应急电话与路况 →</a>
    <a href="#check-actions">复制和打印</a>
   </nav>
  </section>
- <section class="panel" id="road-exit" aria-labelledby="exit-title">
-  <div class="check-head">
-   <h2 id="exit-title">遇到封路，先看这里</h2>
-   <span class="pill" id="check-line"></span>
-  </div>
-  <div class="check-grid">
-   <div id="hotlines" class="hotlines"></div>
-   <div class="check-exit">
-    <strong>出发和返程前各查一次</strong>
-    <p>查微信“新疆路网”、<a href="http://cxfw.jtyst.xinjiang.gov.cn/" target="_blank" rel="noopener noreferrer">交通出行网</a>、<a href="https://www.weather.com.cn/xinjiang/" target="_blank" rel="noopener noreferrer">新疆天气</a>、交警与景区公告。管制、风吹雪影响辨路、驾驶员疲劳或车辆不合要求时，停止相应行程。</p>
-    <ol id="exit-plan"></ol>
-    <p>遇到管制按现场指引行动。回程受阻先找可安全停留的地点，联系车行、酒店和航司。求助时说清道路、行驶方向、附近标志和人数。</p>
-    <p class="check-fine"><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml" target="_blank" rel="noopener noreferrer">交通厅出行指南</a> · <a href="https://www.yining.gov.cn/yining/wtjjgzf/202601/6483289efc7e4de1a969878c5c7da9c6.shtml" target="_blank" rel="noopener noreferrer">冬季风险提示</a></p>
-   </div>
-  </div>
-  <p class="check-fine">电话取自路书所列资料，未拨测。可离线查看号码，拨号需通信信号。当前路况和开放时段须另查。</p>
- </section>
+ <aside class="check-print" id="print-help-summary" aria-label="封路与求助">
+  <strong>路况与求助</strong>
+  <p id="print-phones"></p>
+  <ol id="print-exits"></ol>
+  <p>按现场指引找安全停留点。求助时说清道路、行驶方向、附近标志和人数。号码未拨测，拨号需信号。</p>
+ </aside>
  <section class="panel" id="assignments" aria-labelledby="assign-title">
   <div class="check-head">
    <h2 id="assign-title">五人分工</h2>

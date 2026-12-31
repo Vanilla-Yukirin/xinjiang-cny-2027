@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封路与求助 · 新疆冬日路书</title>
+<meta name="description" content="新疆冬季自驾途中查路况、找救援。按所选路线和日期查看封路时的停留地点、退改联系顺序和返城路线。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.wrap{width:min(880px,93%)}
+.top{padding-block:12px}
+.hero{padding:18px 20px}
+h1{font-size:clamp(25px,5vw,34px);margin:0}
+.hero p{margin-top:8px;font-size:15px}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 8px}
+.calls a{color:var(--ink);font-size:14px;background:#fff;border-radius:12px;padding:9px 6px;line-height:1.35;text-align:center;text-decoration:none}
+.calls a:hover{background:#fff3de}
+.calls strong{display:block;font:700 26px/1.2 "Segoe UI",sans-serif;letter-spacing:.06em;color:var(--pine)}
+.hero nav,.links{font-size:14px;gap:4px 16px}
+.hero nav a,.links a{display:inline-flex;align-items:center;min-height:36px}
+.hero .fine{font-size:13px;margin:0}
+#plan-switch{margin-block:12px}
+.panel{margin:12px 0;padding:16px 20px}
+.panel .row{justify-content:space-between}
+.panel h2{font-size:19px;margin:0}
+#exit-plan{margin-block:10px}
+#exit-plan li::marker{color:var(--pine);font-weight:700}
+#exit-plan li+li{margin-top:7px}
+#scene-calls:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin-block:10px}
+.scene{background:var(--pale);padding:8px 12px;border-radius:10px}
+.scene a:first-child{display:flex;justify-content:space-between;min-height:42px;align-items:center;gap:4px 8px;flex-wrap:wrap;text-decoration:none;font-size:15px}
+.scene b{font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scene a+a{font-size:13px}
+.changes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.changes div{border-top:2px solid var(--line);padding-top:7px}
+.changes p{font-size:14px;margin-top:4px}
+@media(max-width:610px){
+ .hero,.panel{padding:14px}
+ .hero nav,.links{gap:0 12px}
+ .changes{grid-template-columns:1fr}
+ .changes div{border-width:1px}
+ .calls{margin-top:10px}
+}
+@media print{
+ #plan-switch,.no-print{display:none!important}
+ .hero,.panel{padding:8px 0}
+ .calls a,.scene{border:1px solid #999}
+ .hero :is(p,a),.calls strong{color:#111}
+ .changes{grid-template-columns:repeat(3,1fr)}
+ .panel,.calls,.scene{break-inside:avoid}
+}
+</style>
+</head>
+<body id="detour">
+<header class="wrap top">
+ <a href="checklist.html">← 行前清单</a>
+ <nav aria-label="途中工具"><a href="maps.html">分段地图</a><a href="days.html#offline">随车卡</a><a href="index.html">目录</a></nav>
+</header>
+<main class="wrap" id="road-exit">
+ <section class="hero" id="hotlines" aria-labelledby="help-title">
+  <h1 id="help-title">封路与求助</h1>
+  <p>先找安全停留点，听从现场指引。求助时说清道路、行驶方向、附近标志和人数。</p>
+  <div class="calls" id="road-calls"></div>
+  <nav class="row" aria-label="电话与路况依据" id="road-info"></nav>
+  <p class="fine">号码未拨测。拨号要有信号，查实时路况要联网。也可查微信「新疆路网」、交警与景区公告。</p>
+  <noscript><p>请在<a href="entry.html#drive">路书电话表</a>查路况和景区电话。启用 JavaScript 后可按行程查看处置步骤。</p></noscript>
+ </section>
+ <div id="plan-switch"></div>
+ <section class="panel" aria-labelledby="exit-title">
+  <div class="row"><h2 id="exit-title">这段路不通怎么办</h2><span id="check-line" class="pill" aria-live="polite"></span></div>
+  <ol id="exit-plan"></ol>
+  <div id="scene-calls"></div>
+  <p class="muted" id="village-call" hidden>进村车位、末班接驳和行李先问住宿方与喀纳斯景区。</p>
+  <nav class="links row" aria-label="沿线公告与返程地图" id="exit-links"></nav>
+  <p class="muted">地图只供核对方向。遇管制、风吹雪影响辨路、驾驶员疲劳或车辆不合要求时，暂停行程。</p>
+ </section>
+ <section class="panel" aria-labelledby="delay-title">
+  <div class="row"><h2 id="delay-title">今天回不去，先联系谁</h2><a href="days.html" class="no-print">调整行程 →</a></div>
+  <div class="changes">
+   <div><strong>住宿</strong><p>先问当地能否续住，再联系下一站酒店，确认取消期限和费用。<a href="checklist.html#cutoffs">查退改截止</a></p></div>
+   <div><strong>车行或司机</strong><p>改约还车或接送，问清延期费用、保险有效期和救援范围。<a href="rental.html#check">查用车约定</a></p></div>
+   <div><strong>航空公司</strong><p>可能误机就尽快核对改签和费用。重新确认送机时间，别赶夜路。<a href="flights.html#group">核五人航班</a></p></div>
+  </div>
+  <p class="note" style="margin-top:12px">车行、保险、酒店和航司电话按订单另存。出发前把<a href="days.html#offline">离线随车卡</a>下载到手机，改过行程就重新下载。</p>
+ </section>
+ <footer class="row"><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml" target="_blank" rel="noopener noreferrer">交通厅出行指南</a><a href="entry.html#drive">自驾与预约依据</a><a href="weather.html">天气和路况</a><button type="button" id="print-help">打印本页</button></footer>
+</main>
+<script src="assets/planner.js"></script>
+<script src="assets/sun.js"></script>
+<script src="assets/nalati.js"></script>
+<script src="assets/days.js"></script>
+<script src="assets/contacts.js"></script>
+<script src="assets/checklist.js"></script>
+</body>
+</html>

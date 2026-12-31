@@ -85,7 +85,7 @@ window.XJLight = (() => {
       (stations.length&&missing.length?'<p>'+compact(missing)+' · 暂无对应站点常年值</p>':'')+
       (codes.length?'<p>看近三年 2 月格点估算　'+codes.map(k=>'<a href="weather.html?line='+XJ.line+'&amp;date='+XJ.date+'&amp;spot='+k+'">'+compact([k])+'</a>').join(' · ')+'</p>':'')+
       '<p>'+external('https://www.weather.com.cn/xinjiang/','新疆天气')+' · '+
-      external('http://cxfw.jtyst.xinjiang.gov.cn/','路网信息')+' · <a href="entry.html#drive">景区公告</a> · <a href="checklist.html?line='+XJ.line+'&amp;date='+XJ.date+'#road-exit">封路与电话</a></p></div>';
+      external('http://cxfw.jtyst.xinjiang.gov.cn/','路网信息')+' · <a href="entry.html#drive">景区公告</a> · <a href="detour.html?line='+XJ.line+'&amp;date='+XJ.date+'#road-exit">封路与电话</a></p></div>';
   }
 
   const climate={

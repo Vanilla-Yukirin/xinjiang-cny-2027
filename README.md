@@ -25,7 +25,7 @@
 | 分开查交通 | [每人选票](flights.html) · [到齐、早走与返工](arrival.html) · [周边机场、火车与站场接驳](rail.html) |
 | 比较用车 | [选车、试装和分摊](rental.html) · [租车实价与门店](car-prices.html) · [当地包车](charter.html) |
 | 安排食宿和开销 | [六晚住宿](hotels.html) · [七天餐饮](food.html) · [五人账本](budget.html) |
-| 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工和应急](checklist.html) |
+| 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工清单](checklist.html) · [封路与应急电话](detour.html) |
 | 回看原始材料 | [小红书与评论](stories.html) · [来源](sources.html) · [元旦原案](original.html) · [逐项审阅](review.html) · [12 月 31 日合订版](book.html) |
 
 ## 三条线只选一条
@@ -96,7 +96,7 @@
 在[七天时间表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=B#d3)里切换伊宁往返和 D2 提前住赛湖东门两种方案。若 D3 只有一人能开车，先核实东门外能否住宿，再比较自驾分两天、伊宁往返请司机和取消环湖。另可在 D4 把那拉提两晚整段换成库尔德宁。切换后重核车、房、预约和景点费用。从时间表进入环湖详图会带入当日时刻、常规或少停，以及月亮湾选项。
 
 - [x] 核三条路线的主要交通、景区规则和冬季风险，核对原路书。
-[分配五人的出发清单](https://vanilla-yukirin.github.io/xinjiang-cny-2027/checklist.html)　给每项任务选负责人，按北京时间查看建议查票日、实际填写的退改截止。遇到管制可在[道路与景区电话](https://vanilla-yukirin.github.io/xinjiang-cny-2027/checklist.html#road-exit)查发布方与号码。任务进度仅保存在本机，复制摘要与同伴同步。
+[分配五人的出发清单](https://vanilla-yukirin.github.io/xinjiang-cny-2027/checklist.html)　给每项任务选负责人，按北京时间查看建议查票日、实际填写的退改截止。遇到管制可在[道路与景区电话](https://vanilla-yukirin.github.io/xinjiang-cny-2027/detour.html#road-exit)查发布方与号码。任务进度仅保存在本机，复制摘要与同伴同步。
 
 - [x] 分开查江西、杭州、温州、上海两场的候选航班，保留广州为备选。
 - [ ] **锁定日期前**　确认江西机场、各地人数和驾驶员能承担的雪路车程，比较一辆 SUV 自驾与当地包车。若无人有把握开雪路，选有资质的包车或删去相应路段。

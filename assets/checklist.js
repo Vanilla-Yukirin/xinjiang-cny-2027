@@ -157,14 +157,91 @@
     return '<a class="'+cls+'" href="'+url+'"'+extra+'>'+name+'</a>';
   }
   const links = keys=>keys.map(k=>link(k)).join('');
+  // Hash navigation can leave an earlier route/date in the same tab's history.
+  const initial={line:XJ.line,date:XJ.date};
+  window.addEventListener('popstate',()=>{
+    const params=new URLSearchParams(location.search);
+    const line=params.get('line')||initial.line, day=Number(params.get('date'))||initial.date;
+    if(line!==XJ.line||day!==XJ.date)XJ.choose(line,day);
+  });
+
+  // The emergency page shares the itinerary, contacts and closure decisions with
+  // print and export. It never builds tasks or saves checklist progress.
+  let displayedPlan;
   function emergency(){
-    text('check-line',XJ.line+' 线 · '+XJ.lines[XJ.line]);
-    $('hotlines').innerHTML=phones().map(([name,number,ref])=>
-      `<div class="hotline"><div><strong>${name}</strong><span>${link(ref,'evidence')}</span></div>
-        <a class="number" href="tel:${number.replaceAll('-','')}" aria-label="拨打${name} ${number}">${number}</a></div>`).join('')+
-      (route.nights?'<p class="check-fine">进村车位及接驳先问住宿方和“喀纳斯景区”。'+link('village')+'</p>':'');
-    $('exit-plan').innerHTML=exits().map(s=>'<li>'+s+'</li>').join('');
+    route=routePlan();
+    const snapshot=JSON.stringify([XJ.line,XJ.date,route.key,route.week[4].ahe?.note]);
+    if(snapshot===displayedPlan)return;
+    const query='?line='+XJ.line+'&amp;date='+XJ.date;
+    const map=(id,label)=>'<a href="maps.html'+query+'#'+id+'">'+id+' '+label+'</a>';
+    const calls=[],scenes=[],directions=[];
+    for(const [name,number,ref] of phones()){
+      const tel='tel:'+number.replaceAll('-','');
+      if(ref==='rescue'){
+        calls.push('<a href="'+tel+'">'+name+'<strong>'+number+'</strong></a>');
+      }else{
+        scenes.push('<div class="scene"><a href="'+tel+'">'+name+'<b>'+number+'</b></a>'+link(ref)+'</div>');
+      }
+    }
+    $('road-calls').innerHTML=calls.join('');
+    $('road-info').innerHTML=links(['road','weather','rescue','risk']);
+    $('scene-calls').innerHTML=scenes.join('');
+    for(const ref of $('scene-calls').querySelectorAll('a[href*=".html#"]')){
+      const dest=new URL(ref.href);
+      dest.searchParams.set('line',XJ.line);
+      dest.searchParams.set('date',XJ.date);
+      ref.href=dest.href;
+    }
+    $('village-call').hidden=!route.nights;
+    text('check-line',XJ.line+' · '+XJ.lines[XJ.line]+' · '+date(0)+'–'+date(6));
+    const notes=exits();
+    if(XJ.line==='A'){
+      directions.push(link('wind'));
+      if(route.turpan)directions.push(map('M14','坎儿井回乌市'));
+      if(route.week[1].variant!=='stay'||route.week[5].variant==='tianchi')directions.push(link('pool'),map('M23','天池回乌市'));
+    }else if(XJ.line==='B'){
+      if(!route.cancel||route.east){
+        directions.push(link('gorge'),map('M37','东门外回伊宁'));
+        if(!route.cancel)directions.push(map('M02','南门回伊宁'));
+      }
+      if(route.swanBack)directions.push(map('M25','天鹅泉回伊宁'));
+      else if(route.forest)directions.push(link('forest'),map('M28','库尔德宁回伊宁'));
+      else if(route.week[3].place==='nalati')directions.push(map('M20','那拉提回伊宁'));
+      if(!directions.length)directions.push(map('M05','伊宁去机场'));
+    }else{
+      if(route.nights)directions.push(link('village'),link('mountain'),link('blocked'),map('M21','禾木回布尔津'));
+      if(route.week[1].place==='buerjin')directions.push(map('M22','布尔津回阿勒泰'));
+      else directions.push(map('M26','阿勒泰去机场'));
+      const ahe=route.week[4].ahe;
+      if(ahe)notes.push(ahe.rule+ahe.note);
+    }
+    $('exit-plan').innerHTML=notes.map(s=>'<li>'+s+'</li>').join('');
+    $('exit-links').innerHTML=directions.join('');
+    displayedPlan=snapshot;
   }
+  if($('detour')){
+    $('print-help').addEventListener('click',()=>window.print());
+    window.addEventListener('planchange',emergency);
+    window.addEventListener('pageshow',e=>{ if(e.persisted) emergency(); });
+    window.addEventListener('storage',e=>{ if(!e.key||e.key.includes('/'+XJ.line+'/'+XJ.date+'/')) emergency(); });
+    window.addEventListener('focus',emergency);
+    emergency();
+    return;
+  }
+
+  // Replace only the two retired anchors, including links in older offline cards.
+  function forwardExit(){
+    if(!['#road-exit','#hotlines'].includes(location.hash))return false;
+    const url=new URL('detour.html',location.href);
+    url.search=location.search;
+    url.hash=location.hash;
+    url.searchParams.set('line',XJ.line);
+    url.searchParams.set('date',XJ.date);
+    location.replace(url.href);
+    return true;
+  }
+  window.addEventListener('hashchange',forwardExit);
+  if(forwardExit())return;
 
   function iliDays(){
     const east=route.east, forest=route.forest;
@@ -727,7 +804,9 @@
     const path='?line='+XJ.line+'&date='+XJ.date;
     $('review-stays').href='hotels.html'+path;
     $('check-trip-links').innerHTML=[2,3,4,5,6].map(d=>'<a href="days.html'+path.replace('&','&amp;')+'#d'+d+'">改 D'+d+' 行程 →</a>').join('');
-    emergency();
+    for(const anchor of ['road-exit','hotlines'])$(anchor).href='detour.html'+path+'#'+anchor;
+    text('print-phones',phones().map(([name,number])=>name+' '+number).join(' · '));
+    $('print-exits').innerHTML=exits().map(s=>'<li>'+s+'</li>').join('');
     $('check-vehicle').innerHTML=available().map(k=>`<option value="${k}">${modes[k]}</option>`).join('');
     build();
     if(changed) save();

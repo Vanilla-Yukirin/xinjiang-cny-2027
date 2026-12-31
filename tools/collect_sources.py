@@ -26,7 +26,7 @@ PAGES = {
     "winter.html": "冬季穿搭", "review.html": "原案复核",
     "trip.html": "路线总览", "flights.html": "机票比选", "arrival.html": "集合与返工", "rail.html": "机铁接驳", "days.html": "分时行程",
     "hotels.html": "住宿", "rental.html": "五人用车", "car-prices.html": "租车实价", "charter.html": "包车试算", "budget.html": "预算",
-    "checklist.html": "行前检查", "packing.html": "行李", "stories.html": "冬游笔记",
+    "checklist.html": "行前检查", "detour.html": "封路与求助", "packing.html": "行李", "stories.html": "冬游笔记",
     "maps.html": "分段地图", "food.html": "七天餐饮", "compare.html": "方案比较", "weather.html": "二月气温",
 }
 DOCS = ("", "机票", "七天路线", "冬季自驾", "高德分段", "费用依据", "小红书", "旧案复核", "三地航班", "住宿查价")
