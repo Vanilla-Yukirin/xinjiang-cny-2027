@@ -33,6 +33,7 @@ PUBLIC_QUERIES = {
     "www.amap.com": "fname flat flon fid fpoitype dname dlat dlon did dpoitype policy type query",
     "www.xiaohongshu.com": "keyword", "flights.ctrip.com": "depdate",
     "m.ly.com": "ch if of refid sid", "www.1hai.cn": "isLimitRules menuId",
+    "m.ctrip.com": "dptCnm dptCid dptDate dptTime queryType dptBizType title skuId lineId lineType lineCode lineCityId",
     "help.ctrip.com": "hotCqId", "flights.ch.com": "GAT", "www.ch.com": "hasHead",
     "touch.piao.qunar.com": "id", "app.xinhuanet.com": "articleId",
     "finance.sina.cn": "wm", "kandian.sina.cn": "from",
@@ -237,6 +238,13 @@ def describe(url, entries, snapshots):
         record.update(topic=topic or subject, kind=kind, when=action, limit=limit)
         return record
 
+    if host == "m.ctrip.com" and "/xtaro-chartered/" in p.path:
+        day = params.get("dptDate", [""])[0]
+        if day:
+            record.update(title=f"赛里木湖与果子沟大桥 · {day} 包车", lines="B")
+        record["date"] = "2026-12-31 逐档查看"
+        return finish("租车包车", "携程包车", BOOK,
+                      "每个服务日单独计算超额。先向承运方核实车型、进园、改线和退改，价格与库存会变化。")
     if host == "flights.ctrip.com":
         flight = re.fullmatch(r"/online/list/oneway-(\w{3})-(\w{3})", p.path)
         dep = params.get("depdate", [""])[0]

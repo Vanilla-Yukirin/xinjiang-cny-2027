@@ -258,23 +258,48 @@
     if(XJWeek.carTime(plan.line,plan.date,revised).issue)return null;
     return {pickup,dropoff,endDay};
   }
-  function timingNotice() {
+  function daylightNote(key) {
+    if(key==='self')return '';
+    // Preview may differ from the budget mode. Use the quoted driver's
+    // handoff times, exclude taxis and limit one-day service to D3.
+    const days=key===state.mode?week:XJWeek.read(plan.line,plan.date,{...state,mode:key});
+    const warnings=[];
+    for(const {n} of times[key].service) {
+      const d=days[n-1],sun=d.lake?.daylight;
+      const notes=d.rows.filter(r=>r.kind==='road' && !r.taxi && r.caution).map(r=>r.title+'，'+r.caution);
+      if(sun && sun.margin<=0) {
+        const shortest=sun.liteMargin<=0;
+        const late=-(shortest?sun.liteMargin:sun.margin);
+        notes.push('按冬季车程上限，'+(sun.start===sun.rise?'等到日出 ':'')+hmDay(sun.start)+' 出发，'+(shortest?'即使少停':'照此停留')+
+          (late?'仍比本团 '+hmDay(d.lake.outBy)+' 出园目标晚 '+late+' 分钟。':'出园已无机动时间。'));
+      }
+      if(d.nt?.margin<=0)notes.push('预计 '+hmDay(d.nt.back)+' 回游客中心，本团 17:30 前返程已无余量。');
+      if(notes.length)warnings.push('D'+n+' '+notes.join(''));
+    }
+    return warnings.length?'这些时段仅供询价。'+warnings.join('')+'请另报白天能走完的缩线方案，说明道路管制时如何改线或取消。':'';
+  }
+  function timingNotice(daylight) {
     const key=state.kind,slot=times[key],issue=carIssue(key);
     const ref=plan.read('flights');
     const source=week[0].config.start?'分时页手填的落地时间':ref?.complete?'已存的机票方案':'单班落地示例';
     const end=slot.end==null?'回城时间待定':'D'+(2+Math.floor(slot.end/1440))+' '+hm(slot.end)+(key==='charter'?' 结束包车':' 交还车辆');
     const length=slot.elapsed>0?'，共 '+elapsed(slot.elapsed)+(key!=='charter'?'，按整天向上取整约 '+Math.ceil(slot.elapsed/1440)+' 天':''):'';
     const next=issue?matchTiming():null;
-    $('schedule-fit').className=issue?'warn':'note';
+    $('schedule-fit').className=issue||daylight?'warn':'note';
     $('schedule-fit').textContent='按'+source+'和分时行程，'+names[key]+'预计 D'+(2+Math.floor(slot.start/1440))+' '+hm(slot.start)+' 开始，'+end+length+'。'+
       (key==='mixed'?'其中单日包车预计 '+serviceLine(slot.service[0])+'。':'')+
-      (issue?(key===state.mode?'':issue)+(next?'调整后需核对新报价。':'请回分时行程核对延误、取车和返程安排。'):'如需改变时间，先核对分时安排。');
+      (issue?(key===state.mode?'':issue)+(next?'调整后需核对新报价。':'请回分时行程核对延误、取车和返程安排。'):daylight||'如需改变时间，先核对分时安排。');
     $('align-slot').hidden=!next;
     if(next)$('align-slot').textContent='改用 D2 '+next.pickup+' 至 D'+next.endDay+' '+next.dropoff+' 询价';
   }
   function drawTrip() {
     week=XJWeek.read(plan.line,plan.date,state);
     times=Object.fromEntries(modes().map(key=>[key,timing(key)]));
+    if(window.XJCharter){
+      const issues=Object.fromEntries(modes().map(key=>[key,carIssue(key)]));
+      XJCharter.draw({line:plan.line,date:plan.date,endDay:state.endDay,times,mixed:canSplit(),
+        issues,warning:daylightNote('charter'),week});
+    }
     const r = route();
     for (const line of ['A','B','C']) $('references-'+line).hidden = plan.line !== line;
     $('route-info').textContent = plan.line+' 线 · '+r.path+'。按路书'+r.km+'。';
@@ -296,7 +321,8 @@
     drawLetter();
   }
   function drawLetter() {
-    timingNotice();
+    const daylight=daylightNote(state.kind);
+    timingNotice(daylight);
     const r = route();
     const self = state.kind === 'self';
     const oneDay = state.kind === 'mixed';
@@ -319,6 +345,7 @@
     $('letter').value = unavailable ? '' : [
       '您好，想问 2027 年春节用车，时间按北京时间。'+head,
       time,
+      ...(daylight?[daylight]:[]),
       oneDay ? (week[2].variant==='moon'?'往返含月亮湾约 334.4 公里，先确认岔口能否折返。':'往返含湖内主线约 331.8 公里，开放范围以当天为准。') : r.days.filter(Boolean).join('。\n')+'。\n预估'+r.km+'。',
       ...(self?[]:[serviceLetter(state.kind)]),
       vehicle,

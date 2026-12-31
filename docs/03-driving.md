@@ -65,3 +65,27 @@
 - [伊宁初三组](../rental.html?line=B&date=8#rental-offers)唐 2,475 元、汉兰达 2,762 元。[初四组](../rental.html?line=B&date=9#rental-offers)同两款分别为 2,475、2,395 元。配置页若同时列两驱与四驱，按未锁定四驱处理。六座仅作备选，不能默认把第三排全放平。
 - [乌市](../rental.html?line=A&date=8#rental-offers)和[阿勒泰](../rental.html?line=C&date=8#rental-offers)可在同页切换日期，查看费用、押金与退改。禾木进山另按上文冬季提示核验。
 - [四人和六人实装记录](../stories.html#X13)只能帮助判断要问哪些问题。自驾共五人，优先 2+3+2 七座 SUV，第二排坐三人，第三排全部放倒。包车要按五名乘客加司机试装，先核第三排占座、行李舱尺寸和雪具，再比较全程包车与只包环湖日的实际费用。
+
+## 当地包车怎么算
+
+2026 年 12 月 31 日通过 EgoLite 打开[携程包车游](https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/home)，核了 2027 年 2 月两组出发日。下表按一辆车、五名乘客另加司机。点日期可看当时的七座价格，点费率可看对应车型栏。按小时套餐的临时询价地址不宜分享，复查时选上车城市、下表首日，在「按小时包车」详情修改天数、公里数，查看「全部计费规则」。[路书按当天安排逐日重算](../rental.html?line=B&date=8#charter-offers)。
+
+|上车和回程城市|初三飞抵组|初四飞抵组|商务七座基础价|每日套餐|按默认已量部分试算|
+|---|---|---|---:|---|---:|
+|乌鲁木齐四日|[2/9–12](../assets/charter/A8D4.png)|[2/10–13](../assets/charter/A9D4.png)|3,552|[8 小时 200 公里](../assets/charter/Afees.png)|3,616.50|
+|乌鲁木齐五日|[2/9–13](../assets/charter/A8D5.png)|[2/10–14](../assets/charter/A9D5.png)|4,440|[8 小时 200 公里](../assets/charter/Afees.png)|4,504.50|
+|伊宁赛湖线路一日|[2/10](../assets/charter/B8lake.png)|[2/11](../assets/charter/B9lake.png)|1,074|[8 小时](../assets/charter/lake-fees.png)|1,189|
+|伊宁按小时一日|[2/10](../assets/charter/B8day.png)|[2/11](../assets/charter/B9day.png)|1,266|[10 小时 300 公里](../assets/charter/Bfees.png)|1,450.50|
+|伊宁五日|[2/9–13](../assets/charter/B8D5.png)|[2/10–14](../assets/charter/B9D5.png)|6,326|[10 小时 300 公里](../assets/charter/Bfees.png)|6,510.50|
+|阿勒泰市五日|[2/9–13](../assets/charter/C8D5.png)|[2/10–14](../assets/charter/C9D5.png)|6,025|[8 小时 200 公里](../assets/charter/Cfees.png)|6,025|
+|阿勒泰市五日长时段|[2/9–13](../assets/charter/C8flex.png)|[2/10–14](../assets/charter/C9flex.png)|6,627|10 小时 300 公里，与[8 小时档](../assets/charter/Cfees.png)同超额单价|6,627|
+
+**按小时产品。** 表内按小时套餐都含车辆、司机服务、燃油，不含停车、高速、路桥、跨城。多日可能另收司导食宿费。按[每天接送、停留和等候](../days.html)计时，用[已量高德段](04-maps.md)估里程，市内、酒店偏移、空驶和未量道路另询。每天独立，超出部分分别向上取整，每半小时 24.50 元、每公里 5 元。乌市样本行前 2 小时可免费取消，表内伊宁和阿勒泰为 24 小时，之后样本均列扣 100%。免费等候 30 分钟不直接抵行程超时。表内各产品都须另核接送范围、封路退改、能否跨城过夜、景区车牌和门票。
+
+- [乌市 D4](../days.html?line=A#d4) 8 小时 25 分、207.1 公里，计 1 个半小时和 8 公里，共 64.50 元。交河至坎儿井 8.2 公里暂计 D4，住宿点确定后再分配。四日只到 D5，D6 留城另算接送。若天池挪到 D6 要另议。
+- [伊宁 D3](../days.html?line=B#d3) 少停版 08:45–19:05，10 小时 20 分，约 331.779 公里。按小时产品加 1 个半小时和 32 公里，共 184.50 元。其余天已量部分未超。另有[五日 4,820 元](../assets/charter/small.png)档，每天 10 小时 150 公里，两个日期都看到[每半小时和每公里均列 119.50 元](../assets/charter/small-fees.png)，图为初四组。单位和金额需书面核对，不纳入试算。
+- [阿勒泰 D3–5](../days.html?line=C#d3) 按布尔津到禾木游客中心往返。D4 问司机待命、进村与食宿。报价没有承诺四驱、冬胎或可进村。若滞留到 D6，先重约时间和回城日期。
+
+**伊宁到赛湖线路包车。** [2 月 10 日详情](https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/prd-detail?dptCnm=%E4%BC%8A%E5%AE%81%E5%B8%82&dptCid=529&dptDate=2027-02-10&dptTime=00%3A00&queryType=1&dptBizType=32&title=1%E6%97%A5%E6%B8%B8%C2%B7%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%2B%E6%9E%9C%E5%AD%90%E6%B2%9F%E5%A4%A7%E6%A1%A5&skuId=4933076&lineId=91617&lineType=204&lineCode=204-91617&lineCityId=529)和[2 月 11 日详情](https://m.ctrip.com/webapp/zhuanche/xtaro-chartered/prd-detail?dptCnm=%E4%BC%8A%E5%AE%81%E5%B8%82&dptCid=529&dptDate=2027-02-11&dptTime=00%3A00&queryType=1&dptBizType=32&title=1%E6%97%A5%E6%B8%B8%C2%B7%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%2B%E6%9E%9C%E5%AD%90%E6%B2%9F%E5%A4%A7%E6%A1%A5&skuId=4933076&lineId=91617&lineType=204&lineCode=204-91617&lineCityId=529)均为伊宁市区接回、赛里木湖和果子沟大桥，页面三段 185.6＋68.2＋110.8 约 364.6 公里。五座最多四名乘客。商务七座和别克 GL8 分别 1,074、1,250 元，按[车型费率](../assets/charter/lake-fees.png)超 8 小时每半小时 23 元。把本团少停方案代入，多 2 小时 20 分，计 5 个半小时，共 115 元。GL8 试算 1,365 元。含停车、燃油、高速、路桥和跨城，景点票、车辆入园与改线费用另核。实际能否按[东进南出](../trip.html#sayram)走完湖岸须书面确认。平台评论也有乘客反馈往返、排队和找车位挤占游湖时间。
+
+[商务七座行李说明](../assets/charter/lake-bags.png)列 6 位乘客、4 件标准行李，超过 24 寸按 2 件。五人各带一箱已超这个上限。只包 D3 时大箱可留在伊宁连住的房间，原租车租金仍付。D2 住东门会改变接送位置，不能直接套伊宁市区往返价。即便有司机仍要核[日照和缩线](../compare.html#driving)。
