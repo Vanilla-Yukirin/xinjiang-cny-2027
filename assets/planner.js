@@ -29,7 +29,9 @@
   const hasDate = value => [8,9].includes(Number(value));
   const current = readKey('choice') || {};
   const search = new URLSearchParams(location.search);
-  let line = hasLine(search.get('line')) ? search.get('line') : hasLine(current.line) ? current.line : 'B';
+  const routePage={ 'ili.html':'B','sayram.html':'B','nalati.html':'B','urumqi.html':'A','altay.html':'C' };
+  const chapter=document.body?.dataset.routeLine;
+  let line = hasLine(chapter) ? chapter : hasLine(search.get('line')) ? search.get('line') : hasLine(current.line) ? current.line : 'B';
   let date = hasDate(search.get('date')) ? Number(search.get('date')) : hasDate(current.date) ? +current.date : 8;
   function key(part, route, day) {
     if (!hasLine(route) || !hasDate(day) || !/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(part)) throw new Error('Invalid plan key');
@@ -40,12 +42,20 @@
   // even if the reader has a different plan saved on this device.
   const links=Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
     const href=a.getAttribute('href');
-    if(!/^(?:trip|days|hotels|rental|maps|food|flights|budget|packing|checklist|weather)\.html(?:[?#]|$)/.test(href))return [];
+    if(!/^(?:index|trip|days|hotels|rental|maps|food|flights|budget|packing|checklist|weather|book|ili|sayram|nalati|urumqi|altay|entry|winter|review|arrival|rail|car-prices|charter)\.html(?:[?#]|$)/.test(href))return [];
     const url=new URL(href,location.href);
     if(url.searchParams.has('date'))return [];
-    const fixed=url.searchParams.get('line')||({'#sayram':'B','#nalati':'B','#plan-c':'C'})[url.hash];
+    const fixed=routePage[href.split(/[?#]/)[0]]||url.searchParams.get('line')||({'#sayram':'B','#nalati':'B','#plan-c':'C'})[url.hash];
     return [{a,href,fixed,previous:href}];
   });
+  const homeGroups={
+    traffic:['flights','arrival','rail','rental','car-prices','charter'],
+    stay:['food','hotels','budget'],
+    ready:['weather','packing','winter','entry','checklist'],
+    read:['book','review','sources','stories']
+  };
+  const chapterName=location.pathname.split('/').pop().replace(/\.html$/,'');
+  const directory=Object.keys(homeGroups).find(k=>homeGroups[k].includes(chapterName));
   function linkPlan(route,day){
     if(!hasLine(route)||!hasDate(day))return;
     for(const item of links){
@@ -53,6 +63,7 @@
       // Other scripts own any link they replace, e.g. a particular flight or road.
       if(a.getAttribute('href')!==previous)continue;
       const url=new URL(href,location.href);
+      if(href==='index.html'&&directory)url.hash=directory;
       url.searchParams.set('line',fixed||route);
       url.searchParams.set('date',href.startsWith('flights.html')?String(+day).padStart(2,'0'):+day);
       item.previous=href.split(/[?#]/)[0]+url.search+url.hash;

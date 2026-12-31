@@ -77,7 +77,7 @@
     pool:['天池停车换乘','https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202602/t20260212_964725.html'],
     museum:['新疆博物馆','https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/5dde59aa445a4fc0937af923da432b5b.shtml'],
     skiA:['南山雪场','https://www.wlmqx.gov.cn/wlmqx/c128455/202612/582bd700c5e04fdb808320192c29b192.shtml'],
-    lakeMap:['环湖时间表','trip.html#sayram'],
+    lakeMap:['环湖时间表','sayram.html#sayram'],
     eastBack:['M37 东门回伊宁','maps.html?line=B&date='+XJ.date+'#M37'],
     skiB:['哈茵赛价表','https://wlmq.bendibao.com/tour/20261224/69420.shtm'],
     swan:['天鹅泉区间车','https://www.xjyn.gov.cn/xjyn/c113637/202612/0c7056b1c7e542a7a66845fa8fa8b335.shtml'],

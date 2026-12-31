@@ -1,4 +1,4 @@
-// Generated from trip.html by tools/nalati_card.py.
+// Generated from nalati.html by tools/nalati_card.py.
 window.XJNa = (()=>{
  'use strict';
  const names={

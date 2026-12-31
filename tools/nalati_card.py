@@ -1,4 +1,4 @@
-"""Share the road data and offline illustration in trip.html with the seven-day planner."""
+"""Share the road data and offline illustration in nalati.html with the seven-day planner."""
 import argparse
 from pathlib import Path
 import json
@@ -8,7 +8,7 @@ OUTPUT = ROOT / 'assets' / 'nalati.js'
 
 
 def build():
-    source = (ROOT / 'trip.html').read_text(encoding='utf-8').split('const nalati = (() => {', 1)[1]
+    source = (ROOT / 'nalati.html').read_text(encoding='utf-8').split('const nalati = (() => {', 1)[1]
     info = source.split(' const state=', 1)[0]
     roads = json.loads(info.split('const roads=', 1)[1].split(';', 1)[0])
     for seq in ('vjtm', 'vawydf', 'vs'):
@@ -19,7 +19,7 @@ def build():
     assert len(roads) == 18
     nav = ' const point=' + source.split(' const point=',1)[1].split(' function steps(',1)[0]
     svg = ' const pictures=' + source.split(' const pictures=',1)[1].split(' function routeDiagram(',1)[0]
-    return ("// Generated from trip.html by tools/nalati_card.py.\n"
+    return ("// Generated from nalati.html by tools/nalati_card.py.\n"
             "window.XJNa = (()=>{\n 'use strict';" + info + nav + svg +
             " return Object.freeze({names,lines,roads,coords,lookup,nav,picture});\n})();\n")
 

@@ -229,10 +229,10 @@
   <details class="panel explain">
     <summary>时间、用车和备选怎么算</summary>
     <ul>
-      <li>车程用<a href="trip.html#maps">路书分段冬季预留</a>，默认取较长一端。公里数从市区参照点、游客中心或停车场算，另核酒店和接送点。饭点、接驳、休息及排队时长均为规划预留值，可按当天节奏调整。</li>
+      <li>车程用<a href="book.html#maps">路书分段冬季预留</a>，默认取较长一端。公里数从市区参照点、游客中心或停车场算，另核酒店和接送点。饭点、接驳、休息及排队时长均为规划预留值，可按当天节奏调整。</li>
       <li>五人只用一辆车。自驾按一名司机安排。D2–D6 默认在前一天结束到次日早餐间留 9 小时，可用时间不足就顺延。间隔包含洗漱等时间，驾驶员没休息好就继续推迟、减行程或询包车。</li>
       <li>每段长途另留途中休息，实际地点先查开放的服务区或停车场。少停只减游览，别省休息。车辆、冬胎、驾驶经验或景区准入不满足时，取消对应自驾段或先确认有资质的接送。</li>
-      <li>切换封路备选用于推演改线后的时间与落脚地，确认改道后记得同步联系酒店和车行改单。D7 起飞时间固定，前晚仍未回到机场城市时先联系航司、车行和酒店。<a href="trip.html#drive">查看预约与路况入口</a>。</li>
+      <li>切换封路备选用于推演改线后的时间与落脚地，确认改道后记得同步联系酒店和车行改单。D7 起飞时间固定，前晚仍未回到机场城市时先联系航司、车行和酒店。<a href="entry.html#drive">查看预约与路况入口</a>。</li>
       <li>调整保存在本浏览器，按路线和出发日分开记录。D1、D7 按机票页保存的出机场、进城、送机和提前量试排。旧报价缺数据时，沿用下机 45 分钟、双向等车各 15 分钟、冬季车程和起飞前 120 分钟到机场的示例。与已存五人航班比较，接机按较晚落地，送机按较早起飞。手填值会保留，点“恢复当天”可重新读取默认排程。</li>
     </ul>
   </details>
@@ -245,13 +245,13 @@
     <div id="sun-time"></div>
     <p id="season" class="note"></p>
     <p><a href="weather.html">对比 24 个地点的历史气温</a>　按 2024–2026 年三个 2 月逐日比较。<a href="weather.html#weather-stations">八座气象站的 2 月常年值</a>按各自统计年代列出。出发当天按实际天气和放行情况调整。</p>
-    <p>出发前和返程前都查<a href="https://www.weather.com.cn/xinjiang/">中国天气网新疆站</a>、<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml">交通厅出行指南</a>和<a href="trip.html#drive">景区公告</a>。遇预警先确认是否放行，今天能进也要核实回程。</p>
+    <p>出发前和返程前都查<a href="https://www.weather.com.cn/xinjiang/">中国天气网新疆站</a>、<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml">交通厅出行指南</a>和<a href="entry.html#drive">景区公告</a>。遇预警先确认是否放行，今天能进也要核实回程。</p>
     <details><summary>日照怎么算，海拔指哪里</summary>
       <p>点地名看高德起终点。取参考坐标至 0.01 度，用 <a href="https://docs.astropy.org/en/stable/api/astropy.coordinates.get_sun.html">Astropy 太阳位置</a>计算 2027 年 2 月 8–15 日的平地估值。太阳中心几何高度 −6° 作为民用晨昏界，−0.8333° 作为近似日出日落。采用 Asia/Shanghai 时区和内置地球自转参数，未来极移量用近似值，时间取到分钟。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/sunlight.py">查看离线计算脚本</a></p>
       <p>地面海拔取地标或附近导航端点的 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrarium 地形格网</a>，按 25 米取整。气象站的站高另看该站资料。游客中心、山顶、村内和雪场上站海拔不同。<a href="maps.html#map-method">看地形分辨率与误差说明</a></p>
     </details>
   </section>
 </main>
-<footer class="wrap"><nav><a href="index.html">回路书目录</a><a href="trip.html#days">看原逐日攻略</a><a href="trip.html#maps">查高德路线</a><a href="#plan-switch">切换路线和日期 ↑</a></nav></footer>
+<footer class="wrap"><nav><a href="index.html">回路书目录</a><a href="trip.html#days">看原逐日攻略</a><a href="book.html#maps">查高德路线</a><a href="#plan-switch">切换路线和日期 ↑</a></nav></footer>
 </body>
 </html>

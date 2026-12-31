@@ -9,7 +9,7 @@
   const area={
     yin:['伊宁六星街','伊宁市喀赞其','可先看抓饭和烤包子。五人先问份量，肉菜和主食分开点。冬天到店前问是否营业。','stories.html#X01','歇业经历'],
     sayram:['赛里木湖东门游客中心','赛里木湖东门餐厅','前一晚在城里备好简餐。住东门先问能否在检票口外用餐、能否提供热水。','maps.html#M01','东门路线'],
-    nalati:['新源县那拉提镇','那拉提镇餐厅','到镇上再找热汤面。滑雪或看草原前向住处问早餐、打包和晚饭最晚下单时间。','trip.html#nalati','冬季路线'],
+    nalati:['新源县那拉提镇','那拉提镇餐厅','到镇上再找热汤面。滑雪或看草原前向住处问早餐、打包和晚饭最晚下单时间。','nalati.html#nalati','冬季路线'],
     kurd:['巩留县库尔德宁镇','库尔德宁镇餐厅','先确认镇上能否吃到热饭。中沟内按自带简餐准备，返程按放行情况走。','maps.html#M04','中沟方向'],
     urc:['乌鲁木齐领馆巷','乌鲁木齐和田二街','看缸子肉、大盘鸡和椒麻鸡。先选一个片区，晚到直接在住处附近吃。','https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/8116e001ae164682a4f531e67ce8b460ef4aa43f/trip.html#L707','旧稿菜品线索'],
     turpan:['吐鲁番市高昌区','吐鲁番高昌区拌面','可选拌面等快餐，留出区间车与风区通行时间。临时取消住宿也要取消已约的餐食。','maps.html#M12','去回风区'],
@@ -58,7 +58,7 @@
     let midday;
     if(lake){
       const stop=lake.log.find(x=>x.name.includes('午餐'));
-      const url='trip.html?date='+p.date+'&lake='+d.lake.enter+'&pace='+Number(d.variant==='lite')+'&moon='+Number(d.variant==='moon')+'#sayram';
+      const url='sayram.html?date='+p.date+'&lake='+d.lake.enter+'&pace='+Number(d.variant==='lite')+'&moon='+Number(d.variant==='moon')+'#sayram';
       midday=row(d,'lunch','点将台 · 自带简餐',range(stop.arrive,stop.leave,n),'这是停靠、吃饭和休息共用的 '+stop.stay+' 分钟。只在开放停车区停靠，未核餐厅。点位关闭就由现场人员指引调整。',d.lake.enter<1440?url:dayLink(n),true);
     }else if(road){
       midday=row(d,'lunch',road.title,'途中共留 '+road.pause+' 分钟','路段时间 '+slot(road)+'。休息包含简餐，没有指定停车时刻。请在出发前问清可停的服务区，备好一人一份。',mapLink(d,road.code),true);
@@ -411,7 +411,7 @@
     $('other-food').hidden=p.line!=='B';
     $('huocheng-food').innerHTML=p.line==='B'?choices({zone:'huocheng'}):'';
     const bounds=p.line==='C'?[4500,6000]:[4000,5500];
-    $('allowance').innerHTML=mealDays()+'<a href="trip.html#budget">路书原分项</a>按六天口径预留五人 '+p.money(bounds[0])+'–'+p.money(bounds[1])+
+    $('allowance').innerHTML=mealDays()+'<a href="book.html#budget">路书原分项</a>按六天口径预留五人 '+p.money(bounds[0])+'–'+p.money(bounds[1])+
       '，平均每人每天约 '+p.money(Math.round(bounds[0]/30))+'–'+p.money(Math.round(bounds[1]/30))+'（含随车干粮与饮水）。';
     const amount=sum(menu.map(m=>rates[m.type]*5));
     $('suggestion').textContent='每人每次按早餐 '+rates.breakfast+' 元、午餐 '+rates.lunch+' 元、晚餐或晚到补餐 '+rates.dinner+

@@ -111,7 +111,7 @@ def reserve(raw):
     return [start,end]
 
 def build(directory):
-    html = (ROOT / 'trip.html').read_text('utf-8')
+    html = (ROOT / 'book.html').read_text('utf-8')
     source = {int(n):json.loads(d) for n,d in re.findall(r'^ +(\d+):(\{"minutes":.+?\})(?:,|$)',html,re.M)}
     rows = BeautifulSoup(html,'html.parser').select('tr[id^="drive-M"]')
     assert len(rows) == len(source) == 37

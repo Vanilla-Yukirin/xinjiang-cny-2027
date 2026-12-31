@@ -127,7 +127,7 @@ footer p+p{margin-top:8px}
     return '<aside id="help"><b>临时封路或晚到</b><p>先确认安全停车和续住，再核放行、用车变更和航班。已关闭的路段按现场指引调整。</p>'+
       '<div class="phones">'+list+'</div>'+
       '<p class="hint">电话和导航要有信号。车行、保险和酒店的联系电话另存在自己手机里。'+
-      link('checklist.html'+query()+'#road-exit','看分区提醒')+' · '+link('trip.html#drive','预约和路况入口')+'</p></aside>';
+      link('checklist.html'+query()+'#road-exit','看分区提醒')+' · '+link('entry.html#drive','预约和路况入口')+'</p></aside>';
   }
   function sunTimes(d){
     return Array.from(d.points).map(code=>{
@@ -156,7 +156,7 @@ footer p+p{margin-top:8px}
   function lake(d,row){
     const moon=d.variant==='moon', {enter,inBy,outBy,leave}=d.lake;
     const map=XJLakeCard.picture(moon);
-    const href=enter>=0&&enter<1440?'trip.html?date='+XJ.date+'&lake='+enter+'&pace='+Number(d.variant==='lite')+'&moon='+Number(moon)+'#sayram':'trip.html#sayram';
+    const href=enter>=0&&enter<1440?'sayram.html?date='+XJ.date+'&lake='+enter+'&pace='+Number(d.variant==='lite')+'&moon='+Number(moon)+'#sayram':'sayram.html#sayram';
     const stops=row.log.map((p,i)=>{
       // Only the full first leg was measured. The main-road fork is an estimated split.
       const index=moon?(i===0?-1:i<3?8+i:i-3):i;
@@ -199,7 +199,7 @@ footer p+p{margin-top:8px}
     const lakeRow=d.rows.find(row=>row.log);
     const routeMaps=d.rows.filter(r=>r.code).map(r=>figure(d,r)).join('');
     const action=d.variant?d.choices[d.variant]:'';
-    const detail=d.ahe?link(d.ahe.source,'阿禾公路通告'):d.points.has('nalati')?link(d.nt?.href||'trip.html#nalati','那拉提开放条件'):'';
+    const detail=d.ahe?link(d.ahe.source,'阿禾公路通告'):d.points.has('nalati')?link(d.nt?.href||'nalati.html#nalati','那拉提开放条件'):'';
     return '<section id="d'+d.n+'"><div class="top"><div class="when">D'+d.n+'　'+day(d.n)+' · '+weekday(d.n)+'</div><div class="stay">'+escape(d.overnight)+'</div></div>'+
       '<h2>'+escape(d.title)+'</h2><p>'+(action?escape(action)+' · ':'')+clock(d.n,d.rows[0].start)+' – '+clock(d.n,d.end)+
       (d.drive?'　行车 '+d.km.toFixed(1)+' km · '+fmt(d.drive):'')+(d.taxi?'　接驳 '+fmt(d.taxi):'')+'</p>'+
@@ -240,7 +240,7 @@ footer p+p{margin-top:8px}
       contacts(week)+week.map(article).join('')+'</main><footer>'+
       '<p>所有时刻均为试排，白天长度为平地天文估算，遇山影、临时管制和天气变化需重新判断。图上沿高德路线绘制的线条只供认路。停车、油量、雪地胎和景区准入每天另查。</p>'+
       '<p>本文件可离线查看。外链需联网，导航打开后以新查询为准。在线路书会读取该设备保存的设置，可能与本文件不同。'+
-      link('trip.html#maps','道路样本')+' · '+link('days.html#daylight','日照算法')+' · '+link('maps.html#map-method','地图说明')+' · '+link('sources.html?line='+line,'资料索引')+'</p>'+
+      link('book.html#maps','道路样本')+' · '+link('days.html#daylight','日照算法')+' · '+link('maps.html#map-method','地图说明')+' · '+link('sources.html?line='+line,'资料索引')+'</p>'+
       '<p>地形来自 '+link('https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles')+'，'+
       link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')+'。底色反映周边地面高差起伏，路面实际坡度以现场为准。</p>'+
       '</footer></body></html>';

@@ -62,11 +62,11 @@ M35 到达口进城与 M05 去机场分开计算，实际按指定上车点重�
 
 ### 赛里木湖东门进、南门出
 
-[打开 D3 环湖地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#sayram)。从[东门新游客中心停车场](https://www.amap.com/place/B0LGACMSB5)接入环湖路，逆时针经东北岸、北岸和西岸到南门。M01、M02 只计伊宁往返景区的 267.4 公里。
+[打开 D3 环湖地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sayram.html#sayram)。从[东门新游客中心停车场](https://www.amap.com/place/B0LGACMSB5)接入环湖路，逆时针经东北岸、北岸和西岸到南门。M01、M02 只计伊宁往返景区的 267.4 公里。
 
 **高德白天预测**取自 2026 年 12 月 31 日高德地图「未来用时」。按常规行程在各段预计出发时间附近选取 15 分钟档位，分别记录驾车距离和用时。点米数可重新打开对应起终点，网页按当前路况重算，夜间可能无方案。春节当天的路况与开放范围待确认。
 
-**下表保留 11:45 办好入园手续的对照示例**，时刻均为北京时间。[七天时间表](../days.html?line=B#d3)和[环湖详图](../trip.html#sayram)默认用 12:15 出发、少停方案，约 16:10 出园，加 15 分钟回程休息后约 19:05 抵达伊宁。到站时间按每段冬季行车预留加前面各站的常规停留推算。查询出发时刻只用于读取高德预测。
+**下表保留 11:45 办好入园手续的对照示例**，时刻均为北京时间。[七天时间表](../days.html?line=B#d3)和[环湖详图](../sayram.html#sayram)默认用 12:15 出发、少停方案，约 16:10 出园，加 15 分钟回程休息后约 19:05 抵达伊宁。到站时间按每段冬季行车预留加前面各站的常规停留推算。查询出发时刻只用于读取高德预测。
 
 | 上一站至本站 | 查询出发时刻 | 高德距离与车程 | 行车预留 | 到站 | 常规停留 | 少停方案 | 沿途安排 |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -102,7 +102,7 @@ M35 到达口进城与 M05 去机场分开计算，实际按指定上车点重�
 
 ### 那拉提冬季先问通行范围
 
-[那拉提路线选择](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#nalati)　D4 经天鹅泉到镇上，晚到就先入住。D5 一辆车选一条线，D6 留给白天回伊宁。区间车站序出自[冬季公示](https://wlmq.bendibao.com/tour/20261228/69434.shtm)，不保证站站都能停自驾车。公示要求按指定区域停车。区间车另购，凭身份证在游客服务中心乘车。
+[那拉提路线选择](https://vanilla-yukirin.github.io/xinjiang-cny-2027/nalati.html#nalati)　D4 经天鹅泉到镇上，晚到就先入住。D5 一辆车选一条线，D6 留给白天回伊宁。区间车站序出自[冬季公示](https://wlmq.bendibao.com/tour/20261228/69434.shtm)，不保证站站都能停自驾车。公示要求按指定区域停车。区间车另购，凭身份证在游客服务中心乘车。
 
 | D5 选择 | 从游客中心出发，游览后返回 | 五人如何计费 |
 |---|---|---|
@@ -122,11 +122,11 @@ M35 到达口进城与 M05 去机场分开计算，实际按指定上车点重�
 
 | 打开地图 | 合计里程 | 高德净行车 | 冬季行车预留 | 停留和午餐 | 预计回游客中心 |
 |---|---:|---:|---:|---:|---:|
-| [河谷至森林公园](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=river&ntEnd=f#nalati) | 38.0 km | 56 分 | 130 分 | 105＋45 分 | 15:10 |
-| [河谷至代格拉斯](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=river&ntEnd=d#nalati) | 27.5 km | 40 分 | 100 分 | 70＋45 分 | 14:05 |
-| [空中至游牧人家](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=air&ntEnd=m#nalati) | 42.1 km | 71 分 | 140 分 | 70＋45 分 | 14:45 |
-| [空中至天界台](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=air&ntEnd=j#nalati) | 21.5 km | 38 分 | 70 分 | 20＋45 分 | 12:45 |
-| [哈茵赛日场](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=ski&ntEnd=s#nalati) | 6.5 km | 12 分 | 30 分 | 240 分含午餐 | 15:00 |
+| [河谷至森林公园](https://vanilla-yukirin.github.io/xinjiang-cny-2027/nalati.html?nt=river&ntEnd=f#nalati) | 38.0 km | 56 分 | 130 分 | 105＋45 分 | 15:10 |
+| [河谷至代格拉斯](https://vanilla-yukirin.github.io/xinjiang-cny-2027/nalati.html?nt=river&ntEnd=d#nalati) | 27.5 km | 40 分 | 100 分 | 70＋45 分 | 14:05 |
+| [空中至游牧人家](https://vanilla-yukirin.github.io/xinjiang-cny-2027/nalati.html?nt=air&ntEnd=m#nalati) | 42.1 km | 71 分 | 140 分 | 70＋45 分 | 14:45 |
+| [空中至天界台](https://vanilla-yukirin.github.io/xinjiang-cny-2027/nalati.html?nt=air&ntEnd=j#nalati) | 21.5 km | 38 分 | 70 分 | 20＋45 分 | 12:45 |
+| [哈茵赛日场](https://vanilla-yukirin.github.io/xinjiang-cny-2027/nalati.html?nt=ski&ntEnd=s#nalati) | 6.5 km | 12 分 | 30 分 | 240 分含午餐 | 15:00 |
 
 - [12 月 11 日空中草原的情况](https://www.sina.cn/news/detail/5374909169533050.html)是区间车、自驾均只能到天界台。[12 月 14 日的河谷草原](https://www.sina.cn/news/detail/5376336384231565.html)因代格拉斯至森林公园风吹雪，只到代格拉斯。两处仅供模拟，能否折返、在哪里调头要听现场指挥。公示中盘龙谷道季节性封闭，雪莲谷已暂停售票，都不纳入冬季自驾。
 - 空中线在天界台、天牧台、游牧人家分别留 20、15、35 分钟。河谷依次留 15、15、15、25、35 分钟。哈茵赛留 45 分领雪具、120 分团课、45 分午餐和 30 分还装备。课时和班次要预约确认。
@@ -209,7 +209,7 @@ M31 的高德方案含阿禾公路路段，须核实[本季通行条件](https:/
 |---|---|---|
 | [M01 东门](../maps.html#M01) | [赛里木湖国家级风景名胜区月亮湾停车场](https://www.amap.com/search?query=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA)、[博尔罕山](https://www.amap.com/place/B0KAUHCZMC) | 入园后按[环湖路线](#sayram-day)走。月亮湾是岔口支线，允许原路折返时再加。 |
 | [M03 英塔木](../maps.html#M03) | [天鹅泉湿地公园北停车场](https://www.amap.com/place/B0K0LAWSSI) | 转乘、参观和排队另计。离开选 [M19 去那拉提](../maps.html#M19)或 [M25 回伊宁](../maps.html#M25)。 |
-| [M07 那拉提](../maps.html#M07) | [那拉提景区游客中心西停车场](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E8%A5%BF%E5%81%9C%E8%BD%A6%E5%9C%BA)、[那拉提旅游风景区(北门)](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%28%E5%8C%97%E9%97%A8%29) | 12 月 31 日高德结果，GCJ-02 经度、纬度分别为 84.026818,43.317496 和 84.027638,43.321055。只作辨认，停车、检票与自驾通行按[现场开放线路](../trip.html#nalati)核实。 |
+| [M07 那拉提](../maps.html#M07) | [那拉提景区游客中心西停车场](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E8%A5%BF%E5%81%9C%E8%BD%A6%E5%9C%BA)、[那拉提旅游风景区(北门)](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%28%E5%8C%97%E9%97%A8%29) | 12 月 31 日高德结果，GCJ-02 经度、纬度分别为 84.026818,43.317496 和 84.027638,43.321055。只作辨认，停车、检票与自驾通行按[现场开放线路](../nalati.html#nalati)核实。 |
 
 ## 分方向找油站和休息点
 

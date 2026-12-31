@@ -35,9 +35,6 @@ h2{font-size:20px;font-weight:650}
 .title small,footer{color:var(--mute);font-size:14px}
 .shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .shortcuts a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none}
-.shortcuts a.rail{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding-block:12px;background:#edf5ef}
-.shortcuts .rail span{margin-top:0}
-.shortcuts .rail b::after{margin-left:10px}
 .shortcuts a:hover{border-color:var(--green);background:#eff7f3}
 .shortcuts b{color:var(--ink);font-size:18px}
 .shortcuts b::after{content:"↗";float:right;font-weight:400;color:var(--green)}
@@ -58,12 +55,74 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
 }
 @media(max-width:380px){.shortcuts{grid-template-columns:1fr}.shortcuts a{padding:10px 14px}.shortcuts span{margin-top:2px}}
 @media print{.art,.start,.year{display:none}.lead{max-width:none;padding:8px}.lead p,.lead h1{color:var(--ink)}.shortcuts{grid-template-columns:repeat(3,1fr)}.shortcuts a{padding:8px}nav{break-inside:avoid}.title{margin-top:14px}.pair{margin:14px 0}}
+.cover .lead{padding-block:clamp(26px,4vw,42px)}
+.lead h1{margin:5px 0 10px}
+.lead .start{margin-top:22px}
+.lead .air{font-size:15px}
+.home-rail{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:23px 0 15px}
+.groups{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.groups a{display:block;text-decoration:none;letter-spacing:.02em;padding:7px 16px;border-radius:9px;font-weight:600;font-size:15px;white-space:nowrap;color:#385b5b}
+.groups a:hover{background:#e3efea}
+.groups a[aria-current]{background:var(--green);color:#fff}
+.find{display:flex;gap:8px;align-items:center;border:1px solid #c4d6d1;background:white;border-radius:11px;padding:8px 12px;color:var(--mute)}
+.find svg{flex-shrink:0}
+.find input{width:190px;min-width:0;border:0;color:var(--ink);font:inherit;font-size:15px}
+.find input:focus{outline:none}
+.find:focus-within{outline:3px solid #e39945;outline-offset:1px}
+.home-pane{margin-bottom:20px;scroll-margin-top:152px}
+header .quick{display:flex;gap:18px}
+@media(min-width:611px){.art{mask-image:linear-gradient(to right,transparent,#000 4%)}}
+@media(max-width:385px){header .quick{gap:11px}header svg{width:27px;margin-right:6px}header{gap:7px}}
+.home-pane h2{font-size:16px;margin-bottom:11px;font-weight:500;color:#466869}
+.home-pane .shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-pane .shortcuts a{min-width:0;position:relative;padding:15px 19px 17px;text-decoration:none;background:white;transition:background .15s,border-color .15s}
+.home-pane .shortcuts a:hover{background:#eef7f1;border-color:#79a8a0}
+.home-pane .shortcuts a:hover b::after{transform:translate(2px,-2px)}
+.home-pane .shortcuts b{display:block;font-size:17px}
+.home-pane .shortcuts span{line-height:1.6}
+#routes .shortcuts a:nth-child(-n+3){background:#e9f3ee;border-color:#c5dcd2}
+#routes .shortcuts a:nth-child(2){background:#fbf2e6;border-color:#ebdbc3}
+#routes .shortcuts a:nth-child(3){background:#eaf2f6;border-color:#d1e0e6}
+#routes .shortcuts a:nth-child(-n+3):hover{border-color:var(--green)}
+.home-pane a[hidden],.home-pane[hidden],[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-size:13px;color:var(--mute)}
+#matches{margin:12px 0;color:var(--mute)}
+@media(max-width:860px){
+ .home-pane .shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .groups a{padding:7px 11px}
+ .find input{width:155px}
+}
+@media(max-width:720px){
+ .home-rail{flex-direction:column;gap:12px;align-items:stretch;margin:18px 0 13px}
+ .groups{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:4px}
+ .groups a{font-size:14px;padding:8px 2px;text-align:center}
+ .find input{width:100%;font-size:16px}
+ .home-pane h2{font-size:14px;margin-bottom:9px}
+}
+@media(max-width:610px){
+ header{padding:15px 0}
+ .art{height:155px}
+ .cover .lead{padding:21px 19px 111px}
+ .lead h1{font-size:36px}
+ .lead p{font-size:14px;line-height:1.55}
+ .lead .start{margin-top:15px}
+ .lead .start a{font-size:14px;padding:9px 12px}
+ .home-pane .shortcuts{grid-template-columns:1fr;gap:9px}
+ .home-pane .shortcuts a{padding:12px 15px}
+ .home-pane .shortcuts b{font-size:16px}
+ .home-pane .shortcuts span{margin-top:2px}
+}
+@media(max-width:370px){
+ header a{font-size:12px}.lead .start a{padding:8px 9px}.lead .start span{display:none}
+ .lead .start{gap:7px}
+}
+@media print{.home-rail,#matches{display:none}.home-pane[hidden],.home-pane a[hidden]{display:block!important}.home-pane .shortcuts a{padding:6px;font-size:9pt}.home-pane{break-inside:avoid}header{padding:7px 0}.cover .lead{padding-block:4px}}
 </style>
 </head>
 <body>
 <header>
  <span><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><circle cx="25" cy="6" r="5" fill="#e68c54"/><path d="M1 23 13 4 22 17 26 12 33 23Z" fill="#17615e"/><path fill="#f7f8f3" d="m13 8-4 7 4-2 5 3Z"/></svg>新疆冬日路书</span>
- <a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027">GitHub 仓库 ↗</a>
+ <nav aria-label="快速比较" class="quick"><a href="flights.html">比机票</a><a href="compare.html">比总价</a></nav>
 </header>
 <main>
  <section class="cover" aria-labelledby="featured">
@@ -91,50 +150,115 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
   <div class="lead">
    <div class="year">2027 春节　·　五人自驾</div>
    <h1 id="featured">新疆七日</h1>
-   <p>初三或初四出发，七天六晚。<br>看赛湖和那拉提首选伊宁。想少换机可选乌鲁木齐，去禾木则从阿勒泰出发。</p>
+   <p>初三或初四出发，七天六晚。<br>伊宁看赛湖，乌市去天池，阿勒泰住雪村。</p>
    <div class="start">
-    <a class="primary" href="trip.html">打开春节路书<span aria-hidden="true">→</span></a>
-    <a class="air" href="flights.html">机票对比<span aria-hidden="true">↗</span></a>
+    <a class="primary" href="trip.html">打开路线地图<span aria-hidden="true">→</span></a>
+    <a class="air" href="days.html">七天时间表<span aria-hidden="true">↗</span></a>
    </div>
   </div>
  </section>
- <nav aria-label="选路线">
-  <div class="title"><h2>先选路线和日期</h2><small>2 月 8–14 日　/　2 月 9–15 日</small></div>
+ <div class="home-rail">
+  <nav class="groups" aria-label="路书分类"><a href="#routes">路线</a><a href="#traffic">交通</a><a href="#stay">食宿预算</a><a href="#ready">行前</a><a href="#read">资料</a></nav>
+  <label class="find"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="find" aria-label="搜索路书目录" placeholder="找地点、机票、酒店…" autocomplete="off"></label>
+ </div>
+ <p role="status" id="matches" hidden></p>
+ <nav class="home-pane" id="routes" aria-label="路线">
+  <h2>按集合地选一条线</h2>
   <div class="shortcuts">
-   <a href="compare.html"><b>三条线怎么选</b><span>看请假、总价、共同时间和每天开多久</span></a>
-   <a href="flights.html#timing"><b>五人到齐时间</b><span>选出发地，查航班、托运和跨夜返程</span></a>
-   <a href="days.html"><b>七天时间表</b><span>调时间、模拟封路，下载离线随车卡</span></a>
-   <a href="maps.html"><b>自驾地图</b><span>37 段道路地形、日落和停靠提示</span></a>
-   <a href="trip.html#sayram"><b>赛里木湖详图</b><span>东门进南门出，9 段主线与月亮湾往返</span></a>
-   <a href="trip.html#nalati"><b>那拉提冬游</b><span>18 段白天车程，切换去回程和折返位置</span></a>
-   <a class="rail" href="flights.html#rail"><b>飞乌市再转火车？</b><span>查当晚末班和返程夜车，也能试排温州、杭州、江西的异地出发。</span></a>
+   <a href="ili.html" data-terms="伊犁 雾凇 果子沟 蓝冰 霍城 六星街 哈茵赛"><b>B  伊宁</b><span>赛湖、天鹅泉、那拉提，备选库尔德宁。</span></a>
+   <a href="urumqi.html" data-terms="乌市 丝绸之路 滑雪 交河 坎儿井 达坂城"><b>A  乌鲁木齐</b><span>天池、南山、吐鲁番。取车晚就换机动日。</span></a>
+   <a href="altay.html" data-terms="冲乎尔镇 将军山 雪村 阿禾 喀纳斯"><b>C  阿勒泰</b><span>经布尔津进禾木，村里住两晚。</span></a>
+   <a href="sayram.html" data-terms="赛湖 果子沟 区间车 灯塔 松树头 路程"><b>赛里木湖环湖图</b><span>东门进南门出，9 段主线和月亮湾往返。</span></a>
+   <a href="nalati.html" data-terms="伊犁 滑雪 那拉提镇 机场"><b>那拉提冬游图</b><span>空中草原、河谷与哈茵赛，18 段往返。</span></a>
+   <a href="maps.html" data-terms="路况 服务区 休息 加油站 冲乎尔 日照 海拔 停车场 机场"><b>分段自驾地图</b><span>37 段高德导航、地形、沿途补给和日落。</span></a>
   </div>
  </nav>
- <nav aria-label="一起准备">
-  <div class="title"><h2>一起准备</h2><small>试算与勾选保存在当前浏览器，发群同步可直接在页内复制</small></div>
-  <div class="shortcuts" id="tools">
-   <a href="rental.html"><b>自驾和包车</b><span>19 份 SUV 报价，另算五人包车和超时费</span></a>
-   <a href="hotels.html"><b>六晚住宿</b><span>按入住日比房价、分床、供暖和退订</span></a>
-   <a href="food.html"><b>七天怎么吃</b><span>找用餐片区，核对 17 个用餐时段</span></a>
-   <a href="budget.html"><b>五人预算</b><span>导入机票、车房和餐费，分开估算与实付</span></a>
-   <a href="packing.html"><b>五人行李表</b><span>量箱子、分公用品，核飞机和火车限额</span></a>
-   <a href="checklist.html"><b>出发清单</b><span>五人分工、预约日、退订截止和电话</span></a>
-   <a class="rail" href="weather.html"><b>山里比城里冷多少？</b><span>选两处对比 2 月历史气温，查看八座气象站的常年值。</span></a>
-  </div>
- </nav>
- <nav aria-label="行前核实">
-  <div class="title"><h2>行前再核对</h2><small>外链会实时更新，照着原始记录复核</small></div>
+ <nav class="home-pane" id="traffic" aria-label="交通">
+  <h2>先算到齐时间，再定落地交通</h2>
   <div class="shortcuts">
-   <a href="stories.html"><b>冬游笔记与评论</b><span>按路线、主题和资料完整度回查原帖</span></a>
-   <a href="sources.html"><b>全部来源</b><span>搜索地名、航线和路段，跳转原文</span></a>
-   <a href="checklist.html#road-exit"><b>封路怎么办</b><span>查路网、景区和求助电话，先看退路</span></a>
+   <a href="flights.html" data-terms="杭州 上海 温州 江西 南昌 广州 机票 直飞 经停 中转 燃油"><b>五人配票</b><span>每人选出发地，算含税和 20 kg 托运的往返票。</span></a>
+   <a href="flights.html#timing" data-terms="接机 送机 航班 机票 请假 接驳"><b>到齐和返工</b><span>谁最后落地、谁最早走、哪天到家。</span></a>
+   <a href="flights.html#rail" data-terms="铁路 高铁 乌鲁木齐站 南站 12306 车次 江西"><b>换机场或接火车</b><span>看机铁衔接、跨站车程和可能节省的费用。</span></a>
+   <a href="rental.html" data-terms="后备箱 行李 租车 加驾 油费 保险 询价"><b>五人用车方案</b><span>一辆七座 SUV 放倒后排，和当地包车对比。</span></a>
+   <a href="rental.html#rental-offers" data-terms="神州 携程 四驱 冬季 轮胎 自驾"><b>租车实价与门店</b><span>按机场和日期核车型、取还车和雪地胎。</span></a>
+   <a href="rental.html#charter-offers" data-terms="携程 询价 单日包车 司机"><b>包车试算</b><span>五名乘客另加司机，按天算超时与超里程。</span></a>
   </div>
  </nav>
- <section class="pair" aria-labelledby="reference">
-  <div><h2 id="reference">另一个方案 · 元旦伊犁六日</h2><p>广州出发的双人原案。航班衔接和雪场位置有待修正，建议对照审阅阅读。</p></div>
-  <div><a href="trip.html#review">查看审阅</a><a href="original.html">打开原案 →</a></div>
- </section>
+ <nav class="home-pane" id="stay" aria-label="食宿预算">
+  <h2>按五个人的需求一起算</h2>
+  <div class="shortcuts">
+   <a href="hotels.html" data-terms="酒店 合住 2+3 供暖 民宿 住宿"><b>六晚分房</b><span>看 33 家住宿的床位、早餐、停车和退订条件。</span></a>
+   <a href="food.html" data-terms="餐厅 羊肉 抓饭 美食 早餐 加餐 行李"><b>每天在哪吃</b><span>按当天走法查早餐、用餐时段和补给。</span></a>
+   <a href="budget.html" data-terms="AA 预算 五人 费用 分摊 共用 门票 雪票 滑雪"><b>五人账本</b><span>汇总机票、房费、用车和餐费，分开记预估与实付。</span></a>
+   <a href="compare.html" data-terms="请假 车程 总预算 机票 三地报价"><b>三线总价对比</b><span>按同一组出发地、日期与交通条件比较。</span></a>
+  </div>
+ </nav>
+ <nav class="home-pane" id="ready" aria-label="行前">
+  <h2>临出发按时间复核</h2>
+  <div class="shortcuts">
+   <a href="checklist.html" data-terms="清单 责任人 紧急 联系人"><b>分工与倒计时</b><span>每人认领任务，查预约日和退订期限。</span></a>
+   <a href="entry.html" data-terms="赛里木湖 那拉提 禾木 天池 景区 预约 自驾"><b>门票与预约</b><span>看准入车型、车牌和景区电话。</span></a>
+   <a href="packing.html" data-terms="采购 试装 箱子 行李箱"><b>五人行李表</b><span>给每个人分配行李，核重量和后备箱空间。</span></a>
+   <a href="weather.html" data-terms="保暖 气象 低温 气候 天气 冬季"><b>山里比城里冷多少</b><span>比较 24 处二月气温，查八站历史资料。</span></a>
+   <a href="winter.html" data-terms="吃饭 保暖 服装 鞋 装备 出发 准备"><b>冬天怎么准备</b><span>作息、分层穿搭、雪场和备餐。</span></a>
+   <a href="checklist.html#road-exit" data-terms="救援 路况 管制 冰雪 交通"><b>封路和应急电话</b><span>找路网、景区公告和求助渠道。</span></a>
+  </div>
+ </nav>
+ <nav class="home-pane" id="read" aria-label="资料">
+  <h2>看原帖、核来源或下载</h2>
+  <div class="shortcuts">
+   <a href="stories.html" data-terms="冬游笔记 攻略 体验 实付"><b>小红书游记和评论</b><span>分开看游客经历、评论里的补充和待确认项。</span></a>
+   <a href="sources.html" data-terms="来源 链接 证据 复核"><b>全部依据</b><span>按地点、主题和日期查原始资料。</span></a>
+   <a href="days.html#offline" data-terms="导出 打印 下载 日照 应急"><b>离线随车卡</b><span>按已选路线和日期导出一份能离线看的 HTML。</span></a>
+   <a href="book.html" data-terms="原版 票价 整体 合集 旧版"><b>完整合订版</b><span>保留原来的长版路书，适合连续阅读。</span></a>
+   <a href="review.html" data-terms="旧稿 广州 复核"><b>元旦原案审阅</b><span>检查旧航班、雪场和住宿预算能否照用。</span></a>
+   <a href="original.html" data-terms="原版 旧稿 index"><b>元旦伊犁原案</b><span>广州出发的两人六日原稿，保留原样。</span></a>
+  </div>
+ </nav>
 </main>
-<footer><span>2026 年 12 月 30–31 日整理　·　票价和车程为当时记录</span><a href="days.html#offline">导出我的随车卡 →</a><a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip">下载全站 ZIP ↓</a></footer>
+<footer><span>2027 春节 · 2 月 8–14 日或 9–15 日</span><a href="checklist.html#road-exit">应急电话</a><a href="days.html#offline">离线随车卡</a><a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027">GitHub</a><a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip">全站 ZIP ↓</a></footer>
+<script src="assets/planner.js"></script>
+<script>
+(() => {
+ const menu=document.querySelector('.groups'),links=Array.from(menu.querySelectorAll('a'));
+ const search=document.getElementById('find'),matches=document.getElementById('matches');
+ const panels=Array.from(document.querySelectorAll('.home-pane'));
+ const items=panels.flatMap(panel=>Array.from(panel.querySelectorAll('a'),a=>({
+   a,panel,words:(a.textContent+' '+a.dataset.terms+' '+a.getAttribute('href')).toLowerCase().replace(/\s+/g,'')
+ })));
+ function route(){
+   const requested=location.hash.slice(1);
+   return panels.find(el=>el.id===requested)?.id||'routes';
+ }
+ function render(){
+   const query=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+   const selected=route(),shown=new Set();
+   let count=0;
+   for(const item of items){
+     const hit=query.length?query.every(x=>item.words.includes(x)):item.panel.id===selected;
+     item.a.hidden=!hit;
+     if(hit){count++;shown.add(item.panel);}
+   }
+   for(const panel of panels)panel.hidden=!shown.has(panel);
+   for(const a of links){
+     if(!query.length&&a.hash==='#'+selected)a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   }
+   matches.hidden=!query.length;
+   matches.textContent=count?'找到 '+count+' 个入口':'没有匹配的入口。试试地名、机票、七座或退订。';
+ }
+ menu.addEventListener('click',e=>{
+   const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   search.value='';
+   try{history.replaceState(null,'',a.hash)}catch{location.hash=a.hash}
+   render();
+ });
+ search.addEventListener('input',render);
+ window.addEventListener('hashchange',()=>{search.value='';render()});
+ window.addEventListener('pageshow',render);
+ render();
+})();
+</script>
 </body>
 </html>

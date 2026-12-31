@@ -106,7 +106,7 @@
   const esc = v => String(v).replace(/[&<>"']/g,c=>escapes[c]);
   const link = (target,caption) => {
     // These links are built after the static navigation has been initialized.
-    if (/^(?:rental|trip|maps|flights)\.html(?:#|$)/.test(target)) {
+    if (/^(?:rental|trip|entry|maps|flights|nalati|sayram)\.html(?:#|$)/.test(target)) {
       target=target.replace('.html','.html?line='+plan.line+'&amp;date='+plan.date);
     }
     return '<a href="'+target+'">'+caption+'</a>';
@@ -119,7 +119,7 @@
     bus:'区间车 · 班次待核', air:'空中草原 · 至游牧人家', airj:'空中草原 · 至天界台',
     river:'河谷草原 · 至森林公园', riverd:'河谷草原 · 至代格拉斯'
   };
-  // Distances and winter driving allowances use the same reference points as trip.html#maps.
+  // Distances and winter driving allowances use the same reference points as book.html#maps.
   // Each row gives origin, destination, kilometres, low/high minutes, and the route label.
   const roads = {
     1:['yin','sayram',150.8,150,180,'伊宁 → 赛湖东门'],
@@ -587,7 +587,7 @@
     const [route,end]=({air:['air','m'],airj:['air','j'],river:['river','f'],riverd:['river','d'],ski:['ski','s']})[key];
     const label=key==='ski'?'哈茵赛滑雪':grassChoices[key].replace(' · ','');
     const start=d.clock;
-    const href='trip.html?date='+plan.date+'&nt='+route+'&ntEnd='+end+(start<1440?'&ntStart='+start:'')+'#nalati';
+    const href='nalati.html?date='+plan.date+'&nt='+route+'&ntEnd='+end+(start<1440?'&ntStart='+start:'')+'#nalati';
     d.nt={key,route,end,label,start,href};
     if(route==='air')alertDay(d,'高德可算车程时也可能封路。12 月 31 日 10:05 景区通告称空中草原积雪，暂时无法安全通车。仅在出发当天确认放行后采用这组时间。');
     d.title=label;
@@ -1023,7 +1023,7 @@
     const drive = XJWeek.roadParam(d.n,row);
     const source = row.code ? link('maps.html?line='+plan.line+'&amp;date='+plan.date+(drive?'&amp;drive='+drive:'')+'#'+byID(row.code),byID(row.code)+' ↗') :
       row.nt ? link(esc(d.nt.href.replace('#nalati','&ntLeg='+row.nt+'#nalati')),'草原详图 ↗') :
-      row.log && d.lake.enter<1440 ? link('trip.html?date='+plan.date+'&amp;lake='+d.lake.enter+'&amp;pace='+
+      row.log && d.lake.enter<1440 ? link('sayram.html?date='+plan.date+'&amp;lake='+d.lake.enter+'&amp;pace='+
         Number(d.variant==='lite')+'&amp;moon='+Number(d.variant==='moon')+'#sayram','环湖详图 ↗') :
       row.kind==='flight' ? link('flights.html','核对航班 ↗') :
       row.kind==='food' ? link('food.html?line='+plan.line+'&amp;date='+plan.date+'#menu-'+d.n,'看当日备餐 ↗') : '';
@@ -1079,14 +1079,14 @@
     const advice = d.advice ? '<div><h3>出发前先核对</h3><p>'+d.advice+'</p></div>' : '';
     const condition = d.choices[d.variant] ? ' · '+d.choices[d.variant] : '';
     const localLink = d.ahe ? link(esc(d.ahe.source),'查阿禾公路本季通告')+link('maps.html#M21','对照直达路段') :
-      d.points.has('chong') ? link('maps.html#M18','对照直达路段') : d.points.has('nalati') ? link(esc(d.nt?.href||'trip.html#nalati'),d.nt?'那拉提分段详图':'那拉提冬季换乘') : d.points.has('kurd') ? link('maps.html#M04','中沟准入和换乘') : '';
+      d.points.has('chong') ? link('maps.html#M18','对照直达路段') : d.points.has('nalati') ? link(esc(d.nt?.href||'nalati.html#nalati'),d.nt?'那拉提分段详图':'那拉提冬季换乘') : d.points.has('kurd') ? link('maps.html#M04','中沟准入和换乘') : '';
     return '<article id="d'+d.n+'" class="panel day-card" aria-labelledby="day-title-'+d.n+'"'+(d.n===active ? '' : ' hidden')+'>'+
       '<header class="day-head"><div><div class="eyebrow">D'+d.n+' · '+date(d.n)+' '+weekday(d.n)+condition+'</div><h2 id="day-title-'+d.n+'">'+d.title+'</h2></div><span class="pill">'+endName(d)+'</span></header>'+
       controlHTML(d)+source+summaryHTML(d)+(d.lake ? lakeLimit(d) : '')+warnings+
       '<div class="two-cols"><div><h3>当天时间表</h3><ol class="schedule">'+d.rows.map(row=>eventHTML(d,row)).join('')+'</ol></div>'+
       '<aside class="day-info"><div><h3>时间紧，先省哪一项</h3><p>'+d.cut+'</p></div><div><h3>遇雪或临时管制</h3><p>'+d.backup+'</p></div>'+
       sunHTML(d)+advice+'<div><h3>同一辆车，五人同行</h3><p>司机没休息好或车辆装备不合格就不发车。改约有资质的包车，仍须核准入、行李空间和路况。</p>'+
-      '<div class="source-list">'+link('rental.html','核用车')+link('hotels.html?line='+plan.line+'&amp;date='+plan.date+'&amp;stay='+Math.min(d.n,6)+'#hotel-options',d.n===7?'查前一晚住宿':'查当晚房价')+link('trip.html#drive','查预约和路况')+localLink+link('trip.html#days','对照路书')+'</div></div></aside></div>'+
+      '<div class="source-list">'+link('rental.html','核用车')+link('hotels.html?line='+plan.line+'&amp;date='+plan.date+'&amp;stay='+Math.min(d.n,6)+'#hotel-options',d.n===7?'查前一晚住宿':'查当晚房价')+link('entry.html#drive','查预约和路况')+localLink+link('trip.html#days','对照路书')+'</div></div></aside></div>'+
       '<nav class="day-nav" aria-label="前后一天">'+(d.n>1?'<button type="button" data-jump="'+(d.n-1)+'">← 前一天</button>':'')+
       '<a href="#plan-switch">切换路线 ↑</a>'+(d.n<7?'<button type="button" class="primary" data-jump="'+(d.n+1)+'">后一天 →</button>':'')+'</nav></article>';
   }

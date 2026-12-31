@@ -21,7 +21,10 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets/refs.js"
 PAGES = {
-    "trip.html": "完整路书", "flights.html": "机票比选", "days.html": "分时行程",
+    "book.html": "合订版", "ili.html": "伊宁攻略", "urumqi.html": "乌市攻略", "altay.html": "阿勒泰攻略",
+    "sayram.html": "赛里木湖", "nalati.html": "那拉提", "entry.html": "入园预约",
+    "winter.html": "冬季穿搭", "review.html": "原案复核",
+    "trip.html": "路线总览", "flights.html": "机票比选", "days.html": "分时行程",
     "hotels.html": "住宿", "rental.html": "租车包车", "budget.html": "预算",
     "checklist.html": "行前检查", "packing.html": "行李", "stories.html": "冬游笔记",
     "maps.html": "分段地图", "food.html": "七天餐饮", "compare.html": "方案比较", "weather.html": "二月气温",
@@ -626,7 +629,7 @@ def collect():
         for source in PageLinks(path).sources():
             add(source)
     snapshots = fares()
-    trip_ids = set(re.findall(r'\bid="([\w-]+)"', (ROOT / "trip.html").read_text(encoding="utf-8")))
+    trip_ids = set(re.findall(r'\bid="([\w-]+)"', (ROOT / "book.html").read_text(encoding="utf-8")))
     items = []
     for url, entries in groups.items():
         row = describe(url, entries, snapshots)
@@ -650,22 +653,22 @@ def collect():
                 continue
             refs.setdefault(page, entry["anchor"])
         if row["kind"] == "高德重算" and any(e.get("lake") for e in entries):
-            refs.setdefault("trip.html", "sayram")
+            refs.setdefault("sayram.html", "sayram")
             refs.setdefault("days.html", "offline")
         if any(e.get("nt") for e in entries):
-            refs.setdefault("trip.html","nalati")
+            refs.setdefault("nalati.html","nalati")
             refs.setdefault("days.html","d5")
         if row["kind"] == "携程重查" and row["date"]:
             refs.setdefault("flights.html", "")
-        if "trip.html" in refs:
+        if "book.html" in refs:
             road = "drive-" + entries[0].get("road", "")
             if row["kind"] == "高德重算" and road in trip_ids:
-                refs["trip.html"] = road
-            elif refs["trip.html"] == "home":
+                refs["book.html"] = road
+            elif refs["book.html"] == "home":
                 if entries[0].get("lake") and "sayram" in trip_ids:
-                    refs["trip.html"] = "sayram"
+                    refs["book.html"] = "sayram"
                 elif "那拉提" in row["title"] and "nalati" in trip_ids:
-                    refs["trip.html"] = "nalati"
+                    refs["book.html"] = "nalati"
         row["refs"] = refs
         items.append(row)
     order = {"路况与天气": 1, "租车包车": 2, "景区与门票": 3, "日期与假期": 4,

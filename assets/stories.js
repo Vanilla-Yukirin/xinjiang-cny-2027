@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // X01–12 对应 docs/06-xiaohongshu.md，X13–19 对应 trip.html#social 的综合摘记。
+  // X01–12 对应 docs/06-xiaohongshu.md，X13–19 对应 book.html#social 的综合摘记。
   // 后续用 EgoLite 低频逐篇复核。在 stories 中追加唯一编号和公开笔记 ID，保留显示日期 shown 与实际查阅日 reviewed。
   // 只填能分开核实的 body、comment。仅有综合摘记时只填 digest，仅见标题则三者都省略。
   // topics 和 focus 自动生成选项。change、suggest 标注本组判断。go 用路线及天数（如 B3）或 destinations 中的键。
@@ -190,7 +190,7 @@
   const destinations = {
     flights: ['flights.html#group', '核五人机票'],
     compare: ['compare.html', '比较三条线'],
-    lake: ['trip.html#sayram', '看环湖图'],
+    lake: ['sayram.html#sayram', '看环湖图'],
     tickets: ['budget.html#tickets', '核门票预算'],
     space: ['rental.html#space', '量后备箱'],
     check: ['rental.html#check', '看验车项'],

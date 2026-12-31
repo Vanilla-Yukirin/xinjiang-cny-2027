@@ -296,7 +296,7 @@
       }else if(book.swan==='bundle') ticket('swanBundle','天鹅泉含车套票','只填一次五人含车总价。'+links.swan);
       else ticket('swanSkip','天鹅泉','本次不去。',null,{fixed:0});
       if(r.forest&&!r.noVisit&&book.valley==='custom'){
-        ticket('forestPrice','库尔德宁景区合计','单独核对五人门票、车辆和接驳。原那拉提手填价已保留。<a href="trip.html#drive">景区与车辆要求</a>');
+        ticket('forestPrice','库尔德宁景区合计','单独核对五人门票、车辆和接驳。原那拉提手填价已保留。<a href="entry.html#drive">景区与车辆要求</a>');
       }else if(unavailableFares(r).includes(book.valley)){
         ticket('valleyConflict',r.forest?'库尔德宁安排待选':'那拉提安排待改','原价保留，本次不计。',null,{invalid:true,focus:'choose-valley'});
       }else if(!estimate || book.valley==='custom'){

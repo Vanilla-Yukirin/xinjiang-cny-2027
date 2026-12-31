@@ -10,7 +10,7 @@
   const clock = n => pad(Math.floor(n / 60)) + ':' + pad(n % 60);
   const span = s => stamp(s.start) + ' 入住，' + stamp(s.start + s.length) + ' 退房';
   const dayLabel = s => 'D' + (s.start + 1) + (s.length > 1 ? '–D' + (s.start + s.length) : '');
-  const routeLink = (number, label) => '<a href="trip.html#drive-M' + number + '">M' + number + ' ' + label + '</a>';
+  const routeLink = (number, label) => '<a href="maps.html#M' + number + '">M' + number + ' ' + label + '</a>';
   // All dates in the form are Beijing wall times. Compare like-formatted calendar values.
   const beijing = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit',
@@ -26,7 +26,7 @@
   };
   const places = {
     yin: {name:'伊宁', ref:routeLink('35','机场到六星街 4.1 公里') + '，' + routeLink('05','六星街到机场 5.5 公里') + '。'},
-    east: {name:'赛湖东门附近', ref:routeLink('01','六星街到赛湖东门 150.8 公里') + '，' + routeLink('02','南门回六星街 116.6 公里') + '。实际住处到东门另算。<a href="trip.html#sayram">查 D3 环湖与出入口</a>。',
+    east: {name:'赛湖东门附近', ref:routeLink('01','六星街到赛湖东门 150.8 公里') + '，' + routeLink('02','南门回六星街 116.6 公里') + '。实际住处到东门另算。<a href="sayram.html#sayram">查 D3 环湖与出入口</a>。',
       ask:'春节这晚是否营业，有晚餐和早饭吗？请问具体位置在东门检票口内还是外？我们只计划次日进景区，当天不买景区票能否开到店、过夜停车和次晨驶出？若需要接驳，请告知末班。封路、闭园或到店延误跨午夜时，如何留房、退改或续住？'},
     nlt: {name:'那拉提镇', ref:routeLink('07','游客中心到哈茵赛 3.1 公里') + '。这是景区内部路线，先问雪具、行李接驳和末班时间。',
       ask:'从酒店到那拉提游客中心怎么走？去哈茵赛能否接送，末班几点？下雪封路能否退改或续住？'},

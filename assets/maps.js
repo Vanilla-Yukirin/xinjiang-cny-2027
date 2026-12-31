@@ -160,7 +160,7 @@
       return row({kind,note,...records.find(o=>o.url===url),name,url},j?'终点':'起点');
     };
     const tripLink=n===1?'sayram':[6,7,19,20,27].includes(n)?'nalati':'';
-    const more=tripLink?'<a href="trip.html?line=B&amp;date='+p.date+'#'+tripLink+'">'+(n===1?'看环湖 11 段':'看景区 18 段')+' →</a>':'';
+    const more=tripLink?'<a href="'+tripLink+'.html?line=B&amp;date='+p.date+'#'+tripLink+'">'+(n===1?'看环湖 11 段':'看景区 18 段')+' →</a>':'';
     $('route-links').innerHTML=edge(0)+enroute.map(o=>row(o)).join('')+edge(1)+
       (near.length?'<p class="stop-sub"><b>附近参考点</b>　不计入本段里程和车程。近点可能重合。 '+more+'</p>'+near.map(o=>row(o)).join(''):'');
     const extras=(window.XJTransfers||[]).filter(t=>t.legs.includes(n));
@@ -277,7 +277,7 @@
     $('east-warning').hidden=i!==37;
     text('via',r.roads+'。'+(r.toll!==null?'当时导航通行费约 '+p.money(r.toll)+'，春节另核。':'未见通行费数字，请另核。'));
     $('drive-live').href=r.href[2];
-    $('other-leg').href='trip.html#drive-'+segment;
+    $('other-leg').href='book.html#drive-'+segment;
     $('road-date').innerHTML=Array.from({length:7},(_,k)=>'<option value="'+(p.date+k)+'">D'+(k+1)+' · 2/'+(p.date+k)+'</option>').join('');
     const slot=readSlot(shared);
     setSlot(slot||localSlot(),!!slot);

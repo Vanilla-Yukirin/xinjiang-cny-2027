@@ -14,6 +14,17 @@
 
 **五人只用一辆车。** 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md#当地包车怎么算)。[按分时行程算包车费](rental.html?line=B&date=8#charter-offers)，区分固定线路、按小时和整段包车。[对照 19 份机场租车明细](rental.html#rental-offers)，按两组日期核对实际取还、基础保障、送取车、押金与取消时间。
 
+## 按用途打开
+
+[目录](https://vanilla-yukirin.github.io/xinjiang-cny-2027/)按路线、交通、食宿预算、行前、资料分组。输入地点或关键词可跨组找入口。
+
+| 要做的事 | 分页 |
+| --- | --- |
+| 看线路与日程 | [三线总图](trip.html) · [伊宁](ili.html) · [乌鲁木齐](urumqi.html) · [阿勒泰](altay.html) · [七日时间表](days.html) |
+| 查景区和道路 | [赛里木湖](sayram.html) · [那拉提](nalati.html) · [地图与补给](maps.html) · [预约与电话](entry.html) |
+| 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工和应急](checklist.html) |
+| 回看原始材料 | [小红书与评论](stories.html) · [来源](sources.html) · [元旦原案](original.html) · [逐项审阅](review.html) · [12 月 31 日合订版](book.html) |
+
 ## 三条线只选一条
 
 [五人行李表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/packing.html) · [自驾和包车比价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html) · [核座位与试放行李](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html#luggage)　同一浏览器、同一站点、同一路线与日期可以联动。试算与勾选进度保存在当前浏览器本地。解压后离线使用时，浏览器可能将不同本地页面的存储隔离。
@@ -34,7 +45,7 @@
 
 **[赛湖当天往返要先看白天](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html#driving)**　2/10、2/11 若等伊宁日出才走，按冬季行车上限、东门手续 15 分钟和少停方案，分别比建议出园时间晚 37、33 分钟。先核实 D2 东门外住宿，再考虑缩线。包车减轻驾驶负担，返程仍要留足白天。[时间计算](docs/02-days.md#一名司机怎么分担赛湖往返)
 
-**[那拉提冬游路线](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#nalati)**　D4 晚到留在镇上，D5 按当天放行情况选空中草原、河谷草原或哈茵赛。点站名或里程查看 18 段高德白天驾车样本，切换去程和返程。可模拟只开放前段或全线停运。在[时间表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=B#d5)选好走法后，随车卡、里程、油费和预约清单会跟着改。[冬季站序与通行条件](docs/04-maps.md#nalati-winter)
+**[那拉提冬游路线](https://vanilla-yukirin.github.io/xinjiang-cny-2027/nalati.html#nalati)**　D4 晚到留在镇上，D5 按当天放行情况选空中草原、河谷草原或哈茵赛。点站名或里程查看 18 段高德白天驾车样本，切换去程和返程。可模拟只开放前段或全线停运。在[时间表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=B#d5)选好走法后，随车卡、里程、油费和预约清单会跟着改。[冬季站序与通行条件](docs/04-maps.md#nalati-winter)
 
 在[机票对比页](flights.html)选已核 20 公斤托运、接受换机，按默认税费估算。下表是每人往返样本，单位为元。上海两组都是去回不同机场，须另算接驳。按最晚抵达时间约好酒店留房，D2 再取车。
 
@@ -68,7 +79,7 @@
 1. [四地往返、江西支线和日期选择](docs/01-flights.md)　先看每个人能否首日到、末日回，再选集合机场。
 2. [七天行程与遇雪改法](docs/02-days.md)　对照初三或初四两组日期，按住宿顺序看。[比较 24 处的二月气温](https://vanilla-yukirin.github.io/xinjiang-cny-2027/weather.html)，可选两个地点对照历史日低温，分开查[气象站常年值和近三年估算](docs/04-maps.md#february)。
 3. [租车询问稿、预约、封路和电话](docs/03-driving.md)　交车前、每天出门前各看一次。
-4. [37 段高德驾车路线](docs/04-maps.md)　看[各段地形、日落余量和沿途停靠](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html)，点地名查入口和停车场。按方向看 [D3 果子沟口](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M01)、[D4 拜什墩和木斯](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M19)及[沿途补给记录](docs/04-maps.md#分方向找油站和休息点)。另有[赛里木湖环湖详图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#sayram)，按东门出发时间估算回到伊宁的时刻。主线 9 段和月亮湾往返 2 段均可查[高德白天预测与冬季预留](docs/04-maps.md#sayram-day)。
+4. [37 段高德驾车路线](docs/04-maps.md)　看[各段地形、日落余量和沿途停靠](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html)，点地名查入口和停车场。按方向看 [D3 果子沟口](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M01)、[D4 拜什墩和木斯](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M19)及[沿途补给记录](docs/04-maps.md#分方向找油站和休息点)。另有[赛里木湖环湖详图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sayram.html#sayram)，按东门出发时间估算回到伊宁的时刻。主线 9 段和月亮湾往返 2 段均可查[高德白天预测与冬季预留](docs/04-maps.md#sayram-day)。
 5. [五人分摊和已核票项](docs/05-cost.md)　有依据才填金额，押金另记。[按路线核对每天的用餐时间](https://vanilla-yukirin.github.io/xinjiang-cny-2027/food.html)，早餐按上晚的入住日期、分房和供餐时段核对，遇早飞或晚到会提示备餐。餐费示例只用于分配预算。
 6. [筛选 20 条小红书线索](https://vanilla-yukirin.github.io/xinjiang-cny-2027/stories.html)　[19 篇分列正文与可见评论](docs/06-xiaohongshu.md)，另 1 篇商家说明未见可读评论。区分春节实走、元旦体验和待评计划。
 7. [原版审阅与重算](docs/07-review.md)　对应原始 [original.html](original.html)。这是元旦双人方案，按原样保存，不能照抄航班与雪场。
@@ -101,7 +112,7 @@
 
 [下载整站 ZIP](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip)，完整解压后从 `index.html` 进入。地图图形和路书可离线查看。浏览器对本地文件的存储可能按页面隔离，跨页面导入请在同一浏览器的 Pages 站点使用。纸质备份可打印时间表、退改清单和分摊结果。压缩包不含浏览器里填写的资料。
 
-更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改主路书的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动那拉提地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。调整 `assets/hotel-data.js` 后，运行 `python tools/hotel_docs.py` 更新住宿记录。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
+更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改 `sayram.html` 的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动 `nalati.html` 的地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。调整 `assets/hotel-data.js` 后，运行 `python tools/hotel_docs.py` 更新住宿记录。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
 
 ```powershell
 python tools/fare_preview.py --check
@@ -115,4 +126,4 @@ python tools/check_site.py
 
 ## 添加独立页面
 
-GitHub Pages 从 `main` 分支根目录发布。保留 `index.html` 作为目录，春节路书固定在 `trip.html`，元旦双人原案保存在 `original.html`。新增视角时，在根目录添加独立的 HTML 文件，并从目录用相对路径链接过去，例如 `href="xxx.html"`。页面与 Git 历史公开。分工用成员编号，证件、个人订单、联系方式和支付信息不要上传。
+GitHub Pages 从 `main` 分支根目录发布。保留 `index.html` 作为目录，`trip.html` 只放分线入口和路线总图。`book.html` 保留先前的完整路书，`original.html` 保存元旦双人原案。旧的环湖、那拉提、预约和驾车书签会跳到相应子页，保留日期及试排参数。新增视角时，在根目录添加独立的 HTML 文件，并从目录用相对路径链接过去，例如 `href="xxx.html"`。页面与 Git 历史公开。分工用成员编号，证件、个人订单、联系方式和支付信息不要上传。

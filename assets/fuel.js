@@ -108,7 +108,7 @@
       const title=p.lake?(east?'环湖回伊宁':'赛湖往返'):(choice.includes(d.short)?choice:d.short+' · '+choice);
       const km=totals([p]).km;
       const fuel=known?' · '+(charter||mixed&&p.n===3?'未含时参考油费 ':'油费 ')+XJ.money(unit*km):'';
-      const note=p.lake?'，含<a href="trip.html#sayram">环湖 '+p.lake.toFixed(1)+' km</a>':
+      const note=p.lake?'，含<a href="sayram.html#sayram">环湖 '+p.lake.toFixed(1)+' km</a>':
         p.legs.includes(12)||p.legs.includes(14)?'，以景区附近为参照，进出酒店另算':'';
       const links=p.legs.map(tollLink);
       if(p.nalati) links.push('<a href="'+d.nt.href.replaceAll('&','&amp;')+'">'+d.nt.label+'往返</a>，车辆入园费用另核');
