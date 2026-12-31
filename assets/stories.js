@@ -233,7 +233,7 @@
   ];
 
   const destinations = {
-    flights: ['flights.html#group', '核五人机票'],
+    flights: ['flight-group.html#group', '核五人机票'],
     compare: ['compare.html', '比较三条线'],
     lake: ['sayram.html#sayram', '看环湖图'],
     tianchi: ['urumqi.html#tianchi', '核天池换乘时间'],

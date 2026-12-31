@@ -24,7 +24,7 @@ PAGES = {
     "book.html": "合订版", "ili.html": "伊宁攻略", "urumqi.html": "乌市攻略", "altay.html": "阿勒泰攻略",
     "sayram.html": "赛里木湖", "nalati.html": "那拉提", "entry.html": "入园预约",
     "winter.html": "冬季穿搭", "review.html": "原案复核",
-    "trip.html": "路线总览", "flights.html": "机票比选", "arrival.html": "集合与返工", "rail.html": "机铁接驳", "days.html": "分时行程",
+    "trip.html": "路线总览", "flights.html": "个人机票", "flight-group.html": "旧版配票", "arrival.html": "集合与返工", "rail.html": "机铁接驳", "days.html": "分时行程",
     "hotels.html": "六晚分房", "hotel-prices.html": "住宿查价", "hotel-transfer.html": "接送机",
     "rental.html": "五人用车", "car-prices.html": "租车实价", "charter.html": "包车试算", "budget.html": "预算",
     "checklist.html": "行前检查", "detour.html": "封路与求助", "packing.html": "箱包与装车", "supplies.html": "采购与打包", "stories.html": "冬游笔记",
@@ -300,10 +300,13 @@ def fares():
     data = json.loads(source.split('window.XJFlightFares =', 1)[1].strip().removesuffix(';'))
     result = {}
     for key, info in data.items():
-        times = {str(row.get("time", "")) for row in [info] + info.get("rows", [])}
-        times = sorted(t for t in times if re.fullmatch(r"\d\d:\d\d", t))
-        if times:
-            result[key] = "、".join(times)
+        dates = {}
+        for row in [info] + info.get("rows", []):
+            time = row.get("time", "")
+            if re.fullmatch(r"\d\d:\d\d", time):
+                dates.setdefault(row.get("date", info.get("date", "2026-12-30")), set()).add(time)
+        if dates:
+            result[key] = " / ".join(d + " " + "、".join(sorted(ts)) for d, ts in sorted(dates.items()))
     return result
 
 
@@ -392,7 +395,7 @@ def describe(url, entries, snapshots):
                           lines=DESTS.get(a, DESTS.get(b, "")))
             times = snapshots.get(f"{a}-{b}{dep[-2:]}")
             if times and dep.startswith("2027-02-"):
-                record["date"] = "2026-12-30 " + times + " 机票页采集"
+                record["date"] = times + " 机票页采集"
         return finish("机票与接驳", "携程重查", BOOK,
                       "链接按出行日期重查，票价、余位会变。付款前核含税总额、托运行李、跨日和中转。")
 

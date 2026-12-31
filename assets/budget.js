@@ -8,7 +8,7 @@
   const cities = {hgh:'杭州',sha:'上海',pvg:'上海浦东',wnz:'温州',khn:'南昌',can:'广州'};
   const modes = {self:'全程自驾',mixed:'自驾＋赛湖单日包车',charter:'全程包车'};
   const books = {estimate:'预估',actual:'实付'};
-  const sources = {flights:['五人含税机票','flights.html'],hotels:['六晚房费','hotels.html'],
+  const sources = {flights:['五人含税机票','flight-group.html'],hotels:['六晚房费','hotels.html'],
     rental:['用车总价','rental.html'],food:['五人餐费','food.html']};
   const usesBranch = key=>key==='hotels'||key==='rental';
   const foodKeys = ['breakfast','meals'];

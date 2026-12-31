@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2027 年春节五人新疆机票对比：杭州、上海、温州、南昌、广州往返乌鲁木齐、伊宁、阿勒泰含税预算、托运档位与汇合时间窗。">
+<title>飞往新疆 · 2027 春节五人机票对比</title>
+<link rel="stylesheet" href="assets/flights.css">
+</head>
+<body data-flight-page="flights">
+<header>
+ <div class="wrap">
+  <nav><a href="index.html">← 路书目录</a><a href="flights.html">查个人机票 →</a></nav>
+  <div class="intro">
+   <h1>飞往新疆，在哪儿集合最划算？</h1>
+   <p>选好每个人的出发城市，对比飞往乌鲁木齐、伊宁、阿勒泰的往返含税估算和落地时间。</p>
+   <svg viewBox="0 0 460 176" aria-hidden="true">
+    <circle cx="354" cy="67" r="43" fill="#ffd69b"/>
+    <path fill="#376d74" d="M67 133 149 92 178 110 230 66 267 93 295 62 317 72 346 45 368 75 386 57 460 117 460 154 67 154Z"/>
+    <path fill="#d2e7df" d="m197 94 33-28 36 27-35-14-11 12 4-10Zm122-23 27-26 22 30 18-18 41 33-39-20 5 16-22-5-14 10-12-30-15 17Z"/>
+    <path fill="#1e505a" d="M68 152 225 103 267 122 317 87 363 111 403 94 460 126V155H68Z"/>
+    <path fill="#113942" d="M55 145Q291 122 460 150V176H55Z"/>
+    <path d="M21 136Q88 3 264 36" fill="none" stroke="#a7d9cb" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 7"/>
+    <circle cx="21" cy="136" r="4" fill="#ffd69b"/>
+    <path fill="#f9f6e8" transform="translate(273 37) rotate(9)" d="M-19-1-25-9h4l9 6H-2L-12-23h5L9-3h12q10 3 0 6H9L-7 23h-5L-2 3h-10l-9 6h-4l6-8Z"/>
+   </svg>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+<nav class="air-steps" aria-label="机票与接驳">
+  <a href="#group" aria-current="page"><small>01</small> 选航班</a>
+  <a href="arrival.html" data-flight="arrival.html"><small>02</small> 集合与返工</a>
+  <a href="rail.html" data-flight="rail.html"><small>03</small> 机铁接驳</a>
+</nav>
+<div id="flight-notice" role="status" hidden></div>
+ <section class="panel" aria-label="筛选条件">
+  <div class="filters">
+   <div class="field" id="dates" role="group" aria-label="去程和返程起飞日">
+    <span>起飞日期</span>
+    <button type="button" data-date="08">初三出发 <small>2/8–14 · 请1天假</small></button>
+    <button type="button" data-date="09">初四出发 <small>2/9–15 · 请2天假</small></button>
+   </div>
+   <div class="field" id="types" role="group" aria-label="允许的航班类型">
+    <span>航班类型</span>
+    <button type="button" data-mode="0">只看直飞</button>
+    <button type="button" data-mode="1">直飞 + 经停</button>
+    <button type="button" data-mode="2">接受中转</button>
+   </div>
+  </div>
+  <div class="bagbar">
+   <div class="field" id="bags" role="group" aria-label="托运行李筛选">
+    <span>冬季托运</span>
+    <button type="button" data-bag="2">已核 20kg 托运</button>
+    <button type="button" data-bag="1">含待核班次（排除无托运）</button>
+    <button type="button" data-bag="0">全部票档（含裸票）</button>
+   </div>
+   <a class="rule-link" href="#rules" onclick="document.getElementById('rules').open=true">税费调节与口径 ↓</a>
+  </div>
+  <div id="dateDiff" aria-live="polite"></div>
+ </section>
+
+ <section class="panel" id="group" aria-labelledby="gtitle">
+  <div class="head">
+   <div>
+    <h2 id="gtitle">五人含税往返预算</h2>
+    <p>默认示例为杭州、上海、温州、南昌各一人，第 5 人待定。江西暂以南昌为例。点旅客编号可单独换航班。</p>
+   </div>
+   <span id="count" aria-live="polite"></span>
+  </div>
+  <div class="preset-bar">
+   <button type="button" data-preset="4">默认四地（杭·沪·温·昌）</button>
+   <button type="button" data-preset="sha2">五人示例 · 上海2人</button>
+   <button type="button" data-preset="hgh2">五人示例 · 杭州2人</button>
+   <button type="button" data-preset="can">五人示例 · 含广州</button>
+   <button type="button" data-preset="clear">清空重选</button>
+   <button type="button" class="primary-act" id="copyPlan">复制配票清单（发群里）</button>
+   <span id="copyMsg" aria-live="polite"></span>
+  </div>
+   <textarea id="copyText" rows="8" readonly hidden aria-label="配票清单，选中后可手动复制" aria-describedby="copyMsg"></textarea>
+  <div class="tablebox">
+   <table aria-label="每人含税往返预算与团队汇总">
+    <thead>
+     <tr>
+      <th scope="col">旅客</th>
+      <th scope="col">出发地</th>
+      <th scope="col">乌鲁木齐 URC<small>A 线 · 少中转</small></th>
+      <th scope="col">伊宁 YIN<small>B 线 · 冬日首推</small></th>
+      <th scope="col">阿勒泰 AAT<small>C 线 · 禾木雪村</small></th>
+     </tr>
+    </thead>
+    <tbody id="people"></tbody>
+    <tfoot id="sum" aria-live="polite"></tfoot>
+   </table>
+  </div>
+  <div id="caveat" aria-live="polite"></div>
+  <div class="selection-tools" data-flight-tools hidden>
+   <div class="preset-bar">
+    <button type="button" id="saveSelection">保存当前配票</button>
+    <button type="button" id="loadSelection">恢复已存配票</button>
+    <button type="button" id="shareSelection">复制匿名配置链接</button>
+    <a href="#detail">逐人换航班 ↓</a>
+    <a class="flight-next" href="arrival.html#timing" data-flight="arrival.html#timing">集合时间与存入预算 →</a>
+    <a href="rail.html#alternatives" data-flight="rail.html#alternatives">换机场与接火车 →</a>
+    <a href="#price-log">记录核价 ↓</a>
+   </div>
+   <p class="muted">保存后跨页生效；复制的配置链接不含账本与核价记录。</p>
+   <p id="selectionMsg" role="status"></p>
+   <textarea class="manual-copy" id="selectionLink" rows="3" readonly hidden aria-label="匿名配置链接，选中后可手动复制"></textarea>
+  </div>
+ </section>
+
+ <section class="panel" id="detail" aria-labelledby="caption">
+  <div id="peopleNav" role="group" aria-label="切换旅客或城市预览"></div>
+  <div class="head">
+   <div>
+    <h2 id="caption">个人往返明细</h2>
+    <p id="detailSub">在下拉框里直接看起降时间和含税单程价，换航班只影响当前这位旅客。</p>
+   </div>
+   <button type="button" id="reset">恢复当前默认推荐</button>
+  </div>
+  <div id="cards" aria-live="polite"></div>
+  <a class="return" href="#group">↑ 返回五人汇总表</a>
+ </section>
+
+ <p class="footnote">机票数据查自 2026 年 12 月 30–31 日携程在售列表（覆盖五地往返三城共 60 组单程），实际票价与余位请点卡片内「查票 ↗」核对实时页面。</p>
+
+ <details id="rules">
+  <summary>税费标准调节与计价说明（点击展开）</summary>
+  <p style="margin-top:10px">默认按 2026 年 12 月起执行的普通成人国内机建燃油标准估算，如临近出票燃油费有调整可直接改下方数字，全表自动重算：</p>
+  <div class="rate">
+   <label>机建基金 <input type="number" id="fund" min="0" max="999" value="50"> 元/段</label>
+   <label>燃油 ≤800km <input type="number" id="short" min="0" max="999" value="80"> 元/段</label>
+   <label>燃油 &gt;800km <input type="number" id="long" min="0" max="999" value="150"> 元/段</label>
+   <button type="button" id="defaults">恢复默认费率</button>
+  </div>
+  <ul>
+   <li><strong>假期与筛选逻辑</strong>：初三组（2/8–14）只需请 2/14 周日补班 1 天假，初四组（2/9–15）需请 2 天假。默认优先排在前面的是当天抵达、中转 ≥2 小时、非抢订档的含税更低航班。<a href="book.html#flights">查看请假日历与集合方案</a></li>
+   <li>「已核 20kg 托运」只计入当时明确写有 20 公斤托运的产品。同一班同一价也可能有多种行李条款。「含待核班次」会加入额度未确认的票，仍排除已知无免费托运的票。</li>
+   <li><strong>换机先看具体产品。</strong>通程权益、行李代转运和行李直挂分别核实。只写代转运时，问清是否要提取行李再交运。余票均为 2026 年 12 月 30–31 日查询时的提示，重新查票后再定。</li>
+   <li><strong>中转税费算法</strong>：直飞与同号经停按 1 段计税，换机中转按 2 段分别计税；在乌鲁木齐转机往返伊宁或阿勒泰的疆内段按 ≤800km 短段燃油（¥80）算，其余航段按长段（¥150）预留。<a href="https://www.mof.gov.cn/gkml/caizhengwengao/2012wg/wg201205/201207/t20120724_668809.htm" target="_blank" rel="noopener noreferrer">民航基金标准</a> · <a href="https://globalgt.ceair.com/global/static/Announcement/AnnouncementMessage/notices/202612/t20261204_30883.html" target="_blank" rel="noopener noreferrer">东航</a> / <a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-12-01/31021.shtml" target="_blank" rel="noopener noreferrer">国航燃油公告</a></li>
+   <li><strong>订票核对提醒</strong>：点卡片右上角「查票 ↗」直达携程对应日期，下单时核对多机场城市（如虹桥/浦东、首都/大兴）与同订单行李直挂条款。<a href="https://www.caac.gov.cn/XXGK/XXGK/MHGZ/202103/t20210315_206814.html" target="_blank" rel="noopener noreferrer">民航局运输规定</a> · <a href="https://help.ctrip.com/?hotCqId=2" target="_blank" rel="noopener noreferrer">携程票价说明</a></li>
+  </ul>
+ </details>
+  <details class="panel" id="price-log">
+    <summary>记录同一组航班的价格变化</summary>
+    <p class="muted">选齐五人后，可在这里记一笔后续复查的含税 20kg 总额（按日期、目的地和十程航班分开保存，不会改写上方 12 月 30–31 日的原始样本）。</p>
+    <div class="choice-grid">
+     <label>到达城市<select id="watch-city"></select></label>
+     <label>五人复查价（元）<input type="number" id="watch-price" step=".01" min=".01" max="1000000" inputmode="decimal" placeholder="只填已核含税合计"></label>
+     <label>核价渠道<select id="watch-source"><option>携程</option><option>航司</option><option>其他平台</option></select></label>
+    </div>
+    <p id="watch-label"></p>
+    <button type="button" id="watch-save" disabled>记录本次核价</button>
+    <button type="button" id="watch-undo" hidden>撤回上一笔</button>
+    <p id="watch-status" role="status"></p>
+    <ol id="watch-list"></ol>
+  </details>
+ <noscript>需要启用 JavaScript 才能交互比价。<a href="book.html#compare">查看路书内静态比价表</a></noscript>
+</main>
+<footer class="wrap">
+ <a href="index.html">← 返回路书目录</a>
+ <a href="budget.html">打开五人预算 →</a>　<a href="compare.html">比较两组日期 →</a>
+ <span>选定后到「集合与返工」存入五人账本。</span>
+</footer>
+<script src="assets/planner.js"></script>
+<script src="assets/flight-fares.js"></script>
+<script src="assets/flight-core.js"></script>
+<script src="assets/flight-tools.js"></script>
+<script src="assets/flight-pick.js"></script>
+<script src="assets/flight-watch.js"></script>
+</body>
+</html>

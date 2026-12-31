@@ -229,7 +229,7 @@ async function copyPlan(){
   if(!n){$('copyMsg').textContent='请先至少选 1 位旅客的出发地';return;}
   const dTxt=day==='08'?'初三出发 2/8–14（至少请1天假）':'初四出发 2/9–15（至少请2天假）';
   const lines=[`【2027 春节新疆机票 · ${dTxt}】`,
-    `已选 ${n}/5 人，以下为 2026/12/30 携程样本的含税估算，未锁价。另购行李费未计入。`,
+    `已选 ${n}/5 人，以下为 2026/12/30–31 携程样本的含税估算，未锁价。另购行李费未计入。`,
     `每段机建 ¥${rates.fund}，燃油短段 ¥${rates.short}、长段 ¥${rates.long}。下单前核对同价余票、机场、行李、退改和中转保障，跨日另核到岗时间。`,''];
   destinations.forEach((b,j)=>{
     let sum=0,ok=true;

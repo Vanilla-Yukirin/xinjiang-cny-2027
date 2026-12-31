@@ -39,7 +39,7 @@
     list.replaceChildren();
     const log=pay?historyFor(pay).filter(entry=>entry.id===pay.id):[];
     $('watch-undo').hidden=!log.length;
-    $('watch-label').textContent=pay?'2/'+pay.d+'–'+(pay.d+6)+' · '+to[watch.value]+' · 按 12 月 30 日票档和当前费率试算 '+yuan(pay.total)+(pay.capacity?'，原票档有余位或限购冲突，请按五人重新查价。':'。')+'同组已记 '+log.length+' 次。':'请先选齐五个出发地，并为这座城市配齐十程含托运的航班。';
+    $('watch-label').textContent=pay?'2/'+pay.d+'–'+(pay.d+6)+' · '+to[watch.value]+' · 按 12 月 30–31 日票档和当前费率试算 '+yuan(pay.total)+(pay.capacity?'，原票档有余位或限购冲突，请按五人重新查价。':'。')+'同组已记 '+log.length+' 次。':'请先选齐五个出发地，并为这座城市配齐十程含托运的航班。';
     for(let i=log.length-1;i>=0;i--){
       const row=log[i], delta=Math.round((row.amount-(log[i-1]?.amount??pay.total))*100)/100;
       const li=document.createElement('li');

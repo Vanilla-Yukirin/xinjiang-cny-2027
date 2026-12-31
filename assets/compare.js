@@ -148,7 +148,7 @@
     return r.line+' '+p.lines[r.line]+' · '+(r.date===8?'初三':'初四');
   }
   function flights(r){
-    return 'flights.html?line='+r.line+'&amp;date='+r.date+'&amp;type='+level+'&amp;p='+r.origin.join(',');
+    return 'flight-group.html?line='+r.line+'&amp;date='+r.date+'&amp;type='+level+'&amp;p='+r.origin.join(',');
   }
   function card(r){
     const fare=mode==='air';
@@ -296,7 +296,7 @@
   }
   $('copy-choice').addEventListener('click',()=>{
     const lines=['2027 春节新疆 · '+bookTitles[mode]+' · 五人七天'];
-    if(mode==='air')lines.push('出发地按编号依次为 '+cities.map(c=>city[c]||'待定').join('、')+'。'+types[level]+'，含税与 20 公斤托运，取 2026 年 12 月 30 日候选。');
+    if(mode==='air')lines.push('出发地按编号依次为 '+cities.map(c=>city[c]||'待定').join('、')+'。'+types[level]+'，含税与 20 公斤托运，取 2026 年 12 月 30–31 日候选。');
     lines.push($('ranking').textContent);
     for(const r of cards){
       lines.push(title(r)+' · '+(r.date-7)+' 天假起 · '+(maybe(r.amount)?money(r.amount):'待核')+'　'+r.summary+r.warnings.join(''));

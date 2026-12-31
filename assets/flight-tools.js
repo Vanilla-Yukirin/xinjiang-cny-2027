@@ -222,7 +222,7 @@
     const raw=currentPlan();
     if(!raw)return;
     const id=++version;
-    const page=/^https?:$/.test(location.protocol)?new URL('flights.html',location.origin+location.pathname).href:'https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html';
+    const page=/^https?:$/.test(location.protocol)?new URL('flight-group.html',location.origin+location.pathname).href:'https://vanilla-yukirin.github.io/xinjiang-cny-2027/flight-group.html';
     const link=page+'?'+raw+(window.XJ?'&line='+window.XJ.line:'');
     try{
       await navigator.clipboard.writeText(link);
