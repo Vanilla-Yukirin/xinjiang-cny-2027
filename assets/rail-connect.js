@@ -1,0 +1,398 @@
+/* The flight panel owns fares, filters and seat checks. Only the rail connection is calculated here. */
+(() => {
+  'use strict';
+  const DAY=1440, {trains,links}=window.RailData;
+  const who=$('with-who'), origin=$('with-origin'), base=$('with-base'), inbound=$('with-in'), outbound=$('with-out');
+  const legs=$('rail-legs'), scope=$('rail-scope'), extra=$('rail-extra'), total=$('rail-total');
+  const jx=$('rail-jx'), lastRide=$('rail-home'), play=$('rail-play');
+  const local={
+    wnz:{city:'hgh',home:['温州南','温州北'],hub:['杭州东','杭州西'],airport:'杭州萧山'},
+    hgh:{city:'sha',home:['杭州东','杭州','杭州西'],hub:['上海虹桥']},
+    khn:{city:'khn',home:['上饶','赣州西','赣州'],hub:['南昌西','南昌','南昌东'],airport:'南昌昌北'}
+  };
+  const trainDate=d=>new Date(Date.UTC(2027,1,Number(day)+d)).toISOString().slice(0,10);
+  const stamp=m=>'2/'+(Number(day)+Math.floor(m/DAY))+' '+new Date(((m%DAY+DAY)%DAY)*60000).toISOString().slice(11,16);
+  const valid=el=>el.value!==''&&el.validity.valid;
+  const yuan=n=>XJ.money(Math.round(n*100)/100);
+  const ticketPrice=r=>Number.isFinite(r.fare)&&r.fare>0?yuan(r.fare)+(r.floor?' 起':''):'价格待核';
+  const airLabel=name=>name.endsWith('机场')?name:name+'机场';
+  const dayOf=m=>Math.floor(m/DAY);
+  const duration=m=>m<60?m+'分钟':minutes(m);
+  const cityOf=station=>station==='赣州西'?'赣州':station;
+  let key='',cards=[],fare=null,count=0,branch=false,current=[];
+  $('rail-plan').addEventListener('click',e=>{
+    const code=e.target.closest('[data-rail]')?.dataset.rail;
+    if(!code)return;
+    if(local[code]){
+      const i=passengers[who.value]===code?Number(who.value):passengers.indexOf(code);
+      if(i<0){scope.textContent='请先在五人表选择'+from[code]+'出发，再切换。下方如有结果仍属上一组合。';return;}
+      who.value=i;
+      origin.value=local[code].city;
+      jx.value=code==='khn'?jx.value||'上饶':'';
+      inbound.value=outbound.value=base.value;
+    }else{
+      who.value='all';
+      origin.value='same';jx.value='';
+      base.value=code;
+      inbound.value=outbound.value='urc';
+    }
+    origin.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  function plans(rows){
+    const i=who.value,city=passengers[i],near=local[city],result=[];
+    const starts=near&&(origin.value==='same'?city:origin.value)===near.city&&(city!=='khn'||!!jx.value);
+    const onward=base.value!=='urc'&&[inbound.value,outbound.value].every(c=>c==='urc'||c===base.value);
+    if(!onward&&[inbound.value,outbound.value].some(c=>c!==base.value))return [];
+    if(city&&origin.value!=='same'&&origin.value!==city&&!starts)return [];
+    branch=starts&&city==='khn';
+    for(const j of [0,1]){
+      const title=j?'返程':'去程', flights=rows.map(r=>r.pairB[j]);
+      const make=(localSide,railFirst,fromStops,toStops,airport)=>{
+        if(!airport)return;
+        const times=flights.map(f=>j*6*DAY+(railFirst?toMins(f.start):toMins(f.end,f.plus)));
+        const flight=(railFirst?Math.min:Math.max)(...times);
+        const anchor=flight+(railFirst?-$('earlyMinutes').valueAsNumber:$('exitMinutes').valueAsNumber);
+        const label=title+' · '+(localSide?'出发地':'新疆')+' · '+flights[times.indexOf(flight)].num;
+        result.push({label,railFirst,fromStops,toStops,airport,flight,anchor,localSide,home:localSide&&j===1});
+      };
+      if(starts&&!j)make(true,true,near.home,near.hub,near.airport||flights[0].apt);
+      if(onward&&(j?outbound:inbound).value==='urc'){
+        const hub=['乌鲁木齐','乌鲁木齐南'],stop=[to[base.value]];
+        make(false,!!j,j?stop:hub,j?hub:stop,'乌鲁木齐机场');
+      }
+      if(starts&&j)make(true,false,near.hub,near.home,near.airport||flights[0].apt);
+    }
+    return result;
+  }
+  function bridge(p,r){
+    const a=p.railFirst?r.to:p.airport,b=p.railFirst?p.airport:r.from;
+    return links.find(link=>link.from===a&&link.to===b);
+  }
+  function choicesFor(p){
+    const available=trains.filter(r=>p.fromStops.includes(r.from)&&p.toStops.includes(r.to));
+    const d=Math.floor(p.anchor/DAY),options=[];
+    // Include the flight's calendar day even when airport procedures cross midnight.
+    const offsets=new Set(p.railFirst?[d,d-1,d-2,dayOf(p.flight)]:[dayOf(p.flight),d,d+1]);
+    for(const offset of offsets){
+      const date=trainDate(offset);
+      for(const r of available){
+        const exact=r.date===date;
+        if(!exact){
+          // Never reuse a different Spring Festival ticket as a historical timetable.
+          if(!(r.date<'2027-02-07')||(Date.parse(date)-Date.parse(r.date))%(7*86400000)!==0)continue;
+          if(available.some(t=>t.from===r.from&&t.to===r.to&&t.date===date))continue;
+        }
+        const dep=offset*DAY+toMins(r.start),arr=offset*DAY+toMins(r.end,r.plus);
+        if(!Number.isFinite(arr-dep)||dep>=arr)continue;
+        const gap=p.railFirst?p.anchor-arr:dep-p.anchor,link=bridge(p,r);
+        const short=gap<(link?.minutes??1)||(exact&&Number.isInteger(r.left)&&r.left<count);
+        const nights=Math.max(0,p.railFirst?d-dayOf(arr):dayOf(dep)-d);
+        const extraDays=Math.max(0,Math.abs(dayOf(p.flight)-offset)-1);
+        const slack=gap-(link?.minutes??0);
+        const tight=slack===0?2:slack<30?1:0;
+        options.push({r,dep,arr,exact,gap,link,short,nights,tight,extraDays});
+      }
+    }
+    return options.sort((a,b)=>a.short-b.short||b.exact-a.exact||
+      Number.isInteger(b.link?.minutes)-Number.isInteger(a.link?.minutes)||
+      a.extraDays-b.extraDays||a.tight-b.tight||a.nights-b.nights||
+      Math.abs(a.gap)-Math.abs(b.gap));
+  }
+  function cite(node,url,label){
+    if(!/^https?:\/\//i.test(url||''))return;
+    const a=document.createElement('a');
+    a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';
+    node.append('　',a);
+  }
+  // Keep the sample day visible even when no one has picked a departure airport.
+  let shownDay;
+  function preview(){
+    if(shownDay===day)return;
+    shownDay=day;
+    const box=$('rail-preview');
+    box.replaceChildren();
+    const same=(date,n)=>date<'2027-02-07'&&
+      (Date.parse(trainDate(n))-Date.parse(date))%(7*86400000)===0;
+    const byTime=(rows,field,sign=1)=>rows.sort((a,b)=>sign*(toMins(a[field],field==='end'?a.plus:0)-toMins(b[field],field==='end'?b.plus:0)))[0];
+    for(const city of ['伊宁','阿勒泰']){
+      const from=(a,b,n)=>trains.filter(r=>r.from===a&&r.to===b&&same(r.date,n));
+      const tonight=byTime(from('乌鲁木齐',city,0),'start',-1);
+      const dayTwo=byTime(from('乌鲁木齐',city,1),'end');
+      const leave=from(city,'乌鲁木齐',5);
+      const overnight=byTime(leave.filter(r=>r.plus===1),'end');
+      const previous=byTime(leave.filter(r=>r.plus===0),'start',-1);
+      if(![tonight,dayTwo,overnight,previous].every(Boolean))continue;
+      const art=document.createElement('article'),title=document.createElement('b');
+      title.textContent='乌鲁木齐站 ⇄ '+city+'站';
+      art.append(title);
+      const brief=(r,label)=>{const item=document.createElement('p');
+        item.textContent=label+'　'+r.start+' → '+(r.plus?'次日 ':'')+r.end;
+        cite(item,r.url,r.no+' · 1/'+Number(r.date.slice(-2)));art.append(item);};
+      brief(tonight,'D1 末班');
+      brief(dayTwo,'D2 先到');
+      brief(overnight,'D6 夜车');
+      brief(previous,'D6 当天抵乌');
+      const note=document.createElement('small');
+      note.textContent='夜车列次晨最早到站的一班。抵乌后还要转往机场。';
+      art.append(note);box.append(art);
+    }
+
+  }
+  function recheck(node,r,dep){
+    if(!/^https:\/\/kyfw\.12306\.cn\/otn\/leftTicket\/init\?/.test(r.url))return;
+    const date=trainDate(dayOf(dep)),sale=new Date(Date.parse(date)-14*86400000);
+    const show=d=>(d.getUTCMonth()+1)+'/'+d.getUTCDate();
+    const item=document.createElement('span');
+    item.className='rail-deadline';
+    item.append(document.createElement('br'),'按 15 天预售期，'+show(sale)+' 查票。');
+    // Use the same public city search. 12306 requires a literal comma before the code.
+    const link=r.url.replace(/([?&]date=)\d{4}-\d\d-\d\d/,(_,prefix)=>prefix+date);
+    cite(item,link,'重查 '+show(new Date(date))+' 上车');
+    item.append('，重选时确认 '+r.from+'站 → '+r.to+'站。');
+    node.append(item);
+  }
+  function openRail(){
+    if(location.hash==='#rail')$('rail').open=true;
+  }
+  window.addEventListener('hashchange',openRail);
+  openRail();
+  function makeCard(p){
+    const box=document.createElement('article'),options=choicesFor(p);
+    box.innerHTML='<strong></strong><p></p><p></p><label>按实际上车日选车次<select></select></label>'+
+      '<p></p><label><span></span><input type="number" inputmode="numeric" min="1" max="1440" placeholder="按换乘方式填分钟"></label><p></p><p role="status"></p>';
+    legs.append(box);
+    const [bound,cutoff,detail,source,answer]=box.querySelectorAll('p'),sel=box.querySelector('select'),ride=box.querySelector('input');
+    box.querySelector('strong').textContent=p.label;
+    const jxLeg=branch&&p.localSide;
+    const allowed=o=>!jxLeg||cityOf(p.home?o.r.to:o.r.from)===jx.value;
+    const route=(jxLeg&&!p.home?jx.value:p.fromStops.join('/'))+' → '+(jxLeg&&p.home?jx.value:p.toStops.join('/'));
+    bound.textContent=p.railFirst?stamp(p.flight)+' 最早起飞，须在 '+stamp(p.anchor)+' 前到'+airLabel(p.airport)+'。':
+      stamp(p.flight)+' 最晚落地，约 '+stamp(p.anchor)+' 出'+airLabel(p.airport)+'。';
+    if(!options.some(allowed)){
+      box.querySelectorAll('label').forEach(el=>el.hidden=true);
+      detail.textContent=route+' 尚无匹配车次，当天衔接待核。'+(p.railFirst?'查当天及前一晚，跨夜车按上车日查。':'查当晚和次日早班。');
+      return {p};
+    }
+    for(const o of options){
+      const {r,dep,exact}=o;
+      const tag=exact?'目标日 '+stamp(dep):'试排 '+stamp(dep)+'（样本 '+r.date+'）';
+      const option=new Option(tag+' '+r.no+' '+r.from+'→'+r.to+' '+(r.seat||'')+' '+ticketPrice(r));
+      option.hidden=option.disabled=!allowed(o);
+      sel.add(option);
+    }
+    sel.selectedIndex=options.findIndex(allowed);
+    const card={p,ride,answer,cutoff,options:options.filter(allowed)};
+    function select(){
+      const choice=card.choice=options[sel.selectedIndex],{r,dep,arr,exact,link}=choice;
+      const seats=exact?(Number.isInteger(r.left)?'查时余 '+r.left+' 张':'余票待核'):'同星期试排，非目标日车票';
+      detail.textContent=r.from+' '+stamp(dep)+' → '+r.to+' '+stamp(arr)+' · '+(r.seat||'席别待核')+
+        ' '+ticketPrice(r)+'/人。'+seats+'。'+(r.note||'');
+      cite(detail,r.url,r.date+' '+r.no+(r.checked?'（'+r.checked+' 查）':''));
+      box.querySelector('span').textContent=(p.railFirst?r.to+'站 → '+airLabel(p.airport):airLabel(p.airport)+' → '+r.from+'站')+'（分钟）';
+      recheck(detail,r,dep);
+      ride.value=link?.minutes??'';
+      source.textContent=link?.note||'请按这座车站和机场的实际接驳方式核时。';
+      if(p.airport==='浦东')source.prepend('上海虹桥站与浦东机场之间要单独转场，不能套用虹桥机场的时间。');
+      if(link)cite(source,link.url,'核接驳');
+    }
+    sel.addEventListener('change',()=>{select();extra.value='';if(p.home)lastRide.value='';update();});
+    ride.addEventListener('input',update);
+    select();
+    return card;
+  }
+  // Compare the best same-day train in the sample before suggesting an overnight option.
+  function sameDay({p,choice,options,cutoff,ride}){
+    const stampDay='2/'+(Number(day)+dayOf(p.flight));
+    // A night train boarded on D6 can be the closest arrival for an early D7 flight.
+    const same=options.filter(o=>dayOf(p.railFirst?o.arr:o.dep)===dayOf(p.flight));
+    const label=p.railFirst?'当天到站':p.flight%DAY>=1080&&same.some(o=>o.dep%DAY>=1080)?'当晚发车':'当天发车';
+    cutoff.textContent='';
+    cutoff.className='';
+    if(!same.length){
+      cutoff.textContent=stampDay+' '+label+'的班次尚未核到，请另查当日车次。';
+      return;
+    }
+    const enough=same.filter(({exact,r})=>!exact||!Number.isInteger(r.left)||r.left>=count);
+    if(!enough.length){
+      cutoff.className='risk';
+      cutoff.textContent=stampDay+' '+label+'已核的票档都不足 '+count+' 人。';
+      return;
+    }
+    const checks=enough.map(o=>{
+      const need=o===choice?(valid(ride)?ride.valueAsNumber:null):o.link?.minutes;
+      const known=Number.isInteger(need)&&need>0;
+      return {o,known,slack:o.gap-(known?need:0)};
+    });
+    const best=checks.sort((a,b)=>b.slack-a.slack)[0],{o,slack,known}=best;
+    if(slack>0){
+      if(!known&&o!==choice)cutoff.textContent=stampDay+' '+o.r.no+' 可用于换乘的时间最多 '+o.gap+' 分钟，实际接驳待核。';
+      if(known&&slack<30&&o!==choice){
+        cutoff.className='risk';
+        cutoff.textContent=stampDay+' 已收录的'+label+'班次中，'+o.r.no+' 余量最多也只有 '+slack+' 分钟。请比较'+(p.railFirst?'前一晚到站':'次日上车')+'和多住费用。';
+      }
+      return;
+    }
+    const available=o.gap>=0?'只有 '+o.gap+' 分钟可换乘':(p.railFirst?'到站已晚 ':'出机场时已发车 ')+(-o.gap)+' 分钟';
+    const short=known?(slack===0?'，无机动时间':'，算上换乘差 '+(-slack)+' 分钟'):'';
+    cutoff.className='risk';
+    cutoff.textContent=stampDay+' 已收录的'+label+'班次都没有换乘余量。最接近的 '+o.r.no+' '+available+short+'，'+
+      (p.railFirst?'先查前一晚。':'先查次日早班。');
+  }
+  function assess(card){
+    const {p,choice,answer,ride}=card;
+    if(!choice)return false;
+    sameDay(card);
+    const {r,dep,arr,gap,exact,nights}=choice,first=p.railFirst;
+    const slack=valid(ride)?gap-ride.valueAsNumber:null;
+    const missed=gap<=0||(slack!==null&&slack<0);
+    const full=exact&&Number.isInteger(r.left)&&r.left<count;
+    const prefix=exact?'按所选时刻，':'仅按历史时刻，';
+    const flightDay=dayOf(p.flight),trainDay=dayOf(dep),arrivalDay=dayOf(arr);
+    card.zero=slack===0;
+    card.tight=slack>0&&slack<30;
+    card.late=false;
+    card.pending=!missed&&!full&&ride.value===''&&ride.validity.valid;
+    const start=first?arr:p.anchor,end=first?p.anchor:dep;
+    const hour=m=>((m%DAY)+DAY)%DAY;
+    const night=nights>0||hour(start)<360||hour(end)>=1320;
+    const waitAtNight=night&&(slack??gap)>=180;
+    card.overnight=waitAtNight&&!missed;
+    let text;
+    if(missed)text='这班接不上。'+(slack===null?(gap<0?'未算接驳已差 '+(-gap)+' 分钟。':'没有换乘时间。'):'差 '+(-slack)+' 分钟。')+(first?'改查更早或前一晚。':'改查更晚或次日上午。');
+    else if(slack===null)text='最多可用 '+gap+' 分钟换乘。填入 1–1440 分钟后再判断。';
+    else{
+      const advance=flightDay-trainDay,after=trainDay-flightDay;
+      const how=first?(arrivalDay<flightDay?(advance>1?'提前 '+advance+' 天上车。':'')+'提前到站，核前晚住宿或候车':
+        advance>0?(advance>1?'提前 '+advance+' 天乘车':'前一晚乘车')+'，起飞日到站':slack?'当天可接飞机':'当天换乘'):
+        (after>0?(after>1?'第 '+(after+1)+' 天':hour(dep)<360?'次日凌晨':hour(dep)<720?'次日上午':'次日下午或晚间')+'乘车'+(waitAtNight?'，核过夜候车或住宿':''):
+          arrivalDay>flightDay?'当天上车，'+(arrivalDay-flightDay===1?'次日':'跨 '+(arrivalDay-flightDay)+' 天')+'到站':slack?'当天可接火车':'当天换乘');
+      text=how+'。可用 '+gap+' 分钟，扣除接驳后余 '+slack+' 分钟。';
+      if(!first&&after>0&&arrivalDay-flightDay>1)text+='到站比落地晚 '+(arrivalDay-flightDay)+' 个日历日。';
+      if(!slack)text+='没有机动时间，需要改班。';
+      else if(slack<30)text+='机动时间少于本团自定的 30 分钟，建议换班。';
+      if(nights>0&&waitAtNight)text+='两段之间跨 '+nights+' 夜，余 '+duration(slack)+'，住宿或候车条件待核。';
+    }
+    if(card.pending&&nights>0&&waitAtNight)text+='两段之间跨 '+nights+' 夜，住宿或候车条件待核。';
+    if(night&&!missed&&!full){
+      if(!nights&&waitAtNight)text+='凌晨或深夜等待较久，核候车区开放和休息条件。';
+      text+='涉及夜间接驳，核首末班或约车。';
+    }
+    if(p.home&&!missed&&!full&&valid($('workAt'))&&(slack!==null||card.pending)){
+      const work=7*DAY+toMins($('workAt').value),home=valid(lastRide)?arr+lastRide.valueAsNumber:null;
+      const left=work-(home??arr);
+      card.late=left<=0;
+      if(card.pending)text+='若能接上这班车，';
+      if(home!==null)text+='预计 '+stamp(home)+' 到家。';
+      text+=left<=0?(home===null?'到站':'到家')+'时已到或超过到岗时间。':
+        (home===null?'到站':'到家')+'距到岗 '+duration(left)+(home===null?'，还要扣回家及通勤。':'，还要扣通勤。');
+      if(home!==null&&left>0&&valid($('restMinutes'))&&left<$('restMinutes').valueAsNumber)text+='不足上方设定的休息和通勤预留。';
+      if(!lastRide.validity.valid)text+='回家车程请填 0–1440 的整分钟数。';
+    }
+    answer.className=missed||full||slack===null||slack<30||card.late?'risk':'';
+    answer.textContent=prefix+text+(full?'余票不够 '+count+' 人。':'');
+    return !missed&&!full&&slack!==null;
+  }
+  function playWindow(pending=false){
+    const go=cards.find(c=>!c.p.localSide&&!c.p.railFirst),back=cards.find(c=>!c.p.localSide&&c.p.railFirst);
+    const into=$('into-'+inbound.value),exit=$('out-'+outbound.value);
+    if(!valid($('playFrom'))||!valid($('playUntil'))||(!go&&!valid(into))||(!back&&!valid(exit)))return;
+    const start=toMins($('playFrom').value),end=toMins($('playUntil').value);
+    if(start>=end)return;
+    const a=go?go.choice.arr:Math.max(...current.map(r=>r.arrival))+$('exitMinutes').valueAsNumber+into.valueAsNumber;
+    const b=back?back.choice.dep:6*DAY+Math.min(...current.map(r=>r.departure))-$('earlyMinutes').valueAsNumber-exit.valueAsNumber;
+    const daily=Array.from({length:7},(_,i)=>Math.max(0,Math.min(b,i*DAY+end)-Math.max(a,i*DAY+start)));
+    const span=daily.reduce((s,n)=>s+n,0),full=daily.filter(n=>n===end-start).length;
+    play.textContent=(pending?'换乘时长待核，若能接上，':'')+(count===5?'五人共同':'这位旅客')+'在'+to[base.value]+(pending?'的理论时段':'的活动上限')+' · '+
+      stamp(a)+(go?' 到站':' 到市区')+' → '+stamp(b)+(back?' 列车发车':' 离开市区')+'。按每天 '+
+      $('playFrom').value+'–'+$('playUntil').value+'，覆盖 '+daily.filter(Boolean).length+' 天，含 '+full+' 个完整时段，共 '+duration(span)+'。'+
+      (go||back?'未扣火车站接送和进站候车。':'')+'还要预留景区交通、排队和休息。'+
+      (cards.some(c=>!c.choice.exact)?'同星期示例仅供试排。':'');
+  }
+  function update(){
+    const ok=cards.map(assess);
+    play.textContent='';
+    const returnHome=cards.find(c=>c.p.home)?.choice?.r.to;
+    $('rail-home-field').hidden=!returnHome;
+    if(returnHome)$('rail-home-label').textContent=returnHome+'站下车后到家（分钟）';
+    if(!cards.length){total.textContent='';return;}
+    const branchMismatch=branch&&returnHome&&cards[0].choice&&cityOf(returnHome)!==cityOf(cards[0].choice.r.from);
+    if(branchMismatch){total.textContent='去回选择了不同的江西城市，请先统一住处再比较。';return;}
+    const known=cards.filter(c=>Number.isFinite(c.choice?.r.fare)&&c.choice.r.fare>0);
+    const rail=known.reduce((sum,c)=>sum+c.choice.r.fare*count,0);
+    const floor=known.some(c=>c.choice.r.floor),suffix=floor?' 起':'';
+    const plane=fare?.other??(current.every(r=>Number.isFinite(r.next))?current.reduce((n,r)=>n+r.next,0):null);
+    const partial=(plane!==null?count+' 人备选机票 '+yuan(plane)+'（票档试算）。':'')+
+      (known.length?'已列 '+known.length+' 段火车票 '+yuan(rail)+suffix+'。':'')+
+      (valid(extra)?'另填 '+yuan(extra.valueAsNumber)+'。':'');
+    if(!ok.every(Boolean)){
+      if(cards.every((c,i)=>!c.zero&&(ok[i]||c.pending)))playWindow(true);
+      total.textContent=partial+'还有衔接未核、赶不上或余票不足，暂不合计。';return;
+    }
+    if(!cards.some(c=>c.zero))playWindow();
+    else play.textContent='接驳没有机动时间，需要改班后再估算活动时长。';
+    if(!fare||cards.some(c=>!Number.isFinite(c.choice.r.fare)||c.choice.r.fare<=0)){
+      total.textContent=partial+'机票缺档、余位冲突或铁路票价待核，暂不算盈亏。';return;
+    }
+    const subtotal=fare.other+rail;
+    const margin=Math.round((fare.current-subtotal)*100)/100;
+    let s=(cards.some(c=>!c.choice.exact)?'含历史示例，仅供试算。':'按票价样本试算。')+count+' 人机票 '+yuan(fare.other)+' + 火车 '+yuan(rail)+suffix+' = '+yuan(subtotal)+suffix+'。';
+    const revise=cards.some(c=>c.zero);
+    if(revise)s+='仅保留选中票价，需要改班。';
+    else if(cards.some(c=>c.tight))s+='有接驳余量不足 30 分钟，先核换班费用。';
+    if(cards.some(c=>c.late))s+='返工时间有冲突，另核请假。';
+    if(cards.some(c=>c.overnight))s+='有过夜衔接，请核对候车或住宿费用。';
+    if(cards.some(c=>!c.choice.exact||!Number.isInteger(c.choice.r.left)))s+='目标日余票待核。';
+    if(valid(extra)){
+      const diff=Math.round((margin-extra.valueAsNumber)*100)/100;
+      s+='加接驳、住宿后 '+yuan(subtotal+extra.valueAsNumber)+suffix+'。';
+      if(!branch&&!revise)s+=floor?(diff>0?'比原机票最多省 '+yuan(diff)+'。':diff<0?'比原机票至少多 '+yuan(-diff)+'。':'按起价已与原机票持平。'):
+        diff===0?'与原机票持平。':'比原机票'+(diff>0?'少 ':'多 ')+yuan(Math.abs(diff))+'。';
+    }else{
+      s+='接驳和多住费用待填。';
+      if(!branch&&!revise)s+=margin>0?'额外成本低于 '+yuan(margin)+(floor?' 才可能省钱。':' 才省钱。'):margin<0?'已比原机票多 '+yuan(-margin)+suffix+'。':'已与原机票持平。';
+    }
+    if(branch)s+='江西段按到昌北的必要交通列支，不把南昌视为住处来算节省。';
+    if(returnHome&&returnHome!==cards[0].choice.r.from)s+='去回车站不同，分别核住处接驳。';
+    for(const localSide of [true,false]){
+      const hubs=cards.filter(c=>c.p.localSide===localSide).map(c=>c.p.railFirst?c.choice.r.to:c.choice.r.from);
+      if(hubs.length===2&&hubs[0]!==hubs[1])s+='去程经'+hubs[0]+'站，返程经'+hubs[1]+'站，分别核接驳。';
+    }
+    total.textContent=s;
+  }
+  function render(rows,prices){
+    current=rows;
+    fare=prices;
+    const selected=rows.filter(r=>r.pairB?.every(Boolean));
+    count=selected.length;
+    const ready=count===rows.length&&valid($('earlyMinutes'))&&valid($('exitMinutes'));
+    branch=false;
+    const tasks=ready?plans(selected):[];
+    preview();
+    const active=who.value==='all'?(inbound.value==='urc'&&outbound.value==='urc'?base.value:'') :
+      (inbound.value===base.value&&outbound.value===base.value&&tasks.some(t=>t.localSide)?passengers[who.value]:'');
+    for(const button of $('rail-plan').querySelectorAll('button[data-rail]')){
+      button.setAttribute('aria-pressed',String(button.dataset.rail===active));
+    }
+    $('rail-luggage').href='packing.html?line='+({yin:'B',urc:'A',aat:'C'}[base.value]||'B')+'&date='+Number(day)+'#rail-bags';
+    $('rail-jx-field').hidden=passengers[who.value]!=='khn'||!['same','khn'].includes(origin.value);
+    const next=JSON.stringify([day,who.value,base.value,inbound.value,outbound.value,origin.value,branch&&jx.value,tasks]);
+    if(next!==key){
+      key=next;
+      legs.replaceChildren();
+      cards=tasks.map(makeCard);
+      extra.value='';
+      lastRide.value='';
+      $('rail-extra-field').hidden=!cards.some(c=>c.choice);
+    }
+    scope.textContent=!ready?'先在上方补齐所选旅客的备选往返航班和机场时间。':
+      cards.length?(who.value==='all'?'五人每段同乘一趟车，按最晚落地和最早返程衔接':'第 '+(1+Number(who.value))+' 人')+' · 按所选备选航班试排，去回分开核。':
+      '当前组合没有匹配的铁路段，请用上面按钮选择路线。';
+    const localHubs=tasks.filter(p=>p.localSide).map(p=>p.airport);
+    if(localHubs.length===2&&localHubs[0]!==localHubs[1])scope.textContent+='去程从'+airLabel(localHubs[0])+'走，返程到'+airLabel(localHubs[1])+'，分别核换乘和费用。';
+    update();
+  }
+  jx.addEventListener('change',()=>render(current,fare));
+  lastRide.addEventListener('input',update);
+  extra.addEventListener('input',update);
+  window.RailConnect=Object.freeze({render});
+})();

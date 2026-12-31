@@ -193,8 +193,36 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
 #alternatives p{margin:8px 0}
 #alternatives .jx-list{padding-inline-start:20px}
 #alternatives #with-result{padding:12px 15px;background:#eaf4ef;border-radius:10px}
+#alternatives .risk{color:var(--orange);font-weight:600}
+#alternatives input:invalid{border-color:var(--orange)}
 #alternatives .opt-route{display:grid;grid-template-columns:1fr 2fr 2fr;gap:10px;align-items:start;border-top:1px solid #dce6df;padding:10px 0;font-size:14px}
 #alternatives .opt-route span{display:block;color:#536f6e}
+#rail-legs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+#rail-legs article{min-width:0;padding:12px 14px;border-radius:10px;background:var(--fog)}
+#rail-legs label,#rail-extra-field,#rail-home-field,#rail-jx-field{display:block;margin-top:8px;font-size:14px}
+#rail-legs select{max-width:100%;text-overflow:ellipsis}
+#rail-extra-field input,#rail-home-field input,#rail-jx-field select{max-width:300px}
+#rail-play:not(:empty){border-left:3px solid var(--teal);padding-left:12px;color:var(--ink)}
+#rail-plan{margin:12px 0}
+#rail{scroll-margin-top:64px}
+#rail-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:10px}
+#rail-preview article{border:1px solid var(--line);padding:12px 14px;border-radius:12px;min-width:0;break-inside:avoid}
+#rail-preview article b{color:var(--teal-d)}
+#rail-preview p{margin:5px 0;line-height:1.65;font-size:14px}
+#rail-preview small,#rail-play{display:block;font-size:14px}
+#rail-preview a,#rail .rail-help a,#rail-legs a{text-decoration:underline;text-underline-offset:3px}
+#rail .rail-help{margin-block:12px;padding:6px 0;font-size:14px}
+#rail .rail-help summary{font-size:15px;padding:7px 0}
+#rail .rail-help ul{padding-inline-start:1.4em}
+#rail .rail-help li{margin:6px 0}
+#rail-plan [aria-pressed="true"]{background:var(--teal-d);color:#fff}
+#rail-legs article{break-inside:avoid}
+#rail-legs .rail-deadline{margin:7px 0;font-size:14px}
+#rail-legs :is(input,select),#rail-jx{min-height:44px;min-width:0;width:100%}
+#rail-legs :is(p,strong),#rail-preview p{overflow-wrap:anywhere}
+#rail-total{font-variant-numeric:tabular-nums}
+@media(max-width:610px){#rail-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#rail-plan button{padding:8px;min-height:44px}#rail-legs article{padding:10px 12px}}
+#rail-total:not(:empty){background:var(--mint);color:var(--teal-d);padding:10px 14px;border-radius:10px}
 #alternatives #watch-list{padding-inline-start:24px}
 #alternatives [hidden]{display:none!important}
 @media(max-width:670px){#alternatives .opt-route{display:block}#alternatives .opt-route div{margin-top:8px}#alternatives .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#alternatives .choice-grid label{font-size:13px}#alternatives .choice-grid input{font-size:16px;padding:8px 5px}}
@@ -289,7 +317,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
     <button type="button" id="loadSelection">恢复已存配票</button>
     <button type="button" id="shareSelection">复制匿名配置链接</button>
     <a href="#detail">逐人换航班 ↓</a>
-    <a href="#alternatives">改机场或接火车 ↓</a>
+    <a href="#alternatives">比较出发机场 ↓</a>　<a href="#rail">火车接驳 ↓</a>
     <a href="#price-log">记录核价 ↓</a>
    </div>
    <p class="muted">配票仅存在当前浏览器，重新保存会覆盖旧记录；复制的配置链接只带城市、日期、筛选与选班参数，可直接发群里对照。</p>
@@ -381,25 +409,62 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
     <h2 id="option-title">换机场或接火车，最多能省多少？</h2>
     <a href="#group">改五人出发地 ↑</a>
   </div>
-  <p>先按含 20 公斤托运的票档比机票差价，再扣异地交通、转站、额外住宿和异地还车等增量。沿用上方日期与筛选。单人可比较从杭州改去上海等方案，五人可比较飞乌市后接火车或不同城市进出。</p>
+  <p>先按含 20 公斤托运的票档比机票差价，再扣异地交通、转站、额外住宿和异地还车等增量。单人改出发地时，按上方日期和筛选自动取备选航班。五人可比较飞乌市后接火车或不同城市进出。</p>
   <div class="choice-grid">
     <label>比较范围<select id="with-who"></select></label>
     <label>原定往返城市<select id="with-base"></select></label>
-    <label id="with-origin-field" hidden>改从哪里出发和回家<select id="with-origin"></select></label>
+    <label id="with-origin-field" hidden>备选出发与返回城市<select id="with-origin"></select></label>
     <label>备选飞抵<select id="with-in"></select></label>
     <label>备选回程从哪飞<select id="with-out"></select></label>
   </div>
   <div id="with-lines"></div>
+  <div id="with-home-fields" hidden>
+    <p><strong>住处往返备选机场</strong>　单人试算，沿用<a href="#timing">上方机场提前量、出机场时间和到岗设置</a>。下面只填地面交通，含换乘、等车和过夜等待，未核实可留空。</p>
+    <div class="choice-grid">
+      <label><span id="with-start-label">住处到机场（分钟）</span><input id="with-start" type="number" inputmode="numeric" min="0" max="2880" placeholder="不含提前到机场的时间"></label>
+      <label><span id="with-home-label">出机场到家（分钟）</span><input id="with-home" type="number" inputmode="numeric" min="0" max="2880" placeholder="不含等行李和出机场"></label>
+    </div>
+  </div>
   <div class="choice-grid">
-    <label>另付费用合计（元）<input id="with-cost" inputmode="decimal" type="number" step=".01" min="0" max="1000000" placeholder="铁路、接驳、住宿等"></label>
-    <label>落地至集合地（分钟）<input id="with-time-in" type="number" inputmode="numeric" min="0" max="2880" placeholder="含出机场、候车和乘车"></label>
-    <label>集合地至起飞（分钟）<input id="with-time-out" type="number" inputmode="numeric" min="0" max="2880" placeholder="含转站、候车和值机"></label>
+    <label>比较范围内额外开支（元）<input id="with-cost" inputmode="decimal" type="number" step=".01" min="0" max="1000000" placeholder="铁路、接驳、住宿等"></label>
+    <label>新疆落地至集合地（分钟）<input id="with-time-in" type="number" inputmode="numeric" min="0" max="2880" placeholder="含出机场、候车和乘车"></label>
+    <label>新疆集合地至起飞（分钟）<input id="with-time-out" type="number" inputmode="numeric" min="0" max="2880" placeholder="含转站、候车和值机"></label>
   </div>
   <div id="with-result" role="status"></div>
-  <p class="muted">输入仅用于本次比较，切换日期或方案后会清空。铁路与机票分开出票时，误车、误机和改签各自独立；若考虑异地还车，先和门店问清调车费。</p>
+  <p class="muted">这里的试算不改上方配票、返工表和预算。切换日期或方案会清空本区输入。为提醒核查首末班，22:00 至次日 06:00 暂按夜间标记，实际车次和能否衔接须另查。异地还车先问清调车费。</p>
+  <details class="option-more" id="rail">
+   <summary id="rail-title">接火车来得及吗？核对车次、换站和多住费用</summary>
+   <p class="rail-lead"><b>先看能否同日接上。</b>12 月 31 日查价时春节火车票尚未开售。下表取 2027 年 1 月 9–13 日的同星期车次，按北京时间试排，只列部分直达班次。样本的班次、票价和余票都可能变化。</p>
+   <div id="rail-preview" aria-live="polite"></div>
+   <details class="rail-help">
+    <summary>怎么选车次、算行李和转场费？</summary>
+    <ul>
+     <li>首末班按收录的车站和席别比较。打开 12306 按实际乘车日重查，尤其要核对同城的不同车站。2026 年调图后车次字头已更改，详见<a href="https://www.12306.cn/mormhweb/zxdt/202611/t20261105_46591.html" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">铁路公告</a>和<a href="https://news.cctv.com/2026/11/13/ARTIx7G5NK4FcDTueGNugE7E261113.shtml" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">普速车次说明</a>。</li>
+     <li>动车组看每件外部三边之和，至多 130 厘米。普通成人随身包和取回的托运箱一起按 20 公斤核。<a href="https://help.12306.cn/cms/answer/h5/001531826612098986493440b580b2e0" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">12306 携带品规定</a>　<a id="rail-luggage" href="packing.html#rail-bags">按五人箱包检查 →</a></li>
+     <li>上海虹桥站接浦东机场，要先到虹桥 2 号航站楼站。市域机场线到浦东 1 号 2 号航站楼站约 39 分钟，反向约 40 分钟，<a href="https://service.shmetro.com/yygg/4735.htm" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">单程全价 ¥26</a>。按<a href="https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">4 月 1 日起的运行图</a>，去浦东 05:45–22:00，去虹桥 06:00–22:15，间隔 15 分钟。进出站、步行、候车另计，出发前复核新图。</li>
+     <li>卧铺按查询页所列价格估算，铺位不同可能加价。站外交通、住宿、异地还车等费用填在下方，按本次比较人数合计。这里只试算，不会覆盖已选机票或账本。</li>
+    </ul>
+   </details>
+   <div class="preset-bar" id="rail-plan">
+    <button type="button" data-rail="yin">乌市转伊宁</button>
+    <button type="button" data-rail="aat">乌市转阿勒泰</button>
+    <button type="button" data-rail="wnz">温州改萧山</button>
+    <button type="button" data-rail="hgh">杭州改上海</button>
+    <button type="button" data-rail="khn">江西接昌北</button>
+   </div>
+   <p>快捷切换会重设上方备选组合和接驳输入，保留五人原票。乌市按全组试算，周边机场按一人试算，若有多人同城请先选好比较对象。江西接昌北先举上饶的例子，可改赣州或南昌本地。<a href="#with-who">调整组合 ↑</a></p>
+   <label id="rail-jx-field" hidden>江西接驳（往返同城）<select id="rail-jx"><option value="">南昌本地，不接火车</option><option value="上饶">上饶</option><option value="赣州">赣州西 / 赣州</option></select></label>
+   <p id="rail-scope" role="status"></p>
+   <div id="rail-legs"></div>
+   <label id="rail-home-field" hidden><span id="rail-home-label">返程到站后回家（分钟）</span><input type="number" id="rail-home" min="0" max="1440" inputmode="numeric" placeholder="仅填下火车后到家的时间"></label>
+   <p id="rail-play" role="status"></p>
+   <label id="rail-extra-field" hidden>额外住宿、接驳等合计（元，不含火车票）<input type="number" id="rail-extra" inputmode="decimal" min="0" max="1000000" step=".01" placeholder="本区单独计算，没有填 0"></label>
+   <p id="rail-total" role="status"></p>
+   <p>按北京时间计算。换乘分钟含车站进出、安检候车和市内交通，机场值机提前量和出机场时间另按<a href="#timing">上方设置</a>计算。按本团自定标准，在当天和相邻一晚优先试排有 30 分钟机动时间的车次，再尽量少过夜。换乘时间留空时，按可用时间初筛，填入分钟后再判断。能否接上要按实际路况、检票和航班情况确认。历史同星期车次仅供试排，购票前到 <a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">12306</a> 核准实际乘车日、站名、余票和停检时间。</p>
+  </details>
   <details class="option-more">
-   <summary>乌市接火车、周边机场与江西其他出发点</summary>
-   <p>如果飞乌市再转火车去伊宁或阿勒泰，先核到达日和上下车站名，再对照上方最晚落地与最早起飞。去程次日才到时，D2 取车和行程都要顺延；返程不建议从景区直接赶跨城联运。</p>
+   <summary>铁路起售日和江西备选机场</summary>
+   <p>如果飞乌市再转火车去伊宁或阿勒泰，先核到达日和上下车站名，再对照上方最晚落地与最早起飞。去程次日才到时，D2 取车和行程都要顺延。返程先回到车站所在城市，留出时间应对晚点。</p>
    <p>按<a href="https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0" target="_blank" rel="noopener noreferrer">12306 含当天 15 天预售期</a>倒推，若临时调整以铁路新公告为准。下表按实际乘车日计算。<a href="https://www.12306.cn/index/view/infos/sale_time.html" target="_blank" rel="noopener noreferrer">查上车站起售时刻 ↗</a>　<a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">核车次、票价与余票 ↗</a></p>
    <p id="rail-dates"></p>
    <p>周边出发先比温州改杭州、杭州改上海，或从江西所在地到南昌。按自己的住处分别查去回车票、机场换乘和末班，上海航班要分清虹桥和浦东。以下仅是江西支线查询方向，尚未确认春节实际票价，不能直接加进五人总额。</p>
@@ -968,6 +1033,8 @@ $('defaults').onclick=()=>{
 paint();
 </script>
 <script src="assets/flight-tools.js"></script>
+<script src="assets/rail-data.js"></script>
+<script src="assets/rail-connect.js"></script>
 <script src="assets/connections.js"></script>
 </body>
 </html>

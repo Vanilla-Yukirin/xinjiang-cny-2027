@@ -67,6 +67,15 @@ def public_url(url):
             or url.lower().startswith("https://github.com/vanilla-yukirin/xinjiang-cny-2027")
             or re.search(r'[\s{}<>"\\]', url) or PRIVATE.search(unquote(url))):
         return False
+    if host == "kyfw.12306.cn":
+        # The public ticket list uses literal commas between station and code.
+        query = parse_qs(p.query, keep_blank_values=True)
+        return (p.scheme == "https" and p.path == "/otn/leftTicket/init" and not p.fragment
+                and set(query) == {"linktypeid", "fs", "ts", "date", "flag"}
+                and all(len(v) == 1 for v in query.values()) and "%2c" not in p.query.lower()
+                and query["linktypeid"] == ["dc"] and query["flag"] == ["N,N,Y"]
+                and bool(re.fullmatch(r"2027-0[12]-[0-3]\d", query["date"][0]))
+                and all(re.fullmatch(r"[\u4e00-\u9fff]{2,12},[A-Z]{3}", query[k][0]) for k in ("fs", "ts")))
     if host == "m.ctrip.com":
         # The hotel fields are only valid on these exact HTTPS paths. Never
         # merge them into the previous charter endpoint's query allowlist.
@@ -191,6 +200,15 @@ class PageLinks(HTMLParser):
                 yield from hotel_docs.hotel_sources(hotel_docs.read_hotels(ROOT))
                 continue
             text = path.read_text(encoding="utf-8")
+            if src == "assets/rail-data.js":
+                raw = json.loads(text.split("window.RailData", 1)[1].split("=", 1)[1].strip().rstrip(";"))
+                for key in ("trains", "links"):
+                    for row in raw[key]:
+                        if not public_url(row["url"]):
+                            raise ValueError("Rail reference needs a public URL")
+                        yield dict(url=row["url"], name=row["from"]+" → "+row["to"], date=row["checked"],
+                                   anchor="rail", page=self.page, rail=key, script=src)
+                continue
             if src == "assets/stories.js":
                 # This particular template has a stable public post ID and page anchor.
                 for num, post, name, shown in re.findall(
@@ -257,6 +275,19 @@ def describe(url, entries, snapshots):
     def finish(subject, kind, action, limit):
         record.update(topic=topic or subject, kind=kind, when=action, limit=limit)
         return record
+
+    rail = next((e for e in entries if e.get("rail")), None)
+    if rail:
+        record.update(date=rail["date"] + " 查阅", lines="")
+        if rail["rail"] == "trains":
+            a, b = (params[k][0].split(",")[0] for k in ("fs", "ts"))
+            line = "B" if "伊宁" in (a,b) else "C" if "阿勒泰" in (a,b) else ""
+            record.update(title=f"{a} → {b} · {params['date'][0]}", lines=line)
+            return finish("机票与接驳", "12306 车次", BOOK,
+                          "按实际上车日查站名、席别和价格。1 月样本只用于同星期试排，链接过期后请重新选日期。")
+        record.update(title=rail["name"] + " · 换乘")
+        return finish("机票与接驳", "地面接驳", BOOK,
+                      "路况和车次会变。进出站、等车和安检的预留由本团估算，另核末班与停检。")
 
     hotel = next((e for e in entries if e.get("hotel")), None)
     if hotel:
@@ -359,6 +390,14 @@ def describe(url, entries, snapshots):
     if host in {"cxfw.jtyst.xinjiang.gov.cn", "www.weather.com.cn"}:
         return finish("路况与天气", "实时查询入口", TODAY,
                       "出发、返程分别查天气和封路，途中以交警、道路及景区现场通知为准。")
+    if url == "https://help.12306.cn/cms/answer/h5/001531826612098986493440b580b2e0":
+        return finish("机票与接驳", "铁路行李", BOOK, "乘机后计入全部随身行李和托运箱，重核每人总重、单件外部尺寸及雪具规定。")
+    if url in {"https://www.12306.cn/mormhweb/zxdt/202611/t20261105_46591.html",
+               "https://news.cctv.com/2026/11/13/ARTIx7G5NK4FcDTueGNugE7E261113.shtml"}:
+        return finish("机票与接驳", "车次编码", READ, "调图后按当日车次、席别和上下车站查票。")
+    if url in {"https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html",
+               "https://service.shmetro.com/yygg/4735.htm"}:
+        return finish("机票与接驳", "上海机场线", BOOK, "首末班看新版运行图。全程车费经官网核对，进出站和换乘需另留时间。")
     if host.endswith("12306.cn"):
         record["lines"] = ""
         return finish("机票与接驳", "铁路服务", BOOK, "经乌市换乘时重查起售时间、车次、车站和换乘余量。")

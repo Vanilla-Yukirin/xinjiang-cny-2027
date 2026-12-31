@@ -107,6 +107,8 @@ progress::-moz-progress-bar{background:var(--teal)}
  #print-checks li{margin-top:2px;overflow-wrap:anywhere}
  #print-checks ul{list-style:none;padding:0;margin:0}
  #checklist{break-before:page}
+ #rail-weights p{break-after:avoid}
+ #rail-weights li{break-inside:avoid}
  .packing #print-bags{break-inside:auto}
 }
 </style>
@@ -213,6 +215,16 @@ progress::-moz-progress-bar{background:var(--teal)}
    <p>逐人、逐程对照承运人和实际票档。普通托运核总重、单件重量、件数和尺寸，别直接把五个人的额度合并。雪具先问能否算入普通托运、是否预约和另收费。中转另核直挂、是否换楼及重新托运。</p>
    <p>可查<a href="https://www.csair.com/" target="_blank" rel="noopener noreferrer">南航</a>、<a href="https://www.ceair.com/" target="_blank" rel="noopener noreferrer">东航</a>、<a href="https://www.urumqi-air.com/" target="_blank" rel="noopener noreferrer">乌航</a>、<a href="https://www.ch.com/" target="_blank" rel="noopener noreferrer">春秋</a>或<a href="https://flights.ctrip.com/" target="_blank" rel="noopener noreferrer">携程机票</a>。额外行李费按实际未含金额记入个人交通。</p>
   </details>
+  <section id="rail-bags" class="after" aria-labelledby="rail-title">
+   <details id="rail-check">
+    <summary id="rail-title">接火车再查一次</summary>
+    <p>只核对接火车的人。坐火车时，随身包、取回的托运箱和雪具一起算，普通成人每人免费携带共 20 kg，每件最多 20 kg。机票行李额另算。</p>
+    <p>按每件外部长、宽、高之和核对，动车组上限 130 cm，非动车组普通物品上限 160 cm。非动车组杆状物品另有 200 cm 限制，雪具包向车站确认分类、量法和能否携带。</p>
+    <p class="muted">按<a data-date="2026-12-31" href="https://help.12306.cn/cms/answer/h5/001531826612098986493440b580b2e0" target="_blank" rel="noopener noreferrer">12306《旅客可以免费携带多少物品乘车？》</a>试算。<a href="flights.html#rail" data-page="flights.html#rail">查接驳车次 →</a></p>
+    <p id="rail-shared" class="note"></p>
+    <div id="rail-weights"></div>
+   </details>
+  </section>
  </section>
  <section class="panel" id="checklist" aria-labelledby="checks-title">
   <div class="row topline"><h2 id="checks-title">哪些要买，哪些已经装好？</h2><span class="pill" id="progress-badge"></span></div>

@@ -133,6 +133,7 @@
     $('copy-load').disabled=state.bags.length===0;
     drawLoad(t);
     drawWeights();
+    drawRail();
     drawPrintBags();
   }
   function drawLoad(t){
@@ -202,6 +203,39 @@
     return {all:needed.length,pending:count('pending'),buy:count('buy'),bought:count('bought'),
       packed:needed.filter(item=>item.packed).length,unassigned:needed.filter(item=>!item.owner).length};
   }
+  function railPiece(r){
+    const cm=Math.round(((r.l??0)+(r.w??0)+(r.h??0))*10)/10;
+    const facts=[names[r.kind]+(r.qty===null?' · 件数待填':' × '+r.qty),r.kg===null?'单件待称':'单件 '+fmt(r.kg)+' kg',
+      measured(r)?'三边和 '+fmt(cm)+' cm':(cm?'已量边合计 '+fmt(cm)+' cm，':'')+'尺寸待补'];
+    const risk=[];
+    if(r.kg>20)risk.push('单件超重');
+    if(cm>130)risk.push('动车组超 130 cm');
+    if(r.kind==='ski'){
+      risk.push('非动车组'+(Math.max(r.l||0,r.w||0,r.h||0)>200?'单边已超 200 cm':cm>200?'三边和超 200 cm，需核杆状物品量法':'需另核雪具类别'));
+    }
+    else if(cm>160)risk.push('非动车组普通物品超 160 cm');
+    return '<li>'+facts.join(' · ')+(risk.length?' · <span class="risk">'+risk.join('，')+'</span>':'')+'</li>';
+  }
+  function drawRail(){
+    const shared=checklist(0).filter(item=>item.status!=='skip');
+    const open=shared.filter(item=>!item.owner).length;
+    $('rail-shared').textContent=(open?'公用品还有 '+open+' 项待认领，分配后再核总重。':'')+
+      '公用品装进实际携带人的包后再称重，单独成包的也要登记。这里只合计已填件数和重量的箱包。';
+    $('rail-weights').innerHTML=everyone.map(i=>{
+      const rows=selectedBags(i),t=totals(rows);
+      const mine=shared.filter(item=>item.owner===i);
+      const notes=[];
+      if(!state.ready[i-1])notes.push('件数待确认');
+      if(t.weightPieces<t.pieces)notes.push('重量未齐');
+      if(t.dimensionPieces<t.pieces)notes.push('尺寸未齐');
+      if(mine.some(item=>!item.packed))notes.push('公用品未装齐，装好后重称');
+      if(mine.length&&!rows.length)notes.push('有公用品，需登记实际箱包');
+      const total=t.weightPieces?weight(t):rows.length||mine.length?'总重待核':state.ready[i-1]?'确认无行李':'尚未登记';
+      return '<div class="after"><p><strong>'+person(i)+' · 已录 '+piecesText(t)+' · '+total+'</strong>'+
+        (t.kg>20?' <span class="risk">已超 '+fmt(t.kg-20)+' kg</span>':'')+
+        (notes.length?' · '+notes.join('，'):'')+'</p>'+(rows.length?'<ul>'+rows.map(railPiece).join('')+'</ul>':'')+'</div>';
+    }).join('');
+  }
   function drawChecks(){
     $('owners').innerHTML=owners.map(i=>'<button type="button" data-owner="'+i+'" aria-pressed="'+(i===owner)+'">'+person(i)+'</button>').join('');
     $('owner-title').textContent=person(owner)+'清单';
@@ -216,6 +250,7 @@
     updateChecks();
   }
   function updateChecks(){
+    drawRail();
     const mine=progress(checklist(owner));
     const all=progress(state.checks.flat());
     $('progress-badge').textContent='待买 '+all.buy+' 项 · 已装 '+all.packed+' / '+all.all;
@@ -412,6 +447,13 @@
     state=pendingBackup;clearBackup();showPlan();save();
     $('backup-msg').textContent='已恢复本方案的行李和打包清单。';
   });
+  const rail=$('rail-check');
+  const showRail=()=>{if(location.hash==='#rail-bags')rail.open=true};
+  showRail();
+  window.addEventListener('hashchange',showRail);
+  let foldAfterPrint=false;
+  window.addEventListener('beforeprint',()=>{if(!rail.open){foldAfterPrint=true;rail.open=true}});
+  window.addEventListener('afterprint',()=>{if(foldAfterPrint){rail.open=false;foldAfterPrint=false}});
   $('print').addEventListener('click',()=>window.print());
   window.addEventListener('planchange',load);
   window.addEventListener('pageshow',contextual);

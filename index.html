@@ -35,6 +35,9 @@ h2{font-size:20px;font-weight:650}
 .title small,footer{color:var(--mute);font-size:14px}
 .shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .shortcuts a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none}
+.shortcuts a.rail{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding-block:12px;background:#edf5ef}
+.shortcuts .rail span{margin-top:0}
+.shortcuts .rail b::after{margin-left:10px}
 .shortcuts a:hover{border-color:var(--green);background:#eff7f3}
 .shortcuts b{color:var(--ink);font-size:18px}
 .shortcuts b::after{content:"↗";float:right;font-weight:400;color:var(--green)}
@@ -104,6 +107,7 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
    <a href="maps.html"><b>自驾地图</b><span>36 段道路地形、日落和停靠提示</span></a>
    <a href="trip.html#sayram"><b>赛里木湖详图</b><span>东门进南门出，9 段主线与月亮湾往返</span></a>
    <a href="trip.html#nalati"><b>那拉提冬游</b><span>18 段白天车程，切换去回程和折返位置</span></a>
+   <a class="rail" href="flights.html#rail"><b>飞乌市再转火车？</b><span>查当晚末班和返程夜车，也能试排温州、杭州、江西的异地出发。</span></a>
   </div>
  </nav>
  <nav aria-label="一起准备">
@@ -113,7 +117,7 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
    <a href="hotels.html"><b>六晚住宿</b><span>按入住日比房价、分床、供暖和退订</span></a>
    <a href="food.html"><b>七天怎么吃</b><span>找用餐片区，核对 17 个用餐时段</span></a>
    <a href="budget.html"><b>五人预算</b><span>导入机票、车房和餐费，分开估算与实付</span></a>
-   <a href="packing.html"><b>五人行李表</b><span>量箱子、核重量，分配公用品</span></a>
+   <a href="packing.html"><b>五人行李表</b><span>量箱子、分公用品，核飞机和火车限额</span></a>
    <a href="checklist.html"><b>出发清单</b><span>五人分工、预约日、退订截止和电话</span></a>
   </div>
  </nav>
