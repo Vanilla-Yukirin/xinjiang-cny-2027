@@ -367,7 +367,7 @@
     };
     const [d1,d7] = airportDays;
     const landing = !arrivalChanged && t.arrival ? 1440*Number(t.arrivalDay)+minute(t.arrival) : null;
-    const planned = d1.config?.start && Number.isInteger(d1.start) ? d1.start : null;
+    const planned = (d1.config?.start || d1.flightEvidence) && Number.isInteger(d1.start) ? d1.start : null;
     const latest = landing===null ? null : Math.max(landing,planned??landing);
     const arrival = arrivalChanged?'落地时刻待核':latest!==null ? at(0,latest)+' 落地' :
       (t.arrivalDay==='1'?stamp(1)+' 落地，时刻待定':'最晚落地时刻待定');
@@ -377,7 +377,9 @@
     const readyAt=latest!==null && exit!==null ? latest+exit+wait : null;
     let first = arrival+'。', arriveAt = '';
     if(landing!==null && planned!==null && planned!==landing)
-      first += '住宿页填的是 '+at(0,landing)+'，分时行程填的是 '+at(0,planned)+'，接机和询价按较晚落地估算。';
+      first += '住宿页填的是 '+at(0,landing)+'，分时行程按 '+at(0,planned)+'，接机和询价按较晚落地估算。';
+    if(d1.flightConflict)first+=d1.flightConflict;
+    else if(latest!==landing&&d1.flightEvidence)first+=d1.flightEvidence;
     if(arrivalChanged){
       first += '此前采用的抵达或接机记录已变。表内保留原值，请重新采用航班或手填变动项，再估算留房时间。';
     }else if(t.arrival && exit!==null && into!==null){
@@ -401,11 +403,13 @@
       + (state.east?'跨日到伊宁时，先保证驾驶员休息，再决定是否转场。':'');
     if(state.stale) return {arrival,arriveAt,first,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
     const takeoff = !departureChanged && t.departure ? minute(t.departure) : null;
-    const earliest = takeoff!==null && d7.config?.start && Number.isInteger(d7.start) ? Math.min(takeoff,d7.start) : takeoff;
+    const earliest = takeoff!==null && (d7.config?.start || d7.flightEvidence) && Number.isInteger(d7.start) ? Math.min(takeoff,d7.start) : takeoff;
     const flight = departureChanged?'起飞时刻待核':earliest!==null ? at(6,earliest)+' 起飞' : '最早起飞时刻待定';
     const out=duration('outMinutes'), early=duration('earlyMinutes');
     const total = parts ? (out!==null && early!==null ? out+early : null) : duration('buffer');
     let last = flight+'。', pickup = '', lobby = '', leaveAt=null;
+    if(d7.flightConflict)last+=d7.flightConflict;
+    else if(earliest!==takeoff&&d7.flightEvidence)last+=d7.flightEvidence;
     if(departureChanged){
       last += '此前采用的返程或送机记录已变。表内保留原值，请重新采用航班或手填变动项，再倒推离店时间。';
     }else if(t.departure && total!==null){

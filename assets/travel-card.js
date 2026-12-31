@@ -215,8 +215,9 @@ footer p+p{margin-top:8px}
       (mixed?'单日包车另核六人座位和随身包。':'')+(full?'另留司机行李空间。':'');
     const when=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
     const title=XJ.lines[line]+' · '+day(1)+'–'+day(7)+' 随车卡';
-    const validAir=XJ.read('flights')?.complete===true;
-    const air=week[0].config.start||week[6].config.start?'包含手填航班时间':validAir?'按本机已存五人航班时间':'按单班示例，五人航班尚未配齐';
+    const validAir=!!week[0].flightEvidence;
+    const air=week.some(d=>d.flightConflict)?'手填时刻与已存航班冲突，接机按较晚落地、送机按较早起飞，详见当天提醒':
+      week[0].config.start||week[6].config.start?'包含手填航班时间':validAir?'按本机已存五人航班时间':'按单班示例，五人航班尚未配齐';
     const intro=air+'。最晚 '+(week[0].start<1440?day(1)+' ':'')+clock(1,week[0].start)+' 落地，'+
       (week[6].blocked?'原返程受阻，需先改签。':'最早 '+day(7)+' '+clock(7,week[6].start)+' 起飞。');
     const illustration=document.querySelector('.hero svg').outerHTML;

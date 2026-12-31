@@ -188,6 +188,10 @@
       capacity,sharedLegs,
       fares:m.selected.map(p=>p.ticket.price),origins:passengers.slice(),
       lastArrival:m.lastArrival,firstReturn:m.firstReturn,latestHome:m.lastHome,
+      arrivalLimits:m.selected.filter(p=>landing(p.out)===m.lastArrival)
+        .map(p=>({person:p.i+1,number:p.out.num,minute:m.lastArrival})),
+      returnLimits:m.selected.filter(p=>toMins(p.back.start)===m.firstReturn)
+        .map(p=>({person:p.i+1,number:p.back.num,minute:m.firstReturn})),
       ...Object.fromEntries(Object.entries(airportFields(b)).map(([key,id])=>[key,a[id]])),
       flightMinutes:m.flightMinutes,playMinutes:m.playMinutes,savedAt:new Date().toISOString(),complete:true
     };
