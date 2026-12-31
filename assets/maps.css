@@ -1,8 +1,8 @@
-.map-card{display:grid;grid-template-columns:minmax(290px, .86fr) minmax(0,1.65fr);border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px #234c4607;background:white}
+.map-card{display:grid;grid-template-columns:minmax(290px, .86fr) minmax(0,1.65fr);border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px #234c4607;background:white}
 #map-intro{padding-block:clamp(19px,2.8vw,32px)}
 #map-intro h1{font-size:clamp(29px,4vw,43px)}
 #zones{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
-#zones button{border:0;background:#dfebe6;color:#235652;letter-spacing:.02em;border-radius:24px}
+#zones button{border:0;background:#dfebe6;color:#235652;letter-spacing:.02em;border-radius:6px}
 #zones button[aria-pressed=true]{color:white;background:var(--pine)}
 #map-start{height:0;scroll-margin-top:90px;outline:0}
 .map-control{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0;padding:clamp(18px,2.6vw,30px)}
@@ -12,7 +12,7 @@
 #reverse,#copy-map{font-size:13px;padding:5px 9px}
 #supply-picks:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px 5px}
 #supply-picks :is(button,a){font-size:14px;line-height:1.4}
-#supply-picks button{min-height:42px;padding:5px 10px;border-radius:10px;border-color:#d6cde3;color:#49396a;background:#f9f6fc}
+#supply-picks button{min-height:42px;padding:5px 10px;border-radius:6px;border-color:#d6cde3;color:#49396a;background:#f9f6fc}
 #supply-picks button[aria-pressed=true]{border-color:#49396a;color:#fff;background:#49396a}
 #supply-picks small{color:inherit;display:block;font-size:12px;font-weight:400}
 #spot-readout a{color:inherit}

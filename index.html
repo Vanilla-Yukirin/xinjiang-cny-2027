@@ -16,29 +16,29 @@ header svg{vertical-align:middle;margin-right:10px}
 a{color:var(--green);text-underline-offset:5px}
 a:focus-visible{outline:3px solid #e69041;outline-offset:4px}
 header a,footer a{font-size:14px;font-weight:400}
-.cover{background:#113740;color:#f8f9ee;position:relative;isolation:isolate;overflow:hidden;border-radius:20px}
+.cover{background:#113740;color:#f8f9ee;position:relative;isolation:isolate;overflow:hidden;border-radius:12px}
 .art{position:absolute;right:0;bottom:0;height:100%;width:67%;z-index:-1}
 .lead{padding:clamp(32px,5vw,58px);max-width:65%}
 .year{color:#ffcf92;letter-spacing:.14em;font-size:14px;font-weight:bold}
 h1,h2,p{margin:0}
 h1{font:700 clamp(34px,5.4vw,61px)/1.3 "STSong","SimSun",serif;margin:10px 0 14px;letter-spacing:.04em}
 .lead p{color:#d6e7e4;max-width:25em}
-.primary{display:inline-block;margin-top:32px;background:#ffe1ad;color:#163941;border-radius:8px;font-weight:700;padding:12px 22px;text-decoration:none}
+.primary{display:inline-block;margin-top:32px;background:#ffe1ad;color:#163941;border-radius:6px;font-weight:700;padding:12px 22px;text-decoration:none}
 .primary:hover{background:#ffcf8c}
 .primary span{margin-left:18px}
 .start{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px}
 .start a{margin:0}
-.air{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid #b1d5cc;color:#f7fffd;background:#15464d;border-radius:8px;text-decoration:none;font-weight:650}
+.air{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid #b1d5cc;color:#f7fffd;background:#15464d;border-radius:6px;text-decoration:none;font-weight:650}
 .air:hover{color:var(--ink);background:#e2f4ec}
 .title{margin:28px 0 13px}
 h2{font-size:20px;font-weight:650}
 .title small,footer{color:var(--mute);font-size:14px}
 .shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.shortcuts a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none}
+.shortcuts a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;text-decoration:none}
 .shortcuts a:hover{border-color:var(--green);background:#eff7f3}
 .shortcuts b{color:var(--ink);font-size:18px}
-.shortcuts b::after{content:"→";float:right;font-weight:400;color:var(--green)}
-.shortcuts span{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+.shortcuts b::after{content:"→";float:right;font-weight:400;color:var(--green);opacity:0;transform:translateX(-3px);transition:opacity .15s,transform .15s}
+.shortcuts span{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .pair{margin:30px 0;padding:22px 0;border-block:1px solid var(--line)}
 .pair p{font-size:15px;margin-top:4px;color:var(--mute)}
 .pair div:last-child{display:flex;gap:22px;white-space:nowrap}
@@ -61,10 +61,10 @@ footer{margin:0 auto 36px;flex-wrap:wrap}
 .lead .air{font-size:15px}
 .home-rail{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:23px 0 15px}
 .groups{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.groups a{display:block;text-decoration:none;letter-spacing:.02em;padding:7px 16px;border-radius:9px;font-weight:600;font-size:15px;white-space:nowrap;color:#385b5b}
+.groups a{display:block;text-decoration:none;letter-spacing:.02em;padding:7px 16px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap;color:#385b5b}
 .groups a:hover{background:#e3efea}
 .groups a[aria-current]{background:var(--green);color:#fff}
-.find{display:flex;gap:8px;align-items:center;border:1px solid #c4d6d1;background:white;border-radius:11px;padding:8px 12px;color:var(--mute)}
+.find{display:flex;gap:8px;align-items:center;border:1px solid #c4d6d1;background:white;border-radius:8px;padding:8px 12px;color:var(--mute)}
 .find svg{flex-shrink:0}
 .find input{width:190px;min-width:0;border:0;color:var(--ink);font:inherit;font-size:15px}
 .find input:focus{outline:none}
@@ -78,13 +78,15 @@ header .quick{display:flex;gap:18px}
 .home-pane .shortcuts a.full-width{grid-column:1/-1}
 .home-pane .shortcuts a{min-width:0;position:relative;padding:15px 19px 17px;text-decoration:none;background:white;transition:background .15s,border-color .15s}
 .home-pane .shortcuts a:hover{background:#eef7f1;border-color:#79a8a0}
-.home-pane .shortcuts a:hover b::after{transform:translate(2px,-2px)}
+.home-pane .shortcuts a:hover b::after,.home-pane .shortcuts a:focus-visible b::after{opacity:1;transform:translateX(0)}
 .home-pane .shortcuts b{display:block;font-size:17px}
-.home-pane .shortcuts span{line-height:1.6}
-#routes .shortcuts a:nth-child(-n+3){background:#e9f3ee;border-color:#c5dcd2}
-#routes .shortcuts a:nth-child(2){background:#fbf2e6;border-color:#ebdbc3}
-#routes .shortcuts a:nth-child(3){background:#eaf2f6;border-color:#d1e0e6}
-#routes .shortcuts a:nth-child(-n+3):hover{border-color:var(--green)}
+.home-pane .shortcuts span{line-height:1.58}
+#routes .shortcuts a.featured-route{grid-column:span 2;background:#eef6f2;border-color:#8ab5ab;border-top:3px solid var(--green);padding:20px 24px}
+#routes .shortcuts a.featured-route b{font-size:20px}
+#routes .shortcuts a.featured-route:hover{border-color:var(--green)}
+#routes .shortcuts a.wide-card{grid-column:span 2}
+@media(max-width:860px){#routes .shortcuts a.wide-card{grid-column:auto}}
+@media(max-width:610px){#routes .shortcuts a.featured-route{grid-column:auto;padding:14px 16px}#routes .shortcuts a.featured-route b{font-size:17px}}
 .home-pane a[hidden],.home-pane[hidden],[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-size:13px;color:var(--mute)}
 #matches{margin:12px 0;color:var(--mute)}
@@ -188,13 +190,13 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-si
  <nav class="home-pane" id="routes" aria-label="路线">
   <h2>按集合地选一条线</h2>
   <div class="shortcuts">
-   <a href="ili.html" data-terms="伊犁 雾凇 果子沟 蓝冰 霍城 六星街 哈茵赛"><b>B  伊宁</b><span>赛湖、天鹅泉、那拉提，备选库尔德宁。</span></a>
-   <a href="urumqi.html" data-terms="乌市 丝绸之路 滑雪 交河 坎儿井 达坂城"><b>A  乌鲁木齐</b><span>天池、南山、吐鲁番。取车晚就换机动日。</span></a>
-   <a href="altay.html" data-terms="冲乎尔镇 将军山 雪村 阿禾 喀纳斯"><b>C  阿勒泰</b><span>经布尔津进禾木，村里住两晚。</span></a>
+   <a class="featured-route" href="ili.html" data-terms="伊犁 雾凇 果子沟 蓝冰 霍城 六星街 哈茵赛 首推"><b>B · 伊宁（冬日首推）</b><span>赛里木湖环湖、英塔木天鹅泉、那拉提雪原或哈茵赛滑雪；备选库尔德宁住两晚。</span></a>
+   <a href="urumqi.html" data-terms="乌市 丝绸之路 滑雪 交河 坎儿井 达坂城"><b>A · 乌鲁木齐</b><span>天池、南山、吐鲁番。取车晚就换机动日。</span></a>
+   <a href="altay.html" data-terms="冲乎尔镇 将军山 雪村 阿禾 喀纳斯"><b>C · 阿勒泰</b><span>经布尔津进禾木，村里住两晚。</span></a>
    <a href="sayram.html" data-terms="赛湖 果子沟 区间车 灯塔 松树头 路程"><b>赛里木湖环湖图</b><span>东门进南门出，9 段主线和月亮湾往返。</span></a>
    <a href="nalati.html" data-terms="伊犁 滑雪 那拉提镇 机场"><b>那拉提冬游图</b><span>空中草原、河谷与哈茵赛，18 段往返。</span></a>
-   <a href="maps.html" data-terms="路况 服务区 休息 加油站 冲乎尔 日照 海拔 停车场 机场"><b>分段自驾地图</b><span>37 段高德导航、地形、沿途补给和日落。</span></a>
-   <a class="full-width" href="stops.html" data-terms="加油站 油号 服务区 便利店 停车 热水 洗手间 休息"><b>沿途加油与休息</b><span>按行车日查油站和服务区，分清去回方向与需要绕行的地点。</span></a>
+   <a class="wide-card" href="maps.html" data-terms="路况 服务区 休息 加油站 冲乎尔 日照 海拔 停车场 机场"><b>分段自驾地图</b><span>37 段高德导航、地形、沿途补给和日落。</span></a>
+   <a href="stops.html" data-terms="加油站 油号 服务区 便利店 停车 热水 洗手间 休息"><b>沿途加油与休息</b><span>按行车日查油站和服务区，分清去回方向。</span></a>
   </div>
  </nav>
  <nav class="home-pane" id="traffic" aria-label="交通">

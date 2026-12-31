@@ -42,7 +42,9 @@
 #chart a:focus-visible{outline-offset:2px}
 .reader .panel{margin:0}
 .reader .tools{margin-top:12px}
-#toggle-all{padding:7px 12px;font-size:14px;min-height:40px}
+#toggle-all{padding:7px 14px;font-size:14px;min-height:40px}
+.reader .tools button:not(.primary){border-color:transparent;background:transparent;padding:7px 8px}
+.reader .tools button:not(.primary):hover{background:var(--pale)}
 .reader #matrix{margin-top:0}
 #matrix a[href="#results"]{margin-left:auto}
 @media screen{
@@ -168,7 +170,7 @@
     <div id="chart"></div>
     <p class="note" id="ranking" role="status"></p>
     <div class="row tools no-print">
-     <button type="button" id="toggle-all" aria-expanded="false" aria-controls="matrix">展开六组明细</button>
+     <button type="button" id="toggle-all" class="primary" aria-expanded="false" aria-controls="matrix">展开六组明细</button>
      <button type="button" id="copy-choice">复制比较摘要</button>
      <button type="button" id="copy-link">复制试选链接</button>
      <button type="button" id="print-choice">打印</button>

@@ -1,4 +1,4 @@
-:root{--ink:#143a42;--pine:#075e59;--green:#075e59;--teal:#06746b;--snow:#f5f8f5;--pale:#e5f2ed;--fog:#f2f7f4;--muted:#4e686c;--line:#d2e1db;--gold:#ffda9f;--rust:#914619;--paper:#fff;--radius:16px}
+:root{--ink:#143a42;--pine:#075e59;--green:#075e59;--teal:#06746b;--snow:#f5f8f5;--pale:#e5f2ed;--fog:#f2f7f4;--muted:#4e686c;--line:#d2e1db;--gold:#ffda9f;--rust:#914619;--paper:#fff;--radius:12px}
 *{box-sizing:border-box}
 html{scroll-padding:18px}
 body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.66 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -15,30 +15,30 @@ header.top,.top{display:flex;align-items:center;justify-content:space-between;ga
 .top a:hover,footer a:hover{text-decoration:underline}
 h1,h2,h3,h4,p{margin:0}
 h1,h2,h3,h4{line-height:1.34;text-wrap:balance}
-h1{font:700 clamp(30px,4.5vw,50px)/1.24 STSong,SimSun,serif;letter-spacing:.04em;margin:8px 0 12px}
-h2{font-size:clamp(19px,2.6vw,25px);margin-bottom:12px}
-h3{font-size:17px;margin-bottom:8px}
+h1{font:700 clamp(30px,4.5vw,50px)/1.24 STSong,SimSun,serif;letter-spacing:.04em;margin:6px 0 10px}
+h2{font-size:clamp(19px,2.6vw,25px);margin-bottom:8px}
+h3{font-size:17px;margin-bottom:6px}
 p+p,h3+p+ul{margin-top:8px}
 li+li{margin-top:5px}
 ul,ol{padding-inline-start:1.4em;margin:9px 0}
-.hero{isolation:isolate;position:relative;overflow:hidden;color:#fffdf6;background:linear-gradient(112deg,#103e47 10%,#11575b 75%,#286967);border-radius:20px;padding:clamp(22px,4vw,44px)}
+.hero{isolation:isolate;position:relative;overflow:hidden;color:#fffdf6;background:linear-gradient(112deg,#103e47 10%,#11575b 75%,#286967);border-radius:12px;padding:clamp(22px,4vw,44px)}
 .hero::before,.hero::after{content:"";position:absolute;inset:auto 0 0 auto;width:min(58%,580px);height:90%;background:#addbca25;clip-path:polygon(0% 100%,20% 72%,27% 76%,52% 34%,57% 41%,77% 13%,86% 32%,100% 0,100% 100%);z-index:-1}
 .hero::after{height:66%;background:#002e3738;clip-path:polygon(0% 100%,25% 79%,43% 84%,77% 23%,87% 35%,100% 0,100% 100%)}
 .hero p{max-width:48em;color:#e0f1ea}
 .hero a{color:#ffe3b2}
 .eyebrow{font-size:13px;color:var(--pine);font-weight:700;letter-spacing:.11em}
 .hero .eyebrow{color:var(--gold)}
-.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(16px,2.4vw,27px);border-radius:var(--radius);margin-block:18px;min-width:0;overflow-wrap:anywhere}
+.panel{background:var(--paper);border:1px solid var(--line);padding:clamp(16px,2.4vw,27px);border-radius:var(--radius);margin-block:22px;min-width:0;overflow-wrap:anywhere}
 .grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
 :is(.grid2,.grid3)>*{min-width:0}
 :is(.grid2,.grid3)>.panel{margin:0}
 .row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
-.pill{display:inline-block;font-size:13px;line-height:1.6;font-weight:600;border-radius:20px;background:var(--pale);color:var(--pine);padding:2px 10px}
-.note,.warn{padding:12px 15px;border-radius:9px;font-size:14px;line-height:1.7;background:#edf6f2;color:#244e52}
+.pill{display:inline-block;font-size:13px;line-height:1.6;font-weight:600;border-radius:6px;background:var(--pale);color:var(--pine);padding:2px 9px}
+.note,.warn{padding:12px 15px;border-radius:8px;font-size:14px;line-height:1.7;background:#edf6f2;color:#244e52}
 .warn{background:#fff3de;color:#7e411f;border-left:3px solid #d88139}
 .muted,small{font-size:14px;color:var(--muted)}
-button,input,select,textarea,.btn{max-width:100%;min-width:0;font:inherit;line-height:1.45;border-radius:9px;padding:8px 11px;color:var(--ink);background:white;border:1px solid #afc7bf}
+button,input,select,textarea,.btn{max-width:100%;min-width:0;font:inherit;line-height:1.45;border-radius:6px;padding:8px 11px;color:var(--ink);background:white;border:1px solid #afc7bf}
 input,select,textarea{font-size:16px;font-variant-numeric:tabular-nums;accent-color:var(--pine)}
 input:is([type=checkbox],[type=radio]){width:17px;height:17px;margin:0 6px 2px 0;vertical-align:middle}
 textarea{width:100%;resize:vertical}

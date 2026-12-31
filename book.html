@@ -26,12 +26,12 @@ header .wrap{padding:38px 0 46px;position:relative;z-index:1}
 .topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:#b8dcd2;margin-bottom:14px}
 .topbar a{color:#dff3ec;text-decoration:none}
 .topbar a:hover{color:var(--cream)}
-.topbar .pill-link{padding:5px 12px;border:1px solid #90c3b8;border-radius:999px;background:#164b54}
+.topbar .pill-link{padding:5px 12px;border:1px solid #90c3b8;border-radius:6px;background:#164b54}
 header h1{margin:4px 0 10px;font:700 clamp(34px,5.4vw,60px)/1.25 "STSong","Noto Serif SC","SimSun",serif;letter-spacing:.06em}
 .subtitle{margin:0 0 22px;font-size:17px;color:#d6e9e5;max-width:44em}
 .hero-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 select{padding:8px 12px;border-radius:8px;background:#fff;color:var(--ink);font-size:15px;border:1px solid #b8cecb}
-#leave{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff30;color:var(--cream);font-size:14px;font-weight:600}
+#leave{display:inline-flex;align-items:center;padding:6px 14px;border-radius:6px;background:#ffffff1a;border:1px solid #ffffff30;color:var(--cream);font-size:14px;font-weight:600}
 nav.sticky{position:sticky;top:0;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
 nav.sticky .wrap{display:flex;overflow-x:auto;gap:22px;align-items:center;scrollbar-width:thin}
 nav.sticky a{padding:15px 2px 12px;color:var(--soft);white-space:nowrap;border-bottom:3px solid transparent;text-decoration:none;font-size:15px;font-weight:500}
@@ -39,7 +39,7 @@ nav.sticky a:hover{color:var(--ocean)}
 nav.sticky a.on{color:var(--ocean);border-color:var(--ocean);font-weight:700}
 main.wrap{padding:30px 0 54px}
 section{margin:0 0 32px}
-article.card-sec{padding:clamp(20px,3.6vw,42px);box-shadow:0 2px 10px #1237400a;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+article.card-sec{padding:clamp(20px,3.6vw,42px);box-shadow:0 2px 10px #1237400a;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .sec-kicker{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ocean);text-transform:uppercase;margin-bottom:4px}
 article.card-sec>h1,article.card-sec>h2:first-of-type{margin-top:0}
 h1.sec-h{font-size:clamp(24px,3.2vw,32px);line-height:1.35;margin:0 0 14px;letter-spacing:.02em}
@@ -50,25 +50,29 @@ p{margin:10px 0}
 ul,ol{padding-left:1.35em;margin:10px 0}
 li{margin-bottom:8px}
 strong{color:#123840}
-.callout{background:var(--warn-bg);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:13px 18px;margin:16px 0;font-size:15px}
-.callout.teal{background:var(--frost);border-left-color:var(--ocean)}
-.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:650;vertical-align:middle;margin-right:6px}
+.callout{background:var(--warn-bg);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:13px 18px;margin:16px 0;font-size:15px}
+.callout.teal{background:var(--frost);border-left:0;border-radius:8px}
+.tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:650;vertical-align:middle;margin-right:6px}
 .tag.rec{background:#0f6862;color:#fff}
 .tag.safe{background:#2d5d7b;color:#fff}
 .tag.snow{background:#66548a;color:#fff}
 .tag.warn{background:#fce7d2;color:#933d1b}
 .tag.ok{background:#def2ea;color:#0d5952}
 .tag.mute{background:#ebf1f0;color:#4a6368}
-.route-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 24px}
-.rcard{border:1.5px solid var(--line);border-radius:14px;padding:20px;background:#fcfdfb;display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s,transform .18s;cursor:pointer}
-.rcard:hover{border-color:#7fb3ac;transform:translateY(-2px);box-shadow:0 6px 18px #11374010}
-.rcard.active{border-color:var(--ocean);background:#f3faf8;box-shadow:0 6px 20px #0f686217}
-.rcard h3{margin:10px 0 6px;font-size:19px}
+.route-cards{display:grid;grid-template-columns:1.24fr 1fr 1fr;gap:16px;margin:18px 0 24px}
+.rcard{border:1px solid var(--line);border-radius:10px;padding:20px;background:#fcfdfb;display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s;cursor:pointer}
+.rcard[data-route="1"]{border-top:3px solid var(--ocean)}
+.rcard:hover{border-color:#7fb3ac}
+.rcard.active{border-color:var(--ocean);background:#f3faf8;box-shadow:0 4px 14px #0f686212}
+.rcard h3{margin:8px 0 4px;font-size:19px}
+.rcard[data-route="1"] h3{font-size:20px}
 .rcard .rc-sub{font-size:14px;color:var(--soft);margin:0 0 12px}
 .rcard dl{margin:0 0 14px;font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
 .rcard dt{color:var(--soft);font-weight:600;white-space:nowrap}
 .rcard dd{margin:0}
-.rcard .rc-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.rcard .rc-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.rcard[data-route="1"] .rc-foot a{background:var(--ocean);color:#fff;padding:5px 12px;border-radius:6px;text-decoration:none;font-weight:600}
+.rcard[data-route="1"] .rc-foot a:hover{background:var(--ocean-d)}
 .rcard .rc-price{font-weight:700;color:var(--brick)}
 #plan{--pine:#0b635d;--faded:#547175;--rule:#d6e4dd;--burnt:#a84723;border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin:22px 0 24px;background:#fff;color:#16343b;isolation:isolate;line-height:1.55;font-variant-numeric:tabular-nums}
 #plan button{font:inherit;border:0;cursor:pointer;background:none;color:inherit}
@@ -383,7 +387,7 @@ strong{color:#123840}
 }
 #town-choice{flex:1 0 100%;min-width:0;border-top:1px solid var(--rule);padding-top:12px}
 #plan .town-options{display:flex;gap:7px}
-#plan .town-options button{font-size:13px;border:1px solid #beb5cd;color:#574578;background:white;line-height:1.5;padding:6px 14px;border-radius:20px}
+#plan .town-options button{font-size:13px;border:1px solid #beb5cd;color:#574578;background:white;line-height:1.5;padding:6px 14px;border-radius:6px}
 #plan .town-options button[aria-pressed=true]{background:#675485;color:white;border-color:#675485;font-weight:600}
 #plan .town-options button:hover{box-shadow:0 0 0 2px #67548525}
 #town-note{font-size:13.5px;color:#473b58;line-height:1.65;margin:8px 0 0}
@@ -401,9 +405,9 @@ tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:#f5faf9}
 .num{text-align:right;white-space:nowrap}
 .route-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
-.route-tabs button{padding:7px 16px;border-radius:999px;border:1px solid #a7c3be;background:#fff;color:var(--ink);font-size:14px;font-weight:600}
+.route-tabs button{padding:7px 16px;border-radius:6px;border:1px solid #a7c3be;background:#fff;color:var(--ink);font-size:14px;font-weight:600}
 .route-tabs button.active{background:var(--ocean);color:#fff;border-color:var(--ocean)}
-.route-block{border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:22px;background:#fbfdfb}
+.route-block{border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:22px;background:#fbfdfb}
 .route-block[hidden]{display:none}
 .route-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .route-head h2{margin:0;font-size:21px}
@@ -412,14 +416,14 @@ tbody tr:hover td{background:#f5faf9}
 .plan-b{background:#fff8ec;border:1px solid #f0d4a4;border-radius:10px;padding:12px 16px;font-size:14.5px;margin-top:12px}
 .tips-grid,.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}
 .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.info-card{background:#fbfdfb;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
-.info-card h3{margin:0 0 10px;font-size:17px;color:var(--ocean-d)}
+.info-card{background:#f5f9f7;border:0;border-radius:8px;padding:18px 20px}
+.info-card h3{margin:0 0 8px;font-size:17px;color:var(--ocean-d)}
 .info-card ul{margin:0;padding-left:1.25em;font-size:14.5px}
-.copy-box{position:relative;background:#fffaef;border:1px solid #ecd2a4;border-left:4px solid var(--amber);border-radius:10px;padding:16px 18px;margin:16px 0}
+.copy-box{position:relative;background:#fffaef;border:1px solid #e5cfa4;border-radius:8px;padding:16px 18px;margin:16px 0}
 .copy-box p{margin:0 0 10px;font-size:15px}
-.btn-mini{background:#fff;border:1px solid #a4c0bb;border-radius:8px;padding:6px 13px;font-size:13.5px;color:var(--ocean-d);font-weight:600}
+.btn-mini{background:#fff;border:1px solid #a4c0bb;border-radius:6px;padding:6px 13px;font-size:13.5px;color:var(--ocean-d);font-weight:600}
 .btn-mini:hover{background:var(--ocean);color:#fff;border-color:var(--ocean)}
-#comparison,#matcher,#calc{margin:18px 0 22px;padding:20px 22px;border-radius:14px;background:var(--frost);border:1px solid #d1e2de}
+#comparison,#matcher,#calc{margin:18px 0 22px;padding:20px 22px;border-radius:10px;background:var(--frost);border:0}
 #airports{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 14px}
 #airports label{font-size:13.5px;color:var(--soft)}
 #airports select{display:block;width:100%;margin-top:4px;font-size:14.5px}
@@ -447,7 +451,7 @@ tbody tr:hover td{background:#f5faf9}
 #members div{background:#ffffffb8;border:1px solid #d5e5e1;border-radius:10px;padding:10px}
 #members output{display:block;font-size:13.5px;color:var(--ocean);font-weight:700;margin-top:8px}
 .preset-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
-details.fold{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 18px;margin:16px 0}
+details.fold{border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px 18px;margin:16px 0}
 details.fold summary{cursor:pointer;font-weight:700;color:#143d45;font-size:15.5px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
 details.fold summary::after{content:"展开 ▾";font-size:13px;color:var(--ocean);font-weight:600;white-space:nowrap}
 details.fold[open] summary::after{content:"收起 ▴"}
@@ -541,7 +545,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
 
       <div class="route-cards" role="list">
         <div class="rcard active" role="listitem" data-route="1" onclick="selectRoute(1)">
-          <div><span class="tag rec">冬日首推</span><span class="tag ok">先核车辆能否进园</span></div>
+          <div><span class="tag rec">冬日首推</span></div>
           <h3>B 线 · 伊宁进出</h3>
           <p class="rc-sub">赛里木湖 · 天鹅泉 · 那拉提雪原或滑雪</p>
           <dl>
@@ -554,8 +558,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
         </div>
 
         <div class="rcard" role="listitem" data-route="0" onclick="selectRoute(0)">
-          <div><span class="tag safe">少中转</span><span class="tag ok">留一天机动</span></div>
-          <h3>A 线 · 乌鲁木齐进出</h3>
+          <h3>A 线 · 乌鲁木齐进出（少中转）</h3>
           <p class="rc-sub">天山天池 · 南山丝绸之路滑雪 · 吐鲁番古城</p>
           <dl>
             <dt>核心风景</dt><dd>天池看雪山，南山玩雪，吐鲁番逛交河故城和坎儿井乐园</dd>
@@ -567,7 +570,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
         </div>
 
         <div class="rcard" role="listitem" data-route="2" onclick="selectRoute(2)">
-          <div><span class="tag snow">住雪村</span><span class="tag warn">山路与天气门槛高</span></div>
+          <div><span class="tag warn">山路门槛高</span></div>
           <h3>C 线 · 阿勒泰进出</h3>
           <p class="rc-sub">布尔津冷水鱼 · 禾木雪村连住两晚 · 将军山备选</p>
           <dl>

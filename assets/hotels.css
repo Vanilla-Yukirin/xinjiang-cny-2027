@@ -52,7 +52,7 @@
 .hotel-sum{font-size:19px;font-weight:700;color:var(--pine)}
 .hotel-fine{font-size:14px}
 .hotel-summary .hotel-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
-.hotel-totals>div{border-left:3px solid var(--edge);padding-left:12px}
+.hotel-totals>div{background:var(--faint);border-radius:8px;padding:10px 14px}
 .hotel-totals strong{display:block;font-size:clamp(20px,2.4vw,27px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .lodging .hotel-alert{color:var(--rust);font-size:14px;font-weight:600}
 .lodging .hotel-alert:empty{display:none}
@@ -118,7 +118,7 @@
 #hotel-options #ho-overview button small{font-weight:400;display:block;font-size:12px}
 #hotel-options .ho-cutoff{color:var(--muted,#466461);font-size:12px;line-height:1.45;overflow-wrap:anywhere}
 #hotel-options .ho-short{color:var(--rust);font-weight:700}
-#hotel-options #ho-fill{background:var(--pine);color:#fff}
+#hotel-options #ho-fill{background:var(--pine);color:#fff;margin-left:auto}
 #hotel-options #ho-fill:disabled{opacity:.58}
 #hotel-options #ho-caption{margin-top:7px}
 #hotel-options #ho-print{display:none}
@@ -126,7 +126,7 @@
 #hotel-options .ho-rate:focus-visible{outline:2px solid var(--pine)}
 #hotel-options .ho-how summary{padding:8px 0;font-size:14px;color:var(--pine)}
 #hotel-options .ho-how[open]{border-bottom:1px solid var(--edge);padding-bottom:8px}
-#hotel-options .ho-rate{display:flex;flex-direction:column;min-width:0;border:1px solid var(--edge);border-radius:12px;padding:14px;font-size:14px}
+#hotel-options .ho-rate{display:flex;flex-direction:column;min-width:0;border:1px solid var(--edge);border-radius:8px;padding:14px;font-size:14px}
 #hotel-options .ho-rate:has([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--pine);background:var(--faint)}
 #hotel-options .ho-beds-only{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 8px;font-weight:600;cursor:pointer}
 #hotel-options .ho-beds-only input{width:19px;height:19px;min-height:auto;margin:0;accent-color:var(--pine)}
@@ -158,7 +158,7 @@
  #hotel-options #ho-overview button{font-size:14px;padding:0}
  #hotel-options .ho-beds-only{padding:0;font-size:14px}
  #hotel-options .ho-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 7px}
- #hotel-options .ho-modes :is(#ho-fill-note,.ho-beds-only:last-of-type,#ho-fill){grid-column:1/-1}
+ #hotel-options .ho-modes :is(#ho-fill-note,.ho-beds-only:last-of-type,#ho-fill){grid-column:1/-1;margin-left:0}
  #hotel-options .ho-modes .ho-beds-only:nth-of-type(2){grid-column:span 2}
  #hotel-options .ho-modes .ho-beds-only{letter-spacing:normal}
  #hotel-options .ho-short{font-size:12px;font-variant-numeric:tabular-nums}
@@ -192,7 +192,7 @@
 .lodging .top{justify-content:flex-start;gap:6px 12px}
 .lodging:not([data-hotel-page="hotels"]) .hero p{max-width:46em;padding-bottom:0}
 .hotel-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
-.hotel-nav a{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 4px;background:white;border:1px solid var(--edge);border-radius:11px;font-weight:650;text-decoration:none}
+.hotel-nav a{display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 4px;background:white;border:1px solid var(--edge);border-radius:8px;font-weight:650;text-decoration:none}
 .hotel-nav a[aria-current=page]{color:white;background:var(--pine);border-color:var(--pine)}
 .hotel-nav a:not([aria-current]):hover{border-color:var(--pine)}
 .hotel-nav small{font-weight:500;opacity:.85;font-variant-numeric:tabular-nums}
