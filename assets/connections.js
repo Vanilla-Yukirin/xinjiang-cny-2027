@@ -255,7 +255,7 @@
     const ok=XJ.write('priceLog',log,pay.line,pay.d);
     price.value='';
     historyBox();
-    $('watch-status').textContent=ok?(undo?'已撤回本组上一笔。':'已记入本机历史。'):'当前浏览器不能保存，刷新前请另记。';
+    $('watch-status').textContent=ok?(undo?'已撤回上一笔记录。':'已记入本机核价历史。'):'当前浏览器无法保存，刷新前请另行记下。';
   }
   function resetOrigin(){origin.value='same';jx.value='';}
   who.addEventListener('change',resetOrigin);

@@ -316,7 +316,7 @@
     const link=page+'?'+raw;
     try{
       await navigator.clipboard.writeText(link);
-      if(version===id)$('selectionMsg').textContent='已复制匿名配置链接。打开后只预览这份选择，不会自动覆盖本机保存的配票。';
+      if(version===id)$('selectionMsg').textContent='已复制配票分享链接；同伴打开后可直接预览这套组合，不会覆盖各自浏览器已存的配票。';
     }catch{
       if(version!==id)return;
       const box=$('selectionLink');

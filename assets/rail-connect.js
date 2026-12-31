@@ -360,7 +360,7 @@
       text=how+'。可用 '+gap+' 分钟，扣除接驳后余 '+slack+' 分钟。';
       if(!first&&after>0&&arrivalDay-flightDay>1)text+='到站比落地晚 '+(arrivalDay-flightDay)+' 个日历日。';
       if(!slack)text+='没有机动时间，需要改班。';
-      else if(slack<30)text+='机动时间少于本团自定的 30 分钟，建议换班。';
+      else if(slack<30)text+='换乘机动时间不足 30 分钟，建议换更宽松的车次。';
       if(nights>0&&waitAtNight)text+='两段之间跨 '+nights+' 夜，余 '+duration(slack)+'，住宿或候车条件待核。';
     }
     if(card.pending&&nights>0&&waitAtNight)text+='两段之间跨 '+nights+' 夜，住宿或候车条件待核。';
