@@ -21,7 +21,7 @@
 | 要做的事 | 分页 |
 | --- | --- |
 | 看线路与日程 | [三线总图](trip.html) · [伊宁](ili.html) · [乌鲁木齐](urumqi.html) · [阿勒泰](altay.html) · [七日时间表](days.html) |
-| 查景区和道路 | [赛里木湖](sayram.html) · [那拉提](nalati.html) · [地图与补给](maps.html) · [预约与电话](entry.html) |
+| 查景区和道路 | [赛里木湖](sayram.html) · [那拉提](nalati.html) · [分段地图](maps.html) · [沿途补给](stops.html) · [预约与电话](entry.html) |
 | 分开查交通 | [每人选票](flights.html) · [到齐、早走与返工](arrival.html) · [周边机场、火车与站场接驳](rail.html) |
 | 比较用车 | [选车、试装和分摊](rental.html) · [租车实价与门店](car-prices.html) · [当地包车](charter.html) |
 | 安排食宿和开销 | [六晚住宿](hotels.html) · [七天餐饮](food.html) · [五人账本](budget.html) |

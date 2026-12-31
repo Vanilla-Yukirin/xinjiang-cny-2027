@@ -66,6 +66,13 @@
     const slot=activeSlot?.day===day?activeSlot:null;
     return [n,slot?.sourceDay||day,h*60+m+(slot?.shift||0)*1440,pause].join('.');
   }
+  const stopKey=s=>s?.dataset.supply?.split('/').pop()||'';
+  const requestedStop=new URLSearchParams(location.search).get('stop');
+  function savePoint(value) {
+    const u=new URL(location.href);
+    if(value)u.searchParams.set('stop',value);else u.searchParams.delete('stop');
+    if(u.href!==location.href)try{history.replaceState(null,'',u)}catch{}
+  }
   function replaceHash(i,drive='') {
     const u=new URL(location.href);
     u.searchParams.set('line',p.line);
@@ -96,7 +103,8 @@
     const b=Array.from($('route-links').querySelectorAll('button[data-supply]')).find(b=>b.dataset.supply===target.dataset.stop);
     if(b)locateStop(b.getAttribute('aria-pressed')==='true'?null:b,false);
   });
-  function locateStop(button,scroll) {
+  function locateStop(button,scroll,initial=false) {
+    if(!initial)savePoint(stopKey(button));
     $('road-spot')?.remove();
     $('route-links').querySelectorAll('button').forEach(b=>{
       b.setAttribute('aria-pressed',String(b===button));
@@ -167,7 +175,7 @@
     $('stop-transfers').hidden=!extras.length;
     $('stop-transfers').innerHTML=extras.map(t=>'<article><h3>'+clean(t.title)+'</h3><p>'+clean(t.note)+'</p><small>12 月 31 日记录　'+
       t.refs.filter(([,u])=>/^https:\/\/[a-z0-9.-]+\/[^\s"<>\\]*$/i.test(u)).map(([label,u])=>links(u,clean(label))).join('　')+'</small></article>').join('');
-    locateStop($('route-links').querySelector('[data-xy]'),false);
+    locateStop($('route-links').querySelector('[data-xy]'),false,true);
   }
   $('show-stops').addEventListener('click',()=>{$('stop-title').focus();$('stop-title').scrollIntoView({block:'start'});});
   $('route-links').addEventListener('click',e=>{
@@ -259,6 +267,7 @@
   }
   function show(i,swap=true) {
     if(!Object.hasOwn(roads,i))return;
+    if(n&&n!==i)savePoint('');
     n=i;
     r=roads[i];
     group=groupOf(i);
@@ -351,6 +360,8 @@
     const params=drivingTime();
     if(!params)return;
     link.searchParams.set('drive',params);
+    const point=new URLSearchParams(location.search).get('stop');
+    if(point&&supply.some(s=>s.xy&&s.url.endsWith('/'+point)))link.searchParams.set('stop',point);
     link.hash=pin(n);
     const old=n;
     const ok=await p.copy(link.href,$('map-url'));
@@ -359,4 +370,9 @@
   const initial=byHash();
   if(initial)openRoute(initial);
   else show(first[p.line],false);
+  if(requestedStop){
+    const option=Array.from($('route-links').querySelectorAll('[data-supply]')).find(b=>stopKey(b)===requestedStop);
+    if(option)locateStop(option,true);
+    else savePoint('');
+  }
 })();

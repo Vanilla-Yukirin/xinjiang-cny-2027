@@ -75,6 +75,7 @@ header .quick{display:flex;gap:18px}
 @media(max-width:385px){header .quick{gap:11px}header svg{width:27px;margin-right:6px}header{gap:7px}}
 .home-pane h2{font-size:16px;margin-bottom:11px;font-weight:500;color:#466869}
 .home-pane .shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-pane .shortcuts a.full-width{grid-column:1/-1}
 .home-pane .shortcuts a{min-width:0;position:relative;padding:15px 19px 17px;text-decoration:none;background:white;transition:background .15s,border-color .15s}
 .home-pane .shortcuts a:hover{background:#eef7f1;border-color:#79a8a0}
 .home-pane .shortcuts a:hover b::after{transform:translate(2px,-2px)}
@@ -171,6 +172,7 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-si
    <a href="sayram.html" data-terms="赛湖 果子沟 区间车 灯塔 松树头 路程"><b>赛里木湖环湖图</b><span>东门进南门出，9 段主线和月亮湾往返。</span></a>
    <a href="nalati.html" data-terms="伊犁 滑雪 那拉提镇 机场"><b>那拉提冬游图</b><span>空中草原、河谷与哈茵赛，18 段往返。</span></a>
    <a href="maps.html" data-terms="路况 服务区 休息 加油站 冲乎尔 日照 海拔 停车场 机场"><b>分段自驾地图</b><span>37 段高德导航、地形、沿途补给和日落。</span></a>
+   <a class="full-width" href="stops.html" data-terms="加油站 油号 服务区 便利店 停车 热水 洗手间 休息"><b>沿途加油与休息</b><span>按行车日查油站和服务区，分清去回方向与需要绕行的地点。</span></a>
   </div>
  </nav>
  <nav class="home-pane" id="traffic" aria-label="交通">

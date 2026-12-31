@@ -107,6 +107,7 @@ window.XJNotes = [
   {
     line: "A", id: "urc", title: "乌市机场接送与市内机动", legs: [36, 13], days: "D1、D6–7",
     stops: [
+      {legs:[13,36,10,23,11,24,12,14], kind:"市区补油", name:"中国石化乌鲁木齐头宫加油站", url:"https://www.amap.com/place/B0FFFWZIGK", ll:[87.579333,43.826777], supply:"头宫", brief:"博物馆一带 · 西北路", nearby:true, checked:"2026-12-31", side:"沙依巴克区西北路 153 号，博物馆一带", note:"高德列 24 小时。适合对照门店、住宿和还车点另查入口。计划里接送机另约，去山里或过风区前先核油量。"},
       {legs:[10,11,12,13,14,23,24,36], kind:"市区参照", name:"新疆维吾尔自治区博物馆", url:"https://www.amap.com/place/B03DF016C6", checked:"2026-12-30", side:"博物馆门前区域", note:"按实际住址重查酒店停车场与市区路程。计划入馆先查开放时间和预约。", source:"https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/5dde59aa445a4fc0937af923da432b5b.shtml"},
       {legs:[36], kind:"接机", name:"乌鲁木齐天山国际机场北航站楼(国内到达)", url:"https://www.amap.com/place/B0LG0U27FI", checked:"2026-12-30", side:"北航站楼国内到达", note:"网约车先核 P2，租车先核 P1。集合前说清停车楼、楼层和区域。", source:"https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html"},
       {legs:[13], kind:"送机", name:"乌鲁木齐天山国际机场北航站楼(国内出发)", url:"https://www.amap.com/place/B0LG0Z2628", checked:"2026-12-30", side:"北航站楼国内出发", note:"还车验车和停车楼步行均不在此段。若 D7 赶早班，优先 D6 还车。", source:"https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html"}
@@ -115,39 +116,42 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M36 由<a href="https://www.amap.com/place/B0LG0U27FI" target="_blank" rel="noopener noreferrer">天山机场北航站楼国内到达</a>进城，M13 返回<a href="https://www.amap.com/place/B0LG0Z2628" target="_blank" rel="noopener noreferrer">北航站楼国内出发</a>。<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">新疆维吾尔自治区博物馆</a>只作市区参照，接送按航班、酒店和指定上车区下单。</p>
       <ul>
         <li><strong>停车与接驳</strong>　机场<a href="https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html" target="_blank" rel="noopener noreferrer">租车区与网约车区指引</a>分别提到 P1、P2 六层，按当日标识和订单找车。市内店次日提车，先问酒店能否停车。用完车就还，D6 在市内可打车。</li>
-        <li><strong>补给待核</strong>　市区备齐次日早餐和水，核<a href="https://www.amap.com/search?query=%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%20%E6%96%B0%E7%96%86%E5%8D%9A%E7%89%A9%E9%A6%86%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">博物馆周边加油站</a>与还车门店方向。遇晚班机先问酒店能否留房及附近餐饮是否还营业。</li>
+        <li><strong>市区补油</strong>　头宫站在西北路。备齐次日早餐和水，核<a href="https://www.amap.com/search?query=%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%20%E6%96%B0%E7%96%86%E5%8D%9A%E7%89%A9%E9%A6%86%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">博物馆周边加油站</a>与还车门店方向。遇晚班机先问酒店能否留房及附近餐饮是否还营业。</li>
         <li><strong>调整预案</strong>　按<a href="https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/5dde59aa445a4fc0937af923da432b5b.shtml" target="_blank" rel="noopener noreferrer">新疆博物馆资料</a>查当期实名预约和春节开放时间。无名额且天气合适再逛<a href="https://xj.news.cn/20260225/a71bff7862d14aa1b746d9b6def2f83e/c.html" target="_blank" rel="noopener noreferrer">大巴扎街区</a>。遇大雪缩至住处附近，D7 不补远郊景点。</li>
       </ul>`
   },
   {
     line: "A", id: "tianchi", title: "天山天池停车与景区换乘", legs: [10, 23], days: "D2，D6 可补",
     stops: [
+      {legs:[10,23], kind:"市区补油", name:"天池石油加油站", url:"https://www.amap.com/place/B03E20M806", ll:[87.954337,44.146788], supply:"天池石油", brief:"阜康市区 · 另算绕行", nearby:true, checked:"2026-12-31", side:"阜康市乌奇西路，需另导航进城", note:"高德列 24 小时，2026-06-26 的评价提到便利店。站名带天池，实际在阜康城区。留出绕行时间，上山前备好午餐。"},
       {legs:[10,23], kind:"景区换乘", name:"天山天池风景区游客中心停车场", url:"https://www.amap.com/place/B03E20M5A8", checked:"2026-12-30", side:"先到游客中心停车场", note:"这里要换景区交通，湖边步行另计。先问返程末班和排队时长。", source:"https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202602/t20260212_964725.html"}
     ],
     intro: "给天池留整天。先问末班下山车，再选开放步道。",
     html: `<p><strong>高德定位</strong>　M10 从<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">新疆博物馆一带</a>去阜康方向的<a href="https://www.amap.com/place/B03E20M5A8" target="_blank" rel="noopener noreferrer">天山天池游客中心停车场</a>。M23 从同一停车场回乌市。车停哪一片、收费和余位要到场再核。</p>
       <ul>
         <li><strong>停车与接驳</strong>　按<a href="https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202602/t20260212_964725.html" target="_blank" rel="noopener noreferrer">停车换车说明</a>转景区车，提前问步行距离、返程站点与<a href="https://wlt.xinjiang.gov.cn/wlt/c112791/202409/e9392913591d403885cf81adac0e44f4.shtml" target="_blank" rel="noopener noreferrer">区间车票</a>。查“天池零距离”或拨 400-8706-110，分开问检票截止、索道及末班下山车。</li>
-        <li><strong>补给待核</strong>　核实<a href="https://www.amap.com/search?query=G7%20%E4%BA%AC%E6%96%B0%E9%AB%98%E9%80%9F%20%E9%98%9C%E5%BA%B7%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">G7 阜康沿线服务区</a>的方向和营业情况，乌市带好午餐和水。进景区前先问洗手间、热饮和室内休息处。</li>
+        <li><strong>阜康补油</strong>　天池石油在市区，绕行另算。先核实<a href="https://www.amap.com/search?query=G7%20%E4%BA%AC%E6%96%B0%E9%AB%98%E9%80%9F%20%E9%98%9C%E5%BA%B7%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">G7 阜康沿线服务区</a>的方向和营业情况，乌市带好午餐和水。进景区前先问洗手间、热饮和室内休息处。</li>
         <li><strong>调整预案</strong>　曾因<a href="https://cjxww.cn/new/cjwnews/cjwbmtz/202611/t20261125_37370840.html" target="_blank" rel="noopener noreferrer">结冰临时闭园</a>。D2 取车晚或景区关闭，先留乌市，D6 条件合适再补。只停索道时按开放范围缩短游览，不移到返航日。</li>
       </ul>`
   },
   {
     line: "A", id: "nanshan", title: "水西沟南山滑雪日场", legs: [11, 24], days: "D3",
     stops: [
+      {legs:[11,24], kind:"镇上补油", name:"中国石化水西沟加油站", url:"https://www.amap.com/place/B03DF0SIMF", ll:[87.494857,43.477027], supply:"水西沟", brief:"南溪北路 · 回程更近", nearby:true, checked:"2026-12-31", side:"乌鲁木齐县南溪北路 166 号", note:"高德列 24 小时，地点页还有北门和西北门。回城路线较近，去程不按顺路安排，另核雪场往返入口。"},
       {legs:[11,24], kind:"滑雪停车", name:"丝绸之路山地度假区停车场", url:"https://www.amap.com/place/B0FFKTKOQB", checked:"2026-12-30", side:"丝绸之路山地度假区", note:"问清雪具大厅、还板和指定停车区。D3 保留日场，天气变化就缩短。", source:"https://www.wlmqx.gov.cn/wlmqx/c128455/202612/582bd700c5e04fdb808320192c29b192.shtml"}
     ],
     intro: "新手先落实教学区和教练，未滑雪的同伴也要有能等候的地方。",
     html: `<p><strong>高德定位</strong>　M11 从<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">新疆博物馆一带</a>去水西沟镇<a href="https://www.amap.com/place/B0FFKTKOQB" target="_blank" rel="noopener noreferrer">丝绸之路山地度假区停车场</a>，M24 回城。确认订单写的是这家度假区，别把导航设到天池雪场。</p>
       <ul>
         <li><strong>停车与接驳</strong>　<a href="https://www.wlmqx.gov.cn/wlmqx/c128455/202612/582bd700c5e04fdb808320192c29b192.shtml" target="_blank" rel="noopener noreferrer">乌鲁木齐县开滑消息</a>提过西区魔毯、雪道与雪圈。春节具体开哪区、哪处停车、是否要换乘，问雪场后再约课。先定午间会合点，初学者不从<a href="stories.html#X12">欢乐谷</a>起步。</li>
-        <li><strong>补给待核</strong>　预约前问雪具大厅寄存、休息区和午餐。可提前查<a href="https://www.amap.com/search?query=%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E5%8E%BF%20%E6%B0%B4%E8%A5%BF%E6%B2%9F%E9%95%87%20%E4%BE%BF%E5%88%A9%E5%BA%97" target="_blank" rel="noopener noreferrer">水西沟镇便利店</a>，市内先备水和简餐，避免临时开车下山找饭。</li>
+        <li><strong>水西沟补油</strong>　南溪北路有油站。预约前问雪具大厅寄存、休息区和午餐。可提前查<a href="https://www.amap.com/search?query=%E4%B9%8C%E9%B2%81%E6%9C%A8%E9%BD%90%E5%8E%BF%20%E6%B0%B4%E8%A5%BF%E6%B2%9F%E9%95%87%20%E4%BE%BF%E5%88%A9%E5%BA%97" target="_blank" rel="noopener noreferrer">水西沟镇便利店</a>，市内先备水和简餐，避免临时开车下山找饭。</li>
         <li><strong>调整预案</strong>　看<a href="https://www.weather.com.cn/xinjiang/" target="_blank" rel="noopener noreferrer">新疆天气</a>和<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml" target="_blank" rel="noopener noreferrer">交通厅出行指南</a>。进山受限就留乌市。教学区停开时只选已确认开放的雪圈或休息区，留足还雪具和返城时间。</li>
       </ul>`
   },
   {
     line: "A", id: "turpan", title: "达坂城风区与吐鲁番过夜", legs: [12, 15, 14], days: "D4–5",
     stops: [
+      {legs:[12,14], kind:"市区补油", name:"中国石油吐鲁番港城加油站", url:"https://www.amap.com/place/B0GRNU7GAR", ll:[89.133037,43.01704], supply:"港城", brief:"高昌区 · 08:00–23:00", nearby:true, checked:"2026-12-31", side:"高昌区现代大道 10 号，核实际出入口", note:"高德列 08:00–23:00。2026-12-07 有旅客提到可购物。在交河和坎儿井之间过夜时，先从住处重新导航，离开吐鲁番前核油量。"},
       {legs:[12], kind:"停车休息", name:"盐湖服务区(连霍高速连云港方向)", url:"https://www.amap.com/place/B0FFGP1MDS", ll:[88.174353,43.389078], supply:"盐湖", brief:"去吐鲁番 · 先核风区放行", nearby:false, checked:"2026-12-31", side:"G30 连云港方向，乌市去吐鲁番", note:"2026-09-30 高德评价提到室内休息、热水，5 月有旅客提到快餐。冬季先核开放，自备午餐。遇风区管制在出发地改计划。"},
       {legs:[14], kind:"停车休息", name:"盐湖服务区(连霍高速霍尔果斯方向)", url:"https://www.amap.com/place/B0FFG85DNC", ll:[88.175331,43.389531], supply:"盐湖", brief:"回乌市 · 只看霍尔果斯方向", nearby:false, checked:"2026-12-31", side:"G30 霍尔果斯方向，吐鲁番回乌市", note:"2026-12-24 有旅客提到停车、洗手间和热水。两边名称相近，先核通行和开放，只用同向入口。"},
       {legs:[12,15], kind:"景点停车", name:"交河故城游客中心停车场", url:"https://www.amap.com/place/B03E30LYIB", checked:"2026-12-30", side:"交河故城游客中心", note:"高德直连坎儿井乐园的 M15 未经过酒店。跨夜先回住处，隔天按酒店地址另查。", source:"https://touch.piao.qunar.com/touch/detail.htm?id=12609"},
@@ -157,13 +161,14 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M12 从<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">乌市参照点</a>到<a href="https://www.amap.com/place/B03E30LYIB" target="_blank" rel="noopener noreferrer">交河故城游客中心停车场</a>，M14 自<a href="https://www.amap.com/place/B0FFJY1499" target="_blank" rel="noopener noreferrer">坎儿井乐园停车场</a>回城。M15 只连接两处停车场。住高昌区一晚，需另排往返酒店的路。</p>
       <ul>
         <li><strong>停车与接驳</strong>　核对<a href="https://touch.piao.qunar.com/touch/detail.htm?id=12609" target="_blank" rel="noopener noreferrer">交河故城</a>及<a href="https://touch.piao.qunar.com/touch/detail.htm?id=186772" target="_blank" rel="noopener noreferrer">坎儿井乐园</a>的票面名称，避开同名古村、民俗园。交河先问停车后如何到检票口、换乘末班与返回停车区的位置。</li>
-        <li><strong>盐湖服务区</strong>　去吐鲁番找连云港方向，回乌市找霍尔果斯方向。两地出发前分别补油，先查<a href="https://www.amap.com/search?query=G30%20%E8%BF%9E%E9%9C%8D%E9%AB%98%E9%80%9F%20%E8%BE%BE%E5%9D%82%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">达坂城沿线服务区</a>和<a href="https://www.amap.com/search?query=%E5%90%90%E9%B2%81%E7%95%AA%20%E9%AB%98%E6%98%8C%E5%8C%BA%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">高昌区油站</a>。核好行车方向、餐饮和营业时间再选休息点。</li>
+        <li><strong>盐湖服务区</strong>　去吐鲁番找连云港方向，回乌市找霍尔果斯方向。吐鲁番可查现代大道港城站。两地出发前分别补油，先查<a href="https://www.amap.com/search?query=G30%20%E8%BF%9E%E9%9C%8D%E9%AB%98%E9%80%9F%20%E8%BE%BE%E5%9D%82%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">达坂城沿线服务区</a>和<a href="https://www.amap.com/search?query=%E5%90%90%E9%B2%81%E7%95%AA%20%E9%AB%98%E6%98%8C%E5%8C%BA%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">高昌区油站</a>。核好行车方向、餐饮和营业时间再选休息点。</li>
         <li><strong>调整预案</strong>　<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202602/f1d03abf9af946cf964d520b2fd6e865.shtml" target="_blank" rel="noopener noreferrer">交通厅往年提示</a>将 G30、G312 达坂城至大河沿列入风区。强风预警或管制时不在两条路间盲目切换。D4 未出发就留乌市，D5 回程受阻就续住吐鲁番并动用 D6。</li>
       </ul>`
   },
   {
     line: "C", id: "altay", title: "雪都机场与阿勒泰市区", legs: [16, 26], days: "D1、D6–7",
     stops: [
+      {legs:[16,17,22,26], kind:"市区补油", name:"中国石油阿勒泰市团结路加油站(纯汽油)", url:"https://www.amap.com/place/B0FFFP6NWB", ll:[88.12769,47.824634], supply:"团结路", brief:"客运站旁 · 07:00 至次日 02:00", nearby:true, checked:"2026-12-31", side:"阿勒泰客运站旁，按实际交车点导航", note:"高德列 07:00 至次日 02:00。2025-10-04 有旅客提到还车前到此补油。默认 D6 在市区结束用车，送机另约，油量按合同核对。"},
       {legs:[16,26], kind:"机场接送", name:"阿勒泰雪都机场航站楼", url:"https://www.amap.com/place/B0IRYA95C0", checked:"2026-12-30", side:"阿勒泰雪都机场", note:"先问实际柜台和停车位置。若 D6 还车，D7 按酒店到机场的送机时间走。"},
       {legs:[16,17,22,26,33,34], kind:"市区参照", name:"阿勒泰街心公园-金山广场", url:"https://www.amap.com/place/B038A0LRQZ", checked:"2026-12-30", side:"金山广场", note:"线路按金山广场代市区。机场接送、住处、将军山是不同落点，别把这里当酒店停车场。"}
     ],
@@ -171,46 +176,50 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M16 从<a href="https://www.amap.com/place/B0IRYA95C0" target="_blank" rel="noopener noreferrer">阿勒泰雪都机场航站楼</a>到<a href="https://www.amap.com/place/B038A0LRQZ" target="_blank" rel="noopener noreferrer">街心公园金山广场</a>，M26 反向送机。广场仅用来算市区位置，未核实广场停车条件。</p>
       <ul>
         <li><strong>停车与接驳</strong>　按航班到达时间分批约接送，确认五个人和箱子能否同车。D2 取车再问门店交接点与酒店车位，D6 先还车。包车直接核酒店接送位置和雪天改期条款。</li>
-        <li><strong>补给待核</strong>　进山前买水、简餐和两晚必需品，查<a href="https://www.amap.com/search?query=%E9%98%BF%E5%8B%92%E6%B3%B0%E5%B8%82%20%E9%87%91%E5%B1%B1%E5%B9%BF%E5%9C%BA%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">阿勒泰市区油站</a>。还车前按合同油量和订单地址选站，早班机提前约车。</li>
+        <li><strong>团结路补油</strong>　市客运站旁有油站。进山前买水、简餐和两晚必需品，查<a href="https://www.amap.com/search?query=%E9%98%BF%E5%8B%92%E6%B3%B0%E5%B8%82%20%E9%87%91%E5%B1%B1%E5%B9%BF%E5%9C%BA%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">阿勒泰市区油站</a>。还车前按合同油量和订单地址选站，早班机提前约车。</li>
         <li><strong>调整预案</strong>　预报转差按<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml" target="_blank" rel="noopener noreferrer">交通厅出行指南</a>复核 G217。出发受阻就留城。若 D6 尚未出山，立即联系住处、车行和航司，不能按市区出发送机。</li>
       </ul>`
   },
   {
     line: "C", id: "buerjin", title: "G217 与布尔津两次落脚", legs: [17, 22], days: "D2、D5–6",
     stops: [
+      {legs:[17,22], kind:"县城补油", name:"中油圣诺国际能源加油站(布尔津站)", url:"https://www.amap.com/place/B0HKJZYQHI", ll:[86.885362,47.678096], supply:"圣诺", brief:"额河路 · 县城另导航", nearby:true, checked:"2026-12-31", side:"布尔津镇额河路 10 号，另算绕行", note:"高德列 24 小时。2026-10-25 有旅客提到洗手间。按住处重查路线，去老码头停车或返回阿勒泰时不一定顺路。"},
+      {legs:[18,21,29,32], kind:"进山补油", name:"中国石油布尔津幸福路加油站", url:"https://www.amap.com/place/B038A0062E", ll:[86.854401,47.706051], supply:"幸福路", brief:"神湖西路 · 进山前补足", nearby:true, checked:"2026-12-31", side:"站名叫幸福路，地址在布尔津县神湖西路 8 号", note:"高德列 24 小时。进山前在县城补足油，另买水和简餐。直达禾木不会路过冲乎尔镇河西站。"},
       {legs:[17,18,21,22,29,32], kind:"城区停车", name:"中俄老码头风情街景区-东侧地上停车场", url:"https://www.amap.com/place/B0L3AOZEDN", checked:"2026-12-30", side:"布尔津老码头东侧", note:"到住处先问店招和停车入口，备好两天所需的零食与药品。出发前核油量和进山消息。"}
     ],
     intro: "D2 到布尔津准备进山，D5 出山后再住一晚，D6 单独留给回阿勒泰。",
     html: `<p><strong>高德定位</strong>　M17 从<a href="https://www.amap.com/place/B038A0LRQZ" target="_blank" rel="noopener noreferrer">阿勒泰金山广场</a>去布尔津<a href="https://www.amap.com/place/B0L3AOZEDN" target="_blank" rel="noopener noreferrer">中俄老码头风情街东侧地上停车场</a>，M22 由此返城。两段沿 G217，住宿确定后改填实际门牌。</p>
       <ul>
         <li><strong>停车与接驳</strong>　点位是停车场，春节开放、积雪清理、收费和过夜条件待核。优先找能提供停车的住宿，问清第二天出车条件。包车在酒店约点，另核司机住宿。</li>
-        <li><strong>补给待核</strong>　D2 在县城核<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">加油站</a>和<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E8%B6%85%E5%B8%82" target="_blank" rel="noopener noreferrer">超市</a>营业时间。备两晚用水、次日午饭和途中简餐，进山前再问禾木接驳、餐食和行李。</li>
+        <li><strong>先在布尔津加油</strong>　按住处选神湖西路或额河路。D2 在县城核<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">加油站</a>和<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E8%B6%85%E5%B8%82" target="_blank" rel="noopener noreferrer">超市</a>营业时间。备两晚用水、次日午饭和途中简餐，进山前再问禾木接驳、餐食和行李。</li>
         <li><strong>调整预案</strong>　进山前看<a href="https://www.weather.com.cn/xinjiang/" target="_blank" rel="noopener noreferrer">天气</a>和<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml" target="_blank" rel="noopener noreferrer">交通厅出行指南</a>。G217 不通就留在出发城市，S232 不通就留布尔津。返城受阻时取消将军山，优先处理续住、延还车和改签。</li>
       </ul>`
   },
   {
     line: "C", id: "hemu", title: "禾木村停车、换乘与出山", legs: [18, 21], days: "D3–5",
     stops: [
+      {legs:[18,21,30,31], kind:"进出山补油", name:"禾木加油站", url:"https://www.amap.com/place/B0LBA58U7O", ll:[87.524808,48.575693], supply:"禾木油站", brief:"游客中心附近 · 09:00–22:00", nearby:true, checked:"2026-12-31", side:"游客中心一带，另查进站路线和车辆权限", note:"高德列 09:00–22:00。2026-11-13 的评价提到游客中心，12 月 29 日有旅客提醒查验证件。布尔津先加满，进山前问清证件、营业和油号。"},
       {legs:[18,21,30,31], kind:"禾木换乘", name:"禾木风景区游客中心停车场", url:"https://www.amap.com/place/B0LU25PD03", checked:"2026-12-30", side:"游客中心停车场", note:"未约到进村车位先核此处停车与接驳，问清最后一班车和五人行李能否带上车。", source:"https://feng.ifeng.com/c/8xncMGJGjZh"}
     ],
     intro: "沿 S232 方向进出，禾木连住两晚，D5 回布尔津。",
     html: `<p><strong>高德定位</strong>　M18 从<a href="https://www.amap.com/place/B0L3AOZEDN" target="_blank" rel="noopener noreferrer">布尔津老码头东侧停车场</a>经铁喀段、铁也段到<a href="https://www.amap.com/place/B0LU25PD03" target="_blank" rel="noopener noreferrer">禾木游客中心停车场</a>，M21 返回。地图终点只到游客中心，未包含进村或到住处的接驳。</p>
       <ul>
         <li><strong>停车与接驳</strong>　按<a href="https://i.ifeng.com/c/8x7M2YfpIUR" target="_blank" rel="noopener noreferrer">冬季提示转载</a>核四驱和雪地胎，查“喀纳斯景区”或“原行网”，确认<a href="https://feng.ifeng.com/c/8xncMGJGjZh" target="_blank" rel="noopener noreferrer">票期与预约</a>。村内车位另约，未约到先问游客中心能否停两晚、换乘末班及五人行李怎么带。</li>
-        <li><strong>补给待核</strong>　在布尔津先备足进出山所需，问住宿下车点与取暖休息处。<a href="https://www.amap.com/search?query=%E7%A6%BE%E6%9C%A8%E6%9D%91%20%E4%BE%BF%E5%88%A9%E5%BA%97" target="_blank" rel="noopener noreferrer">查村内便利店</a>仅作备选，未核春节营业。D4 只在开放区域走动。<a href="stories.html#X19">X19</a> 提到雪场附近有加油站，缺站名和冬季时段。进山前在布尔津加好油。</li>
+        <li><strong>禾木油站只作备选</strong>　在布尔津先备足进出山所需，问住宿下车点与取暖休息处。<a href="https://www.amap.com/search?query=%E7%A6%BE%E6%9C%A8%E6%9D%91%20%E4%BE%BF%E5%88%A9%E5%BA%97" target="_blank" rel="noopener noreferrer">查村内便利店</a>仅作备选，未核春节营业。D4 只在开放区域走动。<a href="stories.html#X19">X19</a> 说雪场附近有加油站，未确定是否和高德标的禾木油站是同一处。进山前在布尔津加好油。</li>
         <li><strong>调整预案</strong>　<a href="https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml" target="_blank" rel="noopener noreferrer">上个春节曾封路</a>。D3 不放行就不进山，D4 天气转差且允许出山就提前撤。D5 仍封闭先续住，通知车行和航司。不要把出山推到赶飞机当天。</li>
       </ul>`
   },
   {
     line: "C", id: "chong", title: "冲乎尔镇绕行与阿禾公路", legs: [29, 30, 31, 32], days: "D3 或 D5 备选",
     stops: [
+      {legs:[29,30,31,32], kind:"镇上补油", name:"中国石油布尔津冲乎尔镇河西加油站", url:"https://www.amap.com/place/B0G0753K4A", ll:[87.112961,48.118613], supply:"冲乎尔河西", brief:"仅经镇 · 08:00–24:00", nearby:true, checked:"2026-12-31", side:"经冲乎尔镇才考虑，按路牌核入口", note:"高德列 08:00–24:00。2025-11-23 的评价提过 92、95 号汽油，当日供油另核。此站不能证明阿禾公路放行。"},
       {legs:[29,30,31,32], kind:"绕行参照", name:"冲乎尔镇", url:"https://www.amap.com/place/B0H6DS7LDR", checked:"2026-12-30", side:"冲乎尔镇", note:"D3 经镇需接 M30，D5 从禾木来走 M31 再接 M32。两方向走法不同，未确认通行不要临时绕入。", source:"https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015"}
     ],
     intro: "先决定为什么要进镇。只去禾木时优先 M18、M21，进镇方案不能用来绕过管制。",
     html: `<p><strong>高德定位</strong>　去程 M29 从<a href="https://www.amap.com/place/B0L3AOZEDN" target="_blank" rel="noopener noreferrer">布尔津老码头</a>到<a href="https://www.amap.com/place/B0H6DS7LDR" target="_blank" rel="noopener noreferrer">冲乎尔镇</a>，M30 续去<a href="https://www.amap.com/place/B0LU25PD03" target="_blank" rel="noopener noreferrer">禾木游客中心停车场</a>。回程经镇则是 M31、M32。两个方向路线不同，镇中心定位没有指定车位。</p>
       <ul>
         <li><strong>停车与接驳</strong>　确认餐馆、停车入口和卫生间后再决定是否进镇，先留出禾木换乘余量。M31 的导航含阿禾公路，不能把 M30 倒过来估。</li>
-        <li><strong>补给待核</strong>　在布尔津先补给，另查<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E5%86%B2%E4%B9%8E%E5%B0%94%E9%95%87%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">冲乎尔镇油站</a>和<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E5%86%B2%E4%B9%8E%E5%B0%94%E9%95%87%20%E9%A4%90%E9%A6%86" target="_blank" rel="noopener noreferrer">镇上餐馆</a>。未问到开门时间和停车条件就不为补给专门进镇。</li>
+        <li><strong>冲乎尔镇河西站</strong>　只在已选经镇走法时考虑。在布尔津先补给，另查<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E5%86%B2%E4%B9%8E%E5%B0%94%E9%95%87%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">冲乎尔镇油站</a>和<a href="https://www.amap.com/search?query=%E5%B8%83%E5%B0%94%E6%B4%A5%E5%8E%BF%20%E5%86%B2%E4%B9%8E%E5%B0%94%E9%95%87%20%E9%A4%90%E9%A6%86" target="_blank" rel="noopener noreferrer">镇上餐馆</a>。未问到开门时间和停车条件就不为补给专门进镇。</li>
         <li><strong>调整预案</strong>　依<a href="https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015" target="_blank" rel="noopener noreferrer">阿禾公路本季通告转载</a>，另核七座及以下四驱越野车、雪地胎、10:00–14:00 进入及 20:00 前驶离等要求。未核当天放行就不用 M31。直达路线也要单独核实，受阻时留在可住宿处。</li>
       </ul>`
   },

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沿途加油与休息 · 新疆冬日路书</title>
+<meta name="description" content="按当天走法核对新疆冬季自驾沿途的服务区、停车和加油点，分清去回方向，查看高德位置与营业线索。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.wrap{max-width:940px}
+.hero{padding:clamp(21px,3vw,34px)}
+.hero h1{font-size:clamp(26px,4vw,39px);text-wrap:balance}
+.days{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-block:18px 12px}
+.days button{flex:1 0 84px;display:grid;gap:2px;align-content:center;padding:8px}
+.days small{font-size:13px;color:inherit;font-weight:400}
+.days button[aria-pressed=true]{box-shadow:inset 0 -3px 0 #eca653}
+#stop-count{margin-bottom:10px}
+#selection{margin-top:20px;display:flex;gap:8px 16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#selection h2{margin:0}
+.leg-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.leg-title h3{margin:0;color:var(--ink);font-size:18px}
+.leg-title a{font-size:15px}
+.leg-state{margin-top:6px;font-variant-numeric:tabular-nums}
+.pit{position:relative;border-left:2px solid #a7c9bd;padding:0 0 20px 23px;margin-left:9px;min-width:0;break-inside:avoid}
+.pit:last-child{border-color:transparent;padding-bottom:0}
+.pit:before{content:"";width:11px;height:11px;position:absolute;left:-7px;top:3px;background:#fff;border:2px solid #20675d;border-radius:50%}
+.pit.extra:before{border-radius:3px;border-color:#ac6426;transform:rotate(45deg)}
+.pit.extra:not(:last-child){border-left-style:dashed}
+.pit .bar{display:flex;align-items:flex-start;gap:8px 17px;justify-content:space-between;flex-wrap:wrap}
+.bar span{color:#0c675f;font-size:14px;font-weight:600}
+.extra .bar span{color:#8f511d}
+.bar nav{display:flex;flex-wrap:wrap;gap:9px;font-size:14px}
+.pit h4{margin:4px 0 3px;font-size:17px}
+.pit p{font-size:15px}
+.pit small{display:block;margin-block:3px}
+.rail{margin-top:18px}
+.quick .rail{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:0}
+.quick .pit{border:none;padding-bottom:4px}
+#stop-list .empty{margin-top:14px}
+@media(max-width:640px){
+ .days{gap:6px;margin-top:12px}.days button{flex-basis:26%;font-size:14px;padding:7px 5px}
+ .quick .rail{grid-template-columns:minmax(0,1fr);gap:18px}
+ .pit{padding-left:17px;margin-left:6px}.pit h4,.leg-title h3{font-size:16px}
+ .pit p{font-size:14px}
+}
+@media print{
+ .hero p,.days,#plan-switch,#selection a,.pit nav,.leg-title>a{display:none}
+ .leg-title{break-after:avoid}.pit{padding-bottom:8px}.rail{margin-top:9px}
+ .pit p,.pit small,.pit h4,.bar span{font-size:10pt}a{text-decoration:none}
+}
+</style>
+<script defer src="assets/planner.js"></script>
+<script defer src="assets/sun.js"></script>
+<script defer src="assets/roads.js"></script>
+<script defer src="assets/relief.js"></script>
+<script defer src="assets/roadnotes.js"></script>
+<script defer src="assets/nalati.js"></script>
+<script defer src="assets/days.js"></script>
+<script defer src="assets/road-figure.js"></script>
+<script defer src="assets/stops.js"></script>
+</head>
+<body>
+<header class="top wrap">
+ <a href="index.html">← 路书目录</a>
+ <nav aria-label="自驾"><a href="days.html">七天时间表</a><a href="maps.html">分段地图</a><a href="rental.html#fuel">油费试算</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="eyebrow">2027 春节　/　沿途补给</div>
+  <h1>在哪儿加油、歇脚？</h1>
+  <p>先选行车日，再看去程和回程。点地点看高德，点路段看它跟公路的相对位置。</p>
+ </section>
+ <div id="plan-switch"></div>
+ <noscript><p class="warn">需要开启 JavaScript，也可以直接查<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/04-maps.md#分方向找油站和休息点">分方向补给表</a>。</p></noscript>
+ <div class="days" id="stop-days" role="group" aria-label="行车日与全线地点"></div>
+ <p class="note" id="stop-scope"></p>
+ <div id="selection"><h2 id="stop-day"></h2><a href="days.html" id="edit-day">调整行程 →</a></div>
+ <p class="muted" id="stop-count" role="status"></p>
+ <div id="stop-list"></div>
+ <div class="note"><strong>读图提醒</strong>　2026 年 12 月 31 日核对高德地点和评价。沿线公里数只估算在路段上的大致位置。进出站、等待、绕行和实际停留另算。按同侧路牌进站，出发前核油号、库存、春节营业和道路放行。</div>
+</main>
+<footer class="wrap"><nav><a href="maps.html">去看路段地图</a><a href="days.html#offline">下载离线随车卡</a><a href="food.html">当天餐饮</a><a href="sources.html">核资料</a></nav></footer>
+</body>
+</html>

@@ -42,7 +42,7 @@
   // even if the reader has a different plan saved on this device.
   const links=Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
     const href=a.getAttribute('href');
-    if(!/^(?:index|trip|days|hotels|rental|maps|food|flights|budget|packing|checklist|detour|weather|book|ili|sayram|nalati|urumqi|altay|entry|winter|review|arrival|rail|car-prices|charter)\.html(?:[?#]|$)/.test(href))return [];
+    if(!/^(?:index|trip|days|hotels|rental|maps|stops|food|flights|budget|packing|checklist|detour|weather|book|ili|sayram|nalati|urumqi|altay|entry|winter|review|arrival|rail|car-prices|charter)\.html(?:[?#]|$)/.test(href))return [];
     const url=new URL(href,location.href);
     if(url.searchParams.has('date'))return [];
     const fixed=routePage[href.split(/[?#]/)[0]]||url.searchParams.get('line')||({'#sayram':'B','#nalati':'B','#plan-c':'C'})[url.hash];
