@@ -1,8 +1,13 @@
 // 36 个编号和点位由 docs/04-maps.md 对照 assets/roads.js。路线取舍见 docs/02-days.md。
-// 公告及地点依据见 docs/03-driving.md、docs/07-review.md。补给搜索仅供查图，未确认具体门店。
+// 公告及地点依据见 docs/03-driving.md、docs/07-review.md。补给搜索仅供查图。fromPin 按高德结果坐标定位，打开名称按原名重搜，不代表已确认入口。
 window.XJNotes = [
   {
     line: "B", id: "yin", title: "伊宁机场、六星街与老城", legs: [35, 5], days: "D1–2、D6–7",
+    stops: [
+      {legs:[1,2,3,4,5,6,20,25,28,35], kind:"市内集合", name:"六星街景区游客中心", url:"https://www.amap.com/place/B0KUG5TDTT", checked:"2026-12-30", side:"以六星街游客中心代市区", note:"先在酒店放行李。跨城前在市区把油、热水和一顿简餐备好。返城后按实际酒店另算一程。", source:"https://www.xjyl.gov.cn/xjylz/c112876/202603/57d55fb6219a4daba874221b4b9bbf3d.shtml"},
+      {legs:[35], kind:"分批接机", name:"伊犁伊宁国际机场(国内到达)", url:"https://www.amap.com/place/B03E700I4W", checked:"2026-12-30", side:"按国内到达出口约车", note:"先确认航班实际到达和取行李时间，五个人分批到可直接去酒店。"},
+      {legs:[5], kind:"送机", name:"伊犁伊宁国际机场(国内出发)", url:"https://www.amap.com/place/B03E700HGC", checked:"2026-12-30", side:"按国内出发楼层下车", note:"D6 先还车。D7 从住处出发，另留绕到上客点、排队和托运时间。"}
+    ],
     intro: "分批到酒店，睡一晚再提车。D2 逛六星街，老城和州博物馆选一处。",
     html: `<p><strong>高德定位</strong>　M35 从<a href="https://www.amap.com/place/B03E700I4W" target="_blank" rel="noopener noreferrer">伊宁机场国内到达口</a>去<a href="https://www.amap.com/place/B0KUG5TDTT" target="_blank" rel="noopener noreferrer">六星街游客中心</a>，M05 返程选<a href="https://www.amap.com/place/B03E700HGC" target="_blank" rel="noopener noreferrer">国内出发</a>。六星街只用来比位置，约车要改填酒店和机场指定上车区。</p>
       <ul>
@@ -13,6 +18,12 @@ window.XJNotes = [
   },
   {
     line: "B", id: "sayram", title: "果子沟与赛里木湖进出", legs: [1, 2], days: "D3",
+    stops: [
+      {legs:[1], kind:"东门停车", name:"赛里木湖国家级风景名胜区东门新游客中心停车场", url:"https://www.amap.com/place/B0LGACMSB5", checked:"2026-12-30", side:"东门进，先看放行", note:"M01 只到新游客中心。问清验票排队、自驾准入、南门状态，再决定少停还是完整环湖。", source:"https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335"},
+      {legs:[2], kind:"南门出园", name:"赛里木湖国家级风景名胜区(南门)", url:"https://www.amap.com/place/B0FFLAZCNW", checked:"2026-12-30", side:"只出，出门后接返程", note:"先在园内确认出口和 G30 路况。M02 从南门算，未覆盖东门直接返城。", source:"https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335"},
+      {legs:[1], kind:"入园后可选", name:"赛里木湖国家级风景名胜区月亮湾停车场", url:"https://www.amap.com/search?query=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA", ll:[81.376214,44.606013], nearby:true, checked:"2026-12-31", side:"东门接入岔口往返", note:"到岔口后再去月亮湾。高德样本往返约 2.6 公里、4 分钟，另留停留时间。未确认允许折返就跳过。", fromPin:true, source:"https://www.amap.com/ssr/dir?type=0&fname=%E4%B8%9C%E9%97%A8%E6%8E%A5%E5%85%A5%E5%B2%94%E5%8F%A3&flon=81.366631&flat=44.614971&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA&dlon=81.376214&dlat=44.606013&policy=1"},
+      {legs:[1], kind:"入园后主线", name:"赛里木湖国家级风景名胜区博尔罕山景点", url:"https://www.amap.com/place/B0KAUHCZMC", ll:[81.264341,44.666856], nearby:true, checked:"2026-12-31", side:"东门向北岸", note:"这是环湖的第一段终点。先查开放和停车，环湖各段的时间不含在 M01 中。"}
+    ],
     intro: "出城前问两次路况，先问果子沟能否通过，再问湖内哪段路能走。",
     html: `<p><strong>高德定位</strong>　M01 经 G3016、G30 去<a href="https://www.amap.com/place/B0LGACMSB5" target="_blank" rel="noopener noreferrer">东门新游客中心停车场</a>。湖内计划沿北岸转西岸，M02 从<a href="https://www.amap.com/place/B0FFLAZCNW" target="_blank" rel="noopener noreferrer">南门</a>回伊宁。南门只出，能否出要看当天开放情况。</p>
       <ul>
@@ -23,6 +34,9 @@ window.XJNotes = [
   },
   {
     line: "B", id: "swan", title: "天鹅泉停靠或直接进镇", legs: [3, 19, 25], days: "D4",
+    stops: [
+      {legs:[3,19,25], kind:"停车与换乘", name:"天鹅泉湿地公园北停车场", url:"https://www.amap.com/place/B0K0LAWSSI", checked:"2026-12-30", side:"英塔木镇北停车场", note:"贵重物品随身带。问区间车上车处、末班和票内是否含车。结束后选 M19 或 M25。", source:"https://www.xjyn.gov.cn/xjyn/c113637/202612/0c7056b1c7e542a7a66845fa8fa8b335.shtml"}
+    ],
     intro: "当天带全部行李，先给那拉提入住留时间，雾凇随天气。",
     html: `<p><strong>高德定位</strong>　M03 从伊宁到<a href="https://www.amap.com/place/B0K0LAWSSI" target="_blank" rel="noopener noreferrer">天鹅泉湿地公园北停车场</a>，M19 经 G578、S12 去<a href="https://www.amap.com/place/B0JD1C6VQO" target="_blank" rel="noopener noreferrer">那拉提游客中心</a>方向，实际入住改填旅店。M25 只用于从天鹅泉退回伊宁。</p>
       <ul>
@@ -33,6 +47,11 @@ window.XJNotes = [
   },
   {
     line: "B", id: "nalati", title: "那拉提镇、草原换乘与直返", legs: [6, 20], days: "D4–6",
+    stops: [
+      {legs:[6,7,8,19,20,27], kind:"游览换乘", name:"那拉提旅游风景区游客中心", url:"https://www.amap.com/place/B0JD1C6VQO", checked:"2026-12-30", side:"游客中心，非镇上客运站", note:"到此先核冬季开放路段、预约和车辆准入。M19 从天鹅泉来，M06 从伊宁直达，回伊宁用 M20。", source:"https://wlmq.bendibao.com/tour/20261228/69434.shtm"},
+      {legs:[6,19,20,7,27], kind:"候选停车", name:"那拉提景区游客中心西停车场", url:"https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E8%A5%BF%E5%81%9C%E8%BD%A6%E5%9C%BA", ll:[84.026818,43.317496], nearby:true, checked:"2026-12-31", side:"游客中心附近", note:"高德标为西停车场。先问当日是否接待游客、能否过夜及到检票处怎样走。", fromPin:true, source:"https://wlmq.bendibao.com/tour/20261228/69434.shtm"},
+      {legs:[6,19,20,7,27], kind:"门区辨认", name:"那拉提旅游风景区(北门)", url:"https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%28%E5%8C%97%E9%97%A8%29", ll:[84.027638,43.321055], nearby:true, checked:"2026-12-31", side:"游客中心北侧", note:"这是地图标注的北门。自驾检票和区间车上车点以当天通知为准，勿直接开往未放行入口。", fromPin:true, source:"https://wlmq.bendibao.com/tour/20261228/69434.shtm"}
+    ],
     intro: "D4 直达时走 M06，D5 五人先选一条开放线路，D6 白天回城。",
     html: `<p><strong>高德定位</strong>　M06 从<a href="https://www.amap.com/place/B0KUG5TDTT" target="_blank" rel="noopener noreferrer">六星街一带</a>沿 S12 去<a href="https://www.amap.com/place/B0JD1C6VQO" target="_blank" rel="noopener noreferrer">那拉提游客中心</a>，与经天鹅泉的 M03、M19 二选一。M20 经 G218、S12 回伊宁。住宿、停车和还车都要按订单重设终点。</p>
       <ul>
@@ -43,6 +62,11 @@ window.XJNotes = [
   },
   {
     line: "B", id: "hayinsai", title: "哈茵赛与机场旁同名雪场", legs: [7, 27, 8, 9], days: "D5",
+    stops: [
+      {legs:[7,27], kind:"滑雪", name:"那拉提哈茵赛滑雪度假区", url:"https://www.amap.com/place/B0J3VSW3WJ", checked:"2026-12-30", side:"景区内哈茵赛", note:"和雪场确认雪具大厅停车位、换乘及当日返程时间，回游客中心看 M27。", source:"https://www.xinyuan.gov.cn/xinyuan/c113962/202511/9a7ba9d274ac49408f41c79fe00e9106.shtml"},
+      {legs:[8,9], kind:"另一处雪场", name:"新源县那拉提国际滑雪场", url:"https://www.amap.com/place/B0FFGIMNSO", checked:"2026-12-30", side:"新源县那拉提国际滑雪场", note:"机场一侧的雪场，不能按景区内哈茵赛的票价、教练费和接驳时间下单。", source:"https://www.xinyuan.gov.cn/xinyuan/c113962/202511/6f57f1d514334acd97a0b90ec2a9535c.shtml"},
+      {legs:[9], kind:"机场参照", name:"新源那拉提机场航站楼", url:"https://www.amap.com/place/B0FFGN2XRZ", checked:"2026-12-30", side:"新源那拉提机场", note:"M09 只说明机场与雪场位置。行前先核机场运行及实际航班。", source:"https://www.xinyuan.gov.cn/xinyuan/c113917/202612/2bb07f63c4554a01bc60b8f9d4711d97.shtml"}
+    ],
     intro: "住那拉提镇就先核景区内的哈茵赛，M08、M09 只用来辨认另一座雪场。",
     html: `<p><strong>高德定位</strong>　M07 从<a href="https://www.amap.com/place/B0JD1C6VQO" target="_blank" rel="noopener noreferrer">那拉提游客中心</a>去<a href="https://www.amap.com/place/B0J3VSW3WJ" target="_blank" rel="noopener noreferrer">那拉提哈茵赛滑雪度假区</a>，M27 返回。M08 终点是<a href="https://www.amap.com/place/B0FFGIMNSO" target="_blank" rel="noopener noreferrer">新源县那拉提国际滑雪场</a>，M09 从<a href="https://www.amap.com/place/B0FFGN2XRZ" target="_blank" rel="noopener noreferrer">新源那拉提机场</a>也通往后者。</p>
       <ul>
@@ -53,6 +77,9 @@ window.XJNotes = [
   },
   {
     line: "B", id: "kurd", title: "库尔德宁两晚替代方案", legs: [4, 28], days: "D4–6 备选",
+    stops: [
+      {legs:[4,28], kind:"游客中心", name:"库尔德宁景区游客中心", url:"https://www.amap.com/place/B0HUMSUA7K", checked:"2026-12-30", side:"库尔德宁替代路线", note:"先问中沟一线当天开放到哪里、七座车能否进入。景区接驳和内部车程另算。", source:"https://www.ctnews.com.cn/dongtai/m/content/2026-12/22/content_195925.html"}
+    ],
     intro: "选择云杉林就整段换掉那拉提两晚和滑雪，D6 回伊宁。",
     html: `<p><strong>高德定位</strong>　M04 从<a href="https://www.amap.com/place/B0KUG5TDTT" target="_blank" rel="noopener noreferrer">六星街一带</a>到<a href="https://www.amap.com/place/B0HUMSUA7K" target="_blank" rel="noopener noreferrer">库尔德宁景区游客中心</a>，M28 回城。D4 先到镇上，D5 再入园。两段没有覆盖实际旅店到检票口的往返。</p>
       <ul>
@@ -63,6 +90,11 @@ window.XJNotes = [
   },
   {
     line: "A", id: "urc", title: "乌市机场接送与市内机动", legs: [36, 13], days: "D1、D6–7",
+    stops: [
+      {legs:[10,11,12,13,14,23,24,36], kind:"市区参照", name:"新疆维吾尔自治区博物馆", url:"https://www.amap.com/place/B03DF016C6", checked:"2026-12-30", side:"博物馆门前区域", note:"按实际住址重查酒店停车场与市区路程。计划入馆先查开放时间和预约。", source:"https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/5dde59aa445a4fc0937af923da432b5b.shtml"},
+      {legs:[36], kind:"接机", name:"乌鲁木齐天山国际机场北航站楼(国内到达)", url:"https://www.amap.com/place/B0LG0U27FI", checked:"2026-12-30", side:"北航站楼国内到达", note:"网约车先核 P2，租车先核 P1。集合前说清停车楼、楼层和区域。", source:"https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html"},
+      {legs:[13], kind:"送机", name:"乌鲁木齐天山国际机场北航站楼(国内出发)", url:"https://www.amap.com/place/B0LG0Z2628", checked:"2026-12-30", side:"北航站楼国内出发", note:"还车验车和停车楼步行均不在此段。若 D7 赶早班，优先 D6 还车。", source:"https://kandian.sina.cn/article_7517400647_1c0126e4705909fwu0.html"}
+    ],
     intro: "首晚分批入住，最后一整天先消化延误，再选博物馆或大巴扎。",
     html: `<p><strong>高德定位</strong>　M36 由<a href="https://www.amap.com/place/B0LG0U27FI" target="_blank" rel="noopener noreferrer">天山机场北航站楼国内到达</a>进城，M13 返回<a href="https://www.amap.com/place/B0LG0Z2628" target="_blank" rel="noopener noreferrer">北航站楼国内出发</a>。<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">新疆维吾尔自治区博物馆</a>只作市区参照，接送按航班、酒店和指定上车区下单。</p>
       <ul>
@@ -73,6 +105,9 @@ window.XJNotes = [
   },
   {
     line: "A", id: "tianchi", title: "天山天池停车与景区换乘", legs: [10, 23], days: "D2，D6 可补",
+    stops: [
+      {legs:[10,23], kind:"景区换乘", name:"天山天池风景区游客中心停车场", url:"https://www.amap.com/place/B03E20M5A8", checked:"2026-12-30", side:"先到游客中心停车场", note:"这里要换景区交通，湖边步行另计。先问返程末班和排队时长。", source:"https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/qg/202602/t20260212_964725.html"}
+    ],
     intro: "给天池留整天。先问末班下山车，再选开放步道。",
     html: `<p><strong>高德定位</strong>　M10 从<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">新疆博物馆一带</a>去阜康方向的<a href="https://www.amap.com/place/B03E20M5A8" target="_blank" rel="noopener noreferrer">天山天池游客中心停车场</a>。M23 从同一停车场回乌市。车停哪一片、收费和余位要到场再核。</p>
       <ul>
@@ -83,6 +118,9 @@ window.XJNotes = [
   },
   {
     line: "A", id: "nanshan", title: "水西沟南山滑雪日场", legs: [11, 24], days: "D3",
+    stops: [
+      {legs:[11,24], kind:"滑雪停车", name:"丝绸之路山地度假区停车场", url:"https://www.amap.com/place/B0FFKTKOQB", checked:"2026-12-30", side:"丝绸之路山地度假区", note:"问清雪具大厅、还板和指定停车区。D3 保留日场，天气变化就缩短。", source:"https://www.wlmqx.gov.cn/wlmqx/c128455/202612/582bd700c5e04fdb808320192c29b192.shtml"}
+    ],
     intro: "新手先落实教学区和教练，未滑雪的同伴也要有能等候的地方。",
     html: `<p><strong>高德定位</strong>　M11 从<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">新疆博物馆一带</a>去水西沟镇<a href="https://www.amap.com/place/B0FFKTKOQB" target="_blank" rel="noopener noreferrer">丝绸之路山地度假区停车场</a>，M24 回城。确认订单写的是这家度假区，别把导航设到天池雪场。</p>
       <ul>
@@ -93,6 +131,10 @@ window.XJNotes = [
   },
   {
     line: "A", id: "turpan", title: "达坂城风区与吐鲁番过夜", legs: [12, 15, 14], days: "D4–5",
+    stops: [
+      {legs:[12,15], kind:"景点停车", name:"交河故城游客中心停车场", url:"https://www.amap.com/place/B03E30LYIB", checked:"2026-12-30", side:"交河故城游客中心", note:"高德直连坎儿井乐园的 M15 未经过酒店。跨夜先回住处，隔天按酒店地址另查。", source:"https://touch.piao.qunar.com/touch/detail.htm?id=12609"},
+      {legs:[14,15], kind:"景点停车", name:"坎儿井乐园停车场", url:"https://www.amap.com/place/B0FFJY1499", checked:"2026-12-30", side:"坎儿井乐园入口", note:"按乐园选票。参观后出发前先核达坂城风区通行情况。", source:"https://touch.piao.qunar.com/touch/detail.htm?id=186772"}
+    ],
     intro: "出发前把去回两天的风况一起查，分两天看交河故城和坎儿井。",
     html: `<p><strong>高德定位</strong>　M12 从<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">乌市参照点</a>到<a href="https://www.amap.com/place/B03E30LYIB" target="_blank" rel="noopener noreferrer">交河故城游客中心停车场</a>，M14 自<a href="https://www.amap.com/place/B0FFJY1499" target="_blank" rel="noopener noreferrer">坎儿井乐园停车场</a>回城。M15 只连接两处停车场。住高昌区一晚，需另排往返酒店的路。</p>
       <ul>
@@ -103,6 +145,10 @@ window.XJNotes = [
   },
   {
     line: "C", id: "altay", title: "雪都机场与阿勒泰市区", legs: [16, 26], days: "D1、D6–7",
+    stops: [
+      {legs:[16,26], kind:"机场接送", name:"阿勒泰雪都机场航站楼", url:"https://www.amap.com/place/B0IRYA95C0", checked:"2026-12-30", side:"阿勒泰雪都机场", note:"先问实际柜台和停车位置。若 D6 还车，D7 按酒店到机场的送机时间走。"},
+      {legs:[16,17,22,26,33,34], kind:"市区参照", name:"阿勒泰街心公园-金山广场", url:"https://www.amap.com/place/B038A0LRQZ", checked:"2026-12-30", side:"金山广场", note:"线路按金山广场代市区。机场接送、住处、将军山是不同落点，别把这里当酒店停车场。"}
+    ],
     intro: "第一晚和最后一晚都在阿勒泰市区，回城前不把将军山排成必去。",
     html: `<p><strong>高德定位</strong>　M16 从<a href="https://www.amap.com/place/B0IRYA95C0" target="_blank" rel="noopener noreferrer">阿勒泰雪都机场航站楼</a>到<a href="https://www.amap.com/place/B038A0LRQZ" target="_blank" rel="noopener noreferrer">街心公园金山广场</a>，M26 反向送机。广场仅用来算市区位置，未核实广场停车条件。</p>
       <ul>
@@ -113,6 +159,9 @@ window.XJNotes = [
   },
   {
     line: "C", id: "buerjin", title: "G217 与布尔津两次落脚", legs: [17, 22], days: "D2、D5–6",
+    stops: [
+      {legs:[17,18,21,22,29,32], kind:"城区停车", name:"中俄老码头风情街景区-东侧地上停车场", url:"https://www.amap.com/place/B0L3AOZEDN", checked:"2026-12-30", side:"布尔津老码头东侧", note:"到住处先问店招和停车入口，备好两天所需的零食与药品。出发前核油量和进山消息。"}
+    ],
     intro: "D2 到布尔津准备进山，D5 出山后再住一晚，D6 单独留给回阿勒泰。",
     html: `<p><strong>高德定位</strong>　M17 从<a href="https://www.amap.com/place/B038A0LRQZ" target="_blank" rel="noopener noreferrer">阿勒泰金山广场</a>去布尔津<a href="https://www.amap.com/place/B0L3AOZEDN" target="_blank" rel="noopener noreferrer">中俄老码头风情街东侧地上停车场</a>，M22 由此返城。两段沿 G217，住宿确定后改填实际门牌。</p>
       <ul>
@@ -123,6 +172,9 @@ window.XJNotes = [
   },
   {
     line: "C", id: "hemu", title: "禾木村停车、换乘与出山", legs: [18, 21], days: "D3–5",
+    stops: [
+      {legs:[18,21,30,31], kind:"禾木换乘", name:"禾木风景区游客中心停车场", url:"https://www.amap.com/place/B0LU25PD03", checked:"2026-12-30", side:"游客中心停车场", note:"未约到进村车位先核此处停车与接驳，问清最后一班车和五人行李能否带上车。", source:"https://feng.ifeng.com/c/8xncMGJGjZh"}
+    ],
     intro: "沿 S232 方向进出，禾木连住两晚，D5 回布尔津。",
     html: `<p><strong>高德定位</strong>　M18 从<a href="https://www.amap.com/place/B0L3AOZEDN" target="_blank" rel="noopener noreferrer">布尔津老码头东侧停车场</a>经铁喀段、铁也段到<a href="https://www.amap.com/place/B0LU25PD03" target="_blank" rel="noopener noreferrer">禾木游客中心停车场</a>，M21 返回。地图终点只到游客中心，未包含进村或到住处的接驳。</p>
       <ul>
@@ -133,6 +185,9 @@ window.XJNotes = [
   },
   {
     line: "C", id: "chong", title: "冲乎尔镇绕行与阿禾公路", legs: [29, 30, 31, 32], days: "D3 或 D5 备选",
+    stops: [
+      {legs:[29,30,31,32], kind:"绕行参照", name:"冲乎尔镇", url:"https://www.amap.com/place/B0H6DS7LDR", checked:"2026-12-30", side:"冲乎尔镇", note:"D3 经镇需接 M30，D5 从禾木来走 M31 再接 M32。两方向走法不同，未确认通行不要临时绕入。", source:"https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015"}
+    ],
     intro: "先决定为什么要进镇。只去禾木时优先 M18、M21，进镇方案不能用来绕过管制。",
     html: `<p><strong>高德定位</strong>　去程 M29 从<a href="https://www.amap.com/place/B0L3AOZEDN" target="_blank" rel="noopener noreferrer">布尔津老码头</a>到<a href="https://www.amap.com/place/B0H6DS7LDR" target="_blank" rel="noopener noreferrer">冲乎尔镇</a>，M30 续去<a href="https://www.amap.com/place/B0LU25PD03" target="_blank" rel="noopener noreferrer">禾木游客中心停车场</a>。回程经镇则是 M31、M32。两个方向路线不同，镇中心定位没有指定车位。</p>
       <ul>
@@ -143,6 +198,9 @@ window.XJNotes = [
   },
   {
     line: "C", id: "jiangjun", title: "将军山 A 区半日备选", legs: [33, 34], days: "D6 备选",
+    stops: [
+      {legs:[33,34], kind:"雪场停车", name:"将军山国际滑雪度假区A区停车场", url:"https://www.amap.com/place/B0JKT7AZ2D", checked:"2026-12-30", side:"将军山 A 区", note:"只作上下客参照。先问当日开放入口、归还雪具截止和返城车，再留还车时间。", source:"https://wlt.xinjiang.gov.cn/wlt/5sjhxc/202104/af85431243384a7ca7f245fce718bda4.shtml"}
+    ],
     intro: "先解决出山和还车。天气、开放区和返程接送都合适再去将军山。",
     html: `<p><strong>高德定位</strong>　M33 从<a href="https://www.amap.com/place/B038A0LRQZ" target="_blank" rel="noopener noreferrer">阿勒泰金山广场</a>去<a href="https://www.amap.com/place/B0JKT7AZ2D" target="_blank" rel="noopener noreferrer">将军山国际滑雪度假区 A 区停车场</a>，M34 回城。这里只借停车场定位打车，实际接送按开放区域和司机约定。</p>
       <ul>
@@ -151,4 +209,29 @@ window.XJNotes = [
         <li><strong>调整预案</strong>　还车延迟、风雪停运或约不到回程车就取消，留市区休息。D7 只安排送机，不再补滑雪。</li>
       </ul>`
   }
+];
+
+// 2026-12-31 酒店、租车网点及点评。仅作接送和认路提示，不挪动导航端点。
+window.XJTransfers = [
+  {"legs":[36],"title":"乌市到店 · 亚朵接机","note":"北京北路亚朵 2/8 尊享家庭房含早接送档为全天整点拼车。提前 1 天约，每房每次入住限 1 份、2 人。两间只覆盖 4 人，另问第 5 人、行李和机场发车时间。","refs":[["亚朵家庭房","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=133269753&atime=2027-02-08&days=3&quantity=2&adult=5"]]},
+  {"legs":[13],"title":"乌市出发 · 亚欣送机","note":"亚欣国际 2/12 入住的高级双床套餐列接送机 10:00–19:00，提前 1 天约，每房入住期内 1 份、2 人。若须 10:00 前离店，另约送机。","refs":[["亚欣高级双床","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=108843906&atime=2027-02-12&days=2&quantity=3&adult=5"]]},
+  {"legs":[13],"title":"去天山机场 · 神州取还","note":"神州北航站楼店常规全天营业，P1 停车楼 6 层 E 区取车、D 区还车。按订单导航至停车楼入口，另核春节营业时间。","refs":[["神州北航站楼店","https://service.zuche.com/dept/detail.do?deptId=105555"]]},
+  {"legs":[36],"title":"还车后回城 · 神州停车楼","note":"神州北航站楼店还车在 P1 停车楼 6 层 D 区。若约市区明园自助点，去友好北路 739 号酒店停车场，常规 10:30–20:00。先确认春节营业。","refs":[["神州北航站楼店","https://service.zuche.com/dept/detail.do?deptId=105555"],["神州明园点","https://service.zuche.com/dept/detail.do?deptId=81657"]]},
+  {"legs":[12,15],"title":"交河游完 · 高昌区住宿","note":"全季铜锣湾商业广场店在高昌路 422 号，列停车场和充电桩。住客提过地上、地下都能停，七座车先问限高和费用。M15 直达坎儿井，过夜要另算酒店往返。","refs":[["全季铜锣湾店","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=2152907&atime=2027-02-11&days=1&quantity=3&adult=5"],["停车点评","https://m.ctrip.com/h5/xHtlCommentList/list?id=2152907&biz=false"]]},
+  {"legs":[35],"title":"伊宁到店 · 米卡接机","note":"伊宁丽呈米卡六星街店 2/8 标准双床套餐列 10:00–21:00 拼车。每房每次入住限 1 份、2 人，提前 1 天约。按走到上车点的时间问能否分批接，晚到另约。","refs":[["米卡标准双床","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-08&days=3&quantity=3&adult=5"]]},
+  {"legs":[5],"title":"伊宁出发 · 米卡送机","note":"米卡 2/13、2/14 入住的豪华三人间套餐列 10:00–21:00 拼车，提前 1 天约。每房每次入住限 1 份、2 人，两间只接送 4 人。另问第 5 人和行李。","refs":[["米卡 2/13","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-13&days=1&quantity=2&adult=5"],["米卡 2/14","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-14&days=1&quantity=2&adult=5"]]},
+  {"legs":[5],"title":"去伊宁机场 · 神州取还","note":"神州伊宁机场店在飞机场路 237 号，机场 3 号停车场取还，常规全天。六星街到国内出发口的导航时间不含进停车场和验车，提前问春节交车位置。","refs":[["神州伊宁机场店","https://service.zuche.com/dept/detail.do?deptId=5845"]]},
+  {"legs":[35],"title":"还车后回城 · 神州停车场","note":"神州机场店在机场 3 号停车场。若订单选伊宁火车站店，取还在车站对面东停车场，常规 09:00–21:00。按实际交车点另查回酒店的车程。","refs":[["神州机场店","https://service.zuche.com/dept/detail.do?deptId=5845"],["神州火车站店","https://service.zuche.com/dept/detail.do?deptId=75770"]]},
+  {"legs":[1],"title":"赛湖东门 · 过夜停车","note":"蓝湖国际 A 座在净海路净海商业中心 7 号楼，西海路另有全季。两家都列免费停车及充电设施。先问能否不进检票口开到店、夜间通行和充电收费，与东门游客中心分开定位。","refs":[["蓝湖国际 A 座","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=131954056&atime=2027-02-09&days=1&quantity=3&adult=5"],["赛湖全季","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135241080&atime=2027-02-09&days=1&quantity=2&adult=5"]]},
+  {"legs":[19,6],"title":"进那拉提镇 · 到店停车","note":"花筑·原野旅途在光明路 102 号，店内专属停车场标免费、免预约。到镇后按门牌去住处，先问春节七座车位和清雪。游客中心到店的车程另算。","refs":[["花筑·原野旅途","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135158498&atime=2027-02-11&days=2&quantity=3&adult=5"]]},
+  {"legs":[20],"title":"那拉提返伊宁 · 出车准备","note":"住天马街 1 号那拉提丽呈，可先问充电车位能否用。店页列免费停车，充电费用另核。返程导航从景区游客中心起算，按酒店实际出发点重查。","refs":[["那拉提丽呈","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=129079917&atime=2027-02-11&days=2&quantity=3&adult=5"]]},
+  {"legs":[4],"title":"去库尔德宁 · 油站线索","note":"扶光·摄影之家地址写巩留 X737 中国石油加油站向东约 500 米，店页列免费停车。油站只作认路线索，未核是否顺路、油品和营业时间，在伊宁先补足油。","refs":[["扶光·摄影之家","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=122917116&atime=2027-02-11&days=2&quantity=2&adult=5"]]},
+  {"legs":[28],"title":"库尔德宁返程 · 镇上充电","note":"牧业路栖子阁民宿列免费停车和充电车位。住这里可提前问接口、充电费用、七座车出入和清雪情况。回伊宁按住处重新导航，别套用游客中心出发的时间。","refs":[["栖子阁民宿","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=110600185&atime=2027-02-11&days=2&quantity=3&adult=5"]]},
+  {"legs":[26],"title":"去雪都机场 · 神州取还","note":"神州雪都机场店在机场停车场，常规 09:00–21:00。金山广场到航站楼的车程不含找车和验车。其他供应商按订单另找柜台或交接车位。","refs":[["神州雪都机场店","https://service.zuche.com/dept/detail.do?deptId=128431"]]},
+  {"legs":[16],"title":"还车后回城 · 神州停车场","note":"神州机场店在雪都机场停车场，市区点在迎宾路联华时代广场停车场，两处常规都是 09:00–21:00。还车前核对所订网点，另留回酒店时间。","refs":[["神州机场店","https://service.zuche.com/dept/detail.do?deptId=128431"],["神州迎宾路点","https://service.zuche.com/dept/detail.do?deptId=109804"]]},
+  {"legs":[17],"title":"进布尔津 · 看清店招","note":"喆啡和麗枫同在友谊峰路 5 号，均列免费停车及充电桩。住客说两家同院，另有停车混乱反馈。先让前台发入口，别把老码头东侧停车场当酒店车位。","refs":[["喆啡","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97344335&atime=2027-02-09&days=1&quantity=3&adult=5"],["麗枫","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97718946&atime=2027-02-09&days=1&quantity=3&adult=5"],["同院点评","https://m.ctrip.com/h5/xHtlCommentList/list?id=97718946&biz=false"],["停车点评","https://m.ctrip.com/h5/xHtlCommentList/list?id=97344335&biz=false"]]},
+  {"legs":[18,30],"title":"进禾木 · 问清下车站","note":"夏季住客提过无声映画附近的“新村 2 站”和有客悦夏附近的“哈熊沟公交站”。冬季停靠另问。进村前把民宿名报给司机，核实下车点和五个人的行李接送。","refs":[["无声映画点评","https://m.ctrip.com/h5/xHtlCommentList/list?id=121019304&biz=false"],["有客悦夏点评","https://m.ctrip.com/h5/xHtlCommentList/list?id=67679794&biz=false"]]},
+  {"legs":[18,30],"title":"禾木入口 · 星空停车","note":"星空度假酒店在村入口服务区，列免费公共停车。2026 年 9 月住客说从换乘中心步行约 10 分钟，先核具体车场和冬季带箱走法。停车说明不代替进村车位预约。","refs":[["星空度假酒店","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=106048261&atime=2027-02-10&days=2&quantity=3&adult=5"],["步行点评","https://m.ctrip.com/h5/xHtlCommentList/list?id=106048261&biz=false"]]},
+  {"legs":[21,31],"title":"出禾木 · 先约送站","note":"有客悦夏在东哈拉 050 号，店页列接站服务。回程先问是否送到游客中心停车场、何时出发、是否收费、能否带五份行李。山路车程从游客中心起算。","refs":[["有客悦夏","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=67679794&atime=2027-02-10&days=2&quantity=3&adult=5"]]},
+  {"legs":[21,32],"title":"回布尔津 · 过夜停车","note":"回到布尔津，若住友谊峰路 5 号喆啡或麗枫，先向所订酒店确认当晚七座车位和备用入口。两家都列充电桩，问好能否用和费用再安排次日出发。","refs":[["喆啡 2/12","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97344335&atime=2027-02-12&days=1&quantity=3&adult=5"],["麗枫 2/12","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97718946&atime=2027-02-12&days=1&quantity=3&adult=5"]]}
 ];

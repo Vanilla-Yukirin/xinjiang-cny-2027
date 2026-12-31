@@ -75,6 +75,82 @@
     u.hash=pin(i);
     try { history.replaceState(null,'',u); } catch {}
   }
+  // One pointer at a time. A POI is not the nearest road vertex or proof of access.
+  const clean=v=>typeof v==='string'?v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'):'';
+  function stopXY(ll) {
+    const frame=window.XJRoadFrames?.[n];
+    if(!frame || !Array.isArray(ll) || ll.length!==2 || !ll.every(Number.isFinite))return null;
+    const [cx,cy,sx,sy]=frame, x=328+(ll[0]-cx)*sx, y=175-(ll[1]-cy)*sy;
+    return x>=10&&x<=646&&y>=10&&y<=340 ? [x.toFixed(2),y.toFixed(2)] : null;
+  }
+  function locateStop(button,scroll) {
+    $('road-spot')?.remove();
+    $('route-links').querySelectorAll('button').forEach(b=>{
+      b.setAttribute('aria-pressed',String(b===button));
+      b.textContent=b===button?'隐藏':'定位';
+    });
+    $('spot-readout').hidden=!button;
+    text('spot-readout',button?'紫圈只标当前一处 · '+button.dataset.label:'');
+    if(!button)return;
+    // Scale near the edge of the diagram without moving the original location.
+    const [x,y]=button.dataset.xy.split(' ').map(Number);
+    const scale=Math.min(1,Math.min(x,656-x,y,350-y)/30).toFixed(3);
+    // Keep labels, start/end flags and the elevation cursor above the ring.
+    $('road-graphic').querySelector('svg > g').insertAdjacentHTML('beforebegin','<g id="road-spot" pointer-events="none" transform="translate('+button.dataset.xy+') scale('+scale+')" aria-hidden="true">'+
+      '<circle r="25" fill="none" stroke="#fff" stroke-width="8"/><circle r="25" fill="none" stroke="#672579" stroke-width="5" stroke-dasharray="13 4"/>'+
+      '<circle r="5" fill="#672579" stroke="#fff" stroke-width="2"/></g>');
+    if(scroll)$('road-graphic').scrollIntoView({block:'center'});
+  }
+  function showStops() {
+    // A saved, labelled coordinate may have only a search link. Do not promote arbitrary searches to pins.
+    const point=o=>/^https:\/\/www\.amap\.com\/place\/[A-Z0-9]+$/.test(o.url)||
+      (o.fromPin===true&&o.url==='https://www.amap.com/search?query='+encodeURIComponent(o.name).replaceAll('(','%28').replaceAll(')','%29')&&
+       Array.isArray(o.ll)&&o.ll.length===2&&o.ll.every(Number.isFinite));
+    const records=notes.filter(g=>g.line===group.line).flatMap(g=>g.stops||[])
+      .filter(o=>Array.isArray(o?.legs)&&o.legs.includes(n)&&clean(o.name).trim()&&point(o));
+    const extra=records.filter(o=>!r.href.includes(o.url));
+    const near=extra.filter(o=>o.nearby),enroute=extra.filter(o=>!o.nearby);
+    const hints={1:'计划东门进，环湖另算。',2:'计划南门出，先核当天放行。',3:'到北停车场，离开时再选下一段。',19:'从北停车场去那拉提游客中心。',25:'从北停车场折返伊宁。',6:'从伊宁直达，不在天鹅泉停靠。',20:'从那拉提返回伊宁。'};
+    const next={1:[2,'M02 南门返程'],2:[1,'M01 东门去程'],3:[19,'M19 继续去那拉提'],19:[3,'M03 先到天鹅泉']};
+    const onward=next[n];
+    $('stop-hop').hidden=!onward;
+    $('stop-hop').dataset.road=onward?.[0]||'';
+    text('stop-hop',onward?.[1]||'');
+    text('show-stops',extra.length?'起终点和 '+extra.length+' 处参考点 ↓':'核对起终点 ↓');
+    text('stop-title',pin(n)+' · '+points(n).join(' → '));
+    text('stop-hint',(hints[n]||'')+'点地名用高德重查。停车、绕行和换乘另留时间。');
+    function row(o,mark) {
+      const xy=!mark&&stopXY(o.ll);
+      const label=clean(o.name);
+      const checked=/^\d{4}-\d\d-\d\d$/.test(o.checked||'')?' · '+o.checked+' 查图':'';
+      const source=/^https:\/\/[a-z0-9.-]+\/[^\s"<>\\]*$/i.test(o.source||'')?'　'+links(o.source,'依据'):'';
+      const marker=mark?'<b>'+mark+'</b>':xy?'<button type="button" data-xy="'+xy.join(' ')+'" data-label="'+label+'" aria-label="切换图上标记 · '+label+'" aria-pressed="false">定位</button>':'<small>见高德</small>';
+      return '<div class="stop-row'+(mark==='终点'?' stop-end':'')+'">'+marker+'<div><strong>'+links(o.url,label)+'</strong><small>'+clean(o.kind||'沿途')+' · '+clean(o.side||'路侧和入口待核')+checked+(o.fromPin?' · 按名称重搜':'')+'</small></div>'+
+        '<div>'+clean(o.note||'临行核实开放和通行条件。')+source+'</div></div>';
+    }
+    const edge=j=>{
+      const name=r.names[j], url=r.href[j];
+      const kind=name.includes('停车场')?'停车场':name.includes('机场')?'机场':'导航参照';
+      const note=/六星街|博物馆|金山广场|老码头|那拉提旅游风景区游客中心/.test(name)?'到酒店的路另查，别直接套用本段车程。':
+        kind==='机场'?'按航站楼现场指引确认上落客区。':'临行核实开放和通行条件。';
+      return row({kind,note,...records.find(o=>o.url===url),name,url},j?'终点':'起点');
+    };
+    const tripLink=n===1?'sayram':[6,7,19,20,27].includes(n)?'nalati':'';
+    const more=tripLink?'<a href="trip.html?line=B&amp;date='+p.date+'#'+tripLink+'">'+(n===1?'看环湖 11 段':'看景区 18 段')+' →</a>':'';
+    $('route-links').innerHTML=edge(0)+enroute.map(o=>row(o)).join('')+edge(1)+
+      (near.length?'<p class="stop-sub"><b>附近参考点</b>　不计入本段里程和车程。近点可能重合。 '+more+'</p>'+near.map(o=>row(o)).join(''):'');
+    const extras=(window.XJTransfers||[]).filter(t=>t.legs.includes(n));
+    $('stop-transfers').hidden=!extras.length;
+    $('stop-transfers').innerHTML=extras.map(t=>'<article><h3>'+clean(t.title)+'</h3><p>'+clean(t.note)+'</p><small>12 月 31 日记录　'+
+      t.refs.filter(([,u])=>/^https:\/\/[a-z0-9.-]+\/[^\s"<>\\]*$/i.test(u)).map(([label,u])=>links(u,clean(label))).join('　')+'</small></article>').join('');
+    locateStop($('route-links').querySelector('[data-xy]'),false);
+  }
+  $('show-stops').addEventListener('click',()=>{$('stop-title').focus();$('stop-title').scrollIntoView({block:'start'});});
+  $('route-links').addEventListener('click',e=>{
+    const button=e.target.closest('[data-xy]');
+    if(button)locateStop(button.getAttribute('aria-pressed')==='true'?null:button,true);
+  });
+
   function graph(){
     const {map,levels,colors,label}=XJFigure.draw(n);
     $('road-graphic').innerHTML=map;
@@ -168,7 +244,6 @@
     text('duration',span(r.minutes));
     text('winter',range(r.winter));
     text('via',r.roads+'。'+(r.toll!==null?'当时导航通行费约 '+p.money(r.toll)+'，春节另核。':'未见通行费数字，请另核。'));
-    $('route-links').innerHTML=r.names.map((a,j)=>links(r.href[j],(j?'终点　':'起点　')+a)).join('');
     $('drive-live').href=r.href[2];
     $('other-leg').href='trip.html#drive-'+segment;
     $('road-date').innerHTML=Array.from({length:7},(_,k)=>'<option value="'+(p.date+k)+'">D'+(k+1)+' · 2/'+(p.date+k)+'</option>').join('');
@@ -184,6 +259,7 @@
     $('road-list').innerHTML=legs.map(k=>'<a href="#'+pin(k)+'" data-road="'+k+'"'+(k===n?' aria-current="true"':'')+'><b>'+pin(k)+'</b><span>'+points(k).join(' → ')+'</span><b>'+roads[k].km.toFixed(1)+' km</b><small>冬季 '+range(roads[k].winter)+'</small></a>').join('');
     if(swap)replaceHash(n,slot?drivingTime():'');
     graph();
+    showStops();
     forecast();
   }
   function openRoute(num) {

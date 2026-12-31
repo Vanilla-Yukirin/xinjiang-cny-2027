@@ -224,6 +224,17 @@ class PageLinks(HTMLParser):
                 if src == "assets/roadnotes.js":
                     sections = re.findall(r'line:\s*"([ABC])",\s*id:', text[:match.start()])
                     route = sections[-1] if sections else ""
+                    # Keep a place literal on its own POI record; never use a search result as a stop.
+                    if re.search(r"\burl\s*:\s*$", before) and re.fullmatch(r"https://www\.amap\.com/place/[A-Z0-9]+", match[2]):
+                        entry = text[max(0, match.start()-800):match.start()].rsplit("{", 1)[-1]
+                        entry += text[match.start():match.end()+800].split("}", 1)[0]
+                        leg = re.search(r"\blegs\s*:\s*\[\s*(\d{1,2})\b", entry)
+                        title = re.search(r'''\bname\s*:\s*(["'])([^\n]*?)\1\s*[,}]''', entry+"}")
+                        date = re.search(r'''\bchecked\s*:\s*["'](\d{4}-\d\d-\d\d)["']''', entry)
+                        if leg and title and 1 <= int(leg[1]) <= 36:
+                            yield dict(url=match[2], name=clean(title[2]), page=self.page, script=src,
+                                       route=route, anchor=f"M{int(leg[1]):02}", date=date[1] if date else "")
+                            continue
                 yield dict(url=html.unescape(match[2]), name=label[1] if label else "",
                            page=self.page, anchor="", script=src, route=route)
 

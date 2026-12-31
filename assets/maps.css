@@ -10,8 +10,33 @@
 .map-control label{font-size:18px;font-weight:700}
 #road-id{font-size:15px;width:100%;text-overflow:ellipsis}
 #reverse,#copy-map{font-size:13px;padding:5px 9px}
-#route-links{font-size:14px;gap:5px;padding-block:8px;border-block:1px dashed #d1e3dc;align-items:start;flex-direction:column}
-#route-links a{display:block;padding-block:3px;overflow-wrap:anywhere}
+#spot-readout{padding:6px 14px;font-size:14px;color:#592062;background:#f6effa;overflow-wrap:anywhere;font-weight:650}
+#stop-title{scroll-margin-top:20px}
+#route-links{margin-top:12px;font-size:14px;overflow-wrap:anywhere}
+.stop-row{display:grid;grid-template-columns:4em minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 15px;padding:10px 0;border-top:1px solid var(--line);break-inside:avoid}
+.stop-row>b,.stop-row>small{text-align:center}
+.stop-row>b{color:var(--pine)}
+.stop-end>b{color:var(--rust)}
+.stop-sub{margin:10px 0;padding:8px 12px;background:#f7f4ed;border-radius:6px;color:var(--ink)}
+#stop-transfers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:14px}
+#stop-transfers[hidden]{display:none}
+#stop-transfers article{background:#edf6f2;border-radius:10px;padding:14px 16px;break-inside:avoid}
+#stop-transfers h3{font-size:16px;margin:0}
+#stop-transfers p{margin:4px 0 7px;font-size:14px}
+#stop-transfers small{line-height:1.8;font-size:13px}
+#stop-transfers a{display:inline-block}
+.stop-row strong+small{display:block}
+.stop-row button{padding:9px 3px;min-height:42px}
+.stop-row button[aria-pressed=true]{background:#672579;border-color:#672579}
+@media(max-width:615px){
+ .stop-row{grid-template-columns:3.8em minmax(0,1fr);gap:3px 10px}
+ .stop-row>div:last-child{grid-column:2}
+}
+@media print{
+ .stop-row>div:first-of-type{grid-column:2}
+ .stop-row button{display:none!important}
+}
+
 #share-area{margin-top:auto}
 #share-state{margin-inline-start:5px}
 #via{font-size:15px}
@@ -52,10 +77,9 @@
  .map-card{display:block}
  .map-drawing{border:0}
  .map-control{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
- .map-control :is(.distances,#route-links,#share-area){grid-column:1/-1}
+ .map-control :is(.distances,#stop-actions,#share-area){grid-column:1/-1}
  .distances{grid-template-columns:1fr 1fr 1.6fr}
  .distances>div:last-child{grid-column:auto}
- #route-links{flex-direction:row;gap:6px 16px}
  #share-area{margin:0}
 }
 @media(max-width:615px){

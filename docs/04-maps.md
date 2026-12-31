@@ -185,3 +185,40 @@ M35 到达口进城与 M05 去机场分开计算，实际按指定上车点重�
 | D5 禾木游客中心 → 布尔津 | M21 · 153.1 公里 · 2 小时 40 分 | M31 + M32 · 173.2 公里 · 3 小时 19 分 | 20.1 公里 · 39 分钟 |
 
 M31 的高德方案含阿禾公路路段，须核实[本季通行条件](https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015)及当天放行情况。D6 以将军山 A 区停车场作打车参照。详见[景区与自驾](03-driving.md)。
+
+## 先认停车场和门区
+
+[分段地图](../maps.html#M01)上起终点沿用高德的 36 段路线。点「定位」可用紫圈标出附近的一个地点。原始结果有坐标、没有地点编号时，保留高德原名供重搜。位置接近的门和车场在长途图上会重合。下表所列地点不自动并入导航，路线里程和车程保持原值。
+
+| 出发位置 | 参考点 | 需要另算的部分 |
+|---|---|---|
+| [M01 东门](../maps.html#M01) | [赛里木湖国家级风景名胜区月亮湾停车场](https://www.amap.com/search?query=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA)、[博尔罕山](https://www.amap.com/place/B0KAUHCZMC) | 入园后按[环湖路线](#sayram-day)走。月亮湾是岔口支线，允许原路折返时再加。 |
+| [M03 英塔木](../maps.html#M03) | [天鹅泉湿地公园北停车场](https://www.amap.com/place/B0K0LAWSSI) | 转乘、参观和排队另计。离开选 [M19 去那拉提](../maps.html#M19)或 [M25 回伊宁](../maps.html#M25)。 |
+| [M07 那拉提](../maps.html#M07) | [那拉提景区游客中心西停车场](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E8%A5%BF%E5%81%9C%E8%BD%A6%E5%9C%BA)、[那拉提旅游风景区(北门)](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%28%E5%8C%97%E9%97%A8%29) | 12 月 31 日高德结果，GCJ-02 经度、纬度分别为 84.026818,43.317496 和 84.027638,43.321055。只作辨认，停车、检票与自驾通行按[现场开放线路](../trip.html#nalati)核实。 |
+
+## 机场接送、取还车和过夜停车
+
+以下按 2026 年 12 月 31 日查到的网点、酒店套餐和住客反馈整理。出发前核春节营业和预约。神州网点只适用于相应订单，其他车行和包车按约定交接。酒店停车先问七座车位、限高和清雪，免费停车不代表免费充电。
+
+### A · 乌市机场与吐鲁番过夜
+
+- [M36](../maps.html#M36)、[M13](../maps.html#M13)　D1 接机、D7 送机按所订套餐分别约。北京北路亚朵 2/8 尊享家庭房含早接送档为整点拼车。亚欣国际 2/12 高级双床套餐列 10:00–19:00。均提前 1 天约，每间每次入住限 1 份、2 人，两间只覆盖 4 人。　[亚朵家庭房](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=133269753&atime=2027-02-08&days=3&quantity=2&adult=5) · [亚欣高级双床](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=108843906&atime=2027-02-12&days=2&quantity=3&adult=5)
+- [M13](../maps.html#M13)、[M36](../maps.html#M36)　D2 取车、D5 或 D6 还车。神州北航站楼店常规全天，在 P1 停车楼 6 层 E 区取、D 区还。明园自助点在友好北路 739 号停车场，常规 10:30–20:00。到航站楼的时间另加找车和验车。　[神州北航站楼店](https://service.zuche.com/dept/detail.do?deptId=105555) · [神州明园点](https://service.zuche.com/dept/detail.do?deptId=81657)
+- [M12](../maps.html#M12)、[M15](../maps.html#M15)　D4 住高昌区。全季铜锣湾商业广场店列停车和充电桩，住客提过地上、地下均可停车，限高和费用另问。M15 从交河直达坎儿井，进出酒店另算。　[全季铜锣湾店](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=2152907&atime=2027-02-11&days=1&quantity=3&adult=5) · [停车点评](https://m.ctrip.com/h5/xHtlCommentList/list?id=2152907&biz=false)
+
+### B · 伊宁、赛湖与那拉提
+
+- [M35](../maps.html#M35)、[M05](../maps.html#M05)　米卡六星街店 D1 接机参考 2/8 标准双床，D7 送机参考 2/13、2/14 入住的豪华三人间。以上套餐拼车 10:00–21:00，提前 1 天约，每房每次入住限 1 份、2 人。两间另问第 5 人、行李和分批接送。　[米卡标准双床](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-08&days=3&quantity=3&adult=5) · [米卡 2/13](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-13&days=1&quantity=2&adult=5) · [米卡 2/14](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-14&days=1&quantity=2&adult=5)
+- [M05](../maps.html#M05)、[M35](../maps.html#M35)　D2 取车、D6 还车。神州伊宁机场店在飞机场路 237 号机场 3 号停车场，常规全天。火车站店在车站对面东停车场，常规 09:00–21:00，车程另查。　[神州伊宁机场店](https://service.zuche.com/dept/detail.do?deptId=5845) · [神州火车站店](https://service.zuche.com/dept/detail.do?deptId=75770)
+- [M01](../maps.html#M01)　D2 东门过夜备选。净海商业中心 7 号楼蓝湖国际 A 座和西海路全季都列免费停车和充电设施。问清门外到店路线、是否要过闸和夜间通行条件。　[蓝湖国际 A 座](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=131954056&atime=2027-02-09&days=1&quantity=3&adult=5) · [赛湖全季](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135241080&atime=2027-02-09&days=1&quantity=2&adult=5)
+- [M19](../maps.html#M19)、[M06](../maps.html#M06)、[M20](../maps.html#M20)　D4 进那拉提镇，光明路 102 号花筑·原野旅途列店内免费停车、免预约。D6 若从天马街 1 号那拉提丽呈出发，可提前问充电车位。按住处另核到游客中心的距离。　[花筑·原野旅途](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135158498&atime=2027-02-11&days=2&quantity=3&adult=5) · [那拉提丽呈](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=129079917&atime=2027-02-11&days=2&quantity=3&adult=5)
+- [M04](../maps.html#M04)、[M28](../maps.html#M28)　D4–6 改走库尔德宁才看。扶光·摄影之家地址写 X737 中国石油加油站向东约 500 米，未核油站营业、油品和是否顺路，在伊宁先补足油。牧业路栖子阁列免费停车和充电车位。　[扶光·摄影之家](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=122917116&atime=2027-02-11&days=2&quantity=2&adult=5) · [栖子阁民宿](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=110600185&atime=2027-02-11&days=2&quantity=3&adult=5)
+
+### C · 雪都机场与禾木进出
+
+- [M26](../maps.html#M26)、[M16](../maps.html#M16)　D2 取车、D6 还车。神州雪都机场店在机场停车场，市区点在迎宾路联华时代广场停车场，均为常规 09:00–21:00。先确认订单网点，另留验车和返城时间。　[神州雪都机场店](https://service.zuche.com/dept/detail.do?deptId=128431) · [神州迎宾路点](https://service.zuche.com/dept/detail.do?deptId=109804)
+- [M17](../maps.html#M17)、[M21](../maps.html#M21)、[M32](../maps.html#M32)　D2 和 D5 到布尔津。喆啡、麗枫同为友谊峰路 5 号，均列免费停车及充电桩。住客提到同院，也有停车混乱反馈。晚到先向店家要入口定位、核备用车位。　[喆啡](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97344335&atime=2027-02-09&days=1&quantity=3&adult=5) · [麗枫](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97718946&atime=2027-02-09&days=1&quantity=3&adult=5) · [同院点评](https://m.ctrip.com/h5/xHtlCommentList/list?id=97718946&biz=false) · [停车点评](https://m.ctrip.com/h5/xHtlCommentList/list?id=97344335&biz=false) · [喆啡 2/12](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97344335&atime=2027-02-12&days=1&quantity=3&adult=5) · [麗枫 2/12](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=97718946&atime=2027-02-12&days=1&quantity=3&adult=5)
+- [M18](../maps.html#M18)、[M30](../maps.html#M30)　D3 到禾木游客中心后再接驳。夏季住客提到无声映画附近的“新村 2 站”和有客悦夏附近的“哈熊沟公交站”，冬季停靠另核。星空度假酒店列免费公共停车，9 月的步行体验不能直接套用冬季带箱行程。　[无声映画点评](https://m.ctrip.com/h5/xHtlCommentList/list?id=121019304&biz=false) · [有客悦夏点评](https://m.ctrip.com/h5/xHtlCommentList/list?id=67679794&biz=false) · [星空度假酒店](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=106048261&atime=2027-02-10&days=2&quantity=3&adult=5) · [步行点评](https://m.ctrip.com/h5/xHtlCommentList/list?id=106048261&biz=false)
+- [M21](../maps.html#M21)、[M31](../maps.html#M31)　D5 从禾木出发。东哈拉 050 号有客悦夏列接站服务，另问是否送到游客中心停车场、时刻、行李和费用。计入从住处到车场的接驳时间。　[有客悦夏](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=67679794&atime=2027-02-10&days=2&quantity=3&adult=5)
+
+禾木直达走 [M18](../maps.html#M18) 进、[M21](../maps.html#M21) 出。经冲乎尔的路段仅供备选，回程 [M31](../maps.html#M31) 涉及阿禾公路，先看[冲乎尔镇怎么走](#冲乎尔镇怎么走)并核当天放行。
