@@ -112,4 +112,4 @@ python tools/check_site.py
 
 ## 添加独立页面
 
-GitHub Pages 从 `main` 分支根目录发布。保留 `index.html` 作为目录，春节路书固定在 `trip.html`，元旦双人原案保存在 `original.html`。新增视角时，在根目录添加独立的 HTML 文件，并从目录用相对路径链接过去，例如 `href="xxx.html"`。仓库通过 GitHub Pages 公开托管，适合同步路线、公开报价样本与行前分工。
+GitHub Pages 从 `main` 分支根目录发布。保留 `index.html` 作为目录，春节路书固定在 `trip.html`，元旦双人原案保存在 `original.html`。新增视角时，在根目录添加独立的 HTML 文件，并从目录用相对路径链接过去，例如 `href="xxx.html"`。页面与 Git 历史公开。分工用成员编号，证件、个人订单、联系方式和支付信息不要上传。

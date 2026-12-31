@@ -139,7 +139,7 @@ footer p+p{margin-top:8px}
     const road=XJRoads[r.code],drawing=XJFigure.draw(r.code,true);
     const param=reference?'':'&drive='+XJWeek.roadParam(d.n,r);
     const url='maps.html'+query()+param+'#'+tag;
-    const alt=reference?'按两景点直连测算，实际入住后需另加往返酒店路程。':
+    const alt=reference?'这段暂按两景点直连测算。订房后用交河到酒店、酒店到坎儿井两段替换，别重复加里程。':
       '预留 '+fmt(r.minutes)+(r.pause?'，另休息 '+fmt(r.pause):'')+'。';
     return '<figure id="d'+d.n+tag+'">'+drawing.map+'<figcaption><b>'+tag+' · '+
       escape(XJFigure.points(r.code).join(' → '))+'</b>'+

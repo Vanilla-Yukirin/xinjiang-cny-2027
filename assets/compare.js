@@ -177,7 +177,7 @@
     $('ledger-note').textContent=mode==='actual'?'只看记入实付账的费用。未付项目不要提前填成 0。':
       '车、房、机票和餐费显示各来源页的完整报价。只有存入预算并补齐其他项目才有总额。已失效的导入金额须重新核对。';
     $('copy-link').hidden=!fare;
-    $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人待选出发地，选齐 5 人后显示总价与排名。';
+    $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人待选出发地。选齐后可比较符合条件的组合。';
     $('offer-hint').textContent=fare?'点每组下方的票档核对具体班次和余票。往返耗时包括中转等待。不同城市也可能共用一段航班。换票或调费率后从机票页存入预算。':
       '已填小计不含留空项；本地账本保存在当前浏览器，发群同步可点上方「复制比较摘要」。';
     document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
@@ -247,7 +247,7 @@
     for(const r of cards){
       lines.push(title(r)+' · '+(r.date-7)+' 天假起 · '+(maybe(r.amount)?money(r.amount):'待核')+'　'+r.summary+r.warnings.join(''));
     }
-    lines.push('票价与余位按当时样本试算，出票前请以实时查询为准。');
+    if(mode==='air')lines.push('票价与余位按当时样本试算，出票前请以实时查询为准。');
     copy(lines.join('\n'));
   });
   $('copy-link').addEventListener('click',()=>{

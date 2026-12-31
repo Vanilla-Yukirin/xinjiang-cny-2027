@@ -225,7 +225,7 @@
     const ahe=n===31?XJWeek.ahe(start,late):null;
     if(ahe)msg.unshift(ahe.rule+ahe.note+'<a href="'+clean(ahe.source)+'" target="_blank" rel="noopener noreferrer">本季通告 ↗</a> ');
     out.className=slack<30||start<origin.rise||ahe?'warn':'note';
-    const gate=ahe?'以上按全程导航时长推算，实际放行以现场检查点为准。':'若要在日落前留半小时，最迟约 <strong>'+time(before)+'</strong> 出发。';
+    const gate=ahe?'以上按本段冬季车程预留和所填休息时间推算。检查点位置和放行另核。':'若要在日落前留半小时，最迟约 <strong>'+time(before)+'</strong> 出发。';
     out.innerHTML='2/'+day+' 预计 <strong>'+time(early)+(late!==early?'–'+time(late):'')+
       ' 抵达</strong>。'+gate+msg.join('');
   }
