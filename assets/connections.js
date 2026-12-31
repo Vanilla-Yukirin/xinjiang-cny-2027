@@ -4,7 +4,7 @@
   const hosts=Object.keys(routes);
   const who=$('with-who'), base=$('with-base'), inbound=$('with-in'), outbound=$('with-out');
   const origin=$('with-origin'), cost=$('with-cost'), viaIn=$('with-time-in'), viaOut=$('with-time-out');
-  const startRide=$('with-start'), homeRide=$('with-home');
+  const startRide=$('with-start'), homeRide=$('with-home'), jx=$('rail-jx');
   const watch=$('watch-city'), price=$('watch-price'), source=$('watch-source');
   const channels=['携程','航司','其他平台'];
   const flag=(v,options)=>options.includes(v);
@@ -60,7 +60,7 @@
     return {html,old,next,other,pairA:a.map(l=>l.f),pairB:b.map(l=>l.f),arrival:b[0].f?toMins(b[0].f.end,b[0].f.plus):null,departure:b[1].f?toMins(b[1].f.start):null,
       warning:b.some(l=>l.f&&(l.f.plus||l.f.type==='转'&&l.f.wait<120||l.f.path.includes('抢订')))};
   }
-  let previous='',rows=[];
+  let previous='',rows=[],selectedCity,previousJx='';
   const valid=el=>el.value!==''&&el.validity.valid;
   const risk=text=>'<span class="risk">'+text+'</span>';
   const night=m=>{const n=(m%1440+1440)%1440;return n<360||n>=1320;};
@@ -170,6 +170,7 @@
   function alternatives(){
     const group=who.value==='all';
     if(group)origin.value='same';
+    selectedCity=passengers[who.value];
     $('with-origin-field').hidden=group;
     const indices=group?[0,1,2,3,4]:[Number(who.value)];
     rows=indices.map(altRow);
@@ -184,7 +185,11 @@
       previous=key;
       for(const input of [cost,viaIn,viaOut,startRide,homeRide])input.value='';
       $('with-lines').innerHTML=html;
+    }else if(jx.value!==previousJx){
+      // A new home city changes the trip to Changbei, not the transfers in Xinjiang.
+      for(const input of [cost,startRide,homeRide])input.value='';
     }
+    previousJx=jx.value;
     result();
     $('rail-dates').textContent=[-1,0,1,4,5,6,7].map(offset=>{
       const d=Number(day)+offset,sale=new Date(Date.UTC(2027,1,d-14));
@@ -252,8 +257,9 @@
     historyBox();
     $('watch-status').textContent=ok?(undo?'已撤回本组上一笔。':'已记入本机历史。'):'当前浏览器不能保存，刷新前请另记。';
   }
-  who.addEventListener('change',()=>{origin.value='same';$('rail-jx').value='';});
-  for(const control of [who,base,inbound,outbound,origin])control.addEventListener('change',alternatives);
+  function resetOrigin(){origin.value='same';jx.value='';}
+  who.addEventListener('change',resetOrigin);
+  for(const control of [who,base,inbound,outbound,origin,jx])control.addEventListener('change',alternatives);
   for(const input of [cost,viaIn,viaOut,startRide,homeRide,$('timingSettings')])input.addEventListener('input',result);
   $('resetTiming').addEventListener('click',result);
   $('meetingCards').addEventListener('click',e=>{if(e.target.closest('[data-use-airport]'))result();});
@@ -262,6 +268,7 @@
   $('watch-undo').addEventListener('click',()=>saveWatch(true));
   function render(){
     const prev=who.value||'all';
+    if(prev!=='all'&&passengers[prev]!==selectedCity)resetOrigin();
     who.innerHTML=placeholder('all','五人合计')+passengers.map((city,i)=>placeholder(i,'第 '+(i+1)+' 人 · '+(from[city]||'待定'))).join('');
     who.value=prev;
     alternatives();

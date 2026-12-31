@@ -19,7 +19,7 @@
   const dayOf=m=>Math.floor(m/DAY);
   const duration=m=>m<60?m+'分钟':minutes(m);
   const cityOf=station=>station==='赣州西'?'赣州':station;
-  let key='',cards=[],fare=null,count=0,branch=false,current=[];
+  let key='',localKey='',party='',cards=[],fare=null,count=0,branch=false,current=[];
   $('rail-plan').addEventListener('click',e=>{
     const code=e.target.closest('[data-rail]')?.dataset.rail;
     if(!code)return;
@@ -171,7 +171,7 @@
     if(!options.some(allowed)){
       box.querySelectorAll('label').forEach(el=>el.hidden=true);
       detail.textContent=route+' 尚无匹配车次，当天衔接待核。'+(p.railFirst?'查当天及前一晚，跨夜车按上车日查。':'查当晚和次日早班。');
-      return {p};
+      return {p,box};
     }
     for(const o of options){
       const {r,dep,exact}=o;
@@ -181,7 +181,7 @@
       sel.add(option);
     }
     sel.selectedIndex=options.findIndex(allowed);
-    const card={p,ride,answer,cutoff,options:options.filter(allowed)};
+    const card={p,box,ride,answer,cutoff,options:options.filter(allowed)};
     function select(){
       const choice=card.choice=options[sel.selectedIndex],{r,dep,arr,exact,link}=choice;
       const seats=exact?(Number.isInteger(r.left)?'查时余 '+r.left+' 张':'余票待核'):'同星期试排，非目标日车票';
@@ -375,11 +375,22 @@
     }
     $('rail-luggage').href='packing.html?line='+({yin:'B',urc:'A',aat:'C'}[base.value]||'B')+'&date='+Number(day)+'#rail-bags';
     $('rail-jx-field').hidden=passengers[who.value]!=='khn'||!['same','khn'].includes(origin.value);
-    const next=JSON.stringify([day,who.value,base.value,inbound.value,outbound.value,origin.value,branch&&jx.value,tasks]);
-    if(next!==key){
+    const members=who.value==='all'?passengers.join(','):passengers[who.value];
+    if(members!==party){party=members;extra.value='';}
+    const next=JSON.stringify([day,who.value,passengers[who.value],base.value,inbound.value,outbound.value,origin.value,tasks.filter(t=>!t.localSide)]);
+    const nextLocal=JSON.stringify([branch&&jx.value,tasks.filter(t=>t.localSide)]);
+    if(next!==key||nextLocal!==localKey){
+      // Changing a Jiangxi feeder can leave both Xinjiang trains and hand-entered transfers intact.
+      const keep=next===key?cards.filter(c=>!c.p.localSide):[];
       key=next;
+      localKey=nextLocal;
       legs.replaceChildren();
-      cards=tasks.map(makeCard);
+      cards=tasks.map(p=>{
+        if(p.localSide||!keep.length)return makeCard(p);
+        const card=keep.shift();
+        legs.append(card.box);
+        return card;
+      });
       extra.value='';
       lastRide.value='';
       $('rail-extra-field').hidden=!cards.some(c=>c.choice);
@@ -391,7 +402,6 @@
     if(localHubs.length===2&&localHubs[0]!==localHubs[1])scope.textContent+='去程从'+airLabel(localHubs[0])+'走，返程到'+airLabel(localHubs[1])+'，分别核换乘和费用。';
     update();
   }
-  jx.addEventListener('change',()=>render(current,fare));
   lastRide.addEventListener('input',update);
   extra.addEventListener('input',update);
   window.RailConnect=Object.freeze({render});
