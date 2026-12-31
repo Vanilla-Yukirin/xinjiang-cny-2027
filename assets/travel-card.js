@@ -139,7 +139,7 @@ footer p+p{margin-top:8px}
     const road=XJRoads[r.code],drawing=XJFigure.draw(r.code,true);
     const param=reference?'':'&drive='+XJWeek.roadParam(d.n,r);
     const url='maps.html'+query()+param+'#'+tag;
-    const alt=reference?'仅作两景点间参考，不能替代经酒店的实测路程。':
+    const alt=reference?'按两景点直连测算，实际入住后需另加往返酒店路程。':
       '预留 '+fmt(r.minutes)+(r.pause?'，另休息 '+fmt(r.pause):'')+'。';
     return '<figure id="d'+d.n+tag+'">'+drawing.map+'<figcaption><b>'+tag+' · '+
       escape(XJFigure.points(r.code).join(' → '))+'</b>'+
@@ -235,7 +235,7 @@ footer p+p{margin-top:8px}
       '<p>本文件可离线查看。外链需联网，导航打开后以新查询为准。在线路书会读取该设备保存的设置，可能与本文件不同。'+
       link('trip.html#maps','道路样本')+' · '+link('days.html#daylight','日照算法')+' · '+link('maps.html#map-method','地图说明')+' · '+link('sources.html?line='+line,'资料索引')+'</p>'+
       '<p>地形来自 '+link('https://registry.opendata.aws/terrain-tiles/','Mapzen Terrain Tiles')+'，'+
-      link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')+'。颜色表示周边地面起伏，不代表路面坡度。</p>'+
+      link('https://github.com/tilezen/joerd/blob/master/docs/attribution.md','数据署名')+'。底色反映周边地面高差起伏，路面实际坡度以现场为准。</p>'+
       '</footer></body></html>';
   }
   let fileURL='';

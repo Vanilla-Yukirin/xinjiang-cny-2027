@@ -114,7 +114,7 @@
     $('offer-count').textContent=results.length+' / '+group(line,d).length+' 份报价';
     // Keep the fallback controls while replacing the list after filtering.
     $('offer-cars').after($('offer-copy'),$('offer-fallback'));
-    $('offer-cars').innerHTML=results.length?results.map(q=>priceCard(q,group(line,17-d),d)).join(''):'<p>没有同时符合条件的样本，不能据此判断售罄。可放宽筛选或联系门店。</p>';
+    $('offer-cars').innerHTML=results.length?results.map(q=>priceCard(q,group(line,17-d),d)).join(''):'<p>当前筛选下暂无收录样本，可放宽条件或直接向门店询车。</p>';
     $('offer-picture').href='assets/quotes/'+line+d+'.png';
     $('offer-picture').hidden=false;
     $('offer-extra').textContent=(line==='B'?(d===8?'这组两款七座的配置页都同时列了前驱与四驱，门店书面确认前先别默认交四驱车。':'坦克 500 另列送车、上门取车各 ¥1,500，已含在总价内。')+' 那拉提先核景区放行，再核合同能否走景区铺装路。':

@@ -225,7 +225,7 @@
     const ahe=n===31?XJWeek.ahe(start,late):null;
     if(ahe)msg.unshift(ahe.rule+ahe.note+'<a href="'+clean(ahe.source)+'" target="_blank" rel="noopener noreferrer">本季通告 ↗</a> ');
     out.className=slack<30||start<origin.rise||ahe?'warn':'note';
-    const gate=ahe?'仅按车程推算，不能作为放行依据。':'若要在日落前留半小时，最迟约 <strong>'+time(before)+'</strong> 出发。';
+    const gate=ahe?'以上按全程导航时长推算，实际放行以现场检查点为准。':'若要在日落前留半小时，最迟约 <strong>'+time(before)+'</strong> 出发。';
     out.innerHTML='2/'+day+' 预计 <strong>'+time(early)+(late!==early?'–'+time(late):'')+
       ' 抵达</strong>。'+gate+msg.join('');
   }
@@ -305,7 +305,7 @@
     else $('zones').querySelector('[data-zone="'+group.id+'"]')?.focus({preventScroll:true});
   });
   ['road-time','road-rest','road-date'].forEach(id=>$(id).addEventListener('input',()=>{
-    text('road-source','仅试算这段路，分时行程保持原安排。');
+    text('road-source','当前为单段路程试算，不影响分时行程页的原排程。');
     $('reset-road').hidden=false;
     replaceHash(n,drivingTime());
     forecast();

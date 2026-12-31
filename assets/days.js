@@ -9,7 +9,7 @@
     const rule='M31 涉及阿禾公路。本季通告要求七座及以下四驱越野车、雪地胎，10:00–14:00 进入、20:00 前驶离。';
     const note=early?'按试排，抵镇仍早于 10:00，不能按这个时刻通行。重排出发并另核放行。':
       late?'游客中心发车已到或晚于 14:00，取消经镇方案。仅在直达路线另获放行后走 M21，否则留村。':
-      '游客中心发车时刻不代表进入管制路段的时刻。逐项核实检查点、当日放行和驶离时限，未确认就不走。';
+      '需注意游客中心发车时刻不等于驶入管制检查点的时刻；出发前逐项确认检查点位置、当日放行与驶离时限。';
     return {missed:late||early,rule,note,source:'https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015'};
   }
   // A fresh, read-only calculation for the meal planner and other companions.

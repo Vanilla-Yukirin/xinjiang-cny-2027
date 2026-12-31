@@ -79,7 +79,7 @@ window.XJLight = (() => {
     const first=stamp(d.rows[0].start),last=stamp(d.end);
     return '<div class="day-weather"><h3>'+first+(first===last?'':'–'+last)+' 出行天气复核</h3>'+
       '<small>分开查 '+compact(codes)+'</small>'+(reminders||'<p>'+fallback+'</p>')+
-      (data?'<small>历史 2 月数据只供参考。山区、机场和住处需分开查。</small>'+data:'')+
+      (data?'<small>往年 2 月均值用于了解气温量级，出行前请分开查山区、机场与住处实况。</small>'+data:'')+
       (stations.length&&missing.length?'<p>'+compact(missing)+' · 2 月资料待核</p>':'')+
       '<p>'+external('https://www.weather.com.cn/xinjiang/','新疆天气')+' · '+
       external('http://cxfw.jtyst.xinjiang.gov.cn/','路网信息')+' · <a href="trip.html#drive">景区公告</a> · <a href="checklist.html?line='+XJ.line+'&amp;date='+XJ.date+'#road-exit">封路与电话</a></p></div>';
@@ -88,7 +88,7 @@ window.XJLight = (() => {
   const climate={
     B:'赛湖和果子沟分开查。那拉提<a href="https://www.sina.cn/news/detail/5381765892150657.html">12 月 30 日</a>提醒傍晚再结冰，<a href="https://www.sina.cn/news/detail/5382128456175383.html">次日</a>空中草原已因积雪停通。春节出行前再查每条线。',
     A:'去吐鲁番和回乌市分两天查风况。达坂城至大河沿是<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202602/f1d03abf9af946cf964d520b2fd6e865.shtml">交通厅往年春节提示</a>提及的风区。管制时改留乌市。',
-    C:'进出禾木都要看山路管制。阿勒泰市、布尔津和禾木分开查。遇封路就地调整住宿，保留 D6 回市区的时间。<a href="https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml">往年天气与交通记录</a>只作参考。'
+    C:'进出禾木都要看山路管制。阿勒泰市、布尔津和禾木分开查。遇封路就地调整住宿，保留 D6 回市区的时间。可参考<a href="https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml">往年天气与交通记录</a>提前留足余量。'
   };
   function draw(){
     const day=Number($('sun-day').value);
