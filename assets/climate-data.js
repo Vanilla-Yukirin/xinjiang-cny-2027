@@ -13,3 +13,14 @@ window.XJWeatherChecks = [
   {"points":["general"],"title":"将军山","note":"按 A 区停车场定位，先查当天开放的雪道和索道。提前问好还雪具和回城接送。","label":"度假区入口","url":"https://wlt.xinjiang.gov.cn/wlt/5sjhxc/202104/af85431243384a7ca7f245fce718bda4.shtml"},
   {"points":["buerjin"],"title":"布尔津","note":"市区和山里分开看。若 G217 受限，先落实住宿，再协调取还车和回程。","label":"交通出行提示","url":"https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml","legs":[17,22]}
 ];
+
+window.XJClimate = [
+  {"station":"乌鲁木齐站 51463","points":["urc","urcA","urcD"],"stationM":936.0,"period":"1991–2020","note":"市区站。机场在城北，航班与跑道情况另查。","source":"https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/Region-2-WMO-Normals-9120/China/CSV/WU_LU_MU_QI_51463.csv","checked":"2026-12-31","high":-4.3,"low":-12.3,"mean":-8.9},
+  {"station":"吐鲁番站 51573","points":["turpan","kaner"],"stationM":39.3,"period":"1991–2020","note":"只作盆地城区参照，交河与坎儿井按现场情况调整。","source":"https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/Region-2-WMO-Normals-9120/China/CSV/TURPAN_51573.csv","checked":"2026-12-31","high":7.0,"low":-3.5,"mean":1.3},
+  {"station":"阿勒泰站 51076","points":["altay","aat"],"stationM":737.0,"period":"1991–2020","note":"只作城区参照。机场、将军山和禾木分开查。","source":"https://www.ncei.noaa.gov/data/oceans/archive/arc0216/0253808/6.6/data/0-data/Region-2-WMO-Normals-9120/China/CSV/ALTAY_51076.csv","checked":"2026-12-31","high":-5.7,"low":-17.8,"mean":-12.4},
+  {"station":"伊宁站 51431","stationM":664,"points":["yin","yinA","yinD"],"period":"1991–2020","mean":-3.8,"note":"日本气象厅只列月均温。伊宁机场取市区参考，景区另看。","source":"https://www.data.jma.go.jp/tcc/tcc/products/climate/climatview/graph_mkhtml_nrm.php?n=51431&m=2","checked":"2026-12-31"},
+  {"station":"布尔津站 51060","points":["buerjin"],"period":"1981–2010","mean":-13.1,"high":-7.8,"low":-17.6,"note":"看县城，不拿这个数估禾木村。","source":"https://data.cma.cn/data/weatherBk.html","checked":"2026-12-31"},
+  {"station":"天池站 51470","points":["tianchi"],"period":"1981–2010","mean":-10.2,"high":-3.9,"low":-15.8,"note":"山地站。游客中心、湖畔与索道上站要分开看。","source":"https://data.cma.cn/data/weatherBk.html","checked":"2026-12-31"},
+  {"station":"阜康站 51377","points":["tianchi"],"period":"1981–2010","mean":-11.9,"high":-7.1,"low":-16.6,"note":"进山前的城区参照，天池另有测站。","source":"https://data.cma.cn/data/weatherBk.html","checked":"2026-12-31","legs":[10,23]},
+  {"station":"达坂城站 51477","points":["turpan","kaner"],"period":"1981–2010","mean":-6.5,"high":0.5,"low":-12.1,"note":"仅作乌市往返吐鲁番沿途参考。风区另核。","source":"https://data.cma.cn/data/weatherBk.html","checked":"2026-12-31","legs":[12,14]}
+];

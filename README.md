@@ -66,7 +66,7 @@
 在[来源与复核页](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html)按路线、主题、日期和资料类型筛选。可搜 [M03](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html?q=M03)、[天鹅泉](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html?q=天鹅泉)或 [X16](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sources.html?q=X16) 看资料和采用它的页面。点击高德导航、酒店或机票链接会发起新查询，结果可能变化。
 
 1. [四地往返、江西支线和日期选择](docs/01-flights.md)　先看每个人能否首日到、末日回，再选集合机场。
-2. [七天行程与遇雪改法](docs/02-days.md)　对照初三或初四两组日期，按住宿顺序看。
+2. [七天行程与遇雪改法](docs/02-days.md)　对照初三或初四两组日期，按住宿顺序看。[比较 24 处的二月气温](https://vanilla-yukirin.github.io/xinjiang-cny-2027/weather.html)，可选两个地点对照历史日低温，分开查[气象站常年值和近三年估算](docs/04-maps.md#february)。
 3. [租车询问稿、预约、封路和电话](docs/03-driving.md)　交车前、每天出门前各看一次。
 4. [37 段高德驾车路线](docs/04-maps.md)　看[各段地形、日落余量和沿途停靠](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html)，点地名查入口和停车场。按方向看 [D3 果子沟口](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M01)、[D4 拜什墩和木斯](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M19)及[沿途补给记录](docs/04-maps.md#分方向找油站和休息点)。另有[赛里木湖环湖详图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#sayram)，按东门出发时间估算回到伊宁的时刻。主线 9 段和月亮湾往返 2 段均可查[高德白天预测与冬季预留](docs/04-maps.md#sayram-day)。
 5. [五人分摊和已核票项](docs/05-cost.md)　有依据才填金额，押金另记。[按路线核对每天的用餐时间](https://vanilla-yukirin.github.io/xinjiang-cny-2027/food.html)，早餐按上晚的入住日期、分房和供餐时段核对，遇早飞或晚到会提示备餐。餐费示例只用于分配预算。
@@ -109,6 +109,7 @@ python tools/hotel_docs.py --check
 python tools/collect_sources.py --check
 python tools/lake_card.py --check
 python tools/nalati_card.py --check
+python tools/february.py --check
 python tools/check_site.py
 ```
 

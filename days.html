@@ -244,6 +244,7 @@
     <p class="muted">北京时间，横条从 08:00 到 21:00。金色为日出至日落，浅蓝为民用晨昏，深蓝为更暗时段。山影和天气会缩短可用光照。</p>
     <div id="sun-time"></div>
     <p id="season" class="note"></p>
+    <p><a href="weather.html">对比 24 个地点的历史气温</a>　按 2024–2026 年三个 2 月逐日比较。<a href="weather.html#weather-stations">八座气象站的 2 月常年值</a>按各自统计年代列出。出发当天按实际天气和放行情况调整。</p>
     <p>出发前和返程前都查<a href="https://www.weather.com.cn/xinjiang/">中国天气网新疆站</a>、<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml">交通厅出行指南</a>和<a href="trip.html#drive">景区公告</a>。遇预警先确认是否放行，今天能进也要核实回程。</p>
     <details><summary>日照怎么算，海拔指哪里</summary>
       <p>点地名看高德起终点。取参考坐标至 0.01 度，用 <a href="https://docs.astropy.org/en/stable/api/astropy.coordinates.get_sun.html">Astropy 太阳位置</a>计算 2027 年 2 月 8–15 日的平地估值。太阳中心几何高度 −6° 作为民用晨昏界，−0.8333° 作为近似日出日落。采用 Asia/Shanghai 时区和内置地球自转参数，未来极移量用近似值，时间取到分钟。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/sunlight.py">查看离线计算脚本</a></p>

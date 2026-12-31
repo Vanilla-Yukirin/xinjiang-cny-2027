@@ -1,0 +1,87 @@
+body{font-variant-numeric:tabular-nums}
+main.wrap{max-width:1030px}
+#wx-controls,.pair-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#wx-controls{margin:18px 0}
+#wx-line{gap:6px}
+#wx-line button{padding:7px 14px}
+#wx-controls label,.temp-card label{display:flex;align-items:center;gap:10px;color:#3d6265;font-size:14px}
+#wx-controls select,.temp-card select{width:auto;max-width:100%;font-size:16px;min-width:0;padding:8px 12px}
+#wx-controls select{flex:1}
+.pair-title{margin-bottom:14px}
+.pair-title h2{margin:4px 0}
+#pair-title{font-size:clamp(21px,3vw,29px)}
+#copy-result{color:var(--pine);font-size:14px}
+#copy-result:not(:empty){margin-bottom:12px}
+#copy-url{width:100%;min-height:64px}
+.temp-card{border:1px solid #c1dbdf;background:#edf6f9;border-radius:14px;padding:17px 20px}
+.temp-card.local{background:#f8f6ee;border-color:#e4deca}
+.temp-card label{justify-content:space-between}
+.temp-card select{max-width:73%;background:white;color:var(--ink)}
+.temp-card small,#station-list small,#grid-sources small{display:block;margin-top:6px}
+.temp-card small,.temp-card p{font-size:14px}
+.temp-card p b{font-weight:670}
+.place-label{display:none}
+.three-values,.station-data{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.three-values{margin:15px 0 9px;border-bottom:1px solid #acc9c8;padding-bottom:10px}
+.three-values span,.station-data span{font-size:13px;color:#456061}
+.three-values strong{display:block;letter-spacing:-.02em;font-size:clamp(23px,3.3vw,35px);line-height:1.35;font-weight:620;color:var(--ink)}
+.three-values span:first-child strong{color:#1c5e84}
+.three-values span:last-child strong{color:#984519}
+.grid-ref a,#grid-sources a{white-space:nowrap}
+.source-tip,#daily,#station-list,#grid-sources,#local-risk,#ranges{margin-top:16px}
+#day-rows{font-size:14px}
+#day-rows table{table-layout:fixed;margin-top:12px}
+#day-rows th:first-child{width:3em}
+#day-rows td,#day-rows th{text-align:center;padding:5px 2px}
+#day-rows caption{text-align:left;font-size:16px;font-weight:650;margin-bottom:5px}
+#ranges{margin-bottom:12px}
+#ranges button,.ruler{width:100%;display:grid;grid-template-columns:minmax(138px,1fr) 3fr 134px;align-items:center;gap:12px;
+  text-align:left;padding:11px 12px;border:1px solid transparent;min-width:0}
+.ruler{font-size:13px;color:var(--muted);padding-block:6px}
+.ruler div,.track{position:relative;height:21px}
+.ruler i{position:absolute;font-style:normal;transform:translateX(-50%)}
+#ranges button{border-radius:6px;background:#fff;border-bottom:1px solid #e7efec;color:var(--ink);font-size:15px}
+#ranges button:hover{background:#f2f7f5}
+#ranges button[aria-pressed=true]{border-color:#6daba3;background:#e7f5ef;box-shadow:none}
+.track{display:block;background:linear-gradient(to right,transparent calc(63.636% - .6px),#709b9d calc(63.636% - .6px) calc(63.636% + .6px),transparent calc(63.636% + .6px)),linear-gradient(to right,transparent calc(50% - .6px),#d6e5e3 calc(50% - .6px) calc(50% + .6px),transparent calc(50% + .6px)) 0 0 / 18.1818% 100%}
+.track i{position:absolute;top:50%}
+.track .zone{transform:translateY(-50%);height:11px;border-radius:7px;background:linear-gradient(90deg,#376f9a,#63aba9)}
+[aria-pressed=true] .track .zone{background:linear-gradient(90deg,#185281,#007569)}
+.track .mean{width:12px;height:12px;border:2px solid white;border-radius:2px;background:#133a40;transform:translate(-50%,-50%) rotate(45deg)}
+.minmax,.ruler b:last-child{text-align:right;white-space:nowrap}
+#station-list article{display:grid;grid-template-columns:1fr 1.25fr 1.6fr;gap:20px;align-items:center;padding:12px 0;border-top:1px solid var(--line);break-inside:avoid}
+#station-list article p,#grid-sources small,#station-list small{font-size:14px}
+#station-list,#grid-sources{margin-bottom:16px}
+.station-data{text-align:center}
+.station-data b{display:block;color:var(--ink);font-size:18px}
+#local-risk p{font-size:15px}
+#grid-sources div{padding:10px 0;border-top:1px solid var(--line)}
+@media(max-width:840px){
+ #station-list article{grid-template-columns:1fr minmax(225px,1.5fr);gap:9px}
+ #station-list article p{grid-column:1/-1}
+ #compare .grid2{grid-template-columns:1fr}
+}
+@media(max-width:570px){
+ #wx-controls{gap:9px}#wx-line{width:100%}#wx-line button{flex:1 1 auto;padding:7px 5px;font-size:14px}
+ #wx-controls label{width:100%;justify-content:space-between}
+ .temp-card{padding:12px}.temp-card select{padding-inline:6px}
+ .temp-card small,.temp-card p{font-size:13px}
+ .three-values{margin-top:10px}.three-values span{font-size:12px}
+ #station-list article{grid-template-columns:1fr}.station-data{text-align:left}
+ #ranges button,.ruler{grid-template-columns:1fr auto;gap:4px;font-size:14px;padding:7px}
+ .track,.ruler div{grid-row:2;grid-column:1/-1}
+ .ruler b{display:none}.ruler{font-size:12px;padding-bottom:0}
+ #day-rows td,#day-rows th{font-size:12px}
+ #day-rows td{word-break:normal;text-wrap:balance}
+}
+@media print{
+ #ranges button[data-key]{display:grid!important;break-inside:avoid}
+ #wx-controls,.temp-card label,#daily,.no-print{display:none!important}
+ #compare .grid2{grid-template-columns:1fr 1fr}
+ .place-label{display:block;font-weight:700}
+ .temp-card{padding:8px}.three-values{margin-top:8px}.three-values strong{font-size:21px}
+ #compare,#points,#method p,#grid-sources>div{break-inside:avoid}#ranges button{padding:5px 7px}
+ #weather-stations,#today,#method{break-inside:auto}
+ #station-list article{padding:7px 0}
+ .track,.temp-card,.ruler,#ranges button{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

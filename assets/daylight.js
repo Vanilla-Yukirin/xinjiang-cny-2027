@@ -52,22 +52,24 @@ window.XJLight = (() => {
     const codes=[...d.points], used=new Set();
     const stations=(Array.isArray(window.XJClimate)?window.XJClimate:[]).filter(o=>
       typeof o?.station==='string'&&o.station.trim()&&Array.isArray(o.points)&&o.points.some(k=>Object.hasOwn(pin,k)));
-    const rows=stations.filter(o=>codes.some(k=>o.points.includes(k)));
+    const driving=new Set(d.rows.map(r=>Number(r.code)).filter(Number.isInteger));
+    const rows=stations.filter(o=>codes.some(k=>o.points.includes(k))&&(!o.legs||o.legs.some(n=>driving.has(n))));
     const compact=keys=>keys.map(k=>esc(sun.places[k]?.name||k)).join('、');
     const data=rows.map(o=>{
       const keys=codes.filter(k=>o.points.includes(k));
       keys.forEach(k=>used.add(k));
       const checked=/^\d{4}-\d\d-\d\d$/.test(o.checked||'')?' · '+o.checked+' 查阅':'';
-      const refs=[external(o.source,'历史资料'),external(o.live,'查天气')].filter(Boolean);
+      const cma=o.source?.startsWith('https://data.cma.cn/');
+      const refName=cma?'气象数据网 · 选新疆、站名、月平均气温':o.source?.endsWith('.csv')?'WMO 资料 CSV':'历史资料';
+      const refs=[external(o.source,refName),external(o.live,'查天气')].filter(Boolean);
       const terrain=external(o.altitudeSource||o.source,'站高依据');
       const mismatch=stations.some(b=>b.station.trim()===o.station.trim()&&Number.isFinite(b.stationM)&&b.stationM!==o.stationM);
-      const height=Number.isFinite(o.stationM)&&terrain?' · '+(mismatch?'站高待核':'测站 '+o.stationM+' m')+' '+terrain:'';
+      const height=Number.isFinite(o.stationM)&&terrain?' · '+(mismatch?'站高待核':'测站 '+o.stationM+' m')+(o.altitudeSource?' '+terrain:''):'';
       const note=typeof o.note==='string'&&o.note?' · '+esc(o.note):'';
       return '<div class="climate-row"><b>'+esc(o.station)+'</b>'+height+'<small>对照 '+compact(keys)+note+'</small>'+
         '<p>'+historyOf(o,stations)+'</p>'+refs.join('　')+(refs.length?checked:'')+'</div>';
     }).join('');
     const missing=codes.filter(k=>!used.has(k));
-    const driving=new Set(d.rows.map(r=>Number(r.code)).filter(Number.isInteger));
     const checks=(window.XJWeatherChecks||[]).filter(r=>codes.some(k=>r.points.includes(k))&&
       (!r.legs||r.legs.some(n=>driving.has(n))));
     const reminders=checks.map(r=>'<p><b>'+esc(r.title)+'</b>　'+esc(r.note)+' '+external(r.url,r.label)+'</p>').join('');
@@ -80,7 +82,8 @@ window.XJLight = (() => {
     return '<div class="day-weather"><h3>'+first+(first===last?'':'–'+last)+' 出行天气复核</h3>'+
       '<small>分开查 '+compact(codes)+'</small>'+(reminders||'<p>'+fallback+'</p>')+
       (data?'<small>往年 2 月均值用于了解气温量级，出行前请分开查山区、机场与住处实况。</small>'+data:'')+
-      (stations.length&&missing.length?'<p>'+compact(missing)+' · 2 月资料待核</p>':'')+
+      (stations.length&&missing.length?'<p>'+compact(missing)+' · 暂无对应站点常年值</p>':'')+
+      (codes.length?'<p>看近三年 2 月格点估算　'+codes.map(k=>'<a href="weather.html?line='+XJ.line+'&amp;date='+XJ.date+'&amp;spot='+k+'">'+compact([k])+'</a>').join(' · ')+'</p>':'')+
       '<p>'+external('https://www.weather.com.cn/xinjiang/','新疆天气')+' · '+
       external('http://cxfw.jtyst.xinjiang.gov.cn/','路网信息')+' · <a href="trip.html#drive">景区公告</a> · <a href="checklist.html?line='+XJ.line+'&amp;date='+XJ.date+'#road-exit">封路与电话</a></p></div>';
   }

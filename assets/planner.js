@@ -40,7 +40,7 @@
   // even if the reader has a different plan saved on this device.
   const links=Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
     const href=a.getAttribute('href');
-    if(!/^(?:trip|days|hotels|rental|maps|food|flights|budget|packing|checklist)\.html(?:[?#]|$)/.test(href))return [];
+    if(!/^(?:trip|days|hotels|rental|maps|food|flights|budget|packing|checklist|weather)\.html(?:[?#]|$)/.test(href))return [];
     const url=new URL(href,location.href);
     if(url.searchParams.has('date'))return [];
     const fixed=url.searchParams.get('line')||({'#sayram':'B','#nalati':'B','#plan-c':'C'})[url.hash];

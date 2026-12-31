@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二月气温对比 · 新疆冬日路书</title>
+<meta name="description" content="对比赛湖、那拉提、禾木等 24 处的 2 月历史气温，查看三个冬季的逐日估算、八座气象站常年值及出发当天的天气入口。">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/weather.css">
+<script src="assets/planner.js" defer></script>
+<script src="assets/sun.js" defer></script>
+<script src="assets/roads.js" defer></script>
+<script src="assets/climate-data.js" defer></script>
+<script src="assets/february.js" defer></script>
+<script src="assets/weather.js" defer></script>
+</head>
+<body>
+<header class="top wrap"><a href="index.html">← 新疆冬日路书</a>
+ <nav><a href="days.html#daylight">日照和海拔</a><a href="maps.html">自驾地图</a><a href="packing.html">装行李</a><a href="sources.html">查依据</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="eyebrow">冬季出行　/　24 个地点 · 8 座气象站</div>
+  <h1>山里比城里冷多少？</h1>
+  <p>对比 2024、2025、2026 年 2 月的历史气温，看看从市区进山后，早晚要多准备多少保暖衣物。春节出行前再看预报和道路放行。</p>
+ </section>
+ <div id="wx-controls" class="row">
+  <div class="row" id="wx-line" role="group" aria-label="切换线路">
+   <button data-line="B" type="button">B 伊宁</button><button data-line="A" type="button">A 乌鲁木齐</button><button data-line="C" type="button">C 阿勒泰</button>
+  </div>
+  <label>查看哪个 2 月 <select id="winter"><option value="all">三年合看 · 85 天</option><option>2026</option><option>2025</option><option>2024</option></select></label>
+ </div>
+ <section class="panel" id="compare" aria-labelledby="pair-title">
+  <div class="pair-title">
+   <div><div class="eyebrow" id="which-winter"></div><h2 id="pair-title" aria-live="polite">对比平均日最低气温</h2></div>
+   <button type="button" class="no-print" id="wx-copy">复制对比链接</button>
+  </div>
+  <p id="copy-result" role="status"></p><textarea id="copy-url" readonly hidden aria-label="气温对比链接"></textarea>
+  <div class="grid2">
+   <article class="temp-card">
+    <label>想去的地点 <select id="focus-point"></select></label>
+    <div id="focus-res"></div>
+   </article>
+   <article class="temp-card local">
+    <label>拿哪里对比 <select id="base-point"></select></label>
+    <div id="base-res"></div>
+   </article>
+  </div>
+  <p class="muted source-tip">按北京时间统计。这里是 <a href="https://open-meteo.com/en/docs/historical-weather-api" data-topic="路况与天气" data-date="2026-12-31">Open-Meteo 提供的 ERA5-Land</a> 格点估算，山谷、山口和雪道实际体感可能差很多。极值只代表所选样本。<a href="#method">看算法和授权</a></p>
+  <details id="daily">
+   <summary>核对两处的逐日最低、平均和最高气温</summary>
+   <div id="day-rows"></div>
+  </details>
+ </section>
+ <section class="panel" id="points">
+  <div class="pair-title"><h2 id="line-title">沿途温度</h2><a id="to-journey" href="days.html">对照时间表 →</a></div>
+  <p class="muted">横条两端是平均日最低和平均日最高气温，菱形是所选时段的均温。点一行切换想去的地点。</p>
+  <div id="ranges"></div>
+  <p class="note" id="place-note"></p>
+ </section>
+ <section class="panel" id="weather-stations">
+  <h2>八座气象站的 2 月常年值</h2>
+  <p class="muted">单位为 ℃。日低、日高均值分别是每天最低、最高气温的平均值。测站只代表站址附近。表中保留原站、统计年代，缺项用「—」表示。中国气象数据网打开后，点「月平均气温统计」，选新疆维吾尔自治区、对应站名，读取第 2 月。</p>
+  <div id="station-list"></div>
+  <p class="muted">乌鲁木齐、吐鲁番和阿勒泰用<a href="https://www.ncei.noaa.gov/products/wmo-climate-normals" data-date="2026-12-31" data-topic="路况与天气">世界气象组织 1991–2020 年气候标准值</a>，站名链接可下载原始 CSV。伊宁采用<a href="https://www.data.jma.go.jp/tcc/tcc/products/climate/index.html" data-date="2026-12-31" data-topic="路况与天气">日本气象厅同期标准值</a>，表内只列月平均。其余四站为中国气象数据网 1981–2010 年标准值。</p>
+ </section>
+ <section class="panel" id="today">
+  <h2>到当地再查什么</h2>
+  <div class="row"><a href="https://www.weather.com.cn/xinjiang/">中国天气网新疆站 ↗</a><a href="http://cxfw.jtyst.xinjiang.gov.cn/">新疆公路出行 ↗</a><a href="checklist.html#road-exit">放行和应急电话 →</a></div>
+  <div id="local-risk"></div>
+ </section>
+ <section class="panel" id="method">
+  <h2>数据和计算方法</h2>
+  <p>2026 年 12 月 31 日核对。<a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land" data-date="2026-12-31" data-topic="路况与天气">ERA5-Land</a> 约 0.1° 一格。按高德路段的端点近似校正经纬度，取到小数点后三位。Open-Meteo 按当地地形调整离地 2 米的气温。卡片采用该查询返回的海拔，与日程表的地图取样可能不同。到达口和出发口、镇上和雪场都单独查询，地点相近时仍可能使用同一格的数据。</p>
+  <p>每年取整个 2 月，依次 29、28、28 天。三年合看时按 85 天等权，日最低、日平均、日最高分别求平均，四舍五入到 0.1 ℃。标题比较两张卡显示的平均日最低。样本最低若同温多次，只标第一次。点原始数据链接可看整条线的当年 JSON，按下列顺序从第 1 组开始。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/february.py">计算脚本</a></p>
+  <div id="grid-sources"></div>
+  <p class="muted">格点数据由 <a href="https://open-meteo.com/en/terms" data-topic="路况与天气" data-date="2026-12-31">Open-Meteo</a> 按 <a href="https://creativecommons.org/licenses/by/4.0/" data-topic="路况与天气" data-date="2026-12-31">CC BY 4.0</a> 提供。本页从逐日资料计算均值与极值并绘图。来源为 Muñoz Sabater, J. (2019), <a href="https://doi.org/10.24381/CDS.E2161BAC" data-topic="路况与天气" data-date="2026-12-31">ERA5-Land hourly data</a>, ECMWF / Copernicus Climate Change Service。图表及行程判断由本路书整理。</p>
+ </section>
+</main>
+<footer class="wrap"><nav><a href="index.html">目录</a><a href="compare.html">方案比较</a><a href="days.html#daylight">看每天日照</a><a href="packing.html">五人行李表</a></nav></footer>
+</body>
+</html>

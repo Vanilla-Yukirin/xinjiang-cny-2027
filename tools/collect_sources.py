@@ -24,7 +24,7 @@ PAGES = {
     "trip.html": "完整路书", "flights.html": "机票比选", "days.html": "分时行程",
     "hotels.html": "住宿", "rental.html": "租车包车", "budget.html": "预算",
     "checklist.html": "行前检查", "packing.html": "行李", "stories.html": "冬游笔记",
-    "maps.html": "分段地图", "food.html": "七天餐饮", "compare.html": "方案比较",
+    "maps.html": "分段地图", "food.html": "七天餐饮", "compare.html": "方案比较", "weather.html": "二月气温",
 }
 DOCS = ("", "机票", "七天路线", "冬季自驾", "高德分段", "费用依据", "小红书", "旧案复核", "三地航班", "住宿查价")
 AIRPORTS = dict(urc="乌鲁木齐", yin="伊宁", aat="阿勒泰", khn="南昌", sha="上海",
@@ -35,6 +35,8 @@ NOTES = ("", "B", "B", "B", "B", "B", "B", "C", "A", "AB", "A", "", "A",
 MD_LINK = re.compile(r"\[([^\]\n]*)\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)")
 JS_URL = re.compile(r'''(["'])(https?://[^"'<>\\\s]+)\1(?!\s*\+)''')
 PUBLIC_QUERIES = {
+    "www.data.jma.go.jp": "n m",
+    "archive-api.open-meteo.com": "latitude longitude start_date end_date daily models timezone",
     "service.zuche.com": "deptId",
     "www.amap.com": "fname flat flon fid fpoitype dname dlat dlon did dpoitype policy type query",
     "www.xiaohongshu.com": "keyword", "flights.ctrip.com": "depdate",
@@ -219,6 +221,33 @@ class PageLinks(HTMLParser):
                             yield dict(url=walk["url"], name=row["from"]+" → "+row["to"]+" T2 步行", date=walk["checked"],
                                        anchor="ground", page=self.page, rail=key, script=src)
                 continue
+            if src == 'assets/february.js':
+                february = json.loads(text.split('window.XJFebruary = ', 1)[1].strip().rstrip(';'))
+                for line, group in february["groups"].items():
+                    for year, url in group["sources"].items():
+                        if not public_url(url):
+                            raise ValueError("Check February grid source")
+                        yield dict(url=url, name=f"{line} 线 {len(group['points'])} 处 · {year} 年 2 月",
+                                   date=february["checked"], route=line, page=self.page, script=src,
+                                   anchor="grid-sources", climate="grid")
+                continue
+            if src == "assets/climate-data.js" and "window.XJClimate =" in text:
+                # The shared weather checks above the station table still use the generic URL collector.
+                text, data = text.split("window.XJClimate =", 1)
+                zones = {"B": "yin sayram south swan nalati ski kurd xyn xyski yinA yinD",
+                         "A": "urc tianchi nanshan turpan kaner urcA urcD",
+                         "C": "altay buerjin chong hemu general aat"}
+                for row in json.loads(data.strip().rstrip(";")):
+                    route = "".join(k for k, v in zones.items() if set(row["points"]).intersection(v.split()))
+                    if not route:
+                        raise ValueError("Unknown temperature point")
+                    for field in ("source", "live", "altitudeSource"):
+                        if not row.get(field):
+                            continue
+                        if not public_url(row[field]):
+                            raise ValueError("Station needs a public URL")
+                        yield dict(url=row[field], name=clean(row["station"]), page=self.page, script=src,
+                                   route=route, date=row["checked"], anchor="weather-stations" if self.page == "weather.html" else "day-cards", climate=field)
             if src == "assets/stories.js":
                 # This particular template has a stable public post ID and page anchor.
                 for num, post, name, shown in re.findall(
@@ -308,6 +337,18 @@ def describe(url, entries, snapshots):
         record.update(topic=topic or subject, kind=kind, when=action, limit=limit)
         return record
 
+    climate = [e for e in entries if e.get("climate")]
+    if climate:
+        role = climate[0]["climate"]
+        if role == "grid":
+            record.update(title=climate[0]["name"] + " · ERA5-Land", date=climate[0]["date"]+" 核对")
+            return finish("路况与天气", "逐日格点估算", READ,
+                          "离地两米的历史估算。按气温页的顺序核对坐标。不能据此判断某天的天气、雪道或通行。")
+        kind = {"source":"2 月历史资料","live":"实时查询入口","altitudeSource":"测站海拔"}[role]
+        names = "、".join(dict.fromkeys(e["name"] for e in climate))
+        record.update(title=names + " · " + kind, lines=routes(climate), date=climate[0]["date"]+" 核对")
+        return finish("路况与天气", kind, TODAY if role == "live" else READ,
+                      "同名测站只代表站址附近。历史气温、当前实况、景区气温与道路放行分别核实。")
     rail = next((e for e in entries if e.get("rail")), None)
     if rail:
         record.update(date=rail["date"] + " 查阅", lines="")

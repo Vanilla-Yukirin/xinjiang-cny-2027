@@ -262,6 +262,15 @@ M31 的高德方案含阿禾公路路段，须核实[本季通行条件](https:/
 
 禾木直达走 [M18](../maps.html#M18) 进、[M21](../maps.html#M21) 出。经冲乎尔的路段仅供备选，回程 [M31](../maps.html#M31) 涉及阿禾公路，先看[冲乎尔镇怎么走](#冲乎尔镇怎么走)并核当天放行。
 
+<a id="february"></a>
+## 二月早晚穿多厚
+
+[伊宁与赛湖东门](../weather.html?line=B&spot=sayram&vs=yin#compare) · [乌市与天池游客中心](../weather.html?line=A&spot=tianchi&vs=urc#compare) · [阿勒泰与禾木游客中心](../weather.html?line=C&spot=hemu&vs=altay#compare)。2024–2026 年三个 2 月共 85 天，每天的最低温等权平均，赛湖东门约 −11.6 ℃，伊宁六星街约 −6.1 ℃。山路遇风雪，按当天预警与放行决定是否出发。不能用这几个冬季的平均值判断具体哪天有雪。
+
+- [24 个地点的逐日格点估算和 9 个查询链接](../weather.html#method)来自 [Open-Meteo 历史天气](https://open-meteo.com/en/docs/historical-weather-api)，选用 ERA5-Land。气温页显示气象数据用的格点海拔。下表按地图地形取样，两者分辨率与取整方式不同。
+- [八座气象站常年值和原表入口](../weather.html#weather-stations)与格点数据分开呈现。车站、机场和景区不直接套市区站温度。出门看[天气和交通](../weather.html#today)。
+- 原始查询按线路和年份保存为 `om-B-2024.json` 等 9 份文件。用 [february.py](../tools/february.py) 的 `--input 目录` 重算[离线数据](../assets/february.js)，`--check` 可在本地核对地点、日期、查询参数和汇总。
+
 ## 日照与海拔读法
 
 [查看 24 处日照与海拔](../days.html#daylight)。选出发日期后，逐日卡片只显示当天路线包含的地点。晨昏的计算和地形遮挡说明见[计算方法](../days.html#daylight)。车站、雪场和村内以实际位置为准。
