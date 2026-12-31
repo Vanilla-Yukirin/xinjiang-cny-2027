@@ -28,7 +28,7 @@ PAGES = {
     "hotels.html": "六晚分房", "hotel-prices.html": "住宿查价", "hotel-transfer.html": "接送机",
     "rental.html": "五人用车", "car-prices.html": "租车实价", "charter.html": "包车试算", "budget.html": "预算",
     "checklist.html": "行前检查", "detour.html": "封路与求助", "packing.html": "箱包与装车", "supplies.html": "采购与打包", "stories.html": "冬游笔记",
-    "maps.html": "分段地图", "stops.html": "沿途补给", "food.html": "七天餐饮", "eats.html": "餐馆与点评", "compare.html": "方案比较", "weather.html": "二月气温",
+    "maps.html": "分段地图", "stops.html": "沿途补给", "food.html": "七天餐饮", "eats.html": "餐馆与点评", "compare.html": "方案比较", "driving.html": "驾驶时长", "weather.html": "二月气温",
 }
 DOCS = ("", "机票", "七天路线", "冬季自驾", "高德分段", "费用依据", "小红书", "旧案复核", "三地航班", "住宿查价")
 AIRPORTS = dict(urc="乌鲁木齐", yin="伊宁", aat="阿勒泰", khn="南昌", sha="上海",

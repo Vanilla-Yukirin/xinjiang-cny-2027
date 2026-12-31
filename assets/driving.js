@@ -95,6 +95,7 @@
   }
   function draw(){
     XJ.linkPlan(XJ.line,date);
+    $('drive-week').textContent=(date===8?'初三':'初四')+'出发 · 2 月 '+date+'–'+(date+6)+' 日';
     for(const button of document.querySelectorAll('[data-weekday]'))button.setAttribute('aria-pressed',String(Number(button.dataset.weekday)===date));
     const lines=['B','A','C'].map(current);
     const scale=Math.max(1,...lines.flatMap(row=>row.each.map(r=>r.minutes)));
@@ -103,6 +104,9 @@
   }
   document.querySelectorAll('[data-weekday]').forEach(button=>button.addEventListener('click',()=>{
     date=Number(button.dataset.weekday);
+    const url=new URL(location.href);
+    url.searchParams.set('date',date);
+    try{history.replaceState(null,'',url);}catch{}
     draw();
   }));
   window.addEventListener('pageshow',e=>{if(e.persisted)draw();});

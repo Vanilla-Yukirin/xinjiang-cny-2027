@@ -45,14 +45,14 @@
   // even if the reader has a different plan saved on this device.
   const links=Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
     const href=a.getAttribute('href');
-    if(!/^(?:index|trip|days|compare|hotels|hotel-prices|hotel-transfer|rental|maps|stops|food|eats|flights|budget|packing|supplies|checklist|detour|weather|book|ili|sayram|nalati|urumqi|altay|entry|winter|review|arrival|rail|car-prices|charter|sources|stories)\.html(?:[?#]|$)/.test(href))return [];
+    if(!/^(?:index|trip|days|compare|driving|hotels|hotel-prices|hotel-transfer|rental|maps|stops|food|eats|flights|budget|packing|supplies|checklist|detour|weather|book|ili|sayram|nalati|urumqi|altay|entry|winter|review|arrival|rail|car-prices|charter|sources|stories)\.html(?:[?#]|$)/.test(href))return [];
     const url=new URL(href,location.href);
     if(url.searchParams.has('date'))return [];
     const fixed=routePage[href.split(/[?#]/)[0]]||url.searchParams.get('line')||({'#sayram':'B','#nalati':'B','#plan-c':'C'})[url.hash];
     return [{a,href,fixed,previous:href}];
   });
   const homeGroups={
-    traffic:['flights','arrival','rail','rental','car-prices','charter'],
+    traffic:['flights','arrival','rail','rental','car-prices','charter','driving'],
     stay:['hotels','hotel-prices','hotel-transfer','food','eats','budget','compare'],
     ready:['weather','packing','supplies','winter','entry','checklist','detour'],
     read:['book','review','sources','stories']

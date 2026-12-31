@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>三条线、两个日期怎么选 · 新疆冬日路书</title>
-<meta name="description" content="五人从不同城市出发，比较伊宁、乌鲁木齐、阿勒泰两组春节日期的机票、共同游玩时间、假期、驾驶和实填预算。">
+<meta name="description" content="五人从不同城市出发，比较伊宁、乌鲁木齐、阿勒泰两组春节日期的机票、共同游玩时间、假期和实填预算。">
 <link rel="stylesheet" href="assets/kit.css">
 <style>
 .comparison h2{margin-bottom:7px}
@@ -23,14 +23,49 @@
 #last-tables .shortage{background:#fff1d9;color:#84310d;font-weight:650}
 #last-tables .print-city{display:none}
 @media print{#last-tables .print-city{display:inline}#last-tables table{break-inside:avoid;font-size:10pt}}
-#chart{margin:16px 0 20px;display:grid;gap:12px}
-.c-row{display:grid;grid-template-columns:9.4em 1fr 7.5em;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-width:0;font-size:15px}
-.c-row strong{text-align:right;white-space:nowrap}
-.c-row div{height:18px;background:#eef3ee;border-radius:5px}
-.c-row i{display:block;height:100%;border-radius:5px;background:#17746b}
-.c-row.a i{background:#557f9d}.c-row.c i{background:#b96336}
-.c-row:hover span{text-decoration:underline}
-.c-row span,.c-row strong{font-variant-numeric:tabular-nums}
+.reader{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:20px;margin:24px 0}
+.reader h2{font-size:21px;margin:0}
+.reader article:target{outline:2px solid var(--pine);outline-offset:3px}
+#chart{margin:12px 0 6px}
+#chart table{table-layout:fixed;border-collapse:separate;border-spacing:0 6px}
+#chart th,#chart td{padding:0 3px;text-align:center;vertical-align:middle;background:none;border:0}
+#chart th{font-weight:650;color:var(--ink);font-size:14px}
+#chart th:first-child{width:25%;text-align:left;padding:0}
+#chart th span{display:block;color:var(--muted);font-weight:500;font-size:12px}
+#chart a{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;text-decoration:none;min-height:66px;padding:7px 3px 10px;font-size:17px;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums;background:white;border:1px solid var(--line);border-radius:10px}
+#chart a small{font-size:12px;color:var(--muted);font-weight:500}
+#chart a:hover,#chart a[aria-current]{background:#e3f2eb;border-color:var(--pine);box-shadow:inset 0 0 0 1px var(--pine)}
+#chart a.limited small{color:#954215}
+#chart i{position:absolute;inset:auto auto 0 0;height:5px;background:#17746b}
+#chart tr.a i{background:#557f9d}
+#chart tr.c i{background:#b96336}
+#chart a:focus-visible{outline-offset:2px}
+.reader .panel{margin:0}
+.reader .tools{margin-top:12px}
+#toggle-all{padding:7px 12px;font-size:14px;min-height:40px}
+.reader #matrix{margin-top:0}
+#matrix a[href="#results"]{margin-left:auto}
+@media screen{
+ .reader:not(.expanded) .board{grid-template-columns:minmax(0,1fr)}
+ .reader:not(.expanded) article:not(.picked){display:none}
+ .reader.expanded{display:block}
+ .reader.expanded #matrix{margin-top:15px}
+}
+@media(max-width:850px){.reader{grid-template-columns:1fr;gap:14px;margin:14px 0}}
+@media(max-width:520px){
+ #chart a{font-size:clamp(13px,4.1vw,16px);min-height:58px}
+ #chart th{font-size:13px}
+ #chart th:first-child{width:23%}
+ #chart td{padding-inline:2px}
+ #chart td a small{font-size:11px}
+ #chart th span{font-size:11px}
+ .reader h2{font-size:18px}
+ .reader .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .reader .tools button{padding-inline:4px;min-height:42px;font-size:13px}
+ #copy-msg{grid-column:1/-1}
+ #copy-msg:empty{display:none}
+}
+@media print{.reader{display:block}#chart i{print-color-adjust:exact}#chart a{min-height:42px}#matrix{margin-top:12px}}
 #matrix{font-size:15px}
 .board{grid-template-columns:repeat(3,minmax(0,1fr));display:grid;gap:14px;margin-top:16px}
 .board article{background:white;border-radius:16px;border:1px solid var(--line);overflow:hidden;min-width:0;display:flex;flex-direction:column;break-inside:avoid}
@@ -43,7 +78,7 @@
 .board .tip{min-height:3.1em;color:var(--muted);font-size:14px;margin-top:5px}
 .board dl{margin:12px 0;font-size:14px;line-height:1.55}
 .board dl>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #e3ede8;padding:6px 0}
-.board dt{color:var(--muted)}.board dd{margin:0;text-align:right;flex:1;min-width:max-content;font-weight:600;font-variant-numeric:tabular-nums}
+.board dt{color:var(--muted)}.board dd{margin:0;text-align:right;overflow-wrap:anywhere;max-width:100%;flex:1 0 auto;font-weight:600;font-variant-numeric:tabular-nums}
 .board details{font-size:14px;border-top:1px solid var(--line);padding-top:10px;margin:6px 0 12px}
 .board summary,.comparison summary{font-weight:650;color:var(--pine);cursor:pointer}
 .board .links{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:auto;font-size:14px;padding:5px 0}
@@ -66,8 +101,6 @@
  .board{grid-template-columns:1fr}
  .picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .picker label:last-child{grid-column:1/-1}
- .c-row{font-size:13px;grid-template-columns:8.7em 1fr 5.5em;gap:6px}
- .c-row div{height:12px}
  #scope{gap:5px}#scope button{padding:7px 8px}
  .board .tip{min-height:0}
 }
@@ -75,56 +108,10 @@
  .board{display:grid;grid-template-columns:1fr 1fr}
  .board header,.board header.a,.board header.c{background:white;color:black;border-bottom:1px solid #888}
  .board .summary{padding:10px}
- .c-row i{print-color-adjust:exact}
  .board .links{display:none}
  .board dl>div{padding:2px}
 }
 
-#driving .wheel-tools{gap:6px}
-.wheel-tools button{min-height:42px}
-.wheel-tools [aria-pressed=true]{background:#125f5a;color:white}
-.wheel-key{margin:14px 0;display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px}
-.wheel-key small{color:#476165;font-size:14px}
-.wheel-key span:before{content:"";display:inline-block;vertical-align:baseline;width:.75em;height:.75em;border-radius:3px;margin-right:5px;background:#14766a}
-.wheel-key span+span:before{background:#b85e30}
-#drive-lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.wheel-row,.lake-choice{border-radius:14px;border:1px solid var(--line);padding:15px;break-inside:avoid}
-.wheel-row h3{margin:0;font-size:18px}
-.wheel-row p{font-size:14px;color:#415f60;margin:8px 0 0}
-.wheel-row .peak{font-size:16px;color:#103f41;margin:5px 0 0;font-weight:700}
-.day-bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 4px}
-.day-bars a{text-decoration:none;text-align:center;font-variant-numeric:tabular-nums;min-width:0;font-size:13px;line-height:1.4;font-weight:600;border-radius:8px;padding-block:5px}
-.day-bars a:hover{background:#dfede8}
-.day-bars b{display:block;font-size:13px;color:var(--ink)}
-.day-bars i{height:90px;display:flex;margin:6px auto;align-items:flex-end;background:#ebf1ed;border-radius:6px;width:60%;max-width:32px;overflow:hidden}
-.day-bars i span{width:100%;background:#14766a;border-radius:5px 5px 0 0}
-.day-bars a.hired{color:#8e3e17}
-.day-bars .hired i span{background:#b85e30}
-#lake-load h3{font-size:19px;margin:20px 0 6px}
-#lake-load p{font-size:15px}
-.lake-choices{display:grid;gap:10px;margin:14px 0;grid-template-columns:1fr 1fr}
-.lake-choice{background:#f5f9f6}
-.lake-choice h4{margin:0 0 4px}
-.lake-choice p{margin:4px 0 0}
-.lake-choice .warn{margin-top:8px;padding:8px 10px;border-radius:8px}
-.lake-choice .times{color:#094844;font-weight:650;font-variant-numeric:tabular-nums}
-#driving details{margin-top:16px}
-@media(max-width:1000px){
- #drive-lines{grid-template-columns:1fr}
- .wheel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
-}
-@media(max-width:630px){
- .lake-choices,.wheel-row{grid-template-columns:1fr;gap:8px}
- .day-bars{margin:0}
- .day-bars i{height:64px}
- .wheel-tools{margin-bottom:10px}
- .wheel-row,.lake-choice{padding:13px}
-}
-@media print{
- .day-bars i,.day-bars span,.wheel-key span:before{print-color-adjust:exact}
- .wheel-tools{display:none}
- .day-bars i{height:52px}
-}
 </style>
 <script src="assets/planner.js" defer></script>
 <script src="assets/sun.js" defer></script>
@@ -133,10 +120,9 @@
 <script src="assets/budget.js" defer></script>
 <script src="assets/fare-preview.js" defer></script>
 <script src="assets/compare.js" defer></script>
-<script src="assets/driving.js" defer></script>
 </head>
 <body class="comparison">
-<header class="wrap top"><a href="index.html">← 新疆冬日路书</a><nav><a href="flights.html">机票</a><a href="#driving">驾驶时长</a><a href="days.html">时间表</a><a href="budget.html">五人预算</a></nav></header>
+<header class="wrap top"><a href="index.html">← 新疆冬日路书</a><nav><a href="flights.html">机票</a><a href="driving.html">驾驶时长</a><a href="days.html">时间表</a><a href="budget.html">五人预算</a></nav></header>
 <main class="wrap">
  <section class="hero">
   <div class="eyebrow">五人同行　/　初三或初四　/　七天六晚</div>
@@ -175,49 +161,25 @@
    </details>
   </div>
   <p class="muted" id="ledger-note" hidden></p>
-  <p class="note" id="ranking" role="status"></p>
-  <div id="chart" aria-label="五人合计"></div>
-  <div class="row no-print">
-   <button type="button" id="copy-choice">复制比较摘要</button>
-   <button type="button" id="copy-link">复制试选链接</button>
-   <button type="button" id="print-choice">打印</button>
-   <span class="muted" id="copy-msg" role="status"></span>
-  </div>
-  <textarea hidden id="plain-choice" readonly rows="7" aria-label="手动复制比较内容"></textarea>
  </section>
- <section id="results" aria-labelledby="result-heading">
-  <h2 id="result-heading">按出发日期对照</h2>
-  <p class="muted" id="offer-hint"></p>
-  <div id="matrix" class="board"></div>
- </section>
-
- <section class="panel" id="driving" aria-labelledby="driving-title">
-  <div class="bar-top">
-    <h2 id="driving-title">只有一人开车，哪天最累？</h2>
-    <div class="row wheel-tools" role="group" aria-label="对照哪一周">
-      <button type="button" data-weekday="8">初三出发</button>
-      <button type="button" data-weekday="9">初四出发</button>
+ <section class="reader" id="results" aria-labelledby="result-heading">
+  <div class="panel">
+    <h2 id="result-heading">五人合计</h2>
+    <p class="muted" id="offer-hint"></p>
+    <div id="chart"></div>
+    <p class="note" id="ranking" role="status"></p>
+    <div class="row tools no-print">
+     <button type="button" id="toggle-all" aria-expanded="false" aria-controls="matrix">展开六组明细</button>
+     <button type="button" id="copy-choice">复制比较摘要</button>
+     <button type="button" id="copy-link">复制试选链接</button>
+     <button type="button" id="print-choice">打印</button>
+     <span class="muted" id="copy-msg" role="status"></span>
     </div>
+    <textarea hidden id="plain-choice" readonly rows="7" aria-label="手动复制比较内容"></textarea>
   </div>
-  <p>按这台设备保存的<a href="days.html">分时行程</a>和<a href="rental.html">用车选择</a>计算。点某天看当天时间表。切换初三或初四，对照两组日期的驾驶时长和赛湖日照余量。已存预算和用车设置保持不变。</p>
-  <div class="wheel-key"><span>由同行人驾驶</span><span>包车乘坐</span><small>数字为纯行驶时长。横杠表示没有计入的自驾路段。</small></div>
-  <div id="drive-lines" aria-live="polite"></div>
-  <div id="lake-load"></div>
-  <details>
-    <summary>驾驶时长的范围和依据</summary>
-    <p>按一辆车、一位驾驶员计算 D2 至 D6 已纳入行程的公路和环湖车程。高德样本与冬季预留分开，当前按各天所选的预留值。五人分批打车、景区接驳、去酒店的偏移、等候和游览不算自驾时长。</p>
-    <p>哈茵赛 M07、M27 按区内接驳另核。M15 是交河故城与坎儿井之间的参考路段，实际经住宿地，未折算成固定车程。包车仍需核实司机休息、营业时间、额外里程和景区准入。</p>
-    <p><a href="book.html#maps">高德车程和冬季预留</a> · <a href="sayram.html#sayram">环湖分段</a> · <a href="maps.html#when">日照判断</a> · <a href="rental.html#fuel">公里数和油费</a></p>
-  </details>
+  <div id="matrix" class="board" aria-label="报价明细"></div>
  </section>
- <section class="panel" id="tradeoffs">
-  <h2>决定前，各看一个难点</h2>
-  <div class="grid3">
-   <div><h3><a href="days.html?line=B#d3">B · 伊宁的赛湖日 ↗</a></h3><p>若从伊宁当天往返，冬季行车留 7 小时 35 分至 8 小时 30 分。只有一人能开车，先比 D2 东门过夜与单日包车。东门住宿要先核实。</p></div>
-   <div><h3><a href="maps.html#M12">A · 乌市去吐鲁番 ↗</a></h3><p>少换飞机时优先查乌市。吐鲁番往返跨两天，出发和回程都要看风区预警，留好取消一晚住宿的余地。</p></div>
-   <div><h3><a href="maps.html#M18">C · 阿勒泰进出山 ↗</a></h3><p>住禾木两晚，布尔津到游客中心单向预留 3 小时 30 分至 4 小时，再核村内车位或接驳。不能直接从山里赶飞机。</p></div>
-  </div>
- </section>
+ <p class="panel no-print"><a href="driving.html">比较三线驾驶时长和赛湖日照 →</a>　看每天要开多久，再决定是否包车或提前住东门。</p>
  <details class="panel" id="methods">
   <summary>机票、请假与预算的比较口径</summary>
   <ul>

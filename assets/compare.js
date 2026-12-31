@@ -12,6 +12,13 @@
   const validCity=c=>typeof c==='string'&&Object.hasOwn(city,c);
   const normalize=x=>Array.from({length:5},(_,i)=>validCity(x?.[i])?x[i]:'');
   const params=new URLSearchParams(location.search);
+  // Old driver links also arrive from saved copies of the combined guide.
+  function oldDrivingLink(){
+    if(!['#driving','#driving-title','#drive-lines','#lake-load','#tradeoffs'].includes(location.hash))return false;
+    location.replace('driving.html?line='+p.line+'&date='+p.date+location.hash);
+    return true;
+  }
+  if(oldDrivingLink())return;
   const qs=params.get('p');
   let level=/^[012]$/.test(params.get('type'))?Number(params.get('type')):2;
   let cities=normalize(qs?.split(','));
@@ -150,7 +157,7 @@
     const price=maybe(r.amount)?money(r.amount):fare?'待配齐':'待补齐';
     const links='<div class="links">'+(fare?'<a href="'+flights(r)+'">看十程票档 →</a>':'<a href="budget.html'+r.base+'&amp;view='+mode+'">打开'+(mode==='actual'?'实付':'预估')+'账本 →</a>')+
       '<a href="days.html'+r.base+'">七天行程</a>'+
-      (fare?'':'<a href="rental.html'+r.base+'">车</a><a href="hotels.html'+r.base+'">房</a>')+'</div>';
+      (fare?'':'<a href="rental.html'+r.base+'">车</a><a href="hotels.html'+r.base+'">房</a>')+'<a class="no-print" href="#results">回到对比表 ↑</a></div>';
     return '<article id="choice-'+r.key+'">'+head+'<div class="summary"><div class="figure">'+price+'</div><p class="tip">'+
       r.tag+'</p>'+r.body+(r.warnings.length?'<p class="warn">'+esc(r.warnings.join(' '))+'</p>':'')+links+'</div></article>';
   }
@@ -169,6 +176,53 @@
       title(a)+' 为 '+money(a.amount)+'，'+more+(mode==='air'?'此处只比较机票，还要看换机、请假和接驳。':'各组活动和用车方式仍有差异。');
   }
   let cards=[];
+  let picked=p.line+p.date;
+  function cardFocus(){
+    const key=location.hash.match(/^#choice-([ABC][89])$/)?.[1];
+    if(key)picked=key;
+    for(const node of $('matrix').children)node.classList.toggle('picked',node.id==='choice-'+picked);
+    for(const a of $('chart').querySelectorAll('a')){
+      if(a.hash==='#choice-'+picked)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  function compareTable(ordered){
+    const entries=Object.fromEntries(cards.map(r=>[r.key,r]));
+    const max=Math.max(1,...ordered.map(r=>r.amount));
+    const best=mode==='actual'||!ordered.length?null:ordered[0].amount;
+    const cell=(line,date)=>{
+      const r=entries[line+date],complete=maybe(r.amount),ranked=complete&&!r.limited;
+      const value=complete?money(r.amount):mode==='air'?'待配票':r.warnings.length?'需复核':'待补齐';
+      const note=r.limited?'余位待核':ranked&&best===r.amount&&ordered.length>1?(mode==='air'?'样本最低':'预估最低'):'';
+      const bar=ranked?'<i aria-hidden="true" style="width:'+(r.amount/max*100).toFixed(2)+'%"></i>':'';
+      return '<td><a href="#choice-'+r.key+'" aria-label="'+title(r)+' '+value+' '+note+'，看明细" class="'+(r.limited?'limited':'')+'">'+
+        '<span>'+value+'</span>'+(note?'<small>'+note+'</small>':'')+bar+'</a></td>';
+    };
+    $('result-heading').textContent=bookTitles[mode]+' · 五人合计';
+    $('chart').innerHTML='<table aria-label="集合地与出发日期对比"><thead><tr><th scope="col">集合地</th>'+
+      '<th scope="col">初三<span>2/8–14</span></th><th scope="col">初四<span>2/9–15</span></th></tr></thead>'+
+      '<tbody>'+['B','A','C'].map(k=>'<tr class="'+k.toLowerCase()+'"><th scope="row">'+p.lines[k]+'<span>'+k+' 线</span></th>'+
+        cell(k,8)+cell(k,9)+'</tr>').join('')+'</tbody></table>';
+    cardFocus();
+  }
+  $('chart').addEventListener('click',e=>{
+    const a=e.target.closest('a');
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    // Unhide before native fragment navigation calculates the scroll position.
+    $('choice-'+picked)?.classList.remove('picked');
+    picked=a.hash.slice(8);
+    $('choice-'+picked)?.classList.add('picked');
+  });
+  window.addEventListener('hashchange',()=>{
+    if(oldDrivingLink())return;
+    cardFocus();
+    if(location.hash==='#choice-'+picked)$('choice-'+picked)?.scrollIntoView({block:'nearest'});
+  });
+  $('toggle-all').addEventListener('click',()=>{
+    const all=$('results').classList.toggle('expanded');
+    $('toggle-all').setAttribute('aria-expanded',String(all));
+    $('toggle-all').textContent=all?'只看选中组':'展开六组明细';
+  });
   function render(){
     const fare=mode==='air';
     $('preview').hidden=!fare;
@@ -179,8 +233,8 @@
       '车、房、机票和餐费显示各来源页的完整报价。只有存入预算并补齐其他项目才有总额。已失效的导入金额须重新核对。';
     $('copy-link').hidden=!fare;
     $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人待选出发地。选齐后可比较符合条件的组合。';
-    $('offer-hint').textContent=fare?'点每组下方的票档核对具体班次和余票。往返耗时包括中转等待。不同城市也可能共用一段航班。换票或调费率后从机票页存入预算。':
-      '小计只算账内已填金额。来源报价供核对，手改后按账内金额算。账本保存在当前浏览器，可复制摘要发给同伴。';
+    $('offer-hint').textContent=fare?'点表格看往返票档与共同时间。同一航段可能多人共用，先核余位，再到机票页确认税费和托运。':
+      '点表格看账内金额。来源报价只供核对，手改后按账内金额算。账本仅在当前浏览器保存。';
     document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     showLastCity();
     cards=all().map(fare?airline:ledger);
@@ -196,11 +250,7 @@
     $('matrix').innerHTML=cards.map(card).join('');
     const capacityNote=limited.length?limited.length+' 组有余票或限购冲突，保留试算金额，暂不排名。':'';
     $('ranking').textContent=capacityNote+(limited.length&&!ordered.length?'请按人数核实同价票或重选航班。':rank(ordered));
-    const max=Math.max(1,...ordered.map(r=>r.amount));
-    $('chart').innerHTML=ordered.map(r=>'<a href="#choice-'+r.key+'" class="c-row '+r.line.toLowerCase()+'">'+
-      '<span>'+title(r)+'</span><div aria-hidden="true"><i style="width:'+(r.amount/max*100).toFixed(3)+'%"></i></div>'+
-      '<strong>'+money(r.amount)+'</strong></a>').join('');
-    $('chart').hidden=!ordered.length;
+    compareTable(ordered);
     $('plain-choice').hidden=true;
     $('copy-msg').textContent='';
   }
