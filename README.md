@@ -84,7 +84,7 @@
 3. [租车询问稿、预约、封路和电话](docs/03-driving.md)　交车前、每天出门前各看一次。
 4. [37 段高德驾车路线](docs/04-maps.md)　看[各段地形、日落余量和沿途停靠](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html)，点地名查入口和停车场。按方向看 [D3 果子沟口](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M01)、[D4 拜什墩和木斯](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#M19)及[沿途补给记录](docs/04-maps.md#分方向找油站和休息点)。另有[赛里木湖环湖详图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/sayram.html#sayram)，按东门出发时间估算回到伊宁的时刻。主线 9 段和月亮湾往返 2 段均可查[高德白天预测与冬季预留](docs/04-maps.md#sayram-day)。
 5. [五人分摊和已核票项](docs/05-cost.md)　有依据才填金额，押金另记。[按路线核对每天的用餐时间](https://vanilla-yukirin.github.io/xinjiang-cny-2027/food.html)，早餐按上晚的入住日期、分房和供餐时段核对，遇早飞或晚到会提示备餐。餐费示例只用于分配预算。
-6. [筛选 20 条小红书线索](https://vanilla-yukirin.github.io/xinjiang-cny-2027/stories.html)　[19 篇分列正文与可见评论](docs/06-xiaohongshu.md)，另 1 篇商家说明未见可读评论。区分春节实走、元旦体验和待评计划。
+6. [筛选 25 条小红书线索](https://vanilla-yukirin.github.io/xinjiang-cny-2027/stories.html)　[24 篇分列正文与可见评论](docs/06-xiaohongshu.md)，另 1 篇商家说明未见可读评论。区分春节实走、元旦体验和待评计划。
 7. [原版审阅与重算](docs/07-review.md)　对应原始 [original.html](original.html)。这是元旦双人方案，按原样保存，不能照抄航班与雪场。
 8. [三个集合机场票价对比](docs/08-airports.md)　按出发地看直飞、经停和换机，点击每程日期重查。
 9. [五人房价与冬季点评](docs/09-hotels.md)　分入住段对照床型、间数、人数、停车供暖和取消时限。

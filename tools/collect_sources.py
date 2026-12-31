@@ -33,8 +33,9 @@ DOCS = ("", "机票", "七天路线", "冬季自驾", "高德分段", "费用依
 AIRPORTS = dict(urc="乌鲁木齐", yin="伊宁", aat="阿勒泰", khn="南昌", sha="上海",
                 hgh="杭州", wnz="温州", can="广州", pvg="上海浦东", xiy="西安")
 DESTS = dict(urc="A", yin="B", aat="C")
-NOTES = ("", "B", "B", "B", "B", "B", "B", "C", "A", "AB", "A", "", "A",
-         "ABC", "ABC", "B", "B", "B", "C", "C", "ABC")
+NOTES = ("", "B", "B", "B", "B", "B", "B", "C", "A", "AB", "A", "ABC", "A",
+         "ABC", "ABC", "B", "B", "B", "C", "C", "ABC",
+         "A", "A", "B", "C", "ABC")
 MD_LINK = re.compile(r"\[([^\]\n]*)\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)")
 JS_URL = re.compile(r'''(["'])(https?://[^"'<>\\\s]+)\1(?!\s*\+)''')
 PUBLIC_QUERIES = {
@@ -441,19 +442,21 @@ def describe(url, entries, snapshots):
         search = p.path.startswith("/search")
         if n and n < len(NOTES):
             record["lines"] = NOTES[n]
-            if n <= 19:
+            if not search:
+                title = next((clean(e["name"]) for e in entries if e.get("note") == n and clean(e["name"])), title)
+            if n == 11:
+                record["date"] = "2026-12-30 初读，2026-12-31 复查正文和可见评论"
+            elif n != 20:
                 record["date"] = ("2026-12-30" if n <= 12 else "2026-12-31") + " 查阅正文和可见评论"
-            elif n == 20:
+            else:
                 record["date"] = "2026-12-31 查阅正文，未见可读评论"
-            elif shown := next((e["shown"] for e in entries if e.get("shown")), ""):
-                record["date"] = f"原帖显示 {shown}，年份和查阅日待核"
         if search:
             title = "搜标题 · " + clean(params.get("keyword", [title])[0])
         record["title"] = (f"X{n:02} · " if n else "") + title
         kind = "标题回查" if search else {6: "待评计划", 9: "网友求助", 20: "商家说明"}.get(n, "旅客笔记")
         limit = ("搜索结果可能变化，请对照标题和作者找原笔记。" if search else
                  "个人计划或提问，不能当成实际行程或通行规定。" if n in (6, 9) else
-                 "个人经历与评论只供选点，票价、车位和路况要另核。" if n <= 19 else
+                 "个人经历与评论只供选点，票价、车位和路况要另核。" if n != 20 else
                  "租车从业者提示，仅作询价参考，未见可读评论。")
         if n == 16 and not search:
             limit = "作者提到的天鹅泉门票 35 元仅作试算。区间车另有批复，套票与春节票价待核。"
