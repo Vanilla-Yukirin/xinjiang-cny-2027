@@ -23,7 +23,8 @@
     const delayDrop=week[endDay-1].place!==d1.place;
     const lakeKey=blocked?'held':east?'east':cancel?'cancel':'';
     const laterKey=blocked?'held':city?'city':forest?'forest':direct?'direct':'';
-    const visitKey=early?'early':rest?'rest':field?'field':'';
+    const grass=field?d5.nt:null;
+    const visitKey=early?'early':rest?'rest':grass?'field'+grass.key:field?'field':'';
     // Keep unmodified v1 tasks. Recheck only days whose actual stop or activity changed.
     const defaults={A:['full','ski','full','canal','city'],B:['old','lite','via','ski','back'],C:['go','go','village','go','back']};
     const dayKeys=week.slice(1,6).map((d,i)=>d.variant===defaults[line][i]?'':'d'+d.n+'-'+d.variant);
@@ -31,7 +32,7 @@
       d5.localOnly?d5.variant:'',d6.localOnly?d6.variant:'']:dayKeys;
     const key=[...changes,endDay===5?'d5':''].filter(Boolean).join('/');
     const nights=week.slice(0,6).filter(d=>d.place==='hemu').length;
-    return {ili,east,cancel,blocked,forest,city,direct,early,rest,field,late,endDay,delayDrop,
+    return {ili,east,cancel,blocked,forest,city,direct,early,rest,field,grass,late,endDay,delayDrop,
       week,stayKey,carKey,lakeKey,laterKey,visitKey,key,dayKeys,nights,away:!!d7.blocked,
       turpan:d4.place==='turpan',last:places[d6.place]};
   }
@@ -141,10 +142,10 @@
       'D3 '+date(2)+' 入赛湖，提前三天即 '+date(-1)+' 查车辆名额和车牌补录。';
     const later=route.city?'D4 起留伊宁，取消山区两晚。':'D4 '+date(3)+(route.forest?' 去库尔德宁镇':route.direct?' 直达那拉提镇':' 经天鹅泉去那拉提镇')+
       (route.early?'，D5 提前回伊宁。':route.late?'，D6 暂缓返程。':'，住两晚，D6 回伊宁。');
-    return lake+later;
+    return lake+later+(route.field?'D5 '+date(4)+' '+(route.grass?route.grass.label+'，先确认车辆能否进入。':'乘草原区间车，核对停靠和末班。'):'');
   }
   function link(key,cls=''){
-    const [name,url]=sources[key];
+    const [name,url]=key==='grassMap'?['那拉提分段图',route.grass.href.replaceAll('&','&amp;')]:sources[key];
     const extra=url.startsWith('http')?' target="_blank" rel="noopener noreferrer"':'';
     return '<a class="'+cls+'" href="'+url+'"'+extra+'>'+name+'</a>';
   }
@@ -187,7 +188,10 @@
     const fifth=route.early?['提前回伊宁','取消活动，先核回城放行','沿 '+back+' 提前回城。核实原订项目退改，改订伊宁今晚住宿并确认用车是否延续至 D6。',['hotel','rental','roadMap']]:
       route.rest?['镇上休整','留在住处，重查返程窗口','今日不进景区。核实活动退费、餐食和明日 '+back+' 通行条件。',['road','budget']]:
       forest?['中沟','确认中沟原路进出和最晚撤离时间','只游允许开放区域。问清指定停车及换乘位置，遇降雪闭园就留镇上，不穿越其他沟道。',['forest','forestPhone']]:
-      ['那拉提日场',route.field?'选一条开放草原线，确认末班换乘':'确认哈茵赛日场、初级教学区和集合点',
+      route.grass?['那拉提草原','确认'+route.grass.label+'当天可通行',
+        '核实本车、车牌预约及最远放行点，按现场指引停车、折返。'+(route.grass.unavailable?'里程待核，不能用旧报价。':'')+
+        '封路不绕行。若改乘区间车，重核班次、停靠、车辆里程和票价。',['valley','grassMap','rental']]:
+      ['那拉提日场',route.field?'选一条开放草原线，确认区间车停靠与末班':'确认哈茵赛日场、初级教学区和集合点',
         (route.field?'空中草原、河谷草原先选一项。':'导航选景区内哈茵赛，先核教学区、雪具和护具。')+'一辆车只跟一组，分开前先定好另一组往返接驳和会合点。预报变差优先确认提前撤离。',route.field?['valley']:['valley','skiB']];
     const sixth=route.late?['暂缓返程','先联系车行和航司','管制未解除先续住，重问 '+back+' 是否放行。确认车辆改约、明天航班和改签，不按原定市区出发送机。',['rental','flight','road']]:
       route.early?['伊宁','核对末晚住处和车辆交接','昨天已回到伊宁，复核酒店与送机，按实际约定交车或结束包车。',['hotel','rental']]:
@@ -305,7 +309,9 @@
       else if(route.forest){
         week('forest',4,'确认库尔德宁中沟开放与撤离时间','按 '+date(3)+'–'+date(4)+' 的安排，查降雪闭园、七座及以下车辆准入、合格雪地胎和防滑装备。问景区检票口、停车、换乘、票价与最迟撤离时间，冬季只走中沟。',['forest','forestPhone','forestMap']);
       }else if(!route.rest&&!route.early){
-        week('valley',4,'问清那拉提景区门票和车辆预约','在“智游那拉提”查 '+date(4)+' 的门票和自驾票，按放票时间实名预约。预约信息 48 小时有效。五座、七座优惠和“7 座以下四驱车”的条件有歧义，先问七座是否准入、六座怎样收费。另核雪地胎、驾龄满三年及包车准入。',['valley']);
+        if(route.field&&!route.grass) week('valley',4,'问清那拉提实名预约和区间车票','在“智游那拉提”查 '+date(4)+' 的预约。核实五人所选线路、票价和末班，向门店或包车方确认停车及等候费，不按自驾车程排区间车。',['valley','budget']);
+        else week('valley',4,'问清那拉提景区门票和车辆预约','在“智游那拉提”查 '+date(4)+' 的门票和自驾票，按放票时间实名预约。预约信息 48 小时有效。五座、七座优惠和“7 座以下四驱车”的条件有歧义，先问七座是否准入、六座怎样收费。另核雪地胎、驾龄满三年及包车准入。'+
+          (route.grass?'按“'+route.grass.label+'”核准停车区和折返点，问清预约车牌变动和退改办法。':''),route.grass?['valley','grassMap']:['valley']);
         if(!route.field) week('lesson-b',4,'核对哈茵赛雪课与退改','选景区内哈茵赛。'+date(4)+' 在春节档，别扣乘机免雪票。四至五人团课先确认人数、水平和成班，不足四人另询。',['skiB'],true);
       }else week('skip-activity',4,'核实取消日场后的费用','取消原订活动时核实退改损失，重核镇上住宿和司机行程。',['hotel','budget']);
     }else if(route.nights){
@@ -336,7 +342,9 @@
       add('trip-'+d+(line==='B'&&d<4?'-'+mode:''),4,label,note,refs);
       if(d===4&&route.ili&&!route.blocked&&!route.city&&!route.rest&&!route.early) {
         if(route.forest) add('forest-entry-'+mode,4,'核对明天中沟检票与通行','再次问开园时间、七座及以下车辆准入、雪地胎和防滑装备。确认停车、接驳和最远开放点，未放行就不进。',['forest','forestPhone']);
-        else add('valley-ticket-'+mode,4,'核对明天的那拉提实名预约','在“智游那拉提”逐人核对有效时间，再查自驾预约、车牌和实际放行条件。车辆不能进就问指定停车区、可乘线路与末班。',['valley']);
+        else if(route.field&&!route.grass) add('valley-ticket-'+mode,4,'核对明天的预约和区间车','在“智游那拉提”逐人核对有效时间，复查指定停车区、当日班次、末班和集合点。',['valley']);
+        else add('valley-ticket-'+mode,4,'核对明天的那拉提实名预约','在“智游那拉提”逐人核对有效时间，再查自驾预约、车牌和实际放行条件。车辆不能进就问指定停车区、可乘线路与末班。'+
+          (route.grass&&charter?'五名乘客加司机，另核准入、司机门票和停车是否含在包价里。':''),['valley']);
       }
       add('back-'+d,5,'返程或离开前再查通行条件','复查天气、管制和剩余天光，清点五人。若留宿当地，就确认明天的通行和接驳安排。',['road','weather']);
       if(d===route.endDay){
@@ -712,7 +720,7 @@
   function refresh(){
     const current=routePlan();
     const rental=XJ.read('rental')?.mode;
-    if(route.key!==current.key||follow&&available().includes(rental)&&mode!==rental){ load(true); return; }
+    if(route.key!==current.key||route.grass?.href!==current.grass?.href||follow&&available().includes(rental)&&mode!==rental){ load(true); return; }
     clock();
     quotes();
   }

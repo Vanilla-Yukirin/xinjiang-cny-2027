@@ -22,7 +22,7 @@
 | **A · 尽量少换飞机** | 乌市集合 → 天山天池 → 南山 → 交河故城 → 坎儿井乐园 → 乌市机动 → 飞回 | 初三杭州、上海两场和南昌有不经停候选，温州可同号经停。风区预警就取消吐鲁番 |
 | **C · 想在禾木雪村住两晚** | 阿勒泰 → 布尔津 → 禾木两晚 → 布尔津 → 阿勒泰 → 飞回 | 先落实往返和进村方式。山区天气和管制影响大，留足出山时间 |
 
-车程、费用和适用条件见[逐日方案](docs/02-days.md)、[高德逐段路线](docs/04-maps.md)、[票价及算法](docs/05-cost.md)。本地打开 [trip.html](trip.html) 可离线读路书、切换日期和试算预算。资料核对日为 2026 年 12 月 30 日，赛湖白天车程于 12 月 31 日更新。没有预订，订单总价、车房库存和春节当日路况尚未确认。
+车程、费用和适用条件见[逐日方案](docs/02-days.md)、[高德逐段路线](docs/04-maps.md)、[票价及算法](docs/05-cost.md)。本地打开 [trip.html](trip.html) 可离线读路书、切换日期和试算预算。资料核对日为 2026 年 12 月 30 日，赛湖及那拉提的白天车程于 12 月 31 日更新。没有预订，订单总价、车房库存和春节当日路况尚未确认。
 
 ## B 线飞伊宁的时间和费用
 
@@ -30,7 +30,7 @@
 
 **[赛湖当天往返要先看白天](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html#driving)**　2/10、2/11 若等伊宁日出才走，按冬季行车上限、东门手续 15 分钟和少停方案，分别比本团的出园上限晚 37、33 分钟。先核实 D2 东门外住宿，再考虑缩线。包车减轻驾驶负担，返程仍要留足白天。[时间计算](docs/02-days.md#一名司机怎么分担赛湖往返)
 
-**[那拉提冬游路线](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#nalati)**　D4 晚到留在镇上，D5 按当天放行情况选空中草原、河谷草原或哈茵赛。点站名看停留和换乘提示，也可模拟只开放前段或全线停运。[冬季站序与通行条件](docs/04-maps.md#nalati-winter)
+**[那拉提冬游路线](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#nalati)**　D4 晚到留在镇上，D5 按当天放行情况选空中草原、河谷草原或哈茵赛。点站名或里程查看 18 段高德白天驾车样本，切换去程和返程。可模拟只开放前段或全线停运。在[时间表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=B#d5)选好走法后，随车卡、里程、油费和预约清单会跟着改。[冬季站序与通行条件](docs/04-maps.md#nalati-winter)
 
 在[机票对比页](flights.html)选已核 20 公斤托运、接受换机，按默认税费估算。下表是每人往返样本，单位为元。上海两组都是去回不同机场，须另算接驳。按最晚抵达时间约好酒店留房，D2 再取车。
 
@@ -94,12 +94,13 @@
 
 [下载整站 ZIP](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip)，完整解压后从 `index.html` 进入。地图图形和路书可离线查看。浏览器对本地文件的存储可能按页面隔离，跨页面导入请在同一浏览器的 Pages 站点使用。纸质备份可打印时间表、退改清单和分摊结果。压缩包不含浏览器里填写的资料。
 
-更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改主路书的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
+更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改主路书的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动那拉提地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
 
 ```powershell
 python tools/fare_preview.py --check
 python tools/collect_sources.py --check
 python tools/lake_card.py --check
+python tools/nalati_card.py --check
 python tools/check_site.py
 ```
 

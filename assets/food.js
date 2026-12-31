@@ -28,7 +28,7 @@
   }
   const range=(a,b,n)=>clock(a,n)+'–'+clock(b,n);
   let week,costs,menu,rates;
-  const key=d=>[d.n,d.origin,d.place,d.variant||'airport'].join('-');
+  const key=d=>XJWeek.mealId(d);
   function priceKey(d,type){return key(d)+'-'+type;}
   function row(d,type,where,when,note,src,carry=false){
     const id=priceKey(d,type);
@@ -52,6 +52,8 @@
       midday=row(d,'lunch','点将台 · 自带简餐',range(stop.arrive,stop.leave,n),'这是停靠、吃饭和休息共用的 '+stop.stay+' 分钟。只在开放停车区停靠，未核餐厅。点位关闭就由现场人员指引调整。',d.lake.enter<1440?url:dayLink(n),true);
     }else if(road){
       midday=row(d,'lunch',road.title,'途中共留 '+road.pause+' 分钟','路段时间 '+slot(road)+'。休息包含简餐，没有指定停车时刻。请在出发前问清可停的服务区，备好一人一份。','maps.html#M'+String(road.code).padStart(2,'0'),true);
+    }else if(lunch&&d.variant==='field'&&d.nt){
+      midday=row(d,'lunch',lunch.title,slot(lunch),lunch.detail,d.nt.href,true);
     }else if(lunch){
       const has=k=>d.rows.some(r=>r.code===k);
       const snow=has(7)||has(11), valley=d.variant==='field'||d.variant==='forest';

@@ -20,7 +20,10 @@
   function adjustedRoute(original) {
     const days=week.slice(1,6).filter(d=>d.n<=state.endDay || d.drive>0);
     const places={urc:'乌市',turpan:'吐鲁番',yin:'伊宁',sayram:'赛湖东门',kurd:'库尔德宁',nalati:'那拉提',altay:'阿勒泰',buerjin:'布尔津',hemu:'禾木'};
+    const field=week[4].variant==='field', grass=field&&week[4].nt;
     const items=days.map(d=>{
+      if(field&&d.n===5) return date(5)+'那拉提游客中心'+(grass?'出发，'+grass.label+(grass.unavailable?'里程待核':'往返约 '+grass.km.toFixed(1)+' 公里'):
+        '换区间车，车辆停在指定区域')+'，当晚在那拉提';
       const parts=d.rows.filter(row=>row.kind==='road' && !row.taxi).map(r=>{
         if(r.log)return '东门进南门出'+(d.variant==='moon'?'（含月亮湾）':'');
         if(r.code===12 && d.variant==='short')return '乌市 → 吐鲁番住宿地';
@@ -34,11 +37,13 @@
     const path='调整后 · '+items.join('。');
     let ask='请按调整后的实际地点、用车日和返还地点重报。城市内接送、暂缓转场和退改各怎么计费？';
     if(hasLake) ask+=original.plate+(east?'请确认东门过夜停车和次日接送。':'');
-    if(week.some(d=>d.place==='nalati')) ask+='那拉提请确认核载、冬季准入、车辆费用及替代接驳。';
+    if(grass) ask+='请单独确认本车能否进入那拉提'+grass.label+'这一段，核实车辆核载、冬季准入、油费、停车、入园收费与封路退改。如须换区间车，如何改价？';
+    else if(field) ask+='那拉提只到游客中心换区间车，请核停车或接送位置、等候时长及费用。';
+    else if(week.some(d=>d.place==='nalati')) ask+='那拉提请确认核载、冬季准入、车辆费用及替代接驳。';
     if(week.some(d=>d.place==='kurd')) ask+='库尔德宁请确认中沟通行和换乘。';
     if(week.some(d=>d.place==='hemu')) ask+='请核对禾木进村条件、停车和换乘。';
     return {...original,days:items,path,
-      km:km?'已量取的参照路段约 '+km.toFixed(1)+' 公里，酒店、市内、园内及实际端点偏移另量':'没有已量取的城际路段，市内交通和变更费用另核',
+      km:km?'已量取的参照路段约 '+km.toFixed(1)+' 公里，'+(grass&&!grass.unavailable?'含那拉提草原往返，':'')+'酒店、市内及其他未量路段另算':'没有已量取的城际路段，市内交通和变更费用另核',
       ask,risk:'只列调整后的路段。先核实道路、停车和能否如期还车，再确认报价。遇管制不自行绕行。'};
   }
 
@@ -53,7 +58,8 @@
     $('east-state').textContent = east ? 'D2 取车后住赛湖东门，D3 环湖回伊宁' : 'D2 住伊宁，D3 伊宁往返赛湖';
     $('kurd-state').textContent = kurd ? 'D4–6 库尔德宁两晚，中沟进出' : 'D4–6 那拉提两晚，去程按经天鹅泉询价';
     if(!hasLake) $('east-state').textContent=east?'D2 东门过夜，D3 暂留东门':'D2–3 留在伊宁，不环湖';
-    if(state.carKey) $('kurd-state').textContent=week.slice(3,6).map(d=>'D'+d.n+' '+(d.choices[d.variant]||d.short)).join(' · ');
+    if(state.carKey) $('kurd-state').textContent=week.slice(3,6).map(d=>'D'+d.n+' '+
+      (d.variant==='field'?(d.nt?.label||'草原区间车'):d.choices[d.variant]||d.short)).join(' · ');
     $('east-link').href = 'days.html?line=B&date='+plan.date+'#d2';
     $('kurd-link').href = 'days.html?line=B&date='+plan.date+'#d4';
     $('nalati-policy').hidden = !week.some(d=>d.place==='nalati');

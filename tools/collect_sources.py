@@ -89,6 +89,7 @@ def markdown_sources(path):
             continue
         row = MD_LINK.sub(r"\1", text).strip("| *")
         code = re.match(r"(M\d\d)\s", row)
+        nt = re.match(r"(N\d\d)\s*\|.*?\|\s*(\d\d:\d\d)\s*\|", row) if num == 4 else None
         note = re.match(r"X(\d\d)\b", heading)
         lane = re.match(r"([ABC])\s", row)
         current = lane[1] if lane else route
@@ -101,6 +102,7 @@ def markdown_sources(path):
         for name, url in MD_LINK.findall(text):
             yield dict(url=url, name=name, page=f"docs/{path.name}", anchor=f"L{i}",
                        context=row, doc=num, route=current,
+                       nt=nt[1] if nt else "", forecast=nt[2] if nt else "",
                        road=code[1] if code else "", note=int(note[1]) if note else 0,
                        lake=num == 4 and "赛里木湖东门" in section)
 
@@ -162,7 +164,7 @@ class PageLinks(HTMLParser):
                 continue
             # The portable lake map reconstructs the same 11 routes as the main map.
             # Its bare routing endpoint alone does not identify a valid journey.
-            if src == "assets/lake-card.js":
+            if src in {"assets/lake-card.js", "assets/nalati.js"}:
                 continue
             path = ROOT / src
             if not path.is_file():
@@ -261,6 +263,12 @@ def describe(url, entries, snapshots):
         lake = any(e.get("lake") for e in entries)
         if "fname" in params and "dname" in params:
             start, end = clean(params["fname"][0]), clean(params["dname"][0])
+            nt = next((e for e in entries if e.get("nt")), None)
+            if nt:
+                prefix = (road + " / " if road else "") + nt["nt"]
+                when = ("12/30 普通导航 · " if road else "") + "2026-12-31 " + nt["forecast"] + " 白天预测"
+                record.update(title=f"{prefix} · 那拉提 · {start} → {end}",date=when,lines="B")
+                return finish("地图与路程","高德重算",TODAY,"逐段预测仅供行程试算，导航会重算。先看当天景区通告，再问准入、停车和折返位置。")
             prefix = road or ("赛湖" if lake else "高德")
             record["title"] = f"{prefix} · {start} → {end}"
             if road:
@@ -379,8 +387,16 @@ def describe(url, entries, snapshots):
         record["title"] = "阿禾公路 · 本季通行条件"
         return finish("路况与天气", "通告转载", TODAY, "核方向、时段、车辆和装备要求。检查导航是否经过受限路段。")
 
-    if "5381765892150657" in url:
-        record["date"] = "2026-12-31 核对历史公告"
+    bulletins = {
+        "5374909169533050": ("12/11", "空中草原只到天界台"),
+        "5376336384231565": ("12/14", "河谷风吹雪，只到代格拉斯"),
+        "5381765892150657": ("12/30", "两条草原全线通车，滑雪场路可通"),
+        "5382128456175383": ("12/31", "空中积雪不能通车，河谷和滑雪场道路可通"),
+    }
+    for post,(day,status) in bulletins.items():
+        if post in url:
+            record.update(title="那拉提 · " + day + " " + status, date="2026-12-31 核对历史公告", lines="B")
+            return finish("景区与门票","景区通告",TODAY,"仅反映当时的放行范围。当天再问自驾、接驳、索道及设备运行时间。")
     if host == "you.ctrip.com":
         return finish("景区与门票", "平台资料", PRE, "用来查联络电话。营业、准入和接驳以景区当期答复为准。")
     if host == "docs.astropy.org":
@@ -472,6 +488,9 @@ def collect():
         if row["kind"] == "高德重算" and any(e.get("lake") for e in entries):
             refs.setdefault("trip.html", "sayram")
             refs.setdefault("days.html", "offline")
+        if any(e.get("nt") for e in entries):
+            refs.setdefault("trip.html","nalati")
+            refs.setdefault("days.html","d5")
         if row["kind"] == "携程重查" and row["date"]:
             refs.setdefault("flights.html", "")
         if "trip.html" in refs:

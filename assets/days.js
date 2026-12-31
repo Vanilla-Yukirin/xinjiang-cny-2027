@@ -1,6 +1,8 @@
 (function schedule(plan) {
   'use strict';
   const $ = id => document.getElementById(id);
+  const routeKey = d => d.variant==='field' && d.nt ? 'field'+d.nt.key : d.variant;
+  const mealId = d => [d.n,d.origin,d.place,routeKey(d)||'airport'].join('-');
   // A fresh, read-only calculation for the meal planner and other companions.
   // It uses the same route options and delays without changing the active day.
   if (plan === window.XJ) {
@@ -32,12 +34,14 @@
           const rows=d.rows.filter(r=>r.code && !r.taxi && ![7,27].includes(r.code) && (r.code!==15 || both));
           const legs=rows.map(r=>r.code);
           const lake=d.rows.find(r=>r.log)?.km || 0;
-          const km=rows.reduce((n,r)=>n+(r.km || window.XJRoads?.[r.code]?.km || 0),lake);
-          return {n:d.n,legs,lake,km};
+          const nalati=d.variant==='field' ? d.nt?.km || 0 : 0;
+          const km=rows.reduce((n,r)=>n+(r.km || window.XJRoads?.[r.code]?.km || 0),lake+nalati);
+          return {n:d.n,legs,lake,nalati,km};
         });
       },
+      mealId,
       mealKey(line,date) {
-        return window.XJWeek.read(line,date).map(d=>[d.n,d.origin,d.place,d.variant||'airport'].join('-')).join('/');
+        return window.XJWeek.read(line,date).map(mealId).join('/');
       },
       stayKey(line,date) {
         return window.XJWeek.read(line,date).slice(0,6).map(d=>d.place).join('/');
@@ -51,7 +55,7 @@
           B:[['old','museum','rest','east'],['lite','main'],['via','kurd'],['ski','forest'],['back']],
           C:[['go'],['go'],['village','short'],['go'],['back','mount']]
         }[line];
-        return days.every((d,i)=>typical[i].includes(d.variant))?'':days.map(d=>d.variant||'local').join('-');
+        return days.every((d,i)=>typical[i].includes(d.variant))?'':days.map(d=>routeKey(d)||'local').join('-');
       }
     });
     if (!$('day-cards')) return;
@@ -80,6 +84,10 @@
   const valid = (n,a,b) => Number.isInteger(n) && n>=a && n<=b;
   const waitList = [0,15,30,45,60,90,120,180];
   const terminalList = [90,120,150,180,210,240];
+  const grassChoices = {
+    bus:'区间车 · 班次待核', air:'空中草原 · 至游牧人家', airj:'空中草原 · 至天界台',
+    river:'河谷草原 · 至森林公园', riverd:'河谷草原 · 至代格拉斯'
+  };
   // Distances and winter driving allowances use the same reference points as trip.html#maps.
   // Each row gives origin, destination, kilometres, low/high minutes, and the route label.
   const roads = {
@@ -151,6 +159,7 @@
         start: isClock(item.start) ? item.start : '',
         next: item.next === true, daylight:item.daylight === true,
         fast:item.fast === true,
+        grass:typeof item.grass==='string' && Object.hasOwn(grassChoices,item.grass) ? item.grass : 'bus',
         variant:typeof item.variant === 'string' && /^[a-z]{1,12}$/.test(item.variant) ? item.variant : '',
         extra:waitList.includes(item.extra) ? item.extra : null,
         // Older saves filled 120 on every day, even when the user had not set a value.
@@ -233,7 +242,7 @@
             break;
           }
           if(startPlace!=='nalati') { city(); break; }
-          pick('雪场或草原','哈茵赛或草原，五人先选一项',{ski:'哈茵赛初级日场',field:'草原观景',rest:'镇上休整',early:'提前回伊宁'},
+          pick('雪场或草原','哈茵赛或草原，五人先选一项',{ski:'哈茵赛初级日场',field:'草原 · 选线或换乘',rest:'闭园或镇上休整',early:'提前回伊宁'},
             '五个人一辆车。若分组，只有一组随车。另一组先确认往返接驳和末班，约好游客中心会合。','次日预报转差，放弃游览，确认道路放行才走 M20 提前回伊宁。景区关闭时改在镇上。'); break;
         case 6:
           if(startPlace==='kurd'){
@@ -335,10 +344,13 @@
     d.place = to;
   }
   function drive(d,code,pause=0,note='',taxi=false) {
-    const [from,to,km,lo,hi,title] = roads[code];
+    const [from,to,baseKm,lo,hi,title] = roads[code];
+    const ski=code===7||code===27?window.XJNa?.roads?.[code===7?'vs':'sv']:null;
+    const km=ski?ski.m/1000:baseKm;
     const ride=taxi?d.ride:null;
-    const minutes = ride ?? (d.config.fast ? lo : hi);
-    const description = (ride!=null?'按机票页接驳 '+span(minutes)+'。地图以 '+km+' 公里参照路段独立试算。':
+    const minutes = ride ?? ski?.reserve ?? (d.config.fast && !d.nt ? lo : hi);
+    const description = (ski?forecastNote(ski):
+      ride!=null?'按机票页接驳 '+span(minutes)+'。地图以 '+km+' 公里参照路段独立试算。':
       km+' 公里，冬季行车留 '+span(minutes)+'。')+
       (pause ? '途中另留 '+pause+' 分钟休息，先找可用的服务区或停车场。' : '')+note;
     const row = add(d,(taxi?'打车 · ':'')+title,minutes+pause,description,'road',{code,km,pause,minutes,taxi});
@@ -494,6 +506,76 @@
       '，超过用车页约定的 D'+endDay()+' '+rental.dropoff+' 约 '+span(extra)+'。减点或重约，确认超时费。');
   }
 
+  function forecastNote(road) {
+    const sample=road.sample?'高德 12/31 '+road.sample+' 白天驾车预测':'导航参考';
+    return (road.m/1000).toFixed(1)+' 公里，'+sample+' '+road.min+' 分，冬季留 '+road.reserve+' 分。';
+  }
+  function startNalati(d) {
+    const key=d.variant==='ski'?'ski':d.config.grass;
+    const [route,end]=({air:['air','m'],airj:['air','j'],river:['river','f'],riverd:['river','d'],ski:['ski','s']})[key];
+    const label=key==='ski'?'哈茵赛滑雪':grassChoices[key].replace(' · ','');
+    const start=d.clock;
+    const href='trip.html?date='+plan.date+'&nt='+route+'&ntEnd='+end+(start<1440?'&ntStart='+start:'')+'#nalati';
+    d.nt={key,route,end,label,start,href};
+    if(route==='air')alertDay(d,'高德可算车程时也可能封路。12 月 31 日 10:05 景区通告称空中草原积雪，暂时无法安全通车。仅在出发当天确认放行后采用这组时间。');
+    d.title=label;
+    d.short=key==='ski'?'哈茵赛':route==='air'?'空中草原':'河谷草原';
+    d.backup='按通告和现场指引折返，不能自行掉头、绕过封路。停运就改选镇上休整。若 D6 天气转差，先核 M20 放行再决定是否提前回伊宁。';
+    if(start<600)alertDay(d,'早于冬季样本的 10:00。先核当日开放、入园和接驳时间。');
+    if(start>=1440)alertDay(d,'到达游客中心已跨日，不能沿用当天预约或地图出发时刻。请重排。');
+    else if(start>=900)alertDay(d,'到游客中心已是 '+clock(start,d.n)+'，先核最晚折返和返程日照。时间不够就取消。');
+  }
+  function driveGrass(d) {
+    const nt=d.nt, data=window.XJNa;
+    const seq=data?.lines?.[nt.route]?.seq||[];
+    const out=seq.slice(0,seq.indexOf(nt.end)+1);
+    const path=out.concat(out.slice(0,-1).reverse());
+    const legs=path.slice(1).map((to,i)=>{
+      const from=path[i],id=from+to;
+      return {from,to,id,road:data?.roads?.[id],outbound:i<out.length-1};
+    });
+    d.advice='自驾和包车都先报核载人数、四驱及雪地胎，核准入、停车和最晚回程。镇上往返游客中心的预留单列，另核实际里程。';
+    if(!legs.length || legs.some(({to,road})=>!data.names?.[to] || !road?.m || !road.reserve)) {
+      nt.unavailable=true;
+      carConflict(d,'缺少完整的草原往返数据，暂不排行车或计入里程。先到游客中心确认，不能按旧里程询价。');
+      meal(d,'游客中心午餐待定',45,'先备干粮，重新确认可以进入的区段。');
+      return;
+    }
+    const station=id=>data.names[id][0];
+    const short=nt.end===data.lines[nt.route].short;
+    d.cut=short?'只试排至'+station(nt.end)+'，能否在这里折返要听现场指引。时间不足就放弃入园。':
+      '只开放前段时可改为至'+station(data.lines[nt.route].short)+'，先问能否折返。两条草原线不串联。';
+    let metres=0;
+    for(const {from,to,id,road,outbound} of legs){
+      const km=road.m/1000, minutes=road.reserve;
+      const title=station(from)+' → '+station(to)+(outbound?'':' · 返程');
+      const row=add(d,title,minutes,forecastNote(road),'road',{nt:id,km,minutes});
+      metres+=road.m;
+      d.drive+=minutes;
+      d.roadTime+=minutes;
+      roadLight(d,row,'nalati','nalati');
+      if(!outbound)continue;
+      const [name,stay,note]=data.names[to];
+      if(stay)add(d,name+'停留',stay,note);
+      if(to===nt.end)meal(d,name+' · 自带简餐',45,
+        '在允许停留的区域吃饭取暖，这 45 分钟另计。'+(to==='j'?'折返早可回游客中心再吃。':'若不能停留，按指引提前返回再吃。'));
+    }
+    d.km=metres/1000;
+    add(d,'游客中心会合',15,'核对五人到齐和车辆状况，复查次日道路通行。');
+  }
+  function nalatiReturn(d) {
+    const nt=d.nt;
+    if(!nt||nt.unavailable)return;
+    nt.back=d.rows.findLast(r=>r.kind==='road').end;
+    nt.km=d.km;
+    nt.minutes=d.drive;
+    nt.margin=1050-nt.back;
+    const note='预计 '+clock(nt.back,d.n)+' 回游客中心，';
+    if(nt.margin<=0)alertDay(d,note+(nt.margin?'比本团 17:30 提醒线晚 '+span(-nt.margin):'正好 17:30，已无额外余量')+'。请提早折返、缩线或取消。');
+    else d.advice+=(d.advice?' ':'')+note+'距本团 17:30 提醒线还余 '+span(nt.margin)+'。实际按当日放行和收车时间调整。';
+    const sunset=light('nalati',d.n)?.set;
+    if(sunset!=null&&d.clock+30>sunset)alertDay(d,'按回镇另留 30 分钟算，预计晚于当地日落 '+hhmm(sunset)+'。请缩短游览或取消，不赶夜路。');
+  }
   function routeB(d) {
     const v = d.variant;
     switch(d.n) {
@@ -563,20 +645,31 @@
           drive(d,20,45,'途中休息含午餐，先问补给点。');
           add(d,'入住伊宁',40,'确认能否提前还车和是否有费用变化，默认仍按 D6 还车。');break;
         }
-        if(v==='rest') {inTown(d);break;}
+        if(v==='rest') {
+          d.title='留在那拉提镇，取消入园与雪课';d.short='镇上休整';
+          inTown(d);break;
+        }
         add(d,'镇上到游客中心，核预约',30,'实际按酒店定位。先问车牌、线路开放、接驳和返程末班。');
+        if(v==='ski'||d.config.grass!=='bus')startNalati(d);
         if(v==='ski') {
-          drive(d,7,0,'含景区内部道路。私家车获准才开，换乘需重算。');
+          d.advice='M07 和 M27 保留 12/30 普通导航样本。这里按冬季预留试排，接驳时刻和费用另问。自驾、包车均须先确认准入与停车。';
+          drive(d,7,0,'只在车辆获准时自驾。改乘接驳要另计排队和车程。');
           add(d,'领雪具，核对教练和集合点',45,'哈茵赛在景区内，别导航至机场旁雪场。头盔和护具单独核实。');
           add(d,'初级双板团体课',120,'有符合水平的四至五人班且预约成功才上课。700 元/人只含初级日票、双板套装、两小时教学。');
           meal(d,'午餐和休息，五人碰头',45,'提前约雪具大厅或游客中心，分组时再核接驳末班。');
           add(d,'还雪具，确认人数',30,'先清点证件和手套，最后一人归队后离开。');
-          drive(d,27,0,'按实际开放的内部道路或接驳返回。');
+          drive(d,27,0,'先核返程末班和接驳点，不能按驾车时间赶车。');
+        } else if(d.nt) {
+          driveGrass(d);
         } else {
-          add(d,'开放草原线路往返',150,'空中或河谷草原二选一。这里只留 150 分钟，含等车与游览。实际车程待核，时间紧就缩短站序。');
+          d.title='草原区间车 · 待核班次';d.short='草原换乘';
+          d.advice='先问当天开放的站点、首末班和等车时间。区间车行程单独估，不计自驾里程。';
+          if(d.clock<600||d.clock>=900)alertDay(d,'先查当天区间车售检票和末班，不能按自驾车程赶换乘。');
+          add(d,'开放草原区间车往返',150,'空中或河谷草原二选一。试留 150 分钟等车与游览，实际班次、停靠和用时待核。');
           meal(d,'午餐和休息',60,'提前备餐，不假设景区餐厅营业。');
           add(d,'游客中心会合',30,'确认人齐后再回镇上。');
         }
+        nalatiReturn(d);
         add(d,'回镇上，查次日返程',30,'查 S12 和 218 国道沿线路况。');
         break;
       case 6:
@@ -767,6 +860,7 @@
     const v=d.config;
     const text = d.n===1 ? '最晚落地' : d.n===7 ? '最早起飞' : d.n===2 ? '取车或接车' : '早餐后开始';
     const choice = flight ? '' : '<label class="wide-choice">当天走法<select data-field="variant">'+selectOptions(d.choices,d.variant)+'</select></label>';
+    const grass = d.variant==='field' ? '<label class="wide-choice">草原线路或换乘<select data-field="grass">'+selectOptions(grassChoices,v.grass)+'</select></label>' : '';
     const time = '<label>'+text+'<input type="time" data-field="start" value="'+hhmm(d.start)+'" required></label>';
     const extraType = flight ? '另加等车和步行' : d.lake ? '东门排队及手续' : '额外等候';
     const delay = '<label>'+extraType+'<select data-field="extra">'+selectOptions(optionsFromNumbers(waitList),d.extra)+'</select></label>';
@@ -774,9 +868,9 @@
     const check = (key,label,value) => '<label><input type="checkbox" data-field="'+key+'"'+(value?' checked':'')+'>'+label+'</label>';
     const tomorrow = d.n===1 ? check('next','次日（'+date(2)+'）落地',d.start>=1440) : '';
     const waitSun = !flight && light(d.origin,d.n) ? check('daylight','等日出再开始',v.daylight) : '';
-    const road = d.roadTime && d.ride==null ? check('fast','车程试用冬季预留下限',v.fast) : '';
+    const road = d.roadTime && d.ride==null && !d.nt ? check('fast','车程试用冬季预留下限',v.fast) : '';
     const reset = '<button type="button" data-reset="'+d.n+'">恢复当天</button>';
-    return '<div class="controls" role="group" aria-label="调整 D'+d.n+' 的安排">'+choice+time+(d.blocked?'':delay+terminal)+
+    return '<div class="controls" role="group" aria-label="调整 D'+d.n+' 的安排">'+choice+grass+time+(d.blocked?'':delay+terminal)+
       '<div class="control-extra">'+tomorrow+waitSun+road+reset+'</div></div>';
   }
   function lakeLimit(d) {
@@ -804,6 +898,7 @@
   function eventHTML(d,row) {
     const drive = XJWeek.roadParam(d.n,row);
     const source = row.code ? link('maps.html?line='+plan.line+'&amp;date='+plan.date+(drive?'&amp;drive='+drive:'')+'#'+byID(row.code),byID(row.code)+' ↗') :
+      row.nt ? link(esc(d.nt.href.replace('#nalati','&ntLeg='+row.nt+'#nalati')),'草原详图 ↗') :
       row.log && d.lake.enter<1440 ? link('trip.html?date='+plan.date+'&amp;lake='+d.lake.enter+'&amp;pace='+
         Number(d.variant==='lite')+'&amp;moon='+Number(d.variant==='moon')+'#sayram','环湖详图 ↗') :
       row.kind==='flight' ? link('flights.html?date='+plan.date,'核对航班 ↗') :
@@ -834,8 +929,9 @@
       put('最早起飞',clock(d.start,7)); put('预计离店',d.blocked?'需改签或重排':clock(d.departHotel,7));
     } else {
       put('早餐后开始',clock(d.actual,d.n));
-      if(d.drive) put('分段行车 · '+Number(d.km.toFixed(1))+' 公里',span(d.drive));
+      if(d.drive) put((d.nt?.route==='ski'?'雪场往返参考':'分段行车')+' · '+Number(d.km.toFixed(1))+' 公里',span(d.drive));
       if(d.lake) { put('东门 → 南门',clock(d.lake.enter,d.n)+' → '+clock(d.lake.leave,d.n)); put('预计回到伊宁',clock(d.lake.back,d.n)); }
+      else if(d.nt&&!d.nt.unavailable) put('游客中心出发 → 回到中心',clock(d.nt.start,d.n)+' → '+clock(d.nt.back,d.n));
       else put('预计结束',clock(d.end,d.n));
     }
     if(d.taxi) put('打车行驶',span(d.taxi));
@@ -850,11 +946,12 @@
     const source = flight ? '<p class="muted">'+(d.config.start ? '手动覆盖航班时刻，点“恢复当天”重新读取。' : esc(flights.source)+'。修改时间后以本页手填为准。')+airNote+
       (d.n===7 && !d.blocked && d.config.terminal!=null?'提前量按本页所选，点“恢复当天”取消覆盖。':'')+'</p>' :
       '<p class="muted">早餐安排在开始前 45 分钟。'+(d.n===2 && isClock(rental?.pickup) ? '取车时刻默认读自用车页。' : '')+
-      '车程按冬季预留'+(d.config.fast?'下限试算，不能按此赶路。':'上限试排。')+'行车时间不含休息和游览。</p>';
+      (d.nt?'车程按那拉提详图的冬季预留试排，17:30 是本团提醒线，实际以当日开放、收车和放行为准。':
+        '车程按冬季预留'+(d.config.fast?'下限试算，不能按此赶路。':'上限试排。'))+'行车时间不含休息和游览。</p>';
     const warnings = d.alerts.length ? '<div class="issues warn" role="status"><ul>'+d.alerts.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>' : '';
     const advice = d.advice ? '<div><h3>出发前先核对</h3><p>'+d.advice+'</p></div>' : '';
     const condition = d.choices[d.variant] ? ' · '+d.choices[d.variant] : '';
-    const localLink = d.points.has('nalati') ? link('trip.html#nalati','那拉提冬季换乘') : d.points.has('kurd') ? link('maps.html#M04','中沟准入和换乘') : '';
+    const localLink = d.points.has('nalati') ? link(esc(d.nt?.href||'trip.html#nalati'),d.nt?'那拉提分段详图':'那拉提冬季换乘') : d.points.has('kurd') ? link('maps.html#M04','中沟准入和换乘') : '';
     return '<article id="d'+d.n+'" class="panel day-card" aria-labelledby="day-title-'+d.n+'"'+(d.n===active ? '' : ' hidden')+'>'+
       '<header class="day-head"><div><div class="eyebrow">D'+d.n+' · '+date(d.n)+' '+weekday(d.n)+condition+'</div><h2 id="day-title-'+d.n+'">'+d.title+'</h2></div><span class="pill">'+endName(d)+'</span></header>'+
       controlHTML(d)+source+summaryHTML(d)+(d.lake ? lakeLimit(d) : '')+warnings+
@@ -904,6 +1001,7 @@
   function dayText(d,detail) {
     const pieces=['D'+d.n+' · '+date(d.n)+' '+weekday(d.n)+' · '+d.title+' · '+endName(d)];
     if(d.variant) pieces.push(d.choices[d.variant]);
+    if(d.nt&&!d.nt.unavailable)pieces.push('游客中心 '+clock(d.nt.start,d.n)+' 出发，预计 '+clock(d.nt.back,d.n)+' 返回。先核当日放行和最晚折返。');
     if(d.lake) pieces.push('团内出园判断 · '+hhmm(d.lake.inBy)+' 前从东门开出，'+hhmm(d.lake.outBy)+' 前出南门。实际按日照、管制和路况调整。');
     if(detail) {
       for(const row of d.rows) {
@@ -942,6 +1040,8 @@
       store.next=input.checked;
     } else if(key==='variant') {
       store.variant=input.value;
+    } else if(key==='grass'&&d.variant==='field'&&Object.hasOwn(grassChoices,input.value)) {
+      store.grass=input.value;
     } else if(['extra','terminal'].includes(key)) {
       store[key]=Number(input.value);
       if(key==='terminal')store.terminalSet=true;

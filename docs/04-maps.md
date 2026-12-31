@@ -107,7 +107,56 @@ M35 到达口进城与 M05 去机场分开计算，实际按指定上车点重�
 
 [12 月 30 日景区日报](https://www.sina.cn/news/detail/5381765892150657.html)记录当日两条草原线均全开且要求雪地胎，区间车 10:00–18:00 售检票、终点站 19:30 收车，哈茵赛 17:30 停魔毯和索道。当天允许两驱不能外推到春节。遇[降雪停运](https://www.sina.cn/news/detail/5371261859398814.html)，先看[景区新通告](https://www.sina.cn/media/2043882691)。自驾、区间车、索道、雪场要分别问，不自行绕行。
 
-当前图按游览顺序展示草原各站。中途折返、停留和 15:00 后晚到提醒为本团预案。草原里程和白天车程待逐段核实，未用直线距离或去程翻倍估算。
+**看当天公告再导航。** [12 月 31 日 10:05 的景区情况](https://www.sina.cn/news/detail/5382128456175383.html)与前一天不同。空中草原因积雪暂时无法安全通车，河谷全线和滑雪场道路当时可通。区间车售检票时间为 10:00–18:00，终点站 19:30 收车。哈茵赛日场 10:00–18:00，夜场暂停，魔毯和索道停运时间写为 19:00。设备停运时刻与日场结束时间要分开看。高德同日仍能预测空中草原车程，可见导航有结果也要服从景区管制。当天允许两驱的路段不能外推到春节。
+
+#### 10:30 在游客中心出发，五个人只选一条
+
+门票查验、从镇上到游客中心的路程放在 10:30 前。[D5 时间表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=B#d5)先选「草原 · 选线或换乘」，再选通行范围。表中停留仅计去程，草原最远一站另留 45 分钟吃自带简餐，原路返程不重复游览。若停留区关闭，按工作人员指引提前返回。17:30 是本团复核返程的提醒时间。出发晚了，先重算剩余白天和开放时段。
+
+| 打开地图 | 合计里程 | 高德净行车 | 冬季行车预留 | 停留和午餐 | 预计回游客中心 |
+|---|---:|---:|---:|---:|---:|
+| [河谷至森林公园](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=river&ntEnd=f#nalati) | 38.0 km | 56 分 | 130 分 | 105＋45 分 | 15:10 |
+| [河谷至代格拉斯](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=river&ntEnd=d#nalati) | 27.5 km | 40 分 | 100 分 | 70＋45 分 | 14:05 |
+| [空中至游牧人家](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=air&ntEnd=m#nalati) | 42.1 km | 71 分 | 140 分 | 70＋45 分 | 14:45 |
+| [空中至天界台](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=air&ntEnd=j#nalati) | 21.5 km | 38 分 | 70 分 | 20＋45 分 | 12:45 |
+| [哈茵赛日场](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html?nt=ski&ntEnd=s#nalati) | 6.5 km | 12 分 | 30 分 | 240 分含午餐 | 15:00 |
+
+- [12 月 11 日空中草原的情况](https://www.sina.cn/news/detail/5374909169533050.html)是区间车、自驾均只能到天界台。[12 月 14 日的河谷草原](https://www.sina.cn/news/detail/5376336384231565.html)因代格拉斯至森林公园风吹雪，只到代格拉斯。两处仅供模拟，能否折返、在哪里调头要听现场指挥。公示中盘龙谷道季节性封闭，雪莲谷已暂停售票，都不纳入冬季自驾。
+- 空中线在天界台、天牧台、游牧人家分别留 20、15、35 分钟。河谷依次留 15、15、15、25、35 分钟。哈茵赛留 45 分领雪具、120 分团课、45 分午餐和 30 分还装备。课时和班次要预约确认。
+- 区间车按公示站序辨认方向。自驾能否到达每一处需另问，区间车班次、停靠和等候时间不能套用下表。若雪场仅允许换乘，原车停在指定区域，雪场往返不计入自驾油费。
+
+#### 导航点怎么选
+
+[游客中心](https://www.amap.com/place/B0JD1C6VQO)与 [哈茵赛滑雪度假区](https://www.amap.com/place/B0J3VSW3WJ)沿用 M07、M27 的地点。高德接入游客中心的去程起点和返程终点相隔约 220 米。两者之间的接驳没有计入里程。先把接送位置和集合点约清楚。空中线标记 [天界台](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E5%A4%A9%E7%95%8C%E5%8F%B0)、[天牧台](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E5%A4%A9%E7%89%A7%E5%8F%B0)和 [游牧人家](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E6%B8%B8%E7%89%A7%E4%BA%BA%E5%AE%B6)，只在获准停靠的路边和停车区下车。
+
+河谷线按 [塔吾萨尼](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E5%A1%94%E5%90%BE%E8%90%A8%E5%B0%BC)、[乌孙古迹](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E4%B9%8C%E5%AD%99%E5%8F%A4%E8%BF%B9)、[依提根塞停车场](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E4%BE%9D%E6%8F%90%E6%A0%B9%E5%A1%9E%E5%81%9C%E8%BD%A6%E5%9C%BA)、[代格拉斯东侧地上停车场](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E4%BB%A3%E6%A0%BC%E6%8B%89%E6%96%AF-%E4%B8%9C%E4%BE%A7%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA)、[森林公园服务站](https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%20%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD%E6%9C%8D%E5%8A%A1%E7%AB%99)定位。森林公园有多个检索结果，选的是代格拉斯以东、近景区东门的服务站。它是按站序选取的参照点，实际折返点待景区确认。代格拉斯停车场不等于区间车停车场。地图所列为道路可接近处，部分位置与景点标记有约一二百米偏移，步行时间另留。
+
+#### 18 段高德白天预测
+
+2026 年 12 月 31 日用 EgoLite 核对高德「未来用时」，北京时间，去回程分开查。每行时刻为独立的白天采样时刻。调整地图出发时间只影响本团排程。链接会重查道路，预测和管制都可能改变。每对往返取较慢方向的 1.5 倍，向上取整到 5 分钟，至少留 10 分钟。哈茵赛沿用每程 15 分钟。均为本团自设的冬季预留，不保证能通行。
+
+| 编号 | 驾车方向 | 采样出发 | 高德路线和车程 | 冬季每程 |
+|---|---|---|---|---:|
+| N01 | 游客中心 → 天界台 | 10:30 | [10,758 米 · 21 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&flat=43.319864&flon=84.029772&fid=B0JD1C6VQO&fpoitype=070201&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E5%A4%A9%E7%95%8C%E5%8F%B0&dlat=43.266250&dlon=84.020802&policy=1) | 35 分 |
+| N02 | 天界台 → 天牧台 | 11:30 | [4,451 米 · 8 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E5%A4%A9%E7%95%8C%E5%8F%B0&flat=43.266250&flon=84.020802&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A4%A9%E7%89%A7%E5%8F%B0&dlat=43.234161&dlon=83.992263&policy=1) | 15 分 |
+| N03 | 天牧台 → 游牧人家 | 12:15 | [5,877 米 · 11 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A4%A9%E7%89%A7%E5%8F%B0&flat=43.234161&flon=83.992263&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E6%B8%B8%E7%89%A7%E4%BA%BA%E5%AE%B6&dlat=43.210141&dlon=83.942465&policy=1) | 20 分 |
+| N04 | 游牧人家 → 天牧台 | 13:30 | [5,877 米 · 8 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E6%B8%B8%E7%89%A7%E4%BA%BA%E5%AE%B6&flat=43.210141&flon=83.942465&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A4%A9%E7%89%A7%E5%8F%B0&dlat=43.234161&dlon=83.992263&policy=1) | 20 分 |
+| N05 | 天牧台 → 天界台 | 14:00 | [4,452 米 · 6 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A4%A9%E7%89%A7%E5%8F%B0&flat=43.234161&flon=83.992263&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E5%A4%A9%E7%95%8C%E5%8F%B0&dlat=43.266250&dlon=84.020802&policy=1) | 15 分 |
+| N06 | 天界台 → 游客中心 | 14:30 | [10,697 米 · 17 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E5%A4%A9%E7%95%8C%E5%8F%B0&flat=43.266250&flon=84.020802&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&dlat=43.319864&dlon=84.029772&did=B0JD1C6VQO&dpoitype=070201&policy=1) | 35 分 |
+| N07 | 游客中心 → 塔吾萨尼 | 10:30 | [3,904 米 · 8 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&flat=43.319864&flon=84.029772&fid=B0JD1C6VQO&fpoitype=070201&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A1%94%E5%90%BE%E8%90%A8%E5%B0%BC&dlat=43.307878&dlon=84.061768&policy=1) | 15 分 |
+| N08 | 塔吾萨尼 → 乌孙古迹 | 11:00 | [2,408 米 · 3 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A1%94%E5%90%BE%E8%90%A8%E5%B0%BC&flat=43.307878&flon=84.061768&dname=%E4%B9%8C%E5%AD%99%E5%8F%A4%E8%BF%B9&dlat=43.304029&dlon=84.091112&policy=1) | 10 分 |
+| N09 | 乌孙古迹 → 依提根塞 | 11:30 | [3,189 米 · 4 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%B9%8C%E5%AD%99%E5%8F%A4%E8%BF%B9&flat=43.304029&flon=84.091112&dname=%E4%BE%9D%E6%8F%90%E6%A0%B9%E5%A1%9E%E5%81%9C%E8%BD%A6%E5%9C%BA&dlat=43.299933&dlon=84.124196&policy=1) | 10 分 |
+| N10 | 依提根塞 → 代格拉斯 | 12:00 | [4,290 米 · 6 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%BE%9D%E6%8F%90%E6%A0%B9%E5%A1%9E%E5%81%9C%E8%BD%A6%E5%9C%BA&flat=43.299933&flon=84.124196&dname=%E4%BB%A3%E6%A0%BC%E6%8B%89%E6%96%AF-%E4%B8%9C%E4%BE%A7%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA&dlat=43.300222&dlon=84.170072&policy=1) | 15 分 |
+| N11 | 代格拉斯 → 森林公园 | 12:45 | [5,238 米 · 9 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%BB%A3%E6%A0%BC%E6%8B%89%E6%96%AF-%E4%B8%9C%E4%BE%A7%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA&flat=43.300222&flon=84.170072&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD%E6%9C%8D%E5%8A%A1%E7%AB%99&dlat=43.291380&dlon=84.228391&policy=1) | 15 分 |
+| N12 | 森林公园 → 代格拉斯 | 13:45 | [5,238 米 · 7 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E8%8D%89%E5%8E%9F-%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD%E6%9C%8D%E5%8A%A1%E7%AB%99&flat=43.291380&flon=84.228391&dname=%E4%BB%A3%E6%A0%BC%E6%8B%89%E6%96%AF-%E4%B8%9C%E4%BE%A7%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA&dlat=43.300222&dlon=84.170072&policy=1) | 15 分 |
+| N13 | 代格拉斯 → 依提根塞 | 14:00 | [4,290 米 · 7 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%BB%A3%E6%A0%BC%E6%8B%89%E6%96%AF-%E4%B8%9C%E4%BE%A7%E5%9C%B0%E4%B8%8A%E5%81%9C%E8%BD%A6%E5%9C%BA&flat=43.300222&flon=84.170072&dname=%E4%BE%9D%E6%8F%90%E6%A0%B9%E5%A1%9E%E5%81%9C%E8%BD%A6%E5%9C%BA&dlat=43.299933&dlon=84.124196&policy=1) | 15 分 |
+| N14 | 依提根塞 → 乌孙古迹 | 14:15 | [3,189 米 · 4 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%BE%9D%E6%8F%90%E6%A0%B9%E5%A1%9E%E5%81%9C%E8%BD%A6%E5%9C%BA&flat=43.299933&flon=84.124196&dname=%E4%B9%8C%E5%AD%99%E5%8F%A4%E8%BF%B9&dlat=43.304029&dlon=84.091112&policy=1) | 10 分 |
+| N15 | 乌孙古迹 → 塔吾萨尼 | 14:30 | [2,408 米 · 3 分](https://www.amap.com/ssr/dir?type=0&fname=%E4%B9%8C%E5%AD%99%E5%8F%A4%E8%BF%B9&flat=43.304029&flon=84.091112&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A1%94%E5%90%BE%E8%90%A8%E5%B0%BC&dlat=43.307878&dlon=84.061768&policy=1) | 10 分 |
+| N16 | 塔吾萨尼 → 游客中心 | 14:45 | [3,843 米 · 5 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA-%E5%A1%94%E5%90%BE%E8%90%A8%E5%B0%BC&flat=43.307878&flon=84.061768&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&dlat=43.319864&dlon=84.029772&did=B0JD1C6VQO&dpoitype=070201&policy=1) | 15 分 |
+| N17 | 游客中心 → 哈茵赛 | 10:30 | [3,285 米 · 7 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&flat=43.319864&flon=84.029772&fid=B0JD1C6VQO&fpoitype=070201&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E5%93%88%E8%8C%B5%E8%B5%9B%E6%BB%91%E9%9B%AA%E5%BA%A6%E5%81%87%E5%8C%BA&dlat=43.299825&dlon=84.045825&did=B0J3VSW3WJ&dpoitype=080106&policy=1) | 15 分 |
+| N18 | 哈茵赛 → 游客中心 | 14:45 | [3,224 米 · 5 分](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E5%93%88%E8%8C%B5%E8%B5%9B%E6%BB%91%E9%9B%AA%E5%BA%A6%E5%81%87%E5%8C%BA&flat=43.299825&flon=84.045825&fid=B0J3VSW3WJ&fpoitype=080106&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&dlat=43.319864&dlon=84.029772&did=B0JD1C6VQO&dpoitype=070201&policy=1) | 15 分 |
+
+新样本与 12 月 30 日的普通导航均保留。D5 按白天样本单独试算，哈茵赛往返仅在确认允许自驾并手动勾选时计入燃油。地图线形按高德分段道路简化，地形采用 [Mapzen Terrarium](https://registry.opendata.aws/terrain-tiles/) 第 9 级约 220 米格网和[来源署名](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)，仅供辨向。
 
 ## C · 阿勒泰与禾木
 

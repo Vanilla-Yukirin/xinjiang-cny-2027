@@ -78,15 +78,26 @@ footer p+p{margin-top:8px}
 @media print{
  @page{margin:12mm;size:A4}
  *{print-color-adjust:exact}
- body{font-size:10.5pt;background:white}
+ body{font-size:10pt;line-height:1.42;background:white}
+ h1,h2{margin:4px 0;font-size:16pt}
+ h3{margin:8px 0 5px;font-size:12pt}
+ .warn,.notes{padding:7px 10px;margin:7px 0}
+ .schedule{margin:7px 0}
+ .route-grid,.halves{gap:10px}
+ figcaption{padding:6px 8px}
+ footer{margin-block:7px}
+ figure svg{max-height:76mm}
+ .route-grid>figure:only-child svg{max-height:67mm}
+ aside{padding:10px}
+ section{margin-bottom:0}
  main,footer{width:100%}
  nav,.edges,.cite{display:none}
  header{padding:20px}
  section{break-before:page;border:0;padding:0}
  .route-grid{grid-template-columns:1fr 1fr}
  .halves{grid-template-columns:1fr 1fr;break-inside:avoid}
- .schedule li{grid-template-columns:80px 1fr;padding:5px 0}
- .stop b{font-size:12pt}
+ .schedule li{grid-template-columns:83px 1fr;padding:3px 0}
+ .stop b{font-size:11pt}
  .stop p,.notes p,.hint,figcaption,figcaption p,small{font-size:10pt}
  h2,h3{break-after:avoid}
  .warn,.notes,figure,aside,tr{break-inside:avoid}
@@ -156,8 +167,20 @@ footer p+p{margin-top:8px}
       '<tbody><tr><td>东门</td><td>—</td><td>—</td><td>—</td><td>'+clock(d.n,enter)+'</td></tr>'+stops+'</tbody></table>'+
       '<p class="hint">按站名查看高德。未停留的岸线仅经过，临时关停由景区安排。不可上冰或下水。</p></div></div>';
   }
+  function grassMap(d){
+    const t=d.nt;
+    if(!t||t.unavailable||!window.XJNa?.picture)return '';
+    const panels=['去程','返程'].map((label,i)=>{
+      const art=XJNa.picture(t.route,t.end,'',i===1);
+      return '<figure>'+art+'<figcaption><b>'+escape(t.label)+' · '+label+'</b><p>12 月 31 日白天驾车预测。实际行程按上表的冬季预留。</p></figcaption></figure>';
+    });
+    return '<h3 id="nalati">那拉提 · 从游客中心往返</h3><p class="hint">先核当日放行、停车和返程时间。'+
+      (t.route==='ski'?'图示为能驾车到达时的路线，换乘班次与用时另核。':'只在指定区域停靠，听从现场指挥折返。')+
+      link(t.href,'查看站点和景区公告 ↗')+'</p><div class="route-grid">'+panels.join('')+'</div>';
+  }
   function entry(d,row){
     const source=row.code?'<span class="route">'+jump('d'+d.n+routeCode(row.code),routeCode(row.code)+' ↓')+'</span>':
+      row.nt&&window.XJNa?.picture?'<span class="route">'+jump('nalati','草原详图 ↓')+' · '+link(XJNa.nav(row.nt[0],row.nt[1]),'高德 ↗')+'</span>':
       row.log?'<span class="route">'+jump('lake','环湖站序 ↓')+'</span>':'';
     const caution=row.caution?'<p class="caution">'+escape(row.caution)+'</p>':'';
     const end=row.start===row.end?'':'<small>至 '+clock(d.n,row.end)+'</small>';
@@ -169,7 +192,7 @@ footer p+p{margin-top:8px}
     const lakeRow=d.rows.find(row=>row.log);
     const routeMaps=d.rows.filter(r=>r.code).map(r=>figure(d,r)).join('');
     const action=d.variant?d.choices[d.variant]:'';
-    const detail=d.points.has('nalati')?link('trip.html#nalati','那拉提开放条件'):'';
+    const detail=d.points.has('nalati')?link(d.nt?.href||'trip.html#nalati','那拉提开放条件'):'';
     return '<section id="d'+d.n+'"><div class="top"><div class="when">D'+d.n+'　'+day(d.n)+' · '+weekday(d.n)+'</div><div class="stay">'+escape(d.overnight)+'</div></div>'+
       '<h2>'+escape(d.title)+'</h2><p>'+(action?escape(action)+' · ':'')+clock(d.n,d.rows[0].start)+' – '+clock(d.n,d.end)+
       (d.drive?'　行车 '+d.km.toFixed(1)+' km · '+fmt(d.drive):'')+(d.taxi?'　接驳 '+fmt(d.taxi):'')+'</p>'+
@@ -177,7 +200,7 @@ footer p+p{margin-top:8px}
       '<ol class="schedule">'+d.rows.map(r=>entry(d,r)).join('')+'</ol>'+
       '<div class="notes">'+(d.advice?'<p><b>出发前</b>'+escape(d.advice)+'</p>':'')+
       '<p><b>来不及</b>'+escape(d.cut)+'</p><p><b>临时变化</b>'+escape(d.backup)+'</p></div>'+
-      (lakeRow?lake(d,lakeRow):'')+(routeMaps?'<h3>沿途道路</h3><div class="route-grid">'+routeMaps+'</div>':'')+
+      (lakeRow?lake(d,lakeRow):'')+grassMap(d)+(routeMaps?'<h3>沿途道路</h3><div class="route-grid">'+routeMaps+'</div>':'')+
       '<div class="edges">'+jump('help','↑ 电话')+detail+link('days.html'+query()+'#d'+d.n,'在线调整 ↗')+
       (d.n<7?jump('d'+(d.n+1),'D'+(d.n+1)+' →'):jump('top','回顶部 ↑'))+'</div></section>';
   }
@@ -231,4 +254,8 @@ footer p+p{margin-top:8px}
   }
   byID('travel-file').addEventListener('click',prepare);
   byID('travel-preview').addEventListener('click',prepare);
+  if(window.XJWeek && window.XJFigure && window.XJContacts && window.XJLakeCard && window.XJNa?.picture){
+    byID('file-status').textContent='仅在本机生成，含所选日期和行程，不含账本或订单。分享前请核对。';
+    byID('travel-preview').hidden=byID('travel-file').hidden=false;
+  }
 })();

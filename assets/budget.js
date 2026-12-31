@@ -56,8 +56,15 @@
   let view, ledgers, result, pendingImport, activePlan;
 
   // A one-day charter changes the vehicle at the lake, not the D4–6 rental.
-  function ticketVehicle(group,mode,layout){
-    return (group!=='lake' && mode==='mixed'?'self':mode)+'|'+layout;
+  function ticketVehicle(group,mode,layout,entry){
+    const visit=entry&&group.startsWith('valley')?'|'+entry:'';
+    return (group!=='lake' && mode==='mixed'?'self':mode)+'|'+layout+visit;
+  }
+  function unavailableFares(r){
+    if(r.noVisit||r.forest) return Object.keys(travel).filter(k=>k!=='skip'&&!(r.forest&&!r.noVisit&&k==='custom'));
+    if(r.skiVisit) return ['sky','river','lift','skip'];
+    if(!r.grass) return [];
+    return r.grass==='bus'?['free','skip']:['sky','river','lift','skip'];
   }
   function loadTicketVehicles(raw,b){
     const stamps={};
@@ -69,7 +76,7 @@
     }catch{}
     for(const [key,group] of Object.entries(ticketGroups)){
       const stamp=raw?.ticketVehicles?.[group];
-      if(typeof stamp==='string' && /^(?:(?:self|mixed|charter)\|(?:232|223|222|unknown)|review)$/.test(stamp)) stamps[group]=stamp;
+      if(typeof stamp==='string' && /^(?:(?:self|mixed|charter)\|(?:232|223|222|unknown)(?:\|(?:ski|bus|airj?|riverd?))?|review)$/.test(stamp)) stamps[group]=stamp;
       else if(key==='valleyFare'?b.confirmed:cents(b.values[key])!==null){
         stamps[group]=previous?ticketVehicle(group,previous[1],previous[2]):'review';
       }
@@ -80,15 +87,15 @@
     if(r.line!=='B') return [];
     const groups=[];
     if(!r.noLake) groups.push('lake');
-    if(!r.noVisit){
+    if(!r.noVisit&&!unavailableFares(r).includes(b.valley)){
       if(b.valley==='custom') groups.push(r.forest?'forestPrice':'valleyPrice');
       else if(!r.forest && own(rides,b.valley) && b.confirmed) groups.push('valleyFare');
     }
-    return groups.filter(group=>b.ticketVehicles[group] && b.ticketVehicles[group]!==ticketVehicle(group,b.mode,r.layout));
+    return groups.filter(group=>b.ticketVehicles[group] && b.ticketVehicles[group]!==ticketVehicle(group,b.mode,r.layout,r.entry));
   }
   function recordTicket(b,key,confirm=false){
     if(!b.ticketVehicles||!own(ticketGroups,key)) return;
-    const group=ticketGroups[key],stamp=ticketVehicle(group,b.mode,activePlan.layout);
+    const group=ticketGroups[key],stamp=ticketVehicle(group,b.mode,activePlan.layout,activePlan.entry);
     const old=b.ticketVehicles[group];
     // A partly edited old quote still needs review, even if the vehicle is changed back.
     b.ticketVehicles[group]=!confirm && old && old!==stamp?'review':stamp;
@@ -180,10 +187,18 @@
       if(d4.variant==='direct') notices.push('D4 直达那拉提，不计天鹅泉。');
       if(d5.variant==='early') notices.push('D5 提前回伊宁，核对第二晚住宿、景区和雪课退改。');
       if(d5.variant==='rest'&&!town&&!stop) notices.push('D5 留在住处，暂不计原景区和雪课。');
-      if(d5.variant==='field') notices.push('D5 改游草原，原滑雪费用暂不计。');
+      if(d5.variant==='field'){
+        r.grass=d5.nt?.key||'bus';
+        r.visit=d5.nt?.label||'草原区间车';
+        notices.push('D5 改游草原，原滑雪费用暂不计。'+(d5.nt?.unavailable?'里程不完整，请先复核草原线路和报价。':d5.nt?
+          r.visit+'往返计入车辆里程，核实入园条件和包价。':'换乘区间车，车停指定区域，核实车票、停车和接送。'));
+      }
+      r.skiVisit=!noSki&&!noVisit&&!forest;
+      if(r.skiVisit) r.visit='哈茵赛';
+      r.entry=r.skiVisit?'ski':r.grass;
       // Preserve existing v1 loss keys for the original east/forest branches.
       key=(east?'E':'')+(noLake?'L':'')+(forest?'F':town?'T':noSwan?'D':'')+(noSki?'R':'')+
-        (d5.variant==='early'?'A':d5.variant==='field'?'G':d5.variant==='rest'?'N':'')+(d3.variant==='moon'?'M':'');
+        (d5.variant==='early'?'A':d5.variant==='field'?'G'+(d5.nt?.key||''):d5.variant==='rest'?'N':'')+(d3.variant==='moon'?'M':'');
     }
     if(blocked){
       key+='Z';
@@ -198,14 +213,17 @@
     if(r.blocked) warnings.push(r.returnNote);
     for(const group of review){
       if(group==='lake') warnings.push('请按当前用车重新核对赛湖门票、车辆费和包价已含项目。');
-      else warnings.push('请按当前用车重新核对'+(r.forest?'库尔德宁':'那拉提')+'车辆准入、优惠和换乘费。');
+      else warnings.push('请按当前用车和线路重新核对'+(r.forest?'库尔德宁':'那拉提')+'车辆准入、优惠和换乘费。');
     }
+    if(r.skiVisit && unavailableFares(r).includes(b.valley)) warnings.push('D5 去哈茵赛，请核准免票自驾或手填雪场进出费用。若不进景区或改去草原，请先改七天表。');
     if(!r.key) return warnings;
     if(r.noMixed && b.mode==='mixed') warnings.push((r.east?'D2 已开到东门':'D3 取消环湖')+'，请把单日包车改成全程自驾或全程包车。');
     if(r.noSwan && b.swan!=='skip') warnings.push('D4 不经过天鹅泉，请把购票方式改为“本次不去”。');
     if(r.forest && !r.noVisit && !['custom','skip'].includes(b.valley)) warnings.push('改走库尔德宁，请选择手填森林费用或本次不进景区。');
     if(r.forest && !r.noVisit && b.valley==='custom' && cents(b.values.forestPrice)===null) warnings.push('库尔德宁需另核门票和换乘总价。');
     if(r.noVisit && b.valley!=='skip') warnings.push('本次不进'+(r.forest?'库尔德宁':'那拉提')+'景区，请核对退改并选择不去。');
+    if(r.grass && unavailableFares(r).includes(b.valley)) warnings.push(r.grass==='bus'?
+      'D5 换区间车，请选相应票种或按实手填。':'D5 按车辆驶入草原安排，核准免票自驾或手填实际费用。若要换乘，先改七天表。');
     const skiers=people.filter(i=>['course','own'].includes(b.ski[i])).map(i=>i+1);
     if(r.noSki && skiers.length) warnings.push((r.line==='A'?'D3 不去南山':'D5 没有哈茵赛日场')+'，请将第 '+skiers.join('、')+' 人改为不滑雪，个人退改损失另记。');
     if(cents(b.values[r.loss])===null) warnings.push('请核对共同退改损失，全部可退或未预订时填 0。');
@@ -274,10 +292,10 @@
       else ticket('swanSkip','天鹅泉','本次不去。',null,{fixed:0});
       if(r.forest&&!r.noVisit&&book.valley==='custom'){
         ticket('forestPrice','库尔德宁景区合计','单独核对五人门票、车辆和接驳。原那拉提手填价已保留。<a href="trip.html#drive">景区与车辆要求</a>');
-      }else if((r.forest||r.noVisit)&&book.valley!=='skip'){
+      }else if(unavailableFares(r).includes(book.valley)){
         ticket('valleyConflict',r.forest?'库尔德宁安排待选':'那拉提安排待改','原价保留，本次不计。',null,{invalid:true,focus:'choose-valley'});
       }else if(!estimate || book.valley==='custom'){
-        ticket('valleyPrice','那拉提或替代景区','填门票、车辆或换乘合计。改走森林分支时核对实际报价。'+links.valley);
+        ticket('valleyPrice',r.visit?'那拉提 · '+r.visit:'那拉提或替代景区','填门票、车辆或换乘合计。只算用车报价未含的部分。'+links.valley);
       }else if(book.valley==='skip') ticket('valleySkip',r.forest?'库尔德宁':'那拉提','本次不去。',null,{fixed:0});
       else if(own(rides,book.valley)){
         ticket('valleyFare','那拉提 · '+travel[book.valley],'按所选通行方式计入。',null,
@@ -574,6 +592,10 @@
     const car=layouts[r.layout]||'车型待核';
     const lakeMode=b.mode==='mixed'?'D3 单日包车':modes[b.mode];
     const laterMode=b.mode==='charter'?'全程包车':'自驾';
+    const bus=r.grass==='bus';
+    const valleyGuide=r.skiVisit?'D5 去哈茵赛。门票、车辆通行和雪场接驳只填未含部分，雪票、雪具和课程在个人项另计。七座按实际车辆和当日政策核实，六座另问。若改去草原或不进景区，先改<a href="days.html?line=B&amp;date='+XJ.date+'#d5">七天表</a>。':bus?'D5 停在指定区域。按五人计，空中草原区间车 100 元、河谷区间车 120 元、索道含车 340 元，按实际票种选一项。包价已含或另有优惠时手填净额。':
+      r.grass?'D5 '+r.visit+'。景区放行并确认免票后再计 0 元，七座先核准入，六座另核费用。若改乘区间车，先在<a href="days.html?line=B&amp;date='+XJ.date+'#d5">七天表</a>换走法，重算里程和票价。':
+        '免票自驾须落实车辆准入，七座先问景区，六座别预设免费。按五人计，空中草原 100 元、河谷 120 元、索道含车 340 元，只选一项。其他人数或组合请手填。';
     const lakeGuide=b.mode==='self'?'自驾先问车牌预约与入园条件。':
       '五名乘客加司机共六人。单独核对 D3 接送车型、座位和随身行李。问清司机是否另购票、包价含哪些费用，不能开进景区时怎么接驳。';
     const lake=isEstimate()&&!r.noLake?'<p class="guide">'+lakeMode+' · '+car+'。'+lakeGuide+'</p>'+
@@ -581,19 +603,19 @@
         已按本次用车核对赛湖门票、车辆或换乘费。两栏仅填未含部分，已包含的填 0。</label>`:''):'';
     const swan=select('choose-swan','天鹅泉购票方式',{single:'门票和区间车分开买',bundle:'套票已含区间车',skip:'本次不去'},b.swan,r.noSwan?['single','bundle']:[]);
     const other=r.noVisit||r.forest;
-    const choices=r.forest?{...travel,pending:'待核对',custom:'手填库尔德宁报价',skip:'本次不进景区'}:travel;
-    const unavailable=other?Object.keys(travel).filter(k=>k!=='skip'&&!(r.forest&&!r.noVisit&&k==='custom')):[];
+    const choices=r.skiVisit?{...travel,custom:'手填入园和雪场接驳费'}:r.forest?{...travel,pending:'待核对',custom:'手填库尔德宁报价',skip:'本次不进景区'}:travel;
+    const unavailable=unavailableFares(r);
     const valley=isEstimate()?select('choose-valley',r.forest?'库尔德宁安排':'那拉提通行方式',choices,b.valley,unavailable):'';
-    const selectedFare=!other && own(rides,b.valley);
+    const selectedFare=!other && own(rides,b.valley)&&!unavailable.includes(b.valley);
     const pending=review.some(group=>group!=='lake');
     const verify=isEstimate() && (selectedFare||pending)?
       `<label class="check${pending?' recheck':''}"><input type="checkbox" id="confirm-valley" ${b.confirmed&&!pending?'checked':''}>
-        ${laterMode} · ${car}。已核对${r.forest?'库尔德宁':'那拉提'}预约、当日优惠、实际车辆准入和换乘费。${selectedFare?'按核实后的方案计 '+money(rides[b.valley]*100)+'。':'按上方手填额计，包价已含部分不再加。'}</label>`:'';
+        ${laterMode} · ${car}。已核对${r.forest?'库尔德宁':'那拉提'}预约、当日优惠、${bus?'指定停车区和换乘费':'实际车辆准入和换乘费'}。${selectedFare?'按核实后的方案计 '+money(rides[b.valley]*100)+'。':'按上方手填额计，包价已含部分不再加。'}</label>`:'';
     $('ticket-fields').innerHTML=fields(tickets.filter(r=>r.key.startsWith('lake')))+lake+
       '<div class="fields">'+swan+tickets.filter(r=>r.key.startsWith('swan')).map(priceRow).join('')+'</div>'+
       '<div class="fields">'+valley+tickets.filter(row=>row.key.startsWith('valley')||row.key==='forestPrice').map(priceRow).join('')+'</div>'+
       (other?'<p class="guide">原景区费用不计入本次预估。退订后仍需承担的费用，请在共同退改损失或个人其他自选里记录。</p>':
-      '<p class="guide">'+links.valley+'。免票自驾须落实车辆准入，七座先问景区，六座别预设免费。按五人计，空中草原 100 元、河谷 120 元、索道含车 340 元，只选一项。其他人数或组合请手填。</p>')+verify;
+      '<p class="guide">'+links.valley+'。'+valleyGuide+'</p>')+verify;
   }
   function sharedFields(b,rows){
     const r=isEstimate()?activePlan:{};

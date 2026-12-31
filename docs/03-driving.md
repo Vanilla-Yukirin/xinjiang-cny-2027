@@ -48,6 +48,7 @@
 
 - 滑雪选[景区内哈茵赛](https://www.xinyuan.gov.cn/xinyuan/c113962/202511/9a7ba9d274ac49408f41c79fe00e9106.shtml)。[雪场价表](https://wlmq.bendibao.com/tour/20261224/69420.shtm)列 2/4–13 为春节档，凭机票免雪票的福利节假日不能用。查当日开放道、换乘、头盔和雪校课程。[两个雪场的地址对照](07-review.md)
 - D4 经[伊宁县英塔木镇](https://www.xjyn.gov.cn/xjyn/c125634/202505/4a80365a4c04427ba6036b4a84037da6.shtml)天鹅泉去那拉提。九月至次年三月为越冬期，走[栈道观景台](https://www.xjyl.gov.cn/xjylz/c112876/202612/190a49d59dba4ab892f946dc440081c6.shtml)，雾凇要看天气。[县发改委批复](https://www.xjyn.gov.cn/xjyn/c113637/202612/0c7056b1c7e542a7a66845fa8fa8b335.shtml)只支持区间车 10 元当日通乘。门票另核，先看套票含不含车。
+- D5 先看[景区线路公告](https://www.sina.cn/media/2043882691)，再确认七座车和实际驾驶员能否进入。12 月 31 日高德能查到 6 段空中草原路线，[景区当天仍因积雪暂停通行](https://www.sina.cn/news/detail/5382128456175383.html)。[查看冬季站序和折返走法](04-maps.md#nalati-winter)。
 - 如果更想看云杉林，**整段替换**那拉提两晚。库尔德宁冬季[仅中沟进出、七座及以下、合格雪地胎和防滑装备](https://www.ctnews.com.cn/dongtai/m/content/2026-12/22/content_195925.html)，有降雪闭园记录。提前按[景区电话页](https://you.ctrip.com/sight/gongliu1446369/134095.html)问 0999-7758580 / 7758590 确认开园、检票点、撤离时间。只在开放区看[喀峰大本营、齐梦德一带](https://app.xinhuanet.com/news/article.html?articleId=20261124ace4666f03cc40da98d4efba5f21802a)，不穿越。
 - [六星街](https://www.xjyl.gov.cn/xjylz/c112876/202603/57d55fb6219a4daba874221b4b9bbf3d.shtml)和[伊犁老城文化旅游区，原喀赞其](https://www.xjyl.gov.cn/xjylz/c112876/202511/63dc090ef914478bbe1d6679c087e0c3.shtml)分开逛。[州博物馆公告](https://www.xjyl.gov.cn/xjylz/c116238/202508/da95febdd6134975b5e65e482ad555e7.shtml)冬季常规周二至周日 10:30–17:30，节日问 0999-8227785。
 
