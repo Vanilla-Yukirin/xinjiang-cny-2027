@@ -177,7 +177,7 @@
     if(window.XJ?.write('flights',result,lines[b],Number(day))){
       showSavedAirports();
       const params='?line='+lines[b]+'&date='+Number(day);
-      $('openHotel').href='hotels.html'+params+'#hotel-times';
+      $('openHotel').href='hotel-transfer.html'+params+'#hotel-times';
       $('openBudget').href='budget.html'+params+'#overview';
       $('openDays').href='days.html'+params;
       $('savedTools').hidden=false;

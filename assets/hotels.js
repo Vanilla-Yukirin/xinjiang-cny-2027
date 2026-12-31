@@ -108,7 +108,7 @@
   function areaTable() {
     el('hotel-areas').innerHTML=stays.map(s=>{
       const links=areas[s.entry.place].map(place=>'<a href="https://www.amap.com/search?query='+encodeURIComponent(place+' 附近酒店')+'" target="_blank" rel="noopener noreferrer">'+place+' ↗</a>');
-      return '<tr><th scope="row"><a href="#hotel-stay-'+s.i+'">'+city(s)+' · '+s.length+' 晚</a><br>'+stamp(s.start)+'–'+stamp(s.start+s.length)+'</th><td>'+links.join('<br>')+'</td><td>'+s.advice+'<br>'+stayReference(s)+'</td></tr>';
+      return '<tr><th scope="row"><a href="hotels.html#hotel-quotes" data-lodge="hotels.html#hotel-quotes" data-night-from="'+(s.start+1)+'">'+city(s)+' · '+s.length+' 晚</a><br>'+stamp(s.start)+'–'+stamp(s.start+s.length)+'</th><td>'+links.join('<br>')+'</td><td>'+s.advice+'<br>'+stayReference(s)+'</td></tr>';
     }).join('');
   }
   const minuteLimits = {exitMinutes:720,intoMinutes:1440,outMinutes:1440,earlyMinutes:720,buffer:2160};
@@ -131,6 +131,117 @@
     result.adopted = Array.isArray(t.adopted)?t.adopted.filter(k=>typeof k==='string'&&Object.hasOwn(result,k)):[];
     return result;
   }
+  const page=document.body.dataset.hotelPage, ledger=page==='hotels', shuttle=page==='hotel-transfer';
+  const query=new URLSearchParams(location.search), run=()=>XJ.line+XJ.date;
+  const original=run();
+  let observed, timing, temporary=false;
+  const sessionKey=()=>'xinjiang-cny-2027/v1/'+XJ.line+'/'+XJ.date+'/hotel-tab';
+  function storageNote(tab){
+    el('storage-message').hidden=false;
+    text('storage-message',tab?'只能在当前标签页暂存住宿，离开前请复制汇总，预算需手填。':
+      '当前页无法保存。改填过的报价请先复制汇总，切页后用浏览器返回查原表，预算需手填。');
+  }
+  // The private ledger never goes in a link. Keep a tab copy if persistence fails,
+  // and a history entry for Back when even tab storage is disabled (e.g. file:).
+  function readLedger(){
+    const stored=XJ.read('hotels');
+    if(stored!==null)return stored;
+    const key=sessionKey();
+    let draft;
+    try{draft=JSON.parse(sessionStorage.getItem(key));}catch{}
+    const tab=!!draft;
+    draft??=history.state?.[key];
+    if(draft?.version===1){temporary=true;storageNote(tab);return draft;}
+    return null;
+  }
+  function writeLedger(value){
+    observed=JSON.stringify(value);
+    const ok=XJ.write('hotels',value), key=sessionKey();
+    temporary=!ok;
+    if(ok){
+      try{sessionStorage.removeItem(key);}catch{}
+      if(history.state?.[key]){
+        const copy={...history.state};
+        delete copy[key];
+        try{history.replaceState(copy,'');}catch{}
+      }
+      return;
+    }
+    let tab=false;
+    try{sessionStorage.setItem(key,observed);tab=true;}catch{}
+    try{history.replaceState({...history.state,[key]:value},'');}catch{}
+    storageNote(tab);
+  }
+  // Numeric clock fields may travel between these three pages offline.
+  // Never include them in the public rate comparison link.
+  const airKeys=['arrivalDay','arrival','departure','returnMode',...Object.keys(minuteLimits)];
+  function temporaryAir(){
+    if(!temporary && location.protocol!=='file:')return '';
+    const t=state.timing;
+    return t.arrival||t.departure?run()+'.'+airKeys.map(k=>t[k]).join(',')+','+
+      airKeys.map(k=>Number(t.adopted.includes(k))).join(''):'';
+  }
+  function loadAir(){
+    const air=query.get('ha')||'';
+    if(temporary||original!==run()||air.length>96||!air.startsWith(run()+'.'))return;
+    if(location.protocol!=='file:'){
+      try{if(localStorage)return;}catch{}
+    }
+    const values=air.slice(3).split(','), mask=values.pop();
+    if(values.length!==airKeys.length||!/^[01]{9}$/.test(mask))return;
+    const t=readTiming(Object.fromEntries(airKeys.map((k,i)=>[k,values[i]])));
+    if(!airKeys.every((k,i)=>t[k]===values[i]))return;
+    t.adopted=airKeys.filter((k,i)=>mask[i]==='1');
+    state.timing=t;
+    temporary=true;
+  }
+  function updateLinks(trial,active,view){
+    for(const a of document.querySelectorAll('.hotel-ref a[href^="maps.html"],#hotel-areas a[href^="maps.html"]')){
+      a.href='maps.html?line='+XJ.line+'&date='+XJ.date+a.hash;
+    }
+    for(const link of document.querySelectorAll('a[data-lodge]')){
+      const [file,fragment]=link.dataset.lodge.split('#');
+      const n=Number(link.dataset.nightFrom)||active;
+      const p=new URLSearchParams({line:XJ.line,date:XJ.date,stay:n});
+      if(trial)p.set('ht',trial);
+      if(view)p.set('hv',view);
+      const air=temporaryAir();
+      if(air)p.set('ha',air);
+      const index=stays.findIndex(s=>n>s.start && n<=s.start+s.length);
+      const tag=fragment==='hotel-quotes' && index>=0?'hotel-stay-'+index:fragment;
+      link.href=file+'?'+p+(tag?'#'+tag:'');
+    }
+  }
+  function legacy(id){
+    if(!ledger)return '';
+    const prices=/^(?:ho-|hotel-(?:options|offers|areas))/.test(id)||(!id && /^[1-6]$/.test(query.get('stay')));
+    const transfer=/^hotel-(?:times|flight-|air-|use-air|arrival|exit|into|first-|return-|dep|out|early|buffer|last-|transfer-)/.test(id);
+    return prices?'hotel-prices.html':transfer?'hotel-transfer.html':'';
+  }
+  function anchor(){
+    const id=location.hash.slice(1);
+    if(id && !/^[a-z][a-z0-9-]*$/i.test(id))return;
+    const file=legacy(id);
+    if(file){
+      const route=file+location.search+'#'+(id||'hotel-options');
+      location.replace(route);
+      return;
+    }
+    if(!id)return;
+    const link=el(id) || (ledger && id.startsWith('hotel-stay-')?el('hotel-quotes'):null);
+    if(link){
+      for(let node=link;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+      link.scrollIntoView?.({block:'start'});
+    }
+  }
+  window.addEventListener('hashchange',anchor);
+  document.addEventListener('DOMContentLoaded',anchor,{once:true});
+  window.XJHotelPlan=Object.freeze({
+    get groups(){return stays.map(s=>({start:s.start,end:s.start+s.length,length:s.length,
+      city:city(s),days:dayLabel(s),code:s.entry.place,mode:s.entry.mode}));},
+    get blocked(){return state.stale;},get timing(){return timing;},updateLinks
+  });
+
   function flightTimes(){
     const f=XJ.read('flights');
     if(f?.complete!==true || !isMinutes(f.lastArrival,2879) || !isMinutes(f.firstReturn,1439)) return null;
@@ -147,10 +258,10 @@
     const f=flightTimes(), t=state.timing;
     const same=f&&Object.keys(f).every(k=>t[k]===f[k] && t.adopted.includes(k));
     el('hotel-use-air').hidden=!f||same;
-    el('hotel-air-link').href='flights.html?line='+XJ.line+'&date='+pad(XJ.date);
+    el('hotel-air-link').href='arrival.html?line='+XJ.line+'&date='+XJ.date+'#timing';
     text('hotel-use-air',state.stale?'仅采用落地与进城数据':'采用已选航班时刻及接驳');
     if(!f){
-      text('hotel-air-note','暂未读取到完整的五人航班记录；可直接手填，或先去机票页选好保存。');
+      text('hotel-air-note','未读到完整的五人航班。可直接手填，或去集合与返工页点「存入预算」。');
       return;
     }
     const info = [same?'已采用机票页记录。':'机票页已有记录，尚未同步或已手填修改。'];
@@ -172,7 +283,9 @@
       '<a class="btn" href="'+dayLink(n)+'">D'+n+' '+label+' ↗</a>').join('');
     el('hotel-blocked').hidden = !state.stale;
     text('hotel-blocked',state.stale ? 'D6 结束仍在'+lastCity+'，D7 原航班接不上。请先重排返程、联系住处续住和处理原订单。下方单独记录临时询价，暂停送机倒推和预算导入。' : '');
-    text('hotel-times',state.stale?'先保留首晚，返程待重排':'先约好首晚留房、末晚送机');
+  }
+  function showTransferFields(){
+    text('hotel-times',state.stale?'先保留首晚，返程待重排':'按五人时刻安排接送');
     for(const id of ['hotel-return-fields','hotel-transfer-note']) el(id).hidden = state.stale;
     el('hotel-last-note').classList.toggle('warn',state.stale);
   }
@@ -195,7 +308,7 @@
     return [blocked?'held':'trip',east?'east':'usual',iso(start),iso(start+length),place].join('/');
   }
   function readPlan(plan){
-    const raw = XJ.read('hotels');
+    const raw = readLedger();
     const saved = raw?.version===1 ? raw : {};
     const codes = plan.nights.map(d=>hotelCode[d]);
     state = {version:1, stayKey:plan.stayKey, returnDay:plan.returnDay, stale:plan.stale, east:codes[1]==='east',
@@ -405,7 +518,7 @@
     first += '首晚仍从 '+stamp(0)+' 订起，按实际住址确认到店时间、夜间前台和延误留房。'
       + (!arrivalChanged && t.arrivalDay==='0' && t.arrival && t.arrival<'06:00'?'凌晨到达请再核对是否应选择次日。':'')
       + (state.east?'跨日到伊宁时，先保证驾驶员休息，再决定是否转场。':'');
-    if(state.stale) return {arrival,arriveAt,first,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
+    if(state.stale) return {arrival,arriveAt,first,changed:arrivalChanged,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
     const takeoff = !departureChanged && t.departure ? minute(t.departure) : null;
     const earliest = takeoff!==null && (d7.config?.start || d7.flightEvidence) && Number.isInteger(d7.start) ? Math.min(takeoff,d7.start) : takeoff;
     const flight = departureChanged?'起飞时刻待核':earliest!==null ? at(6,earliest)+' 起飞' : '最早起飞时刻待定';
@@ -448,7 +561,7 @@
       last += parts?'填入起飞时刻、送机（0–1440 分）和提前量（0–720 分）后倒推离店。':'填入起飞时刻和总预留（0–2160 分）后倒推离店。';
     }
     last += earliest!==null && earliest<600?'早班请提前结束用车并约好送机，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
-    return {arrival,arriveAt,first,flight,last,pickup,lobby,readyAt,leaveAt,wait};
+    return {arrival,arriveAt,first,flight,last,pickup,lobby,readyAt,leaveAt,wait,changed:arrivalChanged||departureChanged};
   }
 
   function inquiry(s,t){
@@ -492,6 +605,10 @@
       <div class="hotel-spread">
         <h3 id="hotel-title-${i}">${dayLabel(s)} · ${city(s)}　${length} 晚</h3>
         <span class="pill">${span(s)}</span>
+      </div>
+      <div class="hotel-sample">
+        <div id="hotel-sample-${i}"></div>
+        <a data-lodge="hotel-prices.html#hotel-options" href="hotel-prices.html#hotel-options" data-night-from="${s.start+1}">查本段酒店、床位和退订条件 →</a>
       </div>
       <p class="hotel-ref">${stayReference(s)} ${s.advice}</p>
       <div class="hotel-fields">
@@ -547,7 +664,6 @@
   }
   function renderStays(){
     showStayChoice();
-    areaTable();
     el('hotel-strip').innerHTML = stays.map(s=>`<li><a href="#hotel-stay-${s.i}">
       <small>${stamp(s.start)}–${stamp(s.start+s.length)}</small>
       <strong>${city(s)}</strong><small>${s.length} 晚 · ${room(s).names.length} 间</small></a></li>`).join('');
@@ -581,19 +697,34 @@
     return final;
   }
   function refresh(save=true){
+    timing=timingInfo();
+    if(shuttle){
+      explainFlights();
+      el('hotel-return-parts').hidden = state.timing.returnMode!=='parts';
+      el('hotel-return-total').hidden = state.timing.returnMode!=='total';
+      text('hotel-first-note',timing.first);
+      text('hotel-last-note',timing.last);
+      el('hotel-first-note').dataset.transfer=timing.readyAt??'';
+      el('hotel-first-note').dataset.wait=timing.wait??0;
+      el('hotel-last-note').dataset.transfer=timing.leaveAt??'';
+    }
+    if(!ledger){
+      if(shuttle && save){
+        // A second tab may have edited any room or price. Only edit timing here.
+        const fresh=readLedger();
+        writeLedger(fresh?.version===1 ? {...fresh,timing:state.timing} : state);
+      }
+      window.dispatchEvent(new Event('hoteltransferchange'));
+      return;
+    }
+    const arrival=timing.arriveAt?'预计 '+timing.arriveAt+' 到市区':'到店时间待核';
+    const departure=state.stale?'返程待重排':timing.pickup?'最晚 '+timing.pickup+' 离店':'离店时间待核';
+    const recheck=timing.changed;
+    const note=recheck?'机票记录已变，请先重新核对时刻。':
+      (flightTimes()&&!state.timing.adopted.length?'五人航班已存，到接送机页核对后可采用。':'');
+    text('hotel-shuttle-note',arrival+'。首晚仍从 '+stamp(0)+' 订起。'+departure+'。'+note);
     latest = calculate();
-    explainFlights();
     roomCompare();
-    const timing = timingInfo();
-    el('hotel-return-parts').hidden = state.timing.returnMode!=='parts';
-    el('hotel-return-total').hidden = state.timing.returnMode!=='total';
-    text('hotel-first-note',timing.first);
-    text('hotel-last-note',timing.last);
-    // Signed wall minutes relative to D1 and D7. Never reparse formatted times.
-    el('hotel-first-note').dataset.transfer=timing.readyAt??'';
-    el('hotel-first-note').dataset.wait=timing.wait??0;
-    el('hotel-last-note').dataset.transfer=timing.leaveAt??'';
-    window.dispatchEvent(new Event('hoteltransferchange'));
     el('hotel-copy-box').hidden=true;
     text('hotel-copy-message','');
     for(const row of latest.rows){
@@ -619,7 +750,12 @@
       text('hotel-copy-status-'+i,'');
     }
     latest.final = showSummary(latest);
-    if(save) XJ.write('hotels',state);
+    if(save){
+      const fresh=readLedger();
+      if(fresh?.version===1 && JSON.stringify(fresh)!==observed)state.timing=readTiming(fresh.timing||{});
+      writeLedger(state);
+    }
+    window.dispatchEvent(new Event('hoteltransferchange'));
   }
 
   function summaryText(){
@@ -649,9 +785,26 @@
   }
 
   function load(){
+    temporary=false;
     const prior = readPlan(lodgingPlan());
-    text('hotel-heading',XJ.line+' 线 · 六晚分房');
-    text('hotel-range','2027 年 '+stamp(0)+'–'+stamp(6));
+    observed=JSON.stringify(prior);
+    loadAir();
+    if(!ledger && !shuttle){
+      areaTable();
+      refresh(false);
+      return;
+    }
+    text('hotel-range',(shuttle?XJ.line+' 线 · ':'')+'2027 年 '+stamp(0)+'–'+stamp(6));
+    if(ledger){
+      text('hotel-heading',XJ.line+' 线 · 六晚分房');
+      renderStays();
+      refresh(false);
+      // Only the editable ledger migrates old bookings. Never adopt URL timing on open.
+      if(!query.has('ha') && !query.has('ht') && !legacy(location.hash.slice(1)) &&
+        (prior || state.stale) && observed!==JSON.stringify(state))writeLedger(state);
+      return;
+    }
+    showTransferFields();
     const examples = {
       A: (XJ.date===9 ? '温州 UQ2546 次日 00:30 到，南昌 HU7880 次日 01:00 到。' :
         '温州 UQ2544 当晚 23:00 到，取行李进城可能跨日。')+'返程南昌方向有 07:55 起飞的中转组合。',
@@ -664,11 +817,7 @@
     el('hotel-first-day').href='days.html?line='+XJ.line+'&date='+XJ.date+'#d1';
     el('hotel-last-day').href='days.html?line='+XJ.line+'&date='+XJ.date+'#d7';
     document.querySelectorAll('[data-timing]').forEach(input=>{input.value=state.timing[input.dataset.timing];});
-    renderStays();
     refresh(false);
-    // Save a blocked return even on first use so other pages see the hold.
-    // Opening an untouched, unblocked plan need not create any quote.
-    if((prior || state.stale) && JSON.stringify(prior)!==JSON.stringify(state)) XJ.write('hotels',state);
   }
   function change(e){
     const input = e.target;
@@ -751,7 +900,7 @@
       note.textContent = ok ? '已复制，可直接发给酒店或同伴核对。' : '请手动复制选中的文字。';
     }
   });
-  el('hotel-use-air').addEventListener('click',()=>{
+  el('hotel-use-air')?.addEventListener('click',()=>{
     const f=flightTimes();
     if(!f){explainFlights();return;}
     Object.assign(state.timing,f);
@@ -761,14 +910,14 @@
   });
   function sync(){
     const plan = lodgingPlan();
-    if(plan.stayKey!==state.stayKey || plan.stale!==state.stale || plan.returnDay!==state.returnDay){
+    if(JSON.stringify(readLedger())!==observed || plan.stayKey!==state.stayKey || plan.stale!==state.stale || plan.returnDay!==state.returnDay){
       load();
       return;
     }
     refresh(false);
   }
   window.addEventListener('storage',e=>{
-    if(!e.key || e.key.endsWith('/'+XJ.line+'/'+XJ.date+'/hotels')) load();
+    if(!e.key || e.key.endsWith('/'+XJ.line+'/'+XJ.date+'/hotels')) sync();
     else if(/\/(flights|days|rental)$/.test(e.key)) sync();
   });
   window.addEventListener('planchange',load);

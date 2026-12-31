@@ -1,6 +1,6 @@
 # 春节五人住宿查价与住客反馈
 
-在[住宿页](../hotels.html#hotel-options)按实际入住段比较房价。下表列出 2027 年 2 月的入住、退房日期，时间按北京时间。点日期可回到携程重查，请再次核对日期、房间数和五名成人。
+在[酒店比价页](../hotel-prices.html#hotel-options)按实际入住段比较房价。下表列出 2027 年 2 月的入住、退房日期，时间按北京时间。点日期可回到携程重查，请再次核对日期、房间数和五名成人。
 
 三间按同一房型住 2+2+1，两间按同一房型住 2+3，先确认三名成人能登记、床位够用且同意合住。五人试算按每间夜均价乘晚数和间数。起价、人数不符或房量不足的记录只作参考。结算价、税费、可订房量和退改条件须另核。
 
@@ -14,7 +14,7 @@
 
 ## B 线 · 伊宁
 
-[查看 B 线候选](../hotels.html?line=B#hotel-options)
+[查看 B 线候选](../hotel-prices.html?line=B#hotel-options)
 
 ### 全季酒店（伊宁北京路店）
 
@@ -97,7 +97,7 @@
 
 ## B 线 · 赛湖东门附近
 
-[查看 B 线候选](../hotels.html?line=B#hotel-options)
+[查看 B 线候选](../hotel-prices.html?line=B#hotel-options)
 
 ### 蓝湖国际酒店 A 座（赛里木湖景区店）
 
@@ -164,7 +164,7 @@
 
 ## B 线 · 那拉提镇
 
-[查看 B 线候选](../hotels.html?line=B#hotel-options)
+[查看 B 线候选](../hotel-prices.html?line=B#hotel-options)
 
 ### 那拉提云栖墨山度假酒店
 
@@ -249,7 +249,7 @@
 
 ## B 线 · 库尔德宁镇
 
-[查看 B 线候选](../hotels.html?line=B#hotel-options)
+[查看 B 线候选](../hotel-prices.html?line=B#hotel-options)
 
 ### 库尔德宁柏琳酒店
 
@@ -339,7 +339,7 @@
 
 ## A 线 · 乌鲁木齐
 
-[查看 A 线候选](../hotels.html?line=A#hotel-options)
+[查看 A 线候选](../hotel-prices.html?line=A#hotel-options)
 
 ### 全季酒店（乌鲁木齐友好明园店）
 
@@ -443,7 +443,7 @@
 
 ## A 线 · 吐鲁番
 
-[查看 A 线候选](../hotels.html?line=A#hotel-options)
+[查看 A 线候选](../hotel-prices.html?line=A#hotel-options)
 
 ### 吐鲁番宾馆
 
@@ -527,7 +527,7 @@
 
 ## C 线 · 阿勒泰
 
-[查看 C 线候选](../hotels.html?line=C#hotel-options)
+[查看 C 线候选](../hotel-prices.html?line=C#hotel-options)
 
 ### 阿勒泰雪季度假酒店
 
@@ -609,7 +609,7 @@
 
 ## C 线 · 布尔津
 
-[查看 C 线候选](../hotels.html?line=C#hotel-options)
+[查看 C 线候选](../hotel-prices.html?line=C#hotel-options)
 
 ### 喆啡酒店（布尔津友谊峰路店）
 
@@ -696,7 +696,7 @@
 
 ## C 线 · 禾木
 
-[查看 C 线候选](../hotels.html?line=C#hotel-options)
+[查看 C 线候选](../hotel-prices.html?line=C#hotel-options)
 
 ### 禾木禾韵庭院（日落平台店）
 

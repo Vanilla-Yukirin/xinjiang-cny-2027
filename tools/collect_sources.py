@@ -25,7 +25,8 @@ PAGES = {
     "sayram.html": "赛里木湖", "nalati.html": "那拉提", "entry.html": "入园预约",
     "winter.html": "冬季穿搭", "review.html": "原案复核",
     "trip.html": "路线总览", "flights.html": "机票比选", "arrival.html": "集合与返工", "rail.html": "机铁接驳", "days.html": "分时行程",
-    "hotels.html": "住宿", "rental.html": "五人用车", "car-prices.html": "租车实价", "charter.html": "包车试算", "budget.html": "预算",
+    "hotels.html": "六晚分房", "hotel-prices.html": "住宿查价", "hotel-transfer.html": "接送机",
+    "rental.html": "五人用车", "car-prices.html": "租车实价", "charter.html": "包车试算", "budget.html": "预算",
     "checklist.html": "行前检查", "detour.html": "封路与求助", "packing.html": "行李", "stories.html": "冬游笔记",
     "maps.html": "分段地图", "stops.html": "沿途补给", "food.html": "七天餐饮", "compare.html": "方案比较", "weather.html": "二月气温",
 }
@@ -207,7 +208,7 @@ class PageLinks(HTMLParser):
                 continue
             if src == hotel_docs.DATA:
                 # The food planner reuses these room plans. Index the primary evidence once.
-                if self.page == "hotels.html":
+                if self.page == "hotel-prices.html":
                     yield from hotel_docs.hotel_sources(hotel_docs.read_hotels(ROOT))
                 continue
             text = path.read_text(encoding="utf-8")

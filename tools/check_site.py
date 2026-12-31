@@ -256,6 +256,9 @@ def check_script(file, line, text, module, node):
                     # The comparison and checklist pages only call XJBudget.inspect.
                     if file == "assets/budget.js" and "quote-cards" not in anchors.get(page, set()):
                         continue
+                    # Only the comparison view renders the list with a link to the area map.
+                    if file == "assets/hotel-options.js" and url == "#hotel-offers" and "hotel-options" not in anchors.get(page, set()):
+                        continue
                     check_link(file, index, url, page)
 
 
@@ -268,12 +271,13 @@ def check_hotels():
         hotels = hotel_docs.read_hotels(ROOT)
         if texts.get(doc) != hotel_docs.render(hotels):
             report(doc, 1, "hotel notes out of date, run python tools/hotel_docs.py")
-        if "hotels.html" not in users.get("hotel-data.js", []) or "hotels.html" not in users.get("hotel-options.js", []):
-            report("hotels.html", 1, "missing hotel data or comparison script")
+        for page in ("hotels.html", "hotel-prices.html", "hotel-transfer.html"):
+            if any(page not in users.get(js, []) for js in ("hotel-data.js", "hotel-options.js", "hotels.js")):
+                report(page, 1, "missing hotel data, room plans or comparison script")
         for h in hotels:
             for offer in h["offers"]:
                 if offer.get("image"):
-                    check_link(data, 1, offer["image"], "hotels.html")
+                    check_link(data, 1, offer["image"], "hotel-prices.html")
         rows = json.loads(texts["assets/refs.js"].split("window.XJRefs=", 1)[1].strip().removesuffix(";"))["items"]
         actual = {r["url"]: r for r in rows if hotel_docs.hotel_query(r["url"])}
         expected = {r["url"]: r for r in hotel_docs.hotel_sources(hotels)}
@@ -284,7 +288,7 @@ def check_hotels():
             row, source = actual[url], expected[url]
             anchor = re.fullmatch(r"L(\d+)", row["refs"].get(doc, ""))
             if (row["topic"] != "住宿" or row["kind"] != source["hotel"] or row["title"] != source["name"]
-                    or row["lines"] != source["route"] or row["refs"].get("hotels.html") != "hotel-options"
+                    or row["lines"] != source["route"] or row["refs"].get("hotel-prices.html") != "hotel-options"
                     or not anchor or not 1 <= int(anchor[1]) <= len(lines)
                     or f"]({url})" not in lines[int(anchor[1])-1]):
                 report("assets/refs.js", 1, "incorrect hotel citation or line target")

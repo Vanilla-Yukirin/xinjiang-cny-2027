@@ -24,7 +24,8 @@
 | 查景区和道路 | [赛里木湖](sayram.html) · [那拉提](nalati.html) · [分段地图](maps.html) · [沿途补给](stops.html) · [预约与电话](entry.html) |
 | 分开查交通 | [每人选票](flights.html) · [到齐、早走与返工](arrival.html) · [周边机场、火车与站场接驳](rail.html) |
 | 比较用车 | [选车、试装和分摊](rental.html) · [租车实价与门店](car-prices.html) · [当地包车](charter.html) |
-| 安排食宿和开销 | [六晚住宿](hotels.html) · [七天餐饮](food.html) · [五人账本](budget.html) |
+| 安排住宿 | [六晚分房](hotels.html) · [查酒店与房价](hotel-prices.html) · [留房和接送机](hotel-transfer.html) |
+| 确定餐饮和开销 | [七天餐饮](food.html) · [五人账本](budget.html) · [三线比较](compare.html) |
 | 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工清单](checklist.html) · [封路与应急电话](detour.html) |
 | 回看原始材料 | [小红书与评论](stories.html) · [来源](sources.html) · [元旦原案](original.html) · [逐项审阅](review.html) · [12 月 31 日合订版](book.html) |
 
@@ -44,7 +45,7 @@
 
 ## B 线飞伊宁的时间和费用
 
-[六晚住宿安排与询价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html)　首晚和末晚分别问留房和送机。每段可换 2+3 或 2+2+1，三人间须确认三位成人能登记入住。房价按每间每晚含税价填，分房、退订和改住信息按计划分别保存。[酒店房型与冬季点评](docs/09-hotels.md)按实际日期列五人价格，点 [房价试算](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html?line=B#hotel-options) 能筛选一人一床，也能按已有选择补齐六晚。试算会排除房间不够的报价，避免把同一优惠反复用在不同入住段。可另选排除首单和新客价。手填含税价才计入预算。
+[六晚住宿安排与询价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html)　[查酒店与房价](hotel-prices.html)时先区分试选和手填确认价。首末晚另核[留房和送机](hotel-transfer.html)。每段可换 2+3 或 2+2+1，三人间须确认三位成人能登记入住。房价按每间每晚含税价填，分房、退订和改住信息按计划分别保存。[酒店房型与冬季点评](docs/09-hotels.md)按实际日期列五人价格，点 [房价试算](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotel-prices.html?line=B#hotel-options) 能筛选一人一床，也能按已有选择补齐六晚。试算会排除房间不够的报价，避免把同一优惠反复用在不同入住段。可另选排除首单和新客价。手填含税价才计入预算。
 
 **[赛湖当天往返要先看白天](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html#driving)**　2/10、2/11 若等伊宁日出才走，按冬季行车上限、东门手续 15 分钟和少停方案，分别比建议出园时间晚 37、33 分钟。先核实 D2 东门外住宿，再考虑缩线。包车减轻驾驶负担，返程仍要留足白天。[时间计算](docs/02-days.md#一名司机怎么分担赛湖往返)
 

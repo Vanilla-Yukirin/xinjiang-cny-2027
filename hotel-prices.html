@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>挑酒店与房型 · 新疆春节自驾</title>
+<meta name="description" content="33 家酒店，195 份春节查价记录。按入住段比较床位、供暖和退订条件，再问酒店确认含税价。">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/hotels.css">
+</head>
+<body class="lodging" data-hotel-page="hotel-prices">
+<nav class="wrap top" aria-label="住宿面包屑">
+ <a href="index.html#stay">← 食宿预算</a><span aria-hidden="true">/</span><a href="hotels.html#hotel-heading" data-lodge="hotels.html#hotel-heading">六晚分房</a><span aria-hidden="true">/</span><strong aria-current="page">查房价</strong>
+</nav>
+<main class="wrap">
+ <header class="hero">
+  <div class="eyebrow">2027 春节　/　五人住宿</div>
+  <h1>挑酒店与房型</h1>
+  <p>33 家酒店，195 份春节查价记录。按入住段比较床位、供暖和退订条件，再问酒店确认含税价。</p>
+ </header>
+ <nav class="hotel-nav" aria-label="安排住宿"><a href="hotels.html#hotel-heading" data-lodge="hotels.html#hotel-heading"><small>01</small> 六晚分房</a><a href="#hotel-options" aria-current="page"><small>02</small> 查房价</a><a href="hotel-transfer.html#hotel-times" data-lodge="hotel-transfer.html#hotel-times"><small>03</small> 接送机</a></nav>
+ <div id="plan-switch"></div>
+ <p class="warn" id="hotel-note" role="status" hidden></p>
+ <noscript><p class="panel">请启用 JavaScript 核算住宿。也可查看<a href="trip.html#days">六晚行程</a>。</p></noscript>
+<section class="panel" id="hotel-options" aria-labelledby="ho-title" hidden>
+ <div class="hotel-spread">
+  <h2 id="ho-title">五人房价试算</h2>
+  <span class="pill" id="ho-range"></span>
+ </div>
+ <p class="muted">点入住段选酒店，也可以按筛选补齐六晚。试算不改预算，付款前先核房量和优惠。</p>
+ <details class="ho-how"><summary>房价、分床和点评怎么看</summary>
+ <p class="muted" id="ho-method" hidden><strong>牌价试算</strong>　按携程五名成人查到的单间夜均价 × 晚数 × 间数，未锁房。打开报价先核入住日期和人数，再确认房量、税费和退订。看点评可筛差评或搜“暖气”。“一人一床”只按单间标注的床数和分房人数筛选，床宽、上下铺或加床须另核。</p>
+ <p class="muted">每段可单独选房型。切换筛选和入住段会保留已选价。试选按路线、出发日和连住日期区分。若行程变化，先核新的入住日期。</p></details>
+ <div class="ho-stages" id="ho-stages" role="group" aria-label="选择要比价的入住段"></div>
+ <div class="hotel-spread ho-summary">
+  <div aria-live="polite" aria-atomic="true">
+   <strong id="ho-result"></strong>
+   <p class="warn" id="ho-promos" hidden></p>
+   <div class="muted" id="ho-part"></div>
+  </div>
+  <button type="button" id="ho-reset" disabled>清空试算</button>
+ </div>
+ <div class="hotel-actions ho-share">
+  <button type="button" id="ho-share">复制试选链接</button>
+  <a href="hotel-transfer.html#hotel-times" data-lodge="hotel-transfer.html#hotel-times">查试选套餐的接送条件 →</a>
+ </div>
+ <p id="ho-share-note" class="hotel-fine" role="status"></p>
+ <textarea class="ho-link" id="ho-link" rows="3" hidden aria-label="手动复制试选链接" readonly></textarea>
+ <div class="hotel-spread ho-heading">
+  <h3 id="ho-stay" aria-live="polite"></h3>
+  <a href="hotels.html#hotel-quotes" data-lodge="hotels.html#hotel-quotes" id="ho-manual">回填本段确认价 →</a>
+ </div>
+ <div id="ho-modes" class="ho-modes" role="group" aria-label="筛选报价与补齐试算">
+  <button type="button" data-ho-mode="all" aria-pressed="true">全部</button>
+  <button type="button" data-ho-mode="221" aria-pressed="false">三间 · 2+2+1</button>
+  <button type="button" data-ho-mode="23" aria-pressed="false">两间 · 2+3</button>
+  <label class="ho-beds-only"><input type="checkbox" id="ho-beds">一人一床</label>
+  <label class="ho-beds-only"><input type="checkbox" id="ho-day-cancel">入住当天可免费取消</label>
+  <label class="ho-beds-only"><input type="checkbox" id="ho-no-first">补齐时排除首单和新客价</label>
+  <button type="button" id="ho-fill" aria-describedby="ho-fill-note">补齐六晚试算</button>
+  <span id="ho-fill-note" class="muted" role="status"></span>
+ </div>
+ <div id="ho-overview"></div>
+ <p class="muted" id="ho-caption"></p>
+ <section id="ho-print" aria-label="六晚查价速查"></section>
+ <div id="ho-houses" role="region" aria-labelledby="ho-stay"></div>
+</section>
+
+ <section id="hotel-offers" class="panel" aria-labelledby="hotel-offers-title">
+  <h2 id="hotel-offers-title">先看哪一片，按哪几晚询价</h2>
+  <p class="muted">按当前路线列出常用找房地标。春节房态、每晚含税价、免费取消截止时间以及供暖停车条件，建议按入住人数和日期向酒店逐项确认。</p>
+  <div class="table-wrap"><table><thead><tr><th scope="col">连住段</th><th scope="col">查附近酒店</th><th scope="col">这段先确认</th></tr></thead><tbody id="hotel-areas"></tbody></table></div>
+  <p class="note">看差评时先找冬天入住、同房型、相似人数的评论。反复提到暖气不足、洗澡热水间歇、雪后接送不到门、说好免费停车却另收费的，先向店方问清具体处理办法。具体酒店见<a href="#hotel-options">房价与住客点评</a>。</p>
+ </section>
+
+ <footer class="hotel-spread hotel-bottom">
+  <a href="hotels.html#hotel-heading" data-lodge="hotels.html#hotel-heading">← 返回六晚分房</a> <a href="hotels.html#hotel-quotes" data-lodge="hotels.html#hotel-quotes">填写本段确认价</a> <a href="days.html">调整住宿地点</a>
+  <a href="#plan-switch">回到日期和路线 ↑</a>
+ </footer>
+</main>
+<script src="assets/planner.js"></script>
+<script src="assets/sun.js"></script>
+<script src="assets/nalati.js"></script>
+<script src="assets/days.js"></script>
+<script src="assets/hotels.js"></script>
+<script src="assets/hotel-data.js"></script>
+<script src="assets/hotel-options.js"></script>
+</body>
+</html>

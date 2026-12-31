@@ -61,7 +61,7 @@
       const doc = page.startsWith('docs/');
       const url = doc ? 'https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/' + page + '?plain=1' : page;
       // The same booking dates can belong to different departures after a detour.
-      const route = page === 'hotels.html' && anchor === 'hotel-options' && /^[ABC]$/.test(row.lines) ? '?line='+row.lines : '';
+      const route = page === 'hotel-prices.html' && anchor === 'hotel-options' && /^[ABC]$/.test(row.lines) ? '?line='+row.lines : '';
       refs.append(link(data.pages[page] || page, url + route + (anchor ? '#' + anchor : ''), doc));
     }
     entry.append(tags, heading, meta, element('p',row.limit,'ref-why'), refs);

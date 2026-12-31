@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首晚留房与末晚送机 · 新疆春节自驾</title>
+<meta name="description" content="按五人最晚落地和最早返程，倒推到店及出发时间。酒店班车要另约，记得核对人数和行李。">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/hotels.css">
+</head>
+<body class="lodging" data-hotel-page="hotel-transfer">
+<nav class="wrap top" aria-label="住宿面包屑">
+ <a href="index.html#stay">← 食宿预算</a><span aria-hidden="true">/</span><a href="hotels.html#hotel-heading" data-lodge="hotels.html#hotel-heading">六晚分房</a><span aria-hidden="true">/</span><strong aria-current="page">接送机</strong>
+</nav>
+<main class="wrap">
+ <header class="hero">
+  <div class="eyebrow">2027 春节　/　五人住宿</div>
+  <h1>首晚留房与末晚送机</h1>
+  <p>按五人最晚落地和最早返程，倒推到店及出发时间。酒店班车要另约，记得核对人数和行李。</p>
+ </header>
+ <nav class="hotel-nav" aria-label="安排住宿"><a href="hotels.html#hotel-heading" data-lodge="hotels.html#hotel-heading"><small>01</small> 六晚分房</a><a href="hotel-prices.html#hotel-options" data-lodge="hotel-prices.html#hotel-options"><small>02</small> 查房价</a><a href="#hotel-times" aria-current="page"><small>03</small> 接送机</a></nav>
+ <div id="plan-switch"></div>
+ <p class="warn" id="hotel-note" role="status" hidden></p>
+ <noscript><p class="panel">请启用 JavaScript 核算住宿。也可查看<a href="trip.html#days">六晚行程</a>。</p></noscript>
+ <section class="panel hotel-timing" aria-labelledby="hotel-times">
+  <div class="hotel-spread"><h2 id="hotel-times">按五人时刻安排接送</h2><span class="pill" id="hotel-range"></span></div>
+  <p id="hotel-flight-note"></p>
+  <p class="muted hotel-fine">以下均为北京时间。<a id="hotel-air-link" href="arrival.html#timing">集合与返工</a>存入预算后可采用五人时刻。采用前先核出票情况。选择采用会替换航班时刻和已有的接驳分项，未提供的项目保留原值，之后仍可手填。</p>
+  <div class="row"><button type="button" id="hotel-use-air" hidden>采用已选航班时刻</button><span id="hotel-air-note" class="muted" role="status"></span></div>
+  <div class="hotel-fields">
+   <label>最后一人落地日期
+    <select id="hotel-arrival-day" data-timing="arrivalDay"></select>
+   </label>
+   <label>最晚落地时刻<input type="time" id="hotel-arrival" data-timing="arrival"></label>
+   <label>下机到出机场（分钟）
+    <input type="number" id="hotel-exit" data-timing="exitMinutes" min="0" max="720" step="1" inputmode="numeric" placeholder="含提行李">
+   </label>
+   <label>机场到市区酒店（分钟）
+    <input type="number" id="hotel-into" data-timing="intoMinutes" min="0" max="1440" step="1" inputmode="numeric" placeholder="按住处位置复核">
+   </label>
+  </div>
+  <p id="hotel-first-note" class="note" aria-live="polite"></p>
+  <div id="hotel-return-fields">
+   <div class="hotel-fields">
+    <label><span id="hotel-dep-label">D7 最早起飞</span><input type="time" id="hotel-departure" data-timing="departure"></label>
+    <label>送机预留方式
+     <select id="hotel-return-mode" data-timing="returnMode">
+      <option value="parts">分别填车程和提前量</option>
+      <option value="total">手填总预留</option>
+     </select>
+    </label>
+   </div>
+   <div class="hotel-fields" id="hotel-return-parts">
+    <label>酒店到机场（分钟）
+     <input type="number" id="hotel-out" data-timing="outMinutes" min="0" max="1440" step="1" inputmode="numeric" placeholder="含实际送机车程">
+    </label>
+    <label>提前到机场（分钟）
+     <input type="number" id="hotel-early" data-timing="earlyMinutes" min="0" max="720" step="1" inputmode="numeric" placeholder="含托运、安检">
+    </label>
+   </div>
+   <div class="hotel-fields" id="hotel-return-total" hidden>
+    <label>离店至起飞总预留（分钟）
+     <input type="number" inputmode="numeric" min="0" max="2160" step="1" id="hotel-buffer" data-timing="buffer" placeholder="只按总时长倒推">
+    </label>
+    <p class="muted">总预留与两项分开保存。切换方式时只按所选方式计算。</p>
+   </div>
+  </div>
+  <p id="hotel-last-note" class="note" aria-live="polite"></p>
+  <div class="note" id="ho-transfers" aria-live="polite" hidden></div>
+  <p class="muted hotel-fine" id="hotel-transfer-note">按酒店门口到出发层重算。先问清首班接驳、上车点、五人加行李能否坐下和分批用车的费用。包车若需另付司机住宿，单列在用车预算里。</p>
+  <nav class="hotel-actions" aria-label="核对分时接驳"><a id="hotel-first-day" href="days.html#d1">核 D1 接机与等候</a><a id="hotel-last-day" href="days.html#d7">核 D7 返程与等候</a></nav>
+ </section>
+
+ <footer class="hotel-spread hotel-bottom">
+  <a href="hotels.html#hotel-quotes" data-lodge="hotels.html#hotel-quotes">← 回六晚询价</a> <a href="hotel-prices.html#hotel-options" data-lodge="hotel-prices.html#hotel-options">查酒店与接送套餐</a> <a href="flights.html">改选五人航班</a>
+  <a href="#plan-switch">回到日期和路线 ↑</a>
+ </footer>
+</main>
+<script src="assets/planner.js"></script>
+<script src="assets/sun.js"></script>
+<script src="assets/nalati.js"></script>
+<script src="assets/days.js"></script>
+<script src="assets/hotels.js"></script>
+<script src="assets/hotel-data.js"></script>
+<script src="assets/hotel-options.js"></script>
+</body>
+</html>

@@ -141,7 +141,7 @@
   const hotelCode={yin:'yin',sayram:'east',nalati:'nlt',kurd:'kdn',urc:'urc',turpan:'tuf',altay:'aat',buerjin:'brz',hemu:'hmu'};
   const iso=i=>'2027-02-'+String(p.date+i).padStart(2,'0');
   const roomText=o=>(o.mode==='23'?'两间':'三间')+' · '+o.room.split(' · ')[0];
-  const hotelLink=n=>'hotels.html?line='+p.line+'&date='+p.date+'&stay='+n+'#hotel-options';
+  const hotelLink=n=>'hotel-prices.html?line='+p.line+'&date='+p.date+'&stay='+n+'#hotel-options';
   function lodging(){
     const saved=p.read('hotels'), nights=week.slice(0,6).map(d=>d.place), codes=nights.map(k=>hotelCode[k]);
     const splits=saved?.splits?.[codes.join('/')];

@@ -125,7 +125,7 @@ def hotel_sources(hotels):
             else:
                 title, kind = h["name"] + " · 住客点评", "携程住客点评"
             yield dict(url=url, name=title, route=PLACES[h["place"]][0], date=checked, hotel=kind,
-                       page="hotels.html", anchor="hotel-options", script=DATA)
+                       page="hotel-prices.html", anchor="hotel-options", script=DATA)
 
 
 def md(value):
@@ -156,7 +156,7 @@ def offer_row(o, checked):
 def render(hotels):
     rows = [
         "# 春节五人住宿查价与住客反馈", "",
-        "在[住宿页](../hotels.html#hotel-options)按实际入住段比较房价。下表列出 2027 年 2 月的入住、退房日期，"
+        "在[酒店比价页](../hotel-prices.html#hotel-options)按实际入住段比较房价。下表列出 2027 年 2 月的入住、退房日期，"
         "时间按北京时间。点日期可回到携程重查，请再次核对日期、房间数和五名成人。", "",
         "三间按同一房型住 2+2+1，两间按同一房型住 2+3，先确认三名成人能登记、床位够用且同意合住。"
         "五人试算按每间夜均价乘晚数和间数。起价、人数不符或房量不足的记录只作参考。"
@@ -177,7 +177,7 @@ def render(hotels):
         found = [h for h in hotels if h["place"] == place]
         if not found:
             continue
-        rows += [f"## {route} 线 · {city}", "", f"[查看 {route} 线候选](../hotels.html?line={route}#hotel-options)", ""]
+        rows += [f"## {route} 线 · {city}", "", f"[查看 {route} 线候选](../hotel-prices.html?line={route}#hotel-options)", ""]
         for h in found:
             rows += ["### " + md(h["name"]), "", "查阅日期 " + md(h["checked"]) + "。", ""]
             if h["offers"]:
