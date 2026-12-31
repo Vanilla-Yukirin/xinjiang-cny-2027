@@ -20,7 +20,7 @@ PLACES = {
 ROOMS = {"221": "三间（2+2+1）", "23": "两间（2+3）"}
 FIRST = {"store": "门店首单", "platform": "平台新客或首单"}
 HOTEL_KEYS = set("id name place address parking heat front review reviewUrl checked offers url".split())
-OFFER_KEYS = set("in out url mode room beds average estimate breakfast cancel note remaining image firstOnly checked".split())
+OFFER_KEYS = set("in out url mode room beds average estimate breakfast cancel note remaining image firstOnly platformOffer checked".split())
 
 
 def hotel_query(url):
@@ -92,6 +92,8 @@ def read_hotels(root=ROOT):
                 raise ValueError(item + " URL does not match property, dates or rooms")
             if o.get("firstOnly") and o["firstOnly"] not in FIRST:
                 raise ValueError(item + " unrecognized discount")
+            if "platformOffer" in o and (o["platformOffer"] is not True or o.get("firstOnly") != "store"):
+                raise ValueError(item + " invalid combined discount")
             if o.get("image") and not re.fullmatch(r"assets/hotels/[\w-]+\.(?:png|jpg|webp)", o["image"]):
                 raise ValueError(item + " invalid local image path")
             if o.get("remaining") is not None and (type(o["remaining"]) is not int or o["remaining"] < 0):
@@ -141,7 +143,7 @@ def offer_row(o, checked):
     rate = f"¥{price:,}" if price else "待核"
     subtotal = f"¥{price * count * nights:,}" if ok else "仅供参考"
     bed_note = "五人能分床" if o["beds"] >= (3 if count == 2 else 2) else "需同床"
-    notes = [bed_note, FIRST.get(o.get("firstOnly")), f"查价时余 {remaining} 间" if remaining is not None else "", o.get("note")]
+    notes = [bed_note, "门店首单及平台新客" if o.get("platformOffer") else FIRST.get(o.get("firstOnly")), f"查价时余 {remaining} 间" if remaining is not None else "", o.get("note")]
     if o.get("checked") and o["checked"] != checked:
         notes.append("查价 " + o["checked"])
     details = " · ".join(md(note) for note in notes if note)
@@ -165,6 +167,9 @@ def render(hotels):
     rows += [
         "酒店名称、位置、停车和供暖按该店详情与设施栏摘记。点评中查看低分、冬季和“暖气”相关内容，"
         "按入住月份记录住客体验，个别房间的感受不代表全店。点评链接返回店铺点评列表，需重新筛选。", "",
+        "住宿页可按筛选补齐六晚，会保留手选，跳过房间不足和重复首单的组合。"
+        "平台新客价至多计一段。用过门店首单的酒店不自动配第二段。勾选排除首单和新客价后，"
+        "会员、早鸟和领券等优惠仍需在结算页核实。", "",
         "页面中的新客体验、会员、首单、领券及限时优惠可能因账号而异。停车条件需核实夜间进出与清雪，"
         "免费取消以结算页的具体日期和北京时间为准。早餐只按所列房价计算，押金单列。", "",
     ]

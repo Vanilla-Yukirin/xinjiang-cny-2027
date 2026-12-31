@@ -98,7 +98,13 @@
 #hotel-options .ho-stages small{font-size:13px;font-weight:400}
 #hotel-options .ho-stages [aria-pressed=true] small{color:#e4f5ee}
 #hotel-options .ho-summary{background:var(--faint);padding:11px 14px;border-radius:10px;margin:12px 0}
-#hotel-options .ho-summary strong{font-size:17px;color:var(--pine)}
+#hotel-options .ho-summary strong{display:block;font-size:17px;color:var(--pine);scroll-margin-top:72px}
+#hotel-options .ho-summary{align-items:flex-start}
+#hotel-options .ho-chosen{position:relative;border-top:1px solid var(--edge);margin-top:8px;padding:8px 56px 0 0;line-height:1.55;overflow-wrap:anywhere}
+#hotel-options .ho-chosen b{color:var(--ink)}
+#hotel-options .ho-chosen span{display:block}
+#hotel-options .ho-chosen button{position:absolute;top:6px;right:0;padding:3px 6px;min-width:44px;font-size:13px}
+@media print{#hotel-options .ho-chosen{display:none}}
 #hotel-options .ho-summary>div{flex:1 1 270px;min-width:0}
 #hotel-options #ho-method{margin:12px 0}
 #hotel-options #ho-promos{margin-top:8px}
@@ -119,6 +125,10 @@
 #hotel-options #ho-overview button{display:inline-flex;flex-direction:column;justify-content:center;align-items:end;line-height:1.4;text-align:right;border:0;padding:4px;background:transparent;color:var(--pine);border-radius:6px;font-size:16px;text-decoration:underline;text-underline-offset:3px}
 #hotel-options #ho-overview button:hover{background:var(--faint)}
 #hotel-options #ho-overview button small{font-weight:400;display:block;font-size:12px}
+#hotel-options .ho-cutoff{color:var(--muted,#466461);font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#hotel-options .ho-short{color:var(--rust);font-weight:700}
+#hotel-options #ho-fill{background:var(--pine);color:#fff}
+#hotel-options #ho-fill:disabled{opacity:.58}
 #hotel-options #ho-caption{margin-top:7px}
 #hotel-options #ho-print{display:none}
 #hotel-options .ho-rate{scroll-margin-block:16px}
@@ -128,7 +138,9 @@
 #hotel-options .ho-rate{display:flex;flex-direction:column;min-width:0;border:1px solid var(--edge);border-radius:12px;padding:14px;font-size:14px}
 #hotel-options .ho-rate:has([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--pine);background:var(--faint)}
 #hotel-options .ho-beds-only{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 8px;font-weight:600;cursor:pointer}
-#hotel-options #ho-beds{width:19px;height:19px;min-height:auto;margin:0;accent-color:var(--pine)}
+#hotel-options .ho-beds-only input{width:19px;height:19px;min-height:auto;margin:0;accent-color:var(--pine)}
+#hotel-options #ho-fill-note{flex-basis:100%;overflow-wrap:anywhere}
+#hotel-options #ho-fill-note:empty{display:none}
 #hotel-options .ho-bed{display:inline-block;font-weight:700;color:var(--pine);background:var(--faint);border-radius:5px;padding:3px 8px;margin-right:.5em}
 #hotel-options .ho-bed.shared{background:#fff1dc;color:var(--rust)}
 #hotel-options .ho-info>p:last-child:nth-child(4){grid-column:1/-1}
@@ -154,6 +166,11 @@
  #hotel-options #ho-overview :is(th,td){padding:6px 3px;font-size:13px}
  #hotel-options #ho-overview button{font-size:14px;padding:0}
  #hotel-options .ho-beds-only{padding:0;font-size:14px}
+ #hotel-options .ho-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 7px}
+ #hotel-options .ho-modes :is(#ho-fill-note,.ho-beds-only:last-of-type,#ho-fill){grid-column:1/-1}
+ #hotel-options .ho-modes .ho-beds-only:nth-of-type(2){grid-column:span 2}
+ #hotel-options .ho-modes .ho-beds-only{letter-spacing:normal}
+ #hotel-options .ho-short{font-size:12px;font-variant-numeric:tabular-nums}
  #hotel-options .ho-how summary{min-height:38px}
  #hotel-options .ho-summary{margin:7px 0}
  #hotel-options .ho-stages{margin:8px 0}
@@ -163,7 +180,9 @@
  #hotel-options .ho-modes button{padding:8px 5px;font-size:13px;flex:1 1 auto}
  #hotel-options .ho-modes button:first-child{flex:0 1 auto;padding-inline:9px}
  #hotel-options .ho-summary{padding:10px}
- #hotel-options .ho-summary>div{flex:1 1 152px}
+ #hotel-options .ho-summary>div{flex:1 1 100%}
+ #hotel-options .ho-summary button:disabled{display:none}
+ #hotel-options #ho-reset{margin-left:auto}
  #hotel-options .ho-stages [aria-pressed=true] b{color:white}
 }
 @media print{
@@ -302,7 +321,7 @@
   <h2 id="ho-title">五人房价试算</h2>
   <span class="pill" id="ho-range"></span>
  </div>
- <p class="muted">先选入住段，再点价格看房型。已查均价供试算，未锁房。</p>
+ <p class="muted">先选想住的店，再补齐其余晚数。也可直接比六晚最低价。试算会保留你的选择，不改预算。价格随时会变，下单前核对优惠和库存。</p>
  <details class="ho-how"><summary>房价、分床和点评怎么看</summary>
  <p class="muted" id="ho-method" hidden><strong>牌价试算</strong>　按携程五名成人查到的单间夜均价 × 晚数 × 间数，未锁房。打开报价先核入住日期和人数，再确认房量、税费和退订。看点评可筛差评或搜“暖气”。“一人一床”只按单间标注的床数和分房人数筛选，床宽、上下铺或加床须另核。</p>
  <p class="muted">每段可单独选房型。切换筛选和入住段会保留已选价。换路线、出发日或住宿安排会清空试算。手填报价和预算不受影响。</p></details>
@@ -311,7 +330,7 @@
   <div aria-live="polite" aria-atomic="true">
    <strong id="ho-result"></strong>
    <p class="warn" id="ho-promos" hidden></p>
-   <p class="muted" id="ho-part"></p>
+   <div class="muted" id="ho-part"></div>
   </div>
   <button type="button" id="ho-reset" disabled>清空试算</button>
  </div>
@@ -319,11 +338,15 @@
   <h3 id="ho-stay" aria-live="polite"></h3>
   <a id="ho-manual" href="#hotel-quotes">填写本段逐晚报价 →</a>
  </div>
- <div id="ho-modes" class="ho-modes" role="group" aria-label="按入住间数筛选报价">
+ <div id="ho-modes" class="ho-modes" role="group" aria-label="筛选报价与补齐试算">
   <button type="button" data-ho-mode="all" aria-pressed="true">全部</button>
   <button type="button" data-ho-mode="221" aria-pressed="false">三间 · 2+2+1</button>
   <button type="button" data-ho-mode="23" aria-pressed="false">两间 · 2+3</button>
-  <label class="ho-beds-only"><input type="checkbox" id="ho-beds">只看一人一床</label>
+  <label class="ho-beds-only"><input type="checkbox" id="ho-beds">一人一床</label>
+  <label class="ho-beds-only"><input type="checkbox" id="ho-day-cancel">入住当天可免费取消</label>
+  <label class="ho-beds-only"><input type="checkbox" id="ho-no-first">补齐时排除首单和新客价</label>
+  <button type="button" id="ho-fill" aria-describedby="ho-fill-note">补齐六晚试算</button>
+  <span id="ho-fill-note" class="muted" role="status"></span>
  </div>
  <div id="ho-overview"></div>
  <p class="muted" id="ho-caption"></p>

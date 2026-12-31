@@ -23,7 +23,8 @@
   const selected = new Map();
   const sample = o => o?.estimate!==null && o?.estimate!==undefined;
   const modes = {'221':'2 + 2 + 1','23':'2 + 3'};
-  const discount = o => o.firstOnly==='store' ? '门店首单价' : o.firstOnly==='platform' ? '平台新客或首单价' : '';
+  const discount = o => o.platformOffer ? '门店首单价及平台新客价' :
+    o.firstOnly==='store' ? '门店首单价' : o.firstOnly==='platform' ? '平台新客或首单价' : '';
   const hotelKey = h => String(h.id??'').trim() || JSON.stringify([h.place,clean(h.name)]);
   const hasSamples = source.hotels.some(h=>list(h?.offers).some(sample));
   let stays, blocked, current = 0, signature = '', picks, filter = 'all';
@@ -100,6 +101,16 @@
     return {key,mode,count,unit,issues,amount:issues.length?null:unit*length*count};
   }
   const separate = o => Number.isInteger(o.beds) && o.beds >= (o.mode==='23' ? 3 : 2);
+  const dayCancel=o=>/^入住当天\s+\d\d:\d\d\s*前免费取消$/.test(clean(o.cancel));
+  function cutoff(o){
+    const term=clean(o.cancel);
+    const date=term.match(/^(\d+) 月 (\d+) 日 (\d\d:\d\d) 前免费取消$/);
+    if(date)return '<div class="ho-cutoff">'+date[1]+'/'+date[2]+' '+date[3]+'</div>';
+    if(dayCancel(o))return '<div class="ho-cutoff">当天 '+term.match(/\d\d:\d\d/)[0]+'</div>';
+    const limit=term.match(/^订单确认后仅 (\d+ (?:分钟|小时))内可免费取消$/);
+    const message=limit ? '确认后<br>仅 '+limit[1] : esc(term||'退改待问');
+    return '<div class="ho-cutoff ho-short">'+message+'</div>';
+  }
   function sampleDetail(o,q,length,amount){
     const {key,unit,count} = q;
     const validStock = Number.isInteger(o.remaining) && o.remaining>=0;
@@ -113,19 +124,16 @@
       (validStock && o.remaining>=count ? '<p>查价时显示剩余 '+o.remaining+' 间</p>' : '')+
       (amount!==null ? '<p class="muted">'+assumption+'</p>' : '');
   }
+  function choice(h,{o,q}){
+    return {name:h.name,hotel:hotelKey(h),mode:q.mode,amount:q.amount,offer:o,estimate:sample(o),key:q.key};
+  }
   function rate(h,record,other){
-    const {o,length,q} = record, estimate = sample(o);
-    const {rows,mode,fees,amount:priced} = q;
-    const issues = [...q.issues];
-    const checked = esc(o.checked)||esc(h.checked);
-    const evidence = link(o.url,'查看报价') || link(h.url,'酒店页查价');
-    const image = estimate && /^assets\/hotels\/[\w.-]+\.(?:png|jpg|webp)$/i.test(clean(o.image)) ? link(o.image,'查价截图') : '';
-    if(!checked || (!evidence && !image)) issues.push('查价时间或来源待补');
-    const amount = issues.length ? null : priced;
+    const {o,length,q,checked,evidence,image} = record, estimate = sample(o);
+    const {rows,mode,fees,amount,issues} = q;
     const total = amount===null ? '仅供参考' : (estimate?'牌价试算 ':'五人 ')+money(amount);
     let action = '';
     if(amount!==null && !blocked && !other){
-      const index = picks.push({name:h.name,hotel:hotelKey(h),mode,amount,offer:o,estimate,key:q.key})-1;
+      const index = picks.push(choice(h,record))-1;
       action = '<div class="ho-tail"><button type="button" data-ho-pick="'+index+'" aria-pressed="false">加入本段试算</button></div>';
     }
     const breakdown = estimate ? sampleDetail(o,q,length,amount) :
@@ -145,7 +153,7 @@
   }
 
   function house({h,offers,others,hasDate}){
-    const summary = hasDate ? '当前筛选下没有符合条件的报价。可更换间数或取消分床筛选。' :
+    const summary = hasDate ? '当前筛选下没有符合条件的报价。可调整间数、床位或取消期限。' :
       '这家店尚无相同入住和退房日期的报价，可按本段日期另询。';
     return '<article class="ho-house" data-property="'+esc(String(h.id))+'"><div class="hotel-spread"><h4>'+esc(h.name)+'</h4>'+
       link(h.url,'酒店详情')+'</div>'+(clean(h.address)?'<p class="muted">'+esc(h.address)+'</p>':'')+
@@ -157,23 +165,27 @@
         '<div class="ho-rates">'+others.map(record=>rate(h,record,true)).join('')+'</div></details>':'')+'</article>';
   }
 
-  function checkPromotions(){
+  function promotions(entries){
     const groups = new Map(), platform = [], concerns = [], singles = [];
     stays.forEach((s,index)=>{
-      const pick = selected.get(index);
+      const pick = entries.get(index);
       if(!pick) return;
       const {hotel,name,offer} = pick;
       if(!groups.has(hotel)) groups.set(hotel,{name,days:[],first:[]});
       const group=groups.get(hotel);
       group.days.push(s.days);
       if(offer.firstOnly==='store') group.first.push(s.days);
-      if(offer.firstOnly==='platform') platform.push(s.days);
+      if(offer.firstOnly==='platform' || offer.platformOffer) platform.push(s.days);
       if(discount(offer)) singles.push(s.days+' '+discount(offer));
     });
     for(const {name,days,first} of groups.values()){
       if(days.length>1 && first.length) concerns.push(days.join('、')+' 都选了「'+name+'」，其中 '+first.join('、')+' 用了门店首单价。请核实哪笔订单能享受优惠。');
     }
     if(platform.length>1) concerns.push(platform.join('、')+' 都用了平台新客或首单价。请核实优惠能否重复使用。');
+    return {concerns,singles};
+  }
+  function checkPromotions(){
+    const {concerns,singles} = promotions(selected);
     $('ho-promos').hidden = !singles.length;
     $('ho-promos').textContent = concerns.length ? concerns.join('')+'各段选择已保留。换成普通价或移除冲突报价后会自动恢复合计。' :
       singles.length ? singles.join('，')+'。订房前核实优惠资格、适用间数和结算价。' : '';
@@ -256,14 +268,21 @@
       conflict ? '已选 '+nights+' / 6 晚 · 首单优惠待核，暂停合计' :
       !nights ? '按入住段选报价' : nights===6 ? label+'五人六晚 '+money(total)+' · 每人 '+average(total) :
       label+'已选 '+nights+' / 6 晚 · 五人小计 '+money(total);
-    $('ho-part').textContent = blocked ? '请先确认实际离开日期、滞留住宿和退改安排。' :
+    $('ho-part').innerHTML = blocked ? '请先确认实际离开日期、滞留住宿和退改安排。' :
       !nights ? '每段选一份，预算仍按手填价计算。' :
       stays.map((s,index)=>{
-        const pick = selected.get(index);
-        return s.days+' '+(pick ? pick.name+'（'+pick.mode+(pick.estimate?'，'+(separate(pick.offer)?'一人一床':'同床')+'，'+pick.offer.room.split(' · ')[0]:'')+'）' : '未选');
-      }).join('　·　');
+        const pick=selected.get(index);
+        if(!pick)return '<div class="ho-chosen">'+s.days+' · '+esc(s.city)+'　未选</div>';
+        const room=pick.estimate?' · '+(separate(pick.offer)?'一人一床':'同床')+' · '+esc(pick.offer.room.split(' · ')[0]):'';
+        const rule=clean(pick.offer.cancel);
+        return '<div class="ho-chosen"><b>'+s.days+' · '+esc(pick.name)+'</b><span>'+money(pick.amount)+' · '+esc(pick.mode)+room+'</span>'+
+          (rule?'<span>'+esc(rule)+'</span>':'')+
+          '<button type="button" data-ho-remove="'+index+'" aria-label="移除 '+s.days+' 的'+esc(pick.name)+'报价">移除</button></div>';
+      }).join('');
     showTransfers();
     $('ho-reset').disabled = !nights;
+    $('ho-fill').disabled = blocked || nights===6;
+    $('ho-fill-note').textContent = '';
     $('ho-print').innerHTML = printAll();
     root.querySelectorAll('[data-ho-stage]').forEach((b,index)=>{
       const picked = selected.get(index);
@@ -290,11 +309,71 @@
       if(exact) hasDate=true;
       const q = sample(o) ? project(o,length) : evaluate(o,length);
       if(filter!=='all' && filter!==q.key) continue;
+      if($('ho-day-cancel').checked && !dayCancel(o))continue;
+      const checked = esc(o.checked)||esc(h.checked);
+      const evidence = link(o.url,'查看报价') || link(h.url,'酒店页查价');
+      const image = sample(o) && /^assets\/hotels\/[\w.-]+\.(?:png|jpg|webp)$/i.test(clean(o.image)) ? link(o.image,'查价截图') : '';
+      if(!checked || (!evidence && !image)){
+        q.issues.push('查价时间或来源待补');
+        q.amount=null;
+      }
       if($('ho-beds').checked && (!separate(o) || !o.estimate || q.amount===null)) continue;
-      (exact ? offers : others).push({o,length,q});
+      (exact ? offers : others).push({o,length,q,checked,evidence,image});
     }
     others.sort((a,b)=>a.o.in.localeCompare(b.o.in)||a.o.out.localeCompare(b.o.out));
     return {h,offers,others,hasDate};
+  }
+
+  const housesFor = s => source.hotels.filter(h=>h?.place===s.code && clean(h.name)).map(h=>records(h,s));
+  function fill(){
+    if(blocked || selected.size===stays.length) return;
+    const note=$('ho-fill-note'), regular=$('ho-no-first').checked;
+    const {concerns,singles}=promotions(selected);
+    if(concerns.length || (regular && singles.length)){
+      note.textContent=concerns.length ? '已选报价有冲突。'+concerns.join('') :
+        '已选 '+singles.join('、')+'。请先换普通价或取消排除。';
+      return;
+    }
+    const open=[], missing=[];
+    stays.forEach((s,i)=>{
+      if(selected.has(i)) return;
+      const houses=housesFor(s);
+      const rates=houses.flatMap(({h,offers})=>offers.filter(r=>r.q.amount!==null).map(r=>choice(h,r)));
+      const options=rates.filter(p=>!regular || !discount(p.offer)).sort((a,b)=>a.amount-b.amount);
+      if(options.length) open.push({i,options});
+      else missing.push(s.days+' '+s.city+'（'+stamp(s.start)+'–'+stamp(s.end)+'）'+
+        (rates.length?'仅有首单或新客价':houses.some(h=>h.hasDate)?'无符合筛选和房量要求的报价':'缺同日连住报价'));
+    });
+    if(missing.length){
+      note.textContent='未改动试算。'+missing.join('。')+'。';
+      return;
+    }
+    // Compare full stays before applying any changes. A cheaper night can consume a later discount.
+    const trial=new Map(selected);
+    let best, limit=Infinity, conflict='';
+    function search(depth,total){
+      if(depth===open.length){ best=new Map(trial); limit=total; return; }
+      const {i,options}=open[depth];
+      for(const item of options){
+        const cost=total+item.amount;
+        if(cost>=limit) break;
+        trial.set(i,item);
+        const issues=promotions(trial).concerns;
+        if(!issues.length) search(depth+1,cost);
+        else if(!conflict) conflict=issues[0];
+        trial.delete(i);
+      }
+    }
+    search(0,0);
+    if(!best){
+      note.textContent='当前筛选无法避开优惠冲突，原选择已保留。例如'+conflict;
+      return;
+    }
+    const nights=sum(open.map(({i})=>stays[i].length));
+    for(const {i} of open) selected.set(i,best.get(i));
+    summary();
+    note.textContent='已补齐 '+nights+' 晚。仅取符合条件的快照低价，房量、优惠和结算价请再核实。';
+    $('ho-result').scrollIntoView({block:'start'});
   }
 
   // Cross-check the room count on the displayed total before jumping to an offer.
@@ -312,7 +391,7 @@
         seen=true;
         const title=esc(h.name+' · '+pick.o.room+' · '+modes[key]);
         return '<td><button type="button" data-ho-jump="'+i+'-'+offers.indexOf(pick)+'" aria-label="查看'+title+'，五人'+money(pick.q.amount)+'">'+
-          money(pick.q.amount)+'<small>'+(separate(pick.o)?'分床':'同床')+' ›</small></button></td>';
+          money(pick.q.amount)+'<small>'+(separate(pick.o)?'分床':'同床')+' ›</small></button>'+cutoff(pick.o)+'</td>';
       }).join('');
       return '<tr><th scope="row">'+esc(h.name)+'</th>'+cells+'</tr>';
     }).join('');
@@ -342,18 +421,17 @@
     const s = stays[current];
     picks = [];
     root.querySelectorAll('[data-ho-mode]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.hoMode)));
-    const houses = source.hotels.filter(h=>h?.place===s.code && clean(h.name))
-      .map(h=>records(h,s)).sort((a,b)=>Number(!!b.offers.length)-Number(!!a.offers.length));
+    const houses = housesFor(s).sort((a,b)=>Number(!!b.offers.length)-Number(!!a.offers.length));
     $('ho-stay').textContent = s.days+' · '+s.city+'　'+stamp(s.start)+' 入住，'+stamp(s.end)+' 退房';
     $('ho-manual').href = '#hotel-stay-'+current;
     const matched = houses.filter(h=>h.offers.length).length;
     $('ho-caption').textContent = matched ? '共 '+houses.length+' 家候选，其中 '+matched+' 家有符合筛选的同日期记录。查价和退改时间均按北京时间。':
       !houses.length ? '当前地点尚无候选。可先查附近酒店，再按本段日期询价。' :
-      houses.some(row=>row.hasDate) ? '当前筛选没有同日期报价。可切换到「全部」或取消分床筛选。' :
+      houses.some(row=>row.hasDate) ? '当前筛选没有同日期报价。可调整间数、床位或取消期限。' :
       '当前连住日期还没有报价。其他日期的记录仅供参考。';
     $('ho-overview').innerHTML = overview(houses);
     if($('ho-overview').firstChild)
-      $('ho-caption').textContent='每格取该店符合筛选的最低五人试算价，未计另加早餐、押金与接送。点价格查看条件。横线表示暂无可试算价。';
+      $('ho-caption').textContent='每格列本店最低五人试算价和免费取消截止时间（北京时间）。未计另加早餐、押金与接送。点价格看条件。横线表示暂无可试算价。';
     $('ho-houses').innerHTML = houses.length ? houses.map(house).join('') :
       '<p><a href="#hotel-offers">查看住宿区域与地图 ↗</a></p>';
     summary();
@@ -376,6 +454,8 @@
     current=0;
     filter='all';
     $('ho-beds').checked=false;
+    $('ho-no-first').checked=false;
+    $('ho-day-cancel').checked=false;
     stays=[];
     blocked=hold;
     nights.forEach(([code,city],i)=>{
@@ -398,6 +478,9 @@
     show();
   }
   $('ho-beds').addEventListener('change',show);
+  $('ho-day-cancel').addEventListener('change',show);
+  $('ho-no-first').addEventListener('change',()=>{ $('ho-fill-note').textContent=''; });
+  $('ho-fill').addEventListener('click',fill);
   root.addEventListener('click',e=>{
     const button = e.target.closest('button');
     if(!button) return;
@@ -416,6 +499,13 @@
     if(hoStage!==undefined){
       current=Number(hoStage);
       show();
+      return;
+    }
+    if(button.dataset.hoRemove!==undefined){
+      current=Number(button.dataset.hoRemove);
+      selected.delete(current);
+      show();
+      root.querySelector('[data-ho-stage="'+current+'"]').focus();
       return;
     }
     if(button.id==='ho-reset') selected.clear();

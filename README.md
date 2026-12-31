@@ -26,7 +26,7 @@
 
 ## B 线飞伊宁的时间和费用
 
-[六晚住宿安排与询价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html)　首晚和末晚分别问留房和送机。每段可换 2+3 或 2+2+1，三人间须确认三位成人能登记入住。房价按每间每晚含税价填，分房、退订和改住信息按计划分别保存。[酒店房型与冬季点评](docs/09-hotels.md)按实际日期列五人价格，点 [房价试算](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html?line=B#hotel-options) 可单独筛选一人一床。手填含税价才计入预算。
+[六晚住宿安排与询价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html)　首晚和末晚分别问留房和送机。每段可换 2+3 或 2+2+1，三人间须确认三位成人能登记入住。房价按每间每晚含税价填，分房、退订和改住信息按计划分别保存。[酒店房型与冬季点评](docs/09-hotels.md)按实际日期列五人价格，点 [房价试算](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html?line=B#hotel-options) 能筛选一人一床，也能按已有选择补齐六晚。试算会排除房间不够的报价，避免把同一优惠反复用在不同入住段。可另选排除首单和新客价。手填含税价才计入预算。
 
 **[赛湖当天往返要先看白天](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html#driving)**　2/10、2/11 若等伊宁日出才走，按冬季行车上限、东门手续 15 分钟和少停方案，分别比本团的出园上限晚 37、33 分钟。先核实 D2 东门外住宿，再考虑缩线。包车减轻驾驶负担，返程仍要留足白天。[时间计算](docs/02-days.md#一名司机怎么分担赛湖往返)
 
