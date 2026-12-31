@@ -463,22 +463,35 @@
     heading.textContent=(pending?'若能接上，':'')+(count===5?'五人改走机铁':'只改这位旅客')+'，别忘了改车和房';
     side.append(heading);
     const add=text=>{const n=document.createElement('p');n.textContent=text;side.append(n);};
+    const qs='?line='+line+'&date='+Number(day),actions=[];
+    const itinerary=(at,label)=>{
+      const n=dayOf(at)+1;
+      if(n<1||n>7){add(label+'时间 '+stamp(at)+' 超出七天行程，请另做安排。');return;}
+      actions.push(['days.html'+qs+'#d'+n,label+' · 核 D'+n+' 日程']);
+    };
     if(go){
       const {dep,arr}=go.choice;
-      const night=dayOf(dep)>0?'在乌市等到次日或更晚才上车，先核等车和住宿。':dayOf(arr)>0?'列车跨夜，首晚在车上，核卧铺。':'到站较晚要提前确认入住。';
+      const ready=count===5?arr+90:arr,d=dayOf(ready);
+      let night=dayOf(dep)>0?'在乌市等到次日或更晚才上车，先核等车和住宿。':'';
+      if(dayOf(arr)>dayOf(dep))night+='列车跨夜，'+(dayOf(dep)===0?'首晚':dayOf(dep)===1?'第二晚':'上车当晚')+'在车上，核卧铺。';
+      if(!night)night='到站较晚要提前确认入住。';
+      const lost=d>=2&&d<7?(d===2?'D2':'D2 至 D'+d)+' 全天的原安排要改。':'';
       add(stamp(arr)+' 到'+city+'站。'+night+(count===5?
-        '若到站直接取车，按出站到门店 30 分钟、验车试装 60 分钟试排，约 '+stamp(arr+90)+' 才能开走。'+
-        (dayOf(arr+90)===1&&arr+90>=DAY+720?'D2 上午的原安排要改。':''):'先约集合点，按最晚到的人重排。'));
+        '若到站直接取车，按出站到门店 30 分钟、验车试装 60 分钟试排，约 '+stamp(ready)+' 才能开走。门店可能还没开，先确认最早交车时间。'+
+        lost+(d>=1&&d<7&&ready%DAY>=720?'D'+(d+1)+' 上午的原安排要改。':''):'先约集合点，按最晚到的人重排。'));
+      itinerary(ready,count===5?'去程开车':'去程到站');
     }
     if(back){
       const {dep,arr}=back.choice;
+      const leave=count===5?dep-135:dep;
       const night=dayOf(arr)<6?'提前抵乌，另核当晚住宿和去机场的时间。':dayOf(arr)>dayOf(dep)?'夜车抵乌，先核出站、找车和误点余量。':'还需从车站去机场。';
-      add((count===5?'从'+city+'站 '+stamp(dep)+' 发车倒推，按补油还车 60 分钟、门店去车站 30 分钟、进站候车 45 分钟试排，'+stamp(dep-135)+' 前要到还车点。':
+      add((count===5?'从'+city+'站 '+stamp(dep)+' 发车倒推，按补油还车 60 分钟、门店去车站 30 分钟、进站候车 45 分钟试排，'+stamp(leave)+' 前要到还车点。':
         '这位旅客 '+stamp(dep)+' 从'+city+'站出发，需另约站前接送。')+night);
+      itinerary(leave,count===5?'返程还车':'返程发车');
     }
     add('以上是团内预留，站点接送和营业时间待核。先确认进出城的路况，再改订。原行程与账本保留。');
-    const qs='?line='+line+'&date='+Number(day);
-    for(const [url,label] of [['days.html'+qs+(go?'#d2':'#d6'),'核日程'],['rental.html'+qs,'核用车'],['hotels.html'+qs,'核住宿']]){
+    actions.push(['rental.html'+qs,'核用车'],['hotels.html'+qs,'核住宿']);
+    for(const [url,label] of actions){
       const a=document.createElement('a');a.href=url;a.textContent=label+' →';side.append(a,'　');
     }
   }
