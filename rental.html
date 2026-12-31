@@ -96,6 +96,22 @@
 .price-links{margin:14px 0 8px}
 .price-links h2{font-size:1.12rem;margin-bottom:7px}
 .price-links p{font-size:.92rem;margin:6px 0 0}
+.yin-choice{display:grid;grid-template-columns:1.02fr 110px 2fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.yin-choice b,.yin-choice small{display:block}
+.yin-choice strong{font-variant-numeric:tabular-nums;font-size:1.3rem;color:var(--pine)}
+.yin-choice small{color:var(--muted);font-size:.86rem}
+.yin-choice a,.yin-choice p{font-size:.94rem}
+#yin-choices{margin-top:14px}
+#yin-picks summary{margin-top:12px;font-size:.93rem}
+#yin-picks details p{font-size:.92rem}
+#yin-picks h2{margin-bottom:4px}
+#yin-summary{margin-top:10px}
+#yin-picks .yin-links{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:810px){
+ .yin-choice{grid-template-columns:1fr auto;gap:7px 12px}
+ .yin-choice p{grid-column:1/-1}
+ .yin-choice a{grid-column:1/-1;justify-self:start}
+}
 </style>
 <script src="assets/planner.js" defer></script>
 <script src="assets/roads.js" defer></script>
@@ -104,6 +120,7 @@
 <script src="assets/days.js" defer></script>
 <script src="assets/trunk.js" defer></script>
 <script src="assets/vehicle.js" defer></script>
+<script src="assets/car-data.js" defer></script>
 <script src="assets/rental.js" defer></script>
 <script src="assets/fuel.js" defer></script>
 </head>
@@ -115,7 +132,7 @@
 <main class="wrap">
   <section class="hero car-hero" aria-labelledby="rental-title">
     <h1 id="rental-title">租车还是包车？</h1>
-    <p>五个人只用一辆车。先看坐好后还能放多少行李，再拿同一段行程问价。</p>
+    <p>先选一辆能坐五人的车，再对照同一路程的自驾和包车费用。</p>
     <svg aria-hidden="true" viewBox="0 0 420 186" fill="none">
       <circle cx="303" cy="59" r="34" fill="#f5ba76"/>
       <path d="M0 145 114 30l60 53L250 7l88 91 82-53v141H0Z" fill="#447374"/>
@@ -134,15 +151,36 @@
   <div id="plan-switch"></div>
   <noscript><p class="warn">启用 JavaScript 后可切换路线、复制询价稿和试算费用。也可直接查看<a href="entry.html#drive">自驾与预约</a>。</p></noscript>
   <nav class="quick" aria-label="用车页目录">
-    <a href="#space">看座位</a><a href="#luggage">试放行李</a><a href="#request">复制询价稿</a>
+    <a id="yin-jump" href="#yin-picks" hidden>伊宁选车</a><a href="#space">看座位</a><a href="#luggage">试放行李</a><a href="#request">复制询价稿</a>
     <a href="#prices">填金额</a><a href="#fuel">估油费</a><a href="#compare">看合计</a><a href="#check">验车清单</a>
   </nav>
 
+  <section class="panel" id="yin-picks" aria-labelledby="yin-pick-title" hidden>
+    <h2 id="yin-pick-title">伊宁租哪辆车？</h2>
+    <p class="muted" id="yin-dates"></p>
+    <p id="yin-summary"></p>
+    <div id="yin-choices"></div>
+    <div class="yin-links">
+      <a href="car-prices.html?line=B#yin-list">对照 8 个七座车系的两组报价 →</a>
+      <a href="charter.html?line=B#charter-offers">算五日包车和赛湖单日包车 →</a>
+    </div>
+    <details>
+      <summary>向车行确认哪一款？看座椅配置和交车条件</summary>
+      <p>下面是有资料可查的参考年款。携程只列车系和部分配置，车行还没确认会交付哪辆车。</p>
+      <ul>
+        <li><a href="https://car.autohome.com.cn/config/spec/74938.html" data-topic="用车" data-route="B" data-date="2026-12-31">汉兰达 2026 款双擎四驱精英版 7 座</a>采用 2+3+2。<a href="https://www.gac-toyota.com.cn/vehicle/detail/hlder" data-topic="用车" data-route="B" data-date="2026-12-31">广汽丰田的配置说明</a>写明七座精英版第三排可放平，支持 4/6 分割。</li>
+        <li><a href="https://car.autohome.com.cn/config/spec/67878.html" data-topic="用车" data-route="B" data-date="2026-12-31">唐 2024 款 DM-p 荣耀版四驱旗舰型</a>有 2+3+2，也能选配 2+2+2。问清行驶证核载七人，确认座椅实拍。</li>
+        <li><a href="https://car.autohome.com.cn/config/spec/74426.html" data-topic="用车" data-route="B" data-date="2026-12-31">坦克 500 2026 款 3.0T 七座</a>为 2+3+2。谢绝同名五座替换。<a href="https://car.autohome.com.cn/config/spec/66280.html" data-topic="用车" data-route="B" data-date="2026-12-31">问界 M9 2024 款增程 Max 52kWh 六座</a>为 2+2+2。</li>
+      </ul>
+      <p>请车行写明是否配齐四条雪地胎和适配的防滑链，哪些景区铺装路允许通行、是否承保。请门店拍摄第二排坐好三人、第三排放倒的尾厢，并测轮拱间净宽、纵深和净高。六座车按第三排坐一人拍。收到尺寸再<a href="#luggage">试排行李</a>。</p>
+    </details>
+  </section>
+
   <section class="grid2 price-links" aria-label="2026 年 12 月 31 日平台参考价">
     <article class="panel" id="rental-offers">
-      <h2><a href="car-prices.html">机场租车 · 19 份报价 →</a></h2>
+      <h2><a href="car-prices.html">机场租车 · 26 份报价 →</a></h2>
       <strong id="car-base" class="money">七座 SUV 优先，另列六座备选</strong>
-      <p>核对车型、雪地胎、押金和退改。市区交车需另询。<a id="car-sites" href="car-prices.html#car-sites">看门店时段与停车场</a></p>
+      <p>核对车型、雪地胎、押金和退改。交车位置另核。<a id="car-sites" href="car-prices.html#car-sites">看门店时段与停车场</a></p>
     </article>
     <article class="panel" id="charter-offers">
       <h2><a href="charter.html">五人包车 · 逐日试算 →</a></h2>
@@ -163,6 +201,7 @@
 
   <section class="panel" id="space" aria-labelledby="space-title">
     <h2 id="space-title">五份行李放得下吗？</h2>
+    <p id="yin-space-link" hidden><a href="#yin-picks">先看伊宁四款候选车、车行和价格 ↑</a></p>
     <p>首选七座四驱 SUV，优先试 2+3+2，六座备选。司机有限，不安排两辆车。自驾按一人驾驶留休息时间，车程超出把握就缩短路线或改包车。</p>
     <div class="choices" id="layout" role="group" aria-label="座椅布局，影响询价稿">
       <button type="button" data-layout="232" aria-pressed="true">七座 2+3+2</button>

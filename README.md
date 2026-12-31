@@ -12,7 +12,7 @@
 
 [第五人从哪里出发](docs/08-airports.md#第五人从哪里出发)　四地各一人时，对照第五人五种出发地的含税总额。也可在[试选页](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html)任意留一个人待定，展开两张表切换城市。不同城市可能共用同一段航班，超出当时余位或单笔限购的组合只作试算。
 
-**五人只用一辆车。** 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md#当地包车怎么算)。[按分时行程算包车费](charter.html?line=B&date=8#charter-offers)，区分固定线路、按小时和整段包车。[对照 19 份机场租车明细](car-prices.html#rental-offers)，按两组日期核对实际取还、基础保障、送取车、押金与取消时间。
+**五人只用一辆车。** [伊宁先问哪几款车](rental.html?line=B&date=8#yin-picks) · [对照两组日期 24 档七座平台价](car-prices.html?line=B&date=8#yin-list)。 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md#当地包车怎么算)。[按分时行程算包车费](charter.html?line=B&date=8#charter-offers)，区分固定线路、按小时和整段包车。[对照 26 份机场租车明细](car-prices.html#rental-offers)，按两组日期核对实际取还、基础保障、送取车、押金与取消时间。
 
 ## 按用途打开
 

@@ -61,11 +61,28 @@
 
 ## 一辆车怎么选
 
-2026 年 12 月 31 日用 EgoLite 在[携程租车](https://m.ctrip.com/xtaro/car/home)查询两组实际取还日期，共 [19 份报价与六张结果页截取](../car-prices.html?line=B&date=8#rental-offers)。价格是查阅时的平台合计，交车时的驱动、座椅布局、冬胎及景区道路保障要再与门店确认。预授权押金不计入租金。不同日期、地点、租期的总价不可直接当作日租比价。
+2026 年 12 月 31 日用 EgoLite 在[携程租车](https://m.ctrip.com/xtaro/car/home)查询两组实际取还日期，共 [三地 26 份车行明细](../car-prices.html?line=B&date=8#rental-offers)。价格是查阅时的平台合计，交车时的驱动、座椅布局、冬胎及景区道路保障要再与门店确认。预授权押金不计入租金。不同日期、地点、租期的总价不可直接当作日租比价。
 
 - [伊宁初三组](../car-prices.html?line=B&date=8#rental-offers)唐 2,475 元、汉兰达 2,762 元。[初四组](../car-prices.html?line=B&date=9#rental-offers)同两款分别为 2,475、2,395 元。配置页若同时列两驱与四驱，按未锁定四驱处理。六座仅作备选，不能默认把第三排全放平。
 - [乌市](../car-prices.html?line=A&date=8#rental-offers)和[阿勒泰](../car-prices.html?line=C&date=8#rental-offers)可在同页切换日期，查看费用、押金与退改。禾木进山另按上文冬季提示核验。
 - [四人和六人实装记录](../stories.html#X13)只能帮助判断要问哪些问题。自驾共五人，优先 2+3+2 七座 SUV，第二排坐三人，第三排全部放倒。包车要按五名乘客加司机试装，先核第三排占座、行李舱尺寸和雪具，再比较全程包车与只包环湖日的实际费用。
+
+### 伊宁先问哪几辆车
+
+按初二晚班或初三抵达，2/9 10:00 在伊宁机场停车场取车，2/13 18:00 还。初四抵达则整体顺延一天。12 月 31 日晚在携程分别勾选七座、雪地胎、SUV，滑到列表末尾，两组各 12 档，涉及 8 个车系。[点价格看两组原始列表](../car-prices.html?line=B&date=8#yin-list)。列表起价可能随库存和优惠变化，车行明细是其中一部分，另含六座备选。
+
+|2/9 取车，含基础保障|整单|决策依据|
+|---|---:|---|
+|[伊犁悦驾 · 唐新能源](../assets/quotes/yin/09-1.png)|¥2,475|询问是否能保证四驱七座。[2024 DM-p 荣耀版四驱旗舰型](https://car.autohome.com.cn/config/spec/67878.html)有 2+3+2，也可选 2+2+2。|
+|[国宾 · 汉兰达双擎](../assets/quotes/yin/09-1.png)|¥2,762|[2026 四驱七座精英版](https://car.autohome.com.cn/config/spec/74938.html)为 2+3+2。[广汽丰田](https://www.gac-toyota.com.cn/vehicle/detail/hlder)列七座精英版第三排可放平、4/6 分割。两车报价都可能交前驱版。|
+|[君朋满堂 · 坦克 500](../assets/quotes/yin/tank.png)|¥6,525|[七座雪地胎列表](../assets/quotes/yin/09-2.png)里展开核过的七座四驱备选。[2026 3.0T 七座](https://car.autohome.com.cn/config/spec/74426.html)为 2+3+2。租金 ¥2,940、基础保障 ¥550、手续费 ¥35、送取各 ¥1,500。|
+|[隆犇 · 问界 M9](../assets/quotes/yin/six-1.png)|¥3,530|[2024 增程 Max 六座](https://car.autohome.com.cn/config/spec/66280.html)为 2+2+2，五人必须留一席第三排。便宜 ¥55 的[零跑 C16](../assets/quotes/yin/c16.png)列后驱。|
+
+车系年款只用来对照，交车配置和五人状态下的行李尺寸均待门店书面确认。两款低价七座都能兑现四驱且行李放得下时，2/9 取车选唐省 ¥287，2/10 取车选[汉兰达双擎](../assets/quotes/yin/10-1.png)省 ¥80。若只能选坦克 500，另比[五日包车](../charter.html?line=B&date=8#charter-offers)，分别核自驾油费、升级保障和包车跨城、司导食宿等费用。包车要另留司机座位。
+
+同一时段换成[六星街](../assets/quotes/yin/street-1.png)和[伊宁站](../assets/quotes/yin/station-1.png)，唐和汉兰达双擎各自的报价与机场一致。坦克 500 在[六星街](../assets/quotes/yin/street-2.png)和[伊宁站](../assets/quotes/yin/station-2.png)都仍为 ¥6,525。去掉雪地胎筛选能见到[揽境 ¥2,401 和风云 T9 ¥1,805](../assets/quotes/yin/noflag.png)，未按冬胎套餐计入。
+
+其余车行明细可看[风云 T9](../assets/quotes/yin/t9.png)、[兰德酷路泽](../assets/quotes/yin/lc.png)、[方程豹 8](../assets/quotes/yin/bao.png)、[途乐](../assets/quotes/yin/tl.png)、[途昂](../assets/quotes/yin/ta.png)。T9 带雪地胎的 ¥4,975 档列前驱，途昂 ¥8,975 含送取 ¥4,000 且驱动未定。若坚持四驱，两者都不优先。
 
 ## 当地包车怎么算
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机场租车实价 · 新疆冬日路书</title>
-<meta name="description" content="三地共 19 份 SUV 样本。先看七座车型和车行条件，再按实际取还车时段核对门店。">
+<meta name="description" content="三地共 26 份车行明细，另有伊宁七座 SUV 两组查价记录。先看七座车型和车行条件，再按实际取还车时段核对门店。">
 <link rel="stylesheet" href="assets/kit.css">
 <style>
 .offer-foot,.offer-top{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
@@ -64,6 +64,19 @@ article:target,details:target{outline:2px solid var(--pine);outline-offset:3px}
  .rate-card button,.rate-links,#offer-fallback{display:none!important}
  #offer-cars{display:block}.rate-card{margin:8px 0}
 }
+#yin-list{margin:16px 0;border-block:1px solid var(--line);padding:8px 0}
+#yin-list>summary{font-size:1.04rem}
+#yin-list th,#yin-list td{padding:9px 8px}
+#yin-list tr> :not(:first-child){text-align:right;white-space:nowrap}
+#yin-list tbody th{font-weight:500;background:transparent;color:var(--ink)}
+#yin-list[data-day="8"] td:nth-child(2),#yin-list[data-day="9"] td:nth-child(3){background:var(--pale);font-weight:700}
+#yin-list p{font-size:.92rem}
+#yin-list .table-wrap{margin:12px 0}
+@media(max-width:520px){
+ #yin-list th,#yin-list td{padding:8px 4px;font-size:.83rem}
+ #yin-list table{min-width:0}
+ #yin-list tbody th{white-space:normal;overflow-wrap:anywhere}
+}
 </style>
 <script src="assets/planner.js" defer></script>
 <script src="assets/roads.js" defer></script>
@@ -71,6 +84,7 @@ article:target,details:target{outline:2px solid var(--pine);outline-offset:3px}
 <script src="assets/nalati.js" defer></script>
 <script src="assets/days.js" defer></script>
 <script src="assets/vehicle.js" defer></script>
+<script src="assets/car-data.js" defer></script>
 <script src="assets/car-offers.js" defer></script>
 </head>
 <body class="vehicle-prices">
@@ -81,7 +95,7 @@ article:target,details:target{outline:2px solid var(--pine);outline-offset:3px}
 <main class="wrap">
   <section class="hero">
     <h1>机场租车实价</h1>
-    <p>三地共 19 份 SUV 样本。先看七座车型和车行条件，再按实际取还车时段核对门店。</p>
+    <p>三地共 26 份车行明细，另有伊宁七座 SUV 两组查价记录。先看七座车型和车行条件，再按实际取还车时段核对门店。</p>
   </section>
   <div id="offer-area"><div id="plan-switch"></div></div>
   <noscript><p class="warn">请启用 JavaScript 查看对应日期的报价。也可以查阅<a href="docs/03-driving.md">车价与计算依据</a>。</p></noscript>
@@ -91,10 +105,38 @@ article:target,details:target{outline:2px solid var(--pine);outline-offset:3px}
       <h2 id="offers-title">机场取还，一辆 SUV 多少钱？</h2></div>
       <a href="rental.html#prices">填写门店确认价 →</a>
     </div>
-    <p class="muted">初三或初四落地，次日取车，D6 还车。切换日期比较基础套餐。库存和折扣会变，样本不写入预算。</p>
+    <p class="muted">按抵达日分组，次日取车，D6 还车。<span id="yin-time" hidden>初二晚飞、初三凌晨到伊宁，选初三组。</span>切换日期比较基础套餐。库存和折扣会变，样本不写入预算。</p>
     <div class="offer-tabs" id="offer-dates" role="group" aria-label="报价出发日期"></div>
     <p id="offer-window" class="note"></p>
     <p class="muted"><span id="shop-window"></span> <a href="rental.html#request">调整取还车时段 →</a></p>
+    <details class="offer-method" id="yin-list" hidden>
+      <summary>伊宁七座 SUV · 8 个车系，两个取车日各 12 档</summary>
+      <p>2027 年 2 月 9 日或 10 日 10:00 在伊宁机场停车场取车，分别于 13 日或 14 日 18:00 还。<strong>点金额看携程截图</strong>。下表按七座和雪地胎筛选，两列都显示整单起价。浅绿色是当前日期。</p>
+      <div class="table-wrap">
+        <table aria-label="伊宁机场七座雪地胎 SUV 取还日期与整单价">
+          <thead><tr><th scope="col">车系与动力</th><th scope="col">2/9–13</th><th scope="col">2/10–14</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">比亚迪唐新能源 1.5T</th><td><a href="assets/quotes/yin/09-1.png" target="_blank" rel="noopener">¥2,475</a></td><td><a href="assets/quotes/yin/10-1.png" target="_blank" rel="noopener">¥2,475</a></td></tr>
+          <tr><th scope="row">丰田汉兰达 2.5L 双擎</th><td><a href="assets/quotes/yin/09-1.png" target="_blank" rel="noopener">¥2,762</a></td><td><a href="assets/quotes/yin/10-1.png" target="_blank" rel="noopener">¥2,395</a></td></tr>
+          <tr><th scope="row">奇瑞风云 T9 1.5T</th><td><a href="assets/quotes/yin/09-1.png" target="_blank" rel="noopener">¥4,975</a></td><td><a href="assets/quotes/yin/10-2.png" target="_blank" rel="noopener">¥4,975</a></td></tr>
+          <tr><th scope="row">坦克 500 3.0T</th><td><a href="assets/quotes/yin/09-2.png" target="_blank" rel="noopener">¥6,525</a></td><td><a href="assets/quotes/yin/10-1.png" target="_blank" rel="noopener">¥6,525</a></td></tr>
+          <tr><th scope="row">丰田兰德酷路泽 4.0L 低价档</th><td><a href="assets/quotes/yin/09-2.png" target="_blank" rel="noopener">¥7,580</a></td><td><a href="assets/quotes/yin/10-2.png" target="_blank" rel="noopener">¥7,580</a></td></tr>
+          <tr><th scope="row">方程豹 8 2.0T</th><td><a href="assets/quotes/yin/09-2.png" target="_blank" rel="noopener">¥7,669</a></td><td><a href="assets/quotes/yin/10-2.png" target="_blank" rel="noopener">¥7,258</a></td></tr>
+          <tr><th scope="row">丰田汉兰达 2.0T</th><td><a href="assets/quotes/yin/09-3.png" target="_blank" rel="noopener">¥7,685</a></td><td><a href="assets/quotes/yin/10-3.png" target="_blank" rel="noopener">¥7,685</a></td></tr>
+          <tr><th scope="row">日产途乐 4.0L</th><td><a href="assets/quotes/yin/09-3.png" target="_blank" rel="noopener">¥8,735</a></td><td><a href="assets/quotes/yin/10-3.png" target="_blank" rel="noopener">¥8,735</a></td></tr>
+          <tr><th scope="row">大众途昂 2.0T</th><td><a href="assets/quotes/yin/09-3.png" target="_blank" rel="noopener">¥8,975</a></td><td><a href="assets/quotes/yin/10-4.png" target="_blank" rel="noopener">¥9,075</a></td></tr>
+          <tr><th scope="row">丰田兰德酷路泽 4.0L 中间档</th><td><a href="assets/quotes/yin/09-4.png" target="_blank" rel="noopener">¥9,025</a></td><td><a href="assets/quotes/yin/10-3.png" target="_blank" rel="noopener">¥9,025</a></td></tr>
+          <tr><th scope="row">丰田兰德酷路泽 4.0L 高价档</th><td><a href="assets/quotes/yin/09-4.png" target="_blank" rel="noopener">¥10,125</a></td><td><a href="assets/quotes/yin/10-4.png" target="_blank" rel="noopener">¥10,125</a></td></tr>
+          <tr><th scope="row">丰田兰德酷路泽 3.5T</th><td><a href="assets/quotes/yin/09-5.png" target="_blank" rel="noopener">¥11,154</a></td><td><a href="assets/quotes/yin/10-5.png" target="_blank" rel="noopener">¥10,814</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>同款可能来自不同车行。兰德酷路泽 4.0L 三档按各自日期的价格排序。上表收录两次搜索在这些条件下显示的七座报价。下方筛选只对已核对费用明细的套餐生效。</p>
+      <p><strong>换地点省钱吗？</strong>2/9–13 把交车点改成六星街或伊宁站，唐、汉兰达双擎和坦克 500 的整单起价都没变。坦克 500 在机场的<a href="assets/quotes/yin/tank.png">送取费共 ¥3,000</a>，换地点也没看到降价。</p>
+      <p><a href="assets/quotes/yin/street-1.png">六星街 · 唐和汉兰达</a>　<a href="assets/quotes/yin/street-2.png">六星街 · 坦克</a>　<a href="assets/quotes/yin/station-1.png">伊宁站 · 唐和汉兰达</a>　<a href="assets/quotes/yin/station-2.png">伊宁站 · 坦克</a></p>
+      <p><strong>还有更便宜的车吗？</strong>2/9 取车，去掉雪地胎筛选，<a href="assets/quotes/yin/noflag.png">风云 T9 ¥1,805、揽境 ¥2,401</a>。<a href="assets/quotes/yin/lj.png">揽境这档</a>为耀东方租车，三者保障 20 万，配置页同时列前驱与四驱。两档都未见雪地胎承诺，未计入下方起价。</p>
+      <p><a href="assets/quotes/yin/six-1.png">六座雪地胎备选</a>中，2/9 零跑 C16 比问界 M9 便宜 ¥55，配置页列后驱。<a href="rental.html?line=B#yin-picks">比较座椅和五人装箱条件 →</a></p>
+    </details>
     <details class="offer-method" id="car-sites">
       <summary>机场取车还是市区取车？查神州停车场和营业时段<span id="car-site-alert"></span></summary>
       <p>询价稿默认市区同店，上方携程样本按机场交接。以下为神州官网 2026/12/31 所列网点与常规营业时间，春节排班和车型需另问门店。其他车行以约定的交接车位为准。</p>

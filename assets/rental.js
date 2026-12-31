@@ -288,7 +288,24 @@
   function drawTrip() {
     week=XJWeek.read(plan.line,plan.date,state);
     times=Object.fromEntries(modes().map(key=>[key,timing(key)]));
-    const base={A:[2334,1974],B:[2475,2395],C:[5055,4985]}[plan.line][plan.date-8];
+    const offers=window.XJCarOffers.filter(q=>q.id.startsWith(plan.line+plan.date));
+    const base=Math.min(...offers.filter(q=>q.seats===7).map(q=>q.total));
+    $('yin-picks').hidden=$('yin-jump').hidden=$('yin-space-link').hidden=plan.line!=='B';
+    if(plan.line==='B'){
+      const [hy,tang,tank,m9]=['hy','tang','tank','m'].map(k=>offers.find(q=>q.id==='B'+plan.date+k));
+      const early=tang.total<hy.total, diff=plan.money(Math.abs(hy.total-tang.total));
+      const match=state.pickup===tank.pickup.slice(-5)&&state.dropoff===tank.drop.slice(-5)&&!week[6].blocked;
+      $('yin-dates').textContent='伊宁机场停车场 · 2/'+(plan.date+1)+' 10:00 取，2/'+(plan.date+5)+' 18:00 还 · 整车基础价，均标雪地胎'+(match?'':'。与当前询价时刻不同，需重查');
+      $('yin-summary').textContent='先问汉兰达和唐能否保证四驱、2+3+2 和第三排放平。两款都合适就选'+
+        (early?'唐':'汉兰达')+'，省 '+diff+'。都无法保证时，再比坦克 500 和包车。';
+      $('yin-choices').innerHTML=[
+        [hy,'汉兰达 2.5L 双擎','七座 · 四驱待定','配置页也列前驱。问清交哪款，索要第三排放平后的实拍。'],
+        [tang,'唐新能源 1.5T','七座 · 四驱待定','核实具体版本和第二排是否有三个座位。平台只标两个 24 寸箱。'],
+        [tank,'坦克 500 3.0T','七座 · 标四驱','含送取车 '+plan.money(tank.out+tank.back)+'。五日包车基础价 ¥6,326，先比两边的全程费用。'],
+        [m9,'问界 M9 增程','六座 · 标四驱','五人坐 2+2+1，第三排要留一座。确认另一座可放倒，再试装全部行李。']
+      ].map(([q,title,label,why])=>'<div class="yin-choice"><div><b>'+title+'</b><small>'+q.store+' · '+label+'</small></div>'+
+        '<strong>'+plan.money(q.total)+'</strong><p>'+why+'</p><a href="car-prices.html?line=B&amp;date='+plan.date+'#sample-'+q.id+'" aria-label="'+title+'费用和询价">明细与询价 →</a></div>').join('');
+    }
     const hire={A:state.endDay===5?3552:4440,B:6326,C:6025}[plan.line];
     const city=plan.lines[plan.line]+' · ';
     $('car-base').textContent=city+'D2–D6 七座 SUV '+plan.money(base)+' 起';

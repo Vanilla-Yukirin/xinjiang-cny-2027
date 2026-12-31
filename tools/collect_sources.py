@@ -495,6 +495,9 @@ def describe(url, entries, snapshots):
     if host.endswith("12306.cn"):
         record["lines"] = ""
         return finish("机票与接驳", "铁路服务", BOOK, "经乌市换乘时重查起售时间、车次、车站和换乘余量。")
+    if host in {"www.gac-toyota.com.cn", "car.autohome.com.cn"}:
+        return finish("租车包车", "厂家配置" if host == "www.gac-toyota.com.cn" else "年款配置", BOOK,
+                      "参考车型的驱动和座位布局。租车须核对具体年款、第三排分折及五人坐好后的尾厢尺寸。")
     if host == "service.zuche.com":
         return finish("租车包车", "神州网点", BOOK,
                       "常规营业时段和取还地点。另核春节排班、晚到交接和租车库存。")
