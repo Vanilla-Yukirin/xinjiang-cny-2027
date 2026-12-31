@@ -48,13 +48,12 @@ def draw(directory, n):
     x = np.linspace(0,656,165)
     y = np.linspace(0,350,89)
     z = ground(directory,cx+(x-328)/scale/aspect,cy-(y-175)/scale)
-    mask = np.isfinite(z)
-    assert mask.mean()>.25
+    missing = int((~np.isfinite(z)).sum())
+    if missing:
+        raise ValueError(f'M{n:02d}: missing {missing} of {z.size} terrain samples. Check local Terrarium tiles.')
     # Approximately one screen grid cell of smoothing.
-    sm = gaussian_filter(np.where(mask,z,0),1.25)
-    sm /= np.maximum(gaussian_filter(mask.astype(float),1.25),.001)
-    sm[~mask] = np.nan
-    bottom,top = np.nanpercentile(sm,[6,96])
+    sm = gaussian_filter(z,1.25)
+    bottom,top = np.percentile(sm,[6,96])
     step = next(m for m in [25,50,100,150,200,250,300,400,500,600,800,1000] if m*7>=top-bottom)
     levels = np.arange(max(1,round(bottom/step))*step,top+step/2,step).tolist()
     # For low terrain, avoid a spurious 0 m coastline.

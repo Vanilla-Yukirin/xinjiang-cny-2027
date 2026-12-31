@@ -10,7 +10,7 @@
 
 在[用车页](../rental.html#fuel)用里程估算油费。通行费沿用下方 M 编号对应的首条导航摘要，显示金额才列入小计。点击金额可重新规划，页面默认路线可能已变化。B 线直行和经天鹅泉二选一，环湖的 64.379 公里已算在 D3，别重复加。春节免收范围、超出时段和实际路桥费另核。
 
-路线图沿高德当时的驾车轨迹等比例简化，里程和时间用导航摘要。地形来自 [Mapzen Terrarium 高程瓦片](https://registry.opendata.aws/terrain-tiles/)，见[数据提供方及署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。按纬度对局部平面进行缩放，对查询点近似校正坐标偏移后读取第 9 级格网，每像素地面约 200 多米，取整至 25 米。图中海拔描述周边地面起伏，不代表桥面、隧道、垭口、雪道最高点或住宿地的精确海拔。绘制方法见[数据整理脚本](../tools/prepare_routes.py)。
+路线图沿高德当时的驾车轨迹等比例简化，里程和时间用导航摘要。地形来自 [Mapzen Terrarium 高程瓦片](https://registry.opendata.aws/terrain-tiles/)，见[数据提供方及署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。按纬度对局部平面进行缩放，对查询点近似校正坐标偏移后读取第 9 级格网，每像素地面约 200 多米，取整至 25 米。图中海拔描述周边地面起伏，不代表桥面、隧道、垭口、雪道最高点或住宿地的精确海拔。绘制方法见[数据整理脚本](../tools/prepare_routes.py)与[地形绘图脚本](../tools/relief.py)。37 张图每张按 165 × 89 个位置检查地形取样，缺少瓦片会停止生成。
 
 共 37 段。2026 年 12 月 30 日在 EgoLite 逐段核对 M01–M36，12 月 31 日 16:25 补查 M37。均记高德当时首条方案。点每行路程可重算，点地名可核对停车场或游客中心。公里、用时是当时单向估计，路况与推荐路线会变。住宿未定，使用市区固定参照点。[打开交互地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#plan) 可看分段冬季预留。未算取车、除雪、休息、找车位、景区换乘和游览。
 
