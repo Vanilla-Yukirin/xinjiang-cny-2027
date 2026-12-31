@@ -209,7 +209,12 @@ class PageLinks(HTMLParser):
                         if not public_url(row["url"]):
                             raise ValueError("Rail reference needs a public URL")
                         yield dict(url=row["url"], name=row["from"]+" → "+row["to"], date=row["checked"],
-                                   anchor="rail", page=self.page, rail=key, script=src)
+                                   anchor="ground" if key == "links" else "rail", page=self.page, rail=key, script=src)
+                        if key == "links" and (walk := row.get("walkT2")):
+                            if not public_url(walk["url"]):
+                                raise ValueError("Station walking reference needs a public URL")
+                            yield dict(url=walk["url"], name=row["from"]+" → "+row["to"]+" T2 步行", date=walk["checked"],
+                                       anchor="ground", page=self.page, rail=key, script=src)
                 continue
             if src == "assets/stories.js":
                 # This particular template has a stable public post ID and page anchor.

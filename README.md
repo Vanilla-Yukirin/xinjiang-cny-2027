@@ -26,6 +26,8 @@
 
 车程、费用和适用条件见[逐日方案](docs/02-days.md)、[高德逐段路线](docs/04-maps.md)、[票价及算法](docs/05-cost.md)。本地打开 [trip.html](trip.html) 可离线读路书、切换日期和试算预算。资料核对日为 2026 年 12 月 30 日，赛湖及那拉提的白天车程于 12 月 31 日更新。票价、车房库存和春节当日路况在预订与出发前按实时信息复核。
 
+[机铁换乘表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html#ground)　乌鲁木齐、杭州、上海、南昌共 18 段双向驾车和虹桥 T2 两段步行。按五人的航班倒推能接上的车次，区分车站、航站楼和进出方向。[查看各段取点与预留算法](docs/01-flights.md#车站和机场接驳12-月-31-日)
+
 ## B 线飞伊宁的时间和费用
 
 [六晚住宿安排与询价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html)　首晚和末晚分别问留房和送机。每段可换 2+3 或 2+2+1，三人间须确认三位成人能登记入住。房价按每间每晚含税价填，分房、退订和改住信息按计划分别保存。[酒店房型与冬季点评](docs/09-hotels.md)按实际日期列五人价格，点 [房价试算](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html?line=B#hotel-options) 能筛选一人一床，也能按已有选择补齐六晚。试算会排除房间不够的报价，避免把同一优惠反复用在不同入住段。可另选排除首单和新客价。手填含税价才计入预算。

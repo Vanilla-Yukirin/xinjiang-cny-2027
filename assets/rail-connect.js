@@ -104,6 +104,69 @@
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';
     node.append('　',a);
   }
+  function walkLabel(w,out){
+    return 'T2 步行连通段 · '+w.meters+' 米，约 '+w.drive+' 分钟。步行按 1.5 倍向上取整到 5 分钟，'+
+      (out?'另留出站及换层 30 分钟、到值机区 15 分钟。':'另留认路及换层 15 分钟、进站安检候车 45 分钟。')+
+      '共留 '+w.minutes+' 分钟。地图步行段不含站台和航站楼内全程。';
+  }
+  function walkOption(card){
+    const {p,box,source,ride}=card;
+    if(!card.choice.link?.walkT2)return;
+    const area=document.createElement('div'),info=document.createElement('p'),btn=document.createElement('button');
+    btn.type='button';
+    area.className='walk-t2';
+    area.append(info,btn);
+    box.append(area);
+    function paint(){
+      const w=card.choice.link.walkT2;
+      info.textContent=walkLabel(w,p.railFirst)+'只在确认是虹桥 T2 时采用。换乘路线按现场指引。';
+      cite(info,w.url,'高德步行 '+w.at);
+      btn.setAttribute('aria-pressed',String(!!card.walk));
+      btn.textContent=card.walk?'改回驾车或手填':'已确认 T2，按步行试算';
+      source.hidden=!!card.walk;
+      ride.readOnly=!!card.walk;
+      if(card.walk)ride.value=w.minutes;
+    }
+    btn.addEventListener('click',()=>{
+      if(card.walk)ride.value=card.priorRide;
+      else card.priorRide=ride.value;
+      card.walk=!card.walk;
+      extra.value='';paint();update();
+    });
+    card.drawWalk=paint;
+    paint();
+  }
+  function showGround(){
+    const box=$('ground-hubs');
+    if(!box)return;
+    const airports=['乌鲁木齐机场','杭州萧山','浦东','虹桥','南昌昌北'];
+    const groups=new Map();
+    for(const l of links){
+      if(!l.pins||!l.at)continue;
+      const into=airports.includes(l.from),station=into?l.to:l.from,air=into?l.from:l.to;
+      const key=station+'站 ⇄ '+airLabel(air);
+      if(!groups.has(key)){
+        const article=document.createElement('article'),h=document.createElement('h4');
+        h.textContent=key;article.append(h);box.append(article);groups.set(key,article);
+      }
+      const row=document.createElement('p'),label=document.createElement('b'),pins=document.createElement('small');
+      label.textContent=(into?'去车站':'去机场')+' · 预留 '+l.minutes+' 分钟';
+      pins.textContent=l.pins.join(' → ')+(l.road?'。经 '+l.road.replaceAll(' ','、'):'');
+      row.append(label);
+      cite(row,l.url,'高德 '+l.at);
+      row.append(document.createElement('br'),l.km+' 公里 · '+(l.walk?'步行':'驾车')+' '+l.drive+' 分钟'+
+        (l.toll?' · 过路费样本 '+yuan(l.toll):''),pins);
+      if(l.walkT2){
+        const walk=document.createElement('small');
+        walk.textContent=walkLabel(l.walkT2,!into);
+        cite(walk,l.walkT2.url,'高德步行 '+l.walkT2.at);
+        row.append(walk);
+      }
+      groups.get(key).append(row);
+    }
+    box.parentElement.hidden=!groups.size;
+  }
+  showGround();
   // Keep the sample day visible even when no one has picked a departure airport.
   let shownDay;
   function preview(){
@@ -152,7 +215,8 @@
     node.append(item);
   }
   function openRail(){
-    if(location.hash==='#rail')$('rail').open=true;
+    if(['#rail','#ground'].includes(location.hash))$('rail').open=true;
+    if(location.hash==='#ground'&&$('ground'))$('ground').open=true;
   }
   window.addEventListener('hashchange',openRail);
   openRail();
@@ -216,16 +280,18 @@
         (trip.slack<=0?'改选车次、航班或其他接驳。':trip.slack<30?'余量不足 30 分钟，建议换班。':''):
         '两端各填 1–180 的整分钟数，进出站和换层时间别漏算。';
       next.hidden=true;
-      if(card.byPvg&&trip&&trip.slack<30){
+      if(card.byPvg&&trip){
         const fit=choices.map((o,i)=>({o,i,...pvgTrip(p,o,walk)}))
           .filter(c=>c.slack>=30&&(!c.o.exact||!Number.isInteger(c.o.r.left)||c.o.r.left>=count))
           .sort((a,b)=>Number(!a.o.exact)-Number(!b.o.exact)||a.o.extraDays-b.o.extraDays||
             a.o.nights-b.o.nights||a.o.gap-b.o.gap)[0];
-        if(fit){
+        const shorter=fit&&fit.o!==card.choice&&fit.o.gap<card.choice.gap&&
+          (fit.o.nights<card.choice.nights||card.choice.gap-fit.o.gap>=30);
+        if(fit&&(trip.slack<30||shorter)){
           next.hidden=false;
           next.dataset.index=String(fit.i);
-          next.textContent='改试 '+stamp(fit.o.dep)+' '+fit.o.r.from+'站 '+fit.o.r.no+' · 余 '+fit.slack+' 分钟';
-        }else body.append('当前样本没有余量达到 30 分钟的车次。');
+          next.textContent=(trip.slack<30?'改试 ':'缩短等待，改试 ')+stamp(fit.o.dep)+' '+fit.o.r.from+'站 '+fit.o.r.no+' · 余 '+fit.slack+' 分钟';
+        }else if(!fit) body.append('当前样本没有余量达到 30 分钟的车次。');
       }
       toggle.setAttribute('aria-pressed',String(!!card.byPvg));
       toggle.textContent=card.byPvg?'改回原接驳时间':'用市域机场线试算';
@@ -282,17 +348,19 @@
       source.textContent=link?.note||'请按这座车站和机场的实际接驳方式核时。';
       if(p.airport==='浦东')source.prepend('上海虹桥站与浦东机场之间要单独转场，不能套用虹桥机场的时间。');
       if(link)cite(source,link.url,'核接驳');
-      if(card.byPvg)card.priorRide=ride.value;
+      if(card.byPvg||card.walk)card.priorRide=ride.value;
+      card.drawWalk?.();
       card.drawPvg?.();
     }
     sel.addEventListener('change',()=>{select();extra.value='';if(p.home)lastRide.value='';update();});
     ride.addEventListener('input',update);
     select();
     pvgOption(card,options,sel);
+    walkOption(card);
     return card;
   }
   // Compare the best same-day train in the sample before suggesting an overnight option.
-  function sameDay({p,choice,options,cutoff,ride,pvgWalk,byPvg}){
+  function sameDay({p,choice,options,cutoff,ride,pvgWalk,byPvg,walk}){
     const stampDay='2/'+(Number(day)+dayOf(p.flight));
     // A night train boarded on D6 can be the closest arrival for an early D7 flight.
     const same=options.filter(o=>dayOf(p.railFirst?o.arr:o.dep)===dayOf(p.flight));
@@ -310,7 +378,8 @@
       return;
     }
     const checks=enough.map(o=>{
-      const need=byPvg?(pvgWalk?pvgTrip(p,o,pvgWalk).need:null):o===choice?(valid(ride)?ride.valueAsNumber:null):o.link?.minutes;
+      const need=walk?o.link?.walkT2?.minutes:byPvg?(pvgWalk?pvgTrip(p,o,pvgWalk).need:null):
+        o===choice?(valid(ride)?ride.valueAsNumber:null):o.link?.minutes;
       const known=Number.isInteger(need)&&need>0;
       return {o,known,slack:o.gap-(known?need:0)};
     });
@@ -379,13 +448,43 @@
       if(home!==null&&left>0&&valid($('restMinutes'))&&left<$('restMinutes').valueAsNumber)text+='不足上方设定的休息和通勤预留。';
       if(!lastRide.validity.valid)text+='回家车程请填 0–1440 的整分钟数。';
     }
+    if(card.walk)text='按虹桥 T2 步行试排。'+text;
     if(card.byPvg)text=card.pvgWalk?'按市域机场线试排。'+text:'请先补齐下方市域机场线两端的预留时间。';
     answer.className=missed||full||slack===null||slack<30||card.late||card.pvgNight?'risk':'';
     answer.textContent=prefix+text+(full?'余票不够 '+count+' 人。':'');
     return !missed&&!full&&slack!==null;
   }
+  function railHandoff(go,back,pending){
+    const side=$('rail-handoff');
+    if(!side||(!go&&!back))return;
+    const line=base.value==='yin'?'B':'C',city=to[base.value];
+    side.hidden=false;
+    const heading=document.createElement('strong');
+    heading.textContent=(pending?'若能接上，':'')+(count===5?'五人改走机铁':'只改这位旅客')+'，别忘了改车和房';
+    side.append(heading);
+    const add=text=>{const n=document.createElement('p');n.textContent=text;side.append(n);};
+    if(go){
+      const {dep,arr}=go.choice;
+      const night=dayOf(dep)>0?'在乌市等到次日或更晚才上车，先核等车和住宿。':dayOf(arr)>0?'列车跨夜，首晚在车上，核卧铺。':'到站较晚要提前确认入住。';
+      add(stamp(arr)+' 到'+city+'站。'+night+(count===5?
+        '若到站直接取车，按出站到门店 30 分钟、验车试装 60 分钟试排，约 '+stamp(arr+90)+' 才能开走。'+
+        (dayOf(arr+90)===1&&arr+90>=DAY+720?'D2 上午的原安排要改。':''):'先约集合点，按最晚到的人重排。'));
+    }
+    if(back){
+      const {dep,arr}=back.choice;
+      const night=dayOf(arr)<6?'提前抵乌，另核当晚住宿和去机场的时间。':dayOf(arr)>dayOf(dep)?'夜车抵乌，先核出站、找车和误点余量。':'还需从车站去机场。';
+      add((count===5?'从'+city+'站 '+stamp(dep)+' 发车倒推，按补油还车 60 分钟、门店去车站 30 分钟、进站候车 45 分钟试排，'+stamp(dep-135)+' 前要到还车点。':
+        '这位旅客 '+stamp(dep)+' 从'+city+'站出发，需另约站前接送。')+night);
+    }
+    add('以上是团内预留，站点接送和营业时间待核。先确认进出城的路况，再改订。原行程与账本保留。');
+    const qs='?line='+line+'&date='+Number(day);
+    for(const [url,label] of [['days.html'+qs+(go?'#d2':'#d6'),'核日程'],['rental.html'+qs,'核用车'],['hotels.html'+qs,'核住宿']]){
+      const a=document.createElement('a');a.href=url;a.textContent=label+' →';side.append(a,'　');
+    }
+  }
   function playWindow(pending=false){
     const go=cards.find(c=>!c.p.localSide&&!c.p.railFirst),back=cards.find(c=>!c.p.localSide&&c.p.railFirst);
+    railHandoff(go,back,pending);
     const into=$('into-'+inbound.value),exit=$('out-'+outbound.value);
     if(!valid($('playFrom'))||!valid($('playUntil'))||(!go&&!valid(into))||(!back&&!valid(exit)))return;
     const start=toMins($('playFrom').value),end=toMins($('playUntil').value);
@@ -403,6 +502,8 @@
   function update(){
     const ok=cards.map(assess);
     play.textContent='';
+    const side=$('rail-handoff');
+    if(side){side.replaceChildren();side.hidden=true;}
     const returnHome=cards.find(c=>c.p.home)?.choice?.r.to;
     $('rail-home-field').hidden=!returnHome;
     if(returnHome)$('rail-home-label').textContent=returnHome+'站下车后到家（分钟）';

@@ -197,11 +197,21 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
 #alternatives input:invalid{border-color:var(--orange)}
 #alternatives .opt-route{display:grid;grid-template-columns:1fr 2fr 2fr;gap:10px;align-items:start;border-top:1px solid #dce6df;padding:10px 0;font-size:14px}
 #alternatives .opt-route span{display:block;color:#536f6e}
+#ground-hubs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin:12px 0}
+#ground-hubs article{padding:14px;border:1px solid var(--line);border-radius:12px;break-inside:avoid;min-width:0}
+#ground-hubs h4{margin:0 0 8px;font-size:16px}
+#ground-hubs p{margin:6px 0;font-size:14px;overflow-wrap:anywhere;line-height:1.65}
+#ground-hubs p+p{border-top:1px solid var(--line);padding-top:9px}
+#ground-hubs p b{color:var(--teal-d)}
+#ground-hubs p small{display:block;font-size:13px;color:var(--muted)}
 #rail-legs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
 #rail-legs article{min-width:0;padding:12px 14px;border-radius:10px;background:var(--fog)}
 #rail-legs label,#rail-extra-field,#rail-home-field,#rail-jx-field{display:block;margin-top:8px;font-size:14px}
 #rail-legs select{max-width:100%;text-overflow:ellipsis}
 #rail-legs input:read-only{background:var(--fog);color:var(--teal-d)}
+#rail-legs .walk-t2{border-top:1px solid var(--line);padding-top:6px}
+#rail-legs .walk-t2 button{font-size:14px;max-width:100%;white-space:normal}
+#rail-legs .walk-t2 button[aria-pressed=true]{background:var(--teal-d);color:white}
 #rail-legs .pvg{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:white}
 #rail-legs .pvg summary{font-size:15px;padding:4px 0;color:var(--teal-d);cursor:pointer}
 #rail-legs .pvg-times{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
@@ -209,6 +219,9 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
 #rail-legs .pvg button{margin:10px 6px 0 0;font-size:14px;white-space:normal;max-width:100%}
 #rail-legs .pvg button[aria-pressed=true]{background:var(--teal-d);color:white}
 #rail-extra-field input,#rail-home-field input,#rail-jx-field select{max-width:300px}
+#rail-handoff{margin:10px 0;padding:12px 15px;background:#faf5e9;border:1px solid #ecdbbc;border-radius:12px;font-size:14px;break-inside:avoid}
+#rail-handoff p{color:var(--ink);margin:6px 0}
+#rail-handoff a{display:inline-block}
 #rail-play:not(:empty){border-left:3px solid var(--teal);padding-left:12px;color:var(--ink)}
 #rail-plan{margin:12px 0}
 #rail{scroll-margin-top:64px}
@@ -233,7 +246,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
 #alternatives #watch-list{padding-inline-start:24px}
 #alternatives [hidden]{display:none!important}
 @media(max-width:670px){#alternatives .opt-route{display:block}#alternatives .opt-route div{margin-top:8px}#alternatives .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#alternatives .choice-grid label{font-size:13px}#alternatives .choice-grid input{font-size:16px;padding:8px 5px}}
-@media print{#alternatives{break-inside:auto}#alternatives .opt-route{break-inside:avoid}}
+@media print{#alternatives{break-inside:auto}#alternatives .opt-route,#ground-hubs article{break-inside:avoid}#alternatives .option-more:not([open]),#alternatives .rail-help:not([open]){display:none}}
 </style>
 </head>
 <body>
@@ -443,6 +456,17 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
    <summary id="rail-title">接火车来得及吗？核对车次、换站和多住费用</summary>
    <p class="rail-lead"><b>先看能否同日接上。</b>12 月 31 日查价时春节火车票尚未开售。下表取 2027 年 1 月 9–13 日的同星期车次，按北京时间试排，只列部分直达班次。样本的班次、票价和余票都可能变化。</p>
    <div id="rail-preview" aria-live="polite"></div>
+   <details class="rail-help" id="ground">
+    <summary>车站和机场相隔多远？按方向看高德接驳</summary>
+    <p>12 月 31 日白天逐向查高德，取当时首条驾车方案。下方的<strong>换乘预留</strong>用于筛选车次，可以在相应车次下改。先查航班、航站楼和行李，再核实当天上车区。</p>
+    <ul>
+     <li>驾车时间按样本的 1.5 倍向上取整到 5 分钟。机场去车站另加找车 20 分钟、进站安检候车 45 分钟。车站去机场另加出站找车 30 分钟、从落客区到值机区 15 分钟。</li>
+     <li>以上都是团内预留。机场落地后取行李、出机场和起飞前到场时间另按<a href="#timing">机票页设置</a>计算，别重复扣除。晚上到站请重查能否接车、进站和候车。</li>
+     <li>杭州萧山按 T4，浦东和昌北按 T2 作定位参照。虹桥先按 T1 驾车，确认航班在虹桥 T2 时可改选步行。高德显示的是枢纽之间的步行连通段。从站台到值机区，还要留出换层和找入口的时间。</li>
+     <li>五人一起接送需另算司机位，出发前向接送方核对车型、五个箱子和随身包的空间、夜间费、等候和过路费。导航只说明路线，车费另填。</li>
+    </ul>
+    <div id="ground-hubs"></div>
+   </details>
    <details class="rail-help">
     <summary>怎么选车次、算行李和转场费？</summary>
     <ul>
@@ -465,6 +489,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
    <div id="rail-legs"></div>
    <label id="rail-home-field" hidden><span id="rail-home-label">返程到站后回家（分钟）</span><input type="number" id="rail-home" min="0" max="1440" inputmode="numeric" placeholder="仅填下火车后到家的时间"></label>
    <p id="rail-play" role="status"></p>
+   <div id="rail-handoff" hidden></div>
    <label id="rail-extra-field" hidden>额外住宿、接驳等合计（元，不含已列火车和已选机场线票款）<input type="number" id="rail-extra" inputmode="decimal" min="0" max="1000000" step=".01" placeholder="本区单独计算，没有填 0"></label>
    <p id="rail-total" role="status"></p>
    <p>按北京时间计算。换乘分钟含车站进出、安检候车和市内交通，机场值机提前量和出机场时间另按<a href="#timing">上方设置</a>计算。系统优先试排有 30 分钟机动余量的车次，再尽量少过夜。余量不足的车次也可能列出，30 分钟只是团内参考。换乘时间留空时，按可用时间初筛，填入分钟后再判断。能否接上要按实际路况、检票和航班情况确认。历史同星期车次仅供试排，购票前到 <a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">12306</a> 核准实际乘车日、站名、余票和停检时间。</p>
