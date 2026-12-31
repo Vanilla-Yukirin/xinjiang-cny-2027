@@ -415,14 +415,17 @@
     if(/^(rental|cover|charter-|fees|ready|car-|drop-|delay-|rescheduled-|changes|rooms|rebook|accounts|offline)/.test(t.key)) return route.key;
     return '';
   }
-  let known,follow;
+  let known,follow,lastSnapshot;
   function save(){
-    XJ.write('checklist',{version:1,mode,follow,routeKey:route.key,
+    const data={version:1,mode,follow,routeKey:route.key,
       basis:Object.fromEntries(known.filter(t=>checked.has(t.key)||excluded.has(t.key)).map(t=>[t.key,signature(t)])),
-      checked:[...checked],excluded:[...excluded],owners,...progress(tasks)});
+      checked:[...checked],excluded:[...excluded],owners,...progress(tasks)};
+    XJ.write('checklist',data);
+    lastSnapshot=JSON.stringify(data);
   }
   function read(){
     const saved=XJ.read('checklist');
+    lastSnapshot=JSON.stringify(saved);
     const data=saved?.version===1?saved:{};
     const planned=XJ.read('rental')?.mode;
     follow=typeof data.follow==='boolean'?data.follow:!available().includes(data.mode)||data.mode===planned;
@@ -728,7 +731,8 @@
   function refresh(){
     const current=routePlan();
     const rental=XJ.read('rental')?.mode;
-    if(route.key!==current.key||route.grass?.href!==current.grass?.href||
+    if(JSON.stringify(XJ.read('checklist'))!==lastSnapshot||
+       route.key!==current.key||route.grass?.href!==current.grass?.href||
        route.week[4].ahe?.note!==current.week[4].ahe?.note||
        follow&&available().includes(rental)&&mode!==rental){ load(true); return; }
     clock();
@@ -801,10 +805,9 @@
   });
   window.addEventListener('planchange',load);
   window.addEventListener('storage',e=>{
-    if(e.key?.endsWith('/checklist')||!e.key) load(true);
-    else refresh();
+    if(!e.key||e.key.includes('/'+XJ.line+'/'+XJ.date+'/')) refresh();
   });
-  window.addEventListener('pageshow',e=>{ if(e.persisted) load(true); });
+  window.addEventListener('pageshow',e=>{ if(e.persisted) refresh(); });
   window.addEventListener('focus',refresh);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh(); });
   window.setInterval(()=>{ if(!document.hidden) {clock();showCutoffs();} },60000);

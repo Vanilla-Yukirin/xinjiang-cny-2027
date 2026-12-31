@@ -142,14 +142,17 @@
   }
   function checkBags() {
     const changed=storedModes().filter(k=>state.bagBasis[k]!==XJTrunk.checkKey(k));
+    const invalid=changed.some(k=>state.checks[k].includes('bags')||Object.hasOwn(state.bagBasis,k));
     reopen(['bags'],changed,'行李、试装尺寸或车辆已变，旧试装记录不再适用');
     for(const key of changed)delete state.bagBasis[key];
+    return invalid;
   }
   function chooseLoad(key) {
     document.querySelector('[data-trunk="mixed"]').hidden=!canSplit();
     XJTrunk.load(state.layout,modes().includes(key)?key:state.mode);
-    checkBags();
+    const invalid=checkBags();
     preview();
+    return invalid;
   }
   function drawSeats(key=state.mode) {
     chooseLoad(key);
@@ -423,13 +426,13 @@
     }
     return {sum, count, missing, complete:!missing.length};
   }
-  function drawFields() {
+  function drawFields(reuse=false) {
     const tips = {
       self:'整段租金含全部租期。未含的保障、冬胎、防滑链、超时等合并填入其他未含费。',
       mixed:'只填赛湖单日包车。另付的司机票、餐费、超时超公里费及原租车当天留停费填入其他未含费。原租金和其余自驾日费用取自自驾栏。',
       charter:'只填带司机的整段包车价。未含的司机票、食宿、超时超公里、补充保障等填入其他未含费。五名乘客的门票和景区车辆费在预算页另核。'
     };
-    $('quotes').innerHTML = modes().map(key => {
+    if(!reuse)$('quotes').innerHTML = modes().map(key => {
       const title = key === 'mixed' ? '赛湖单日包车' : names[key];
       const contents = visible(key).map(id => {
         const group = groups[id];
@@ -446,9 +449,12 @@
         '<p id="sub-'+key+'" class="muted"></p></article>';
     }).join('');
     $('quotes').querySelectorAll('input').forEach(input => {
-      input.value=input.dataset.limit?state.limits[input.dataset.owner][input.dataset.limit]:state.values[input.dataset.field]||'';
+      const value=input.dataset.limit?state.limits[input.dataset.owner][input.dataset.limit]:state.values[input.dataset.field]||'';
+      // An unfinished decimal is local text, not an empty field to restore from storage.
+      if(reuse&&!value&&input.dataset.field&&document.activeElement===input&&cents(input.value.trim())===null)return;
+      if(input.value!==value)input.value=value;
     });
-    $('totals').innerHTML = modes().map(key =>
+    if(!reuse)$('totals').innerHTML = modes().map(key =>
       '<article class="result" id="result-'+key+'"><label class="choice"><input type="radio" name="budget-mode" value="'+key+'">'+
       '<strong>'+names[key]+'</strong></label><div id="line-'+key+'"></div><a href="#quote-'+key+'">查看报价 ↑</a></article>'
     ).join('');
@@ -531,19 +537,32 @@
     ).join('');
     progress();
   }
+  let lastRental,lastRoute,lastBags;
+  // Hydrating fields in form order must not turn a different typing order into an edit.
+  const quoteStamp=data=>JSON.stringify(data,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?
+    Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+  const routeStamp=()=>JSON.stringify([plan.read('days'),plan.read('flights')]);
+  const bagStamp=()=>JSON.stringify([plan.read('packing'),plan.read('trunk')]);
   function save(selected) {
     const complete = selected.complete;
     // The budget imports only a fully costed plan, including all three road expense categories.
-    plan.write('rental',{
+    const next={
       ...state, stale:!!carIssue() || stale(state.mode) || (state.mode==='mixed' && stale('self')), amount:complete ? selected.sum/100 : null, complete,
       includesFuel:complete, includesTolls:complete, includesParking:complete
-    });
+    };
+    const text=quoteStamp(next);
+    if(text!==lastRental)plan.write('rental',next);
+    lastRental=text;
   }
   function update() {
     save(drawTotals());
   }
-  function load() {
-    const data = plan.read('rental') || {};
+  function load({refresh=false,readonly=false}={}) {
+    const saved=plan.read('rental'),data=saved||{};
+    lastRental=quoteStamp(saved);
+    lastRoute=routeStamp();
+    lastBags=bagStamp();
+    const preview=refresh&&state.mode===data.mode?XJTrunk.current():undefined;
     const current = branch();
     week=window.XJWeek.read();
     hasLake=!!week[2].lake;
@@ -597,17 +616,21 @@
     $('bag-review').hidden=true;
     $('pickup').value = state.pickup;
     $('dropoff').value = state.dropoff;
-    drawSeats();
+    drawSeats(preview);
     drawBranches();
     drawTrip();
     for(const key of modes()) {
       if(key!=='self' && state.checkedDuty[key]!==times[key].duty)
         state.checks[key]=state.checks[key].filter(k=>k!=='service');
     }
-    drawFields();
+    drawFields(refresh&&!!saved&&lastShape===formShape());
+    lastShape=formShape();
     drawChecks();
-    update();
+    if(readonly)drawTotals();
+    else update();
   }
+  const formShape=()=>[plan.line,plan.date,east,hasLake].join('/');
+  let lastShape;
   $('layout').addEventListener('click', e => {
     const b = e.target.closest('button[data-layout]');
     if (!b || state.layout === b.dataset.layout) return;
@@ -703,26 +726,59 @@
     progress();
     update();
   });
-  function refreshBags() {
-    chooseLoad(XJTrunk.current());
-    drawLetter();
-    update();
-  }
   window.addEventListener('trunkpreview',preview);
   window.addEventListener('trunkchange',()=>{
-    checkBags();
+    lastBags=bagStamp();
+    if(checkBags())update();
     drawLetter();
-    update();
   });
-  function refreshBranch() {
-    load();
-    window.dispatchEvent(new Event('rentalroutechange'));
+  function sync(){
+    const rental=plan.read('rental');
+    const changed=quoteStamp(rental)!==lastRental,route=routeStamp()!==lastRoute,bags=bagStamp()!==lastBags;
+    if(!changed&&!route&&!bags)return false;
+    if(changed||route){
+      // The other tab already saved this quote. Only changed prerequisites can invalidate it.
+      load({refresh:true,readonly:!rental||(!route&&!bags)});
+      window.dispatchEvent(new Event('rentalroutechange'));
+    }else{
+      lastBags=bagStamp();
+      if(chooseLoad(XJTrunk.current())&&rental)update();
+      drawLetter();
+    }
+    return true;
   }
-  window.addEventListener('pageshow',e=>{ if(e.persisted) { refreshBranch(); refreshBags(); } });
+  // A local edit can arrive before the queued storage event. Keep just that edit.
+  function beforeEdit(e){
+    const field=e.target;
+    const previous=state,preview=XJTrunk.current(),trunk=field.closest('#trunk-grid');
+    const bagList=field.dataset.bag?$('day-load').textContent:null;
+    const value=field.value,checked=field.checked;
+    if(!sync())return;
+    if((field.type==='checkbox'&&(previous.mode!==state.mode||previous.layout!==state.layout))||
+       (trunk&&(previous.layout!==state.layout||preview!==XJTrunk.current()||(bagList!==null&&bagList!==$('day-load').textContent)))){
+      e.stopPropagation();
+      $('bag-review').textContent='另一页已更改方案、车型或行李。刚才的操作未保存，请按当前内容重新核对。';
+      $('bag-review').hidden=false;
+      return;
+    }
+    const current=field.isConnected?field:
+      field.dataset.bag?$('day-load').querySelector('[data-bag="'+field.dataset.bag+'"]'):
+      field.dataset.limit?$('quotes').querySelector('[data-owner="'+field.dataset.owner+'"][data-limit="'+field.dataset.limit+'"]'):
+      field.name==='budget-mode'?$('totals').querySelector('[value="'+value+'"]'):
+      field.type==='checkbox'?$('checklist').querySelector('[value="'+value+'"]'):$(field.id);
+    if(!current){e.stopPropagation();return}
+    if(field.type==='checkbox'||field.type==='radio')current.checked=checked;
+    else current.value=value;
+  }
+  window.addEventListener('input',e=>{if(e.target.matches?.('#quotes input,#trunk-grid input,#pickup,#dropoff'))beforeEdit(e)},true);
+  window.addEventListener('change',e=>{if(e.target.matches?.('#totals input,#checklist input,#end-day,#day-load select'))beforeEdit(e)},true);
+  window.addEventListener('click',e=>{if(e.target.closest?.('#letters,#layout,#align-slot,[data-review],#trunk-mode'))sync()},true);
+  window.addEventListener('focus',sync);
+  window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
   window.addEventListener('storage',e=>{
-    if (e.key?.endsWith('/packing') || e.key?.endsWith('/trunk')) refreshBags();
-    if (!e.key || ['days','flights'].some(k=>e.key==='xinjiang-cny-2027/v1/'+plan.line+'/'+plan.date+'/'+k)) refreshBranch();
+    const group='xinjiang-cny-2027/v1/'+plan.line+'/'+plan.date+'/';
+    if(!e.key||['rental','days','flights','packing','trunk'].some(k=>e.key===group+k))sync();
   });
-  window.addEventListener('planchange',load);
+  window.addEventListener('planchange',()=>load());
   load();
 })();

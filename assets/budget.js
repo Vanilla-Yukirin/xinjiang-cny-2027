@@ -53,7 +53,7 @@
   const partyName = (book,i) => '第 '+(i+1)+' 人'+(book.origins[i]?' · '+cities[book.origins[i]]:'');
   const knownMode = (value,line=XJ.line) => allowedModes(line).includes(value) ? value : 'self';
   const own = (obj,key) => Object.hasOwn(obj,key);
-  let view, ledgers, result, pendingImport, activePlan;
+  let view, ledgers, result, pendingImport, activePlan, savedBooks;
 
   // A one-day charter changes the vehicle at the lake, not the D4–6 rental.
   function ticketVehicle(group,mode,layout,entry){
@@ -447,14 +447,26 @@
       const fields=currentFields(key,book);
       const modified=!!last && last.fields!==JSON.stringify(fields);
       const imported=!!last && !modified;
-      // Breakfast and the other meals are separate charges. Editing one leaves the other in use.
-      const partial=key==='food'&&modified&&fields.some((value,i)=>value!==null&&last.prices?.[i]===value);
+      // Keep checking untouched imports when only one traveler or meal was edited.
+      let partial=key==='food'&&modified&&fields.some((value,i)=>value!==null&&last.prices?.[i]===value);
+      const airReview=[];
+      if(key==='flights' && modified){
+        let old=[];
+        try { old=JSON.parse(last.fields); } catch {}
+        for(const i of people){
+          const price=fields[i];
+          if(price===null || (Array.isArray(old) && price!==old[i]))continue;
+          if(price!==info?.fares[i] || fields[i+5]!==info?.origins[i]) airReview.push(i+1);
+        }
+        partial=airReview.length>0;
+      }
       const previous=last?.branch||'';
       const stale=(imported||partial) && (info?.signature!==last.signature || (usesBranch(key) && previous!==branch));
       if(imported&&usesBranch(key)) sourceBranches[key]=previous;
       if(stale) staleKeys.push(key);
       const [title,page]=sources[key];
       quotes[key]={title,page,amount:info?info.price/100:null,branch:selected,conflict,issue,imported,modified,stale};
+      if(key==='flights' && stale && airReview.length) quotes.flights.reviewPeople=airReview;
       if(key==='food') Object.assign(quotes.food,{breakfast:info?info.breakfast/100:null,meals:info?info.meals/100:null,
         samples:info?.samples??null,partial,importedSamples:(imported||partial)&&validCount(last.samples)?last.samples:0});
       details[key]=info;
@@ -507,6 +519,7 @@
         <span class="price">${info?money(info.price):conflict?'需复核':'待补齐'}</span>
         <p>${info?.detail || (key==='flights'?(issue?'当前机票方案需复核。':'配齐五人后在机票页保存本线路。'):'完整报价才可导入。')}</p>
         ${sample?'<p class="changed">'+sample+'</p>':''}
+        ${quote.reviewPeople?'<p class="changed">第 '+quote.reviewPeople.join('、')+' 位仍沿用上次导入的票价，请逐人复核。重新导入会替换全部五人的机票。</p>':''}
         <p class="${stale||modified||conflict?'changed':''}">${state}${modified?'本页金额或选项已手改。':''}</p>
         <button type="button" data-import="${key}" ${info?'':'disabled'}>${sample?(last?'重新导入试算':'导入试算'):last?'重新导入':'导入报价'}</button>
         ${canKeep(quote)?`<button type="button" data-manual="${key}">${key==='food'?'已核两项餐费，按手填保留':'已另核原金额，按手填保留'}</button>`:''}
@@ -788,6 +801,7 @@
     }
   }
   function refreshSources(){
+    if(load(true)) return;
     const next=tripRules();
     if(activePlan.key!==next.key || activePlan.layout!==next.layout){
       dismiss();
@@ -806,7 +820,10 @@
     });
     const check=localSources();
     drawSources(check);
-    if(save) XJ.write('budget',exported(check.summary));
+    if(save){
+      XJ.write('budget',exported(check.summary));
+      savedBooks=JSON.stringify(ledgers);
+    }
     else syncStatus();
   }
   function render(save=true,first=false){
@@ -866,15 +883,34 @@
     resetClear();cancelImport();
     for(const key of ['import-note','batch-note','ticket-action','copy-result']) show(key,'');
   }
-  function load(){
+  // A different tab may update either book. Its selected tab and status-only
+  // updates must not change the book, batch draft or open traveler on this page.
+  function load(sync=false){
     const saved=XJ.read('budget');
     const raw=saved?.version===1?saved:{};
-    view=raw.view==='actual'?'actual':'estimate';
+    const stamp=JSON.stringify(raw.ledgers??null);
+    if(sync && stamp===savedBooks) return false;
+    savedBooks=stamp;
+    const focus=document.activeElement;
+    const range=focus?.selectionStart!=null?[focus.selectionStart,focus.selectionEnd]:null;
+    if(!sync){
+      view=raw.view==='actual'?'actual':'estimate';
+      $('batch-amount').value='';
+      $('batch-kind').value='cover';
+      $('budget-missing').open=false;
+    }
     ledgers={estimate:readBook(raw.ledgers?.estimate,true),actual:readBook(raw.ledgers?.actual,false)};
-    $('batch-amount').value='';
-    $('batch-kind').value='cover';
-    $('budget-missing').open=false;
-    dismiss();render(false,true);
+    dismiss();render(false,!sync);
+    syncNote.hidden=!sync;
+    if(sync){
+      syncNote.textContent='其他页面已更新这组账本，已同步金额。请核对后再操作。';
+      const field=focus?.id && $(focus.id);
+      if(field && field!==focus){
+        field.focus({preventScroll:true});
+        if(range && field.value===focus.value)field.setSelectionRange(...range);
+      }
+    }
+    return true;
   }
   function setChoice(node){
     const id=node.id,b=active();
@@ -934,10 +970,27 @@
   warning.className='warn';
   warning.setAttribute('role','status');
   $('view-label').after(warning);
+  const syncNote=document.createElement('p');
+  syncNote.id='budget-sync';
+  syncNote.className='warn';
+  syncNote.setAttribute('role','status');
+  warning.after(syncNote);
   $('ticket-guide').tabIndex=-1;
   document.addEventListener('input',event=>{
     const node=event.target,key=node.dataset.amount;
     if(!key) return;
+    // A storage event can be queued behind this input. Reapply the edit only
+    // when the same field is present and has not itself changed in storage.
+    const previous=active().values[key]||'';
+    if(load(true)){
+      const field=$(node.id);
+      if(!field || field.dataset.amount!==key || previous!==(active().values[key]||'')){
+        syncNote.textContent='此项刚在其他页面改过，已保留最新账目。这次输入未保存，请核对后再填。';
+        return;
+      }
+      field.value=node.value;
+    }
+    syncNote.hidden=true;
     dismiss();
     const value=node.value.trim();
     // Never store arbitrary pasted text, such as order details, in the numeric ledger.
@@ -947,7 +1000,9 @@
   });
   document.addEventListener('change',event=>{
     const input=event.target;
-    if(input.dataset.select || input.id==='confirm-valley' || input.id==='confirm-lake') setChoice(input);
+    if(input.dataset.select || input.id==='confirm-valley' || input.id==='confirm-lake'){
+      if(!load(true)) setChoice(input);
+    }
   });
   document.addEventListener('click',async event=>{
     const jump=event.target.closest('[data-find]');
@@ -965,6 +1020,7 @@
     const button=event.target.closest('button');
     if(!button) return;
     const {id,dataset:d}=button;
+    if(load(true) && !d.view && id!=='copy-budget') return;
     if(d.view){
       if(view!==d.view){
         view=d.view;
@@ -1007,11 +1063,12 @@
       load();show('clear-note',label()+' 的两本账已清空。');
     }
   });
-  window.addEventListener('planchange',load);
+  window.addEventListener('planchange',()=>load());
   window.addEventListener('storage',event=>{
+    if(event.key==='xinjiang-cny-2027/v1/'+XJ.line+'/'+XJ.date+'/budget'){load(true);return;}
     if(!event.key || /\/(flights|hotels|rental|food|days)$/.test(event.key)) refreshSources();
   });
   window.addEventListener('focus',refreshSources);
-  window.addEventListener('pageshow',event=>{if(event.persisted) load();});
+  window.addEventListener('pageshow',event=>{if(event.persisted) refreshSources();});
   load();
 })();

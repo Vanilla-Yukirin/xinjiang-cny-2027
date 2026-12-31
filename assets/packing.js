@@ -24,7 +24,7 @@
   const litres=r=>r.l*r.w*r.h*r.qty/1000;
   const selectedBags=i=>state.bags.filter(r=>r.person===i);
   const pendingItem=(name,custom=false)=>({name,custom,status:'pending',packed:false,owner:0});
-  let state,active=1,owner=1,pendingBackup=null,fileToken=0;
+  let state,lastSnapshot,active=1,owner=1,pendingBackup=null,fileToken=0;
   function emptyState(){
     return {
       version:1,bags:[],ready:everyone.map(()=>false),
@@ -84,7 +84,9 @@
     return {...state,summary:summary(),updatedAt:new Date().toISOString()};
   }
   function save(){
-    const stored=plan.write('packing',payload());
+    const data=payload();
+    const stored=plan.write('packing',data);
+    lastSnapshot=JSON.stringify(data);
     $('pack-status').textContent=stored?'已保存到本机。修改件数或增减箱包后，请重新确认本人的件数。':'当前页可继续填写。浏览器未允许保存，离开前请下载本方案备份。';
     $('pack-status').className=stored?'muted':'warn';
     if(pendingBackup)clearBackup();
@@ -296,22 +298,28 @@
     $('restore').disabled=true;
     $('backup-msg').textContent='';
   }
-  function showPlan(){
+  function showPlan(previous){
     $('scope').textContent=scope();
-    $('item-name').value='';
-    drawInputs();
+    if(!previous)$('item-name').value='';
+    // The row index is part of each input. Keep an untouched traveller's editor and its focus.
+    const editor=rows=>JSON.stringify(rows.flatMap((r,i)=>r.person===active?[[i,r]]:[]));
+    if(!previous||editor(previous.bags)!==editor(state.bags))drawInputs();
     updateBags();
-    drawChecks();
+    if(!previous||JSON.stringify(previous.checks[owners.indexOf(owner)])!==JSON.stringify(checklist(owner)))drawChecks();
+    else updateChecks();
     contextual();
   }
-  function load(){
-    active=owner=1;
+  function load(keep=false){
+    const raw=plan.read('packing'), snapshot=JSON.stringify(raw);
+    if(keep===true&&snapshot===lastSnapshot){contextual();return;}
+    const previous=keep===true?state:null;
+    if(!previous)active=owner=1;
+    lastSnapshot=snapshot;
     clearBackup();
-    const raw=plan.read('packing');
     state=normalize(raw);
     const malformed=raw&&!state;
     if(!state)state=emptyState();
-    showPlan();
+    showPlan(previous);
     $('pack-status').className=malformed?'warn':'muted';
     $('pack-status').textContent=malformed?'此方案的本机清单格式无法读取。未载入旧数据，改动后将以当前清单保存。':
       raw?'已读取本方案上次填写的行李与清单。':'首次填写后自动保存在本机，六种路线和日期组合分开记录。';
@@ -343,6 +351,7 @@
     const el=e.target,k=el.dataset.field;
     if(!k)return;
     const row=state.bags[+el.closest('[data-row]').dataset.row];
+    const original=row[k];
     if(k==='kind'&&own(names,el.value))row.kind=el.value;
     else if(own(labels,k)){
       const v=el.valueAsNumber;
@@ -350,7 +359,8 @@
       if(k==='qty'&&row.qty!==next)state.ready[active-1]=false;
       row[k]=next;
     }else return;
-    updateBags();save();
+    updateBags();
+    if(row[k]!==original)save();
   }
   $('bag-rows').addEventListener('input',editBag);
   $('bag-rows').addEventListener('change',editBag);
@@ -456,9 +466,14 @@
   window.addEventListener('afterprint',()=>{if(foldAfterPrint){rail.open=false;foldAfterPrint=false}});
   $('print').addEventListener('click',()=>window.print());
   window.addEventListener('planchange',load);
-  window.addEventListener('pageshow',contextual);
+  // A suspended tab can miss storage events. Always read the current group, never replay a stale event value.
+  const refresh=()=>load(true);
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('focus',refresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
   window.addEventListener('storage',e=>{
-    if(!e.key||e.key.endsWith('/rental')||e.key.endsWith('/flights'))contextual();
+    if(!e.key||e.key.endsWith('/'+plan.line+'/'+plan.date+'/packing'))refresh();
+    else if(e.key.endsWith('/rental')||e.key.endsWith('/flights'))contextual();
   });
   load();
 })();

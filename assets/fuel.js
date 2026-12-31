@@ -11,7 +11,7 @@
   const useForecast=Object.values(skiRoads).every(r=>r?.sample&&r.m>0);
   const distance=n=>useForecast&&skiRoads[n]?skiRoads[n].m/1000:roads[n].km;
   const valid=input=>input.validity.valid && Number.isFinite(input.valueAsNumber);
-  let manual={},defaults={};
+  let manual={},defaults={},lastFuel;
 
   function tollLink(n){
     const road=roads[n];
@@ -139,7 +139,8 @@
       '通行费只列有标价的导航样本，未标价和另加路段另核。</p>'+alternative+details;
   }
   function load(){
-    const stored=XJ.read('fuel')||{};
+    const saved=XJ.read('fuel'),stored=saved||{};
+    lastFuel=JSON.stringify(saved);
     manual={};
     for(const el of inputs){
       const value=stored[el.id];
@@ -151,21 +152,30 @@
     }
     draw();
   }
+  function refresh(){
+    if(JSON.stringify(XJ.read('fuel'))!==lastFuel)load();
+  }
   for(const el of inputs) el.addEventListener('input',()=>{
+    const value=el.value,checked=el.checked;
+    refresh();
     if(el.type==='checkbox'){
+      el.checked=checked;
       if(el.checked===defaults[el.id]) delete manual[el.id];
       else manual[el.id]=el.checked;
-    }
-    XJ.write('fuel',{...Object.fromEntries(inputs.map(f=>[f.id,f.type==='checkbox'?f.checked:f.value])),manual});
+    }else if(el.value!==value)el.value=value;
+    const next={...Object.fromEntries(inputs.map(f=>[f.id,f.type==='checkbox'?f.checked:f.value])),manual};
+    const text=JSON.stringify(next);
+    if(text!==lastFuel)XJ.write('fuel',next);
+    lastFuel=text;
     draw();
   });
   window.addEventListener('planchange',load);
   window.addEventListener('rentalroutechange',draw);
-  window.addEventListener('pageshow',event=>{if(event.persisted)load();});
+  window.addEventListener('focus',refresh);
+  window.addEventListener('pageshow',event=>{if(event.persisted)refresh();});
   window.addEventListener('storage',event=>{
-    const group='/'+XJ.line+'/'+XJ.date+'/';
-    if(!event.key||event.key.endsWith(group+'fuel')) load();
-    else if(event.key.endsWith(group+'rental')) draw();
+    const group='xinjiang-cny-2027/v1/'+XJ.line+'/'+XJ.date+'/';
+    if(!event.key||event.key===group+'fuel')refresh();
   });
   load();
 })();
