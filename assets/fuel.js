@@ -46,6 +46,8 @@
     }
     $('fuel-ili').hidden=swan.disabled&&moon.disabled&&ski.disabled;
     if(east) notices.push('D2 到东门，M01 只算一次。');
+    const returnDay=XJWeek.eastReturnDay(week);
+    if(returnDay) notices.push('D'+returnDay+' 按 M37 从东门回伊宁，不计 M02 和湖内里程。两端住宿偏移另算。');
     if(ili&&!lake) notices.push('本次不环湖，停用赛湖单日包车。');
     if(ili&&d4.variant==='kurd') notices.push('库尔德宁按实际去回程计，中沟内部路程另量。');
     if(ili&&d5.variant==='field') notices.push(d5.nt?.unavailable?'D5 草原里程待核，暂不参与合计。':d5.nt?

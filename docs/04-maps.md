@@ -1,18 +1,18 @@
-# 高德驾车实查 · 36 段常规路线与 11 段赛湖白天预测
+# 高德驾车实查 · 37 段路线、赛湖 11 段与那拉提 18 段白天预测
 
 [跳到赛湖 11 段白天预测](#sayram-day)
 
 ### 路程和地形怎么看
 
-[单独查看 36 段路线](../maps.html)　按下方 M 编号定位，例如 [M01 伊宁到赛湖东门](../maps.html#M01)、[M19 从天鹅泉到那拉提](../maps.html#M19)、[M12 乌市到交河](../maps.html#M12)、[M18 布尔津到禾木](../maps.html#M18)。同一方向的主线、备选和折返要分清，尤其不要把冲乎尔绕行与直达重复相加。地图中的补给搜索只帮助定位，不能证明某家店能用、节日营业或同方向可以驶入。
+[单独查看 37 段路线](../maps.html)　按下方 M 编号定位，例如 [M01 伊宁到赛湖东门](../maps.html#M01)、[M19 从天鹅泉到那拉提](../maps.html#M19)、[M12 乌市到交河](../maps.html#M12)、[M18 布尔津到禾木](../maps.html#M18)。同一方向的主线、备选和折返要分清，尤其不要把冲乎尔绕行与直达重复相加。地图中的补给搜索只帮助定位，不能证明某家店能用、节日营业或同方向可以驶入。
 
 逐段检查出发地日出和终点日落。日落前余量取本段冬季预留上限，加另填的休息时间，再留 30 分钟机动缓冲。仅覆盖所选路段。天文与地形算法分别见[太阳位置计算](../tools/sunlight.py)、[地形等高色带](../tools/relief.py)。
 
-在[用车页](../rental.html#fuel)用里程估算油费。通行费沿用下方 M 编号对应的 12 月 30 日首条导航摘要，显示金额才列入小计。点击金额可重新规划，页面默认路线可能已变化。B 线直行和经天鹅泉二选一，环湖的 64.379 公里已算在 D3，别重复加。春节免收范围、超出时段和实际路桥费另核。
+在[用车页](../rental.html#fuel)用里程估算油费。通行费沿用下方 M 编号对应的首条导航摘要，显示金额才列入小计。点击金额可重新规划，页面默认路线可能已变化。B 线直行和经天鹅泉二选一，环湖的 64.379 公里已算在 D3，别重复加。春节免收范围、超出时段和实际路桥费另核。
 
 路线图沿高德当时的驾车轨迹等比例简化，里程和时间用导航摘要。地形来自 [Mapzen Terrarium 高程瓦片](https://registry.opendata.aws/terrain-tiles/)，见[数据提供方及署名说明](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)。按纬度对局部平面进行缩放，对查询点近似校正坐标偏移后读取第 9 级格网，每像素地面约 200 多米，取整至 25 米。图中海拔描述周边地面起伏，不代表桥面、隧道、垭口、雪道最高点或住宿地的精确海拔。绘制方法见[数据整理脚本](../tools/prepare_routes.py)。
 
-常规路线共 36 段。2026 年 12 月 30 日在 EgoLite 逐段选定起终点，记录网页当时首条方案。点每行路程可重算，点地名可核对停车场或游客中心。公里、用时是当时单向估计，路况与推荐路线会变。住宿未定，使用市区固定参照点。[打开交互地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#plan) 可看分段冬季预留。未算取车、除雪、休息、找车位、景区换乘和游览。
+共 37 段。2026 年 12 月 30 日在 EgoLite 逐段核对 M01–M36，12 月 31 日 16:25 补查 M37。均记高德当时首条方案。点每行路程可重算，点地名可核对停车场或游客中心。公里、用时是当时单向估计，路况与推荐路线会变。住宿未定，使用市区固定参照点。[打开交互地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#plan) 可看分段冬季预留。未算取车、除雪、休息、找车位、景区换乘和游览。
 
 ## A · 乌鲁木齐与吐鲁番
 
@@ -37,6 +37,7 @@
 | M35 | [伊犁伊宁国际机场(国内到达)](https://www.amap.com/place/B03E700I4W) | [六星街景区游客中心](https://www.amap.com/place/B0KUG5TDTT) | [4.1公里 · 10分钟](https://www.amap.com/ssr/dir?type=0&fname=%E4%BC%8A%E7%8A%81%E4%BC%8A%E5%AE%81%E5%9B%BD%E9%99%85%E6%9C%BA%E5%9C%BA(%E5%9B%BD%E5%86%85%E5%88%B0%E8%BE%BE)&flat=43.952308&flon=81.333664&fid=B03E700I4W&dname=%E5%85%AD%E6%98%9F%E8%A1%97%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&dlat=43.930931&dlon=81.310694&did=B0KUG5TDTT&dpoitype=070201&policy=1) | 内部道路 飞机场路 江苏路 |
 | M01 | [六星街景区游客中心](https://www.amap.com/place/B0KUG5TDTT) | [赛里木湖国家级风景名胜区东门新游客中心停车场](https://www.amap.com/place/B0LGACMSB5) | [150.8公里 · 2小时](https://www.amap.com/ssr/dir?type=0&fname=%E5%85%AD%E6%98%9F%E8%A1%97%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&flat=43.930931&flon=81.310694&fid=B0KUG5TDTT&fpoitype=070201&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E4%B8%9C%E9%97%A8%E6%96%B0%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%81%9C%E8%BD%A6%E5%9C%BA&dlat=44.617101&dlon=81.386762&did=B0LGACMSB5&dpoitype=150904&policy=1) | 解放西路 G3016清伊高速 G30连霍高速 |
 | M02 | [赛里木湖国家级风景名胜区(南门)](https://www.amap.com/place/B0FFLAZCNW) | [六星街景区游客中心](https://www.amap.com/place/B0KUG5TDTT) | [116.6公里 · 1小时43分钟](https://www.amap.com/ssr/dir?type=0&fname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%28%E5%8D%97%E9%97%A8%29&flat=44.494659&flon=81.162505&fid=B0FFLAZCNW&fpoitype=991400&dname=%E5%85%AD%E6%98%9F%E8%A1%97%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&dlat=43.930931&dlon=81.310694&did=B0KUG5TDTT&dpoitype=070201&policy=1) | G30连霍高速 G3016清伊高速 宁远路 |
+| M37 | [赛里木湖东门新游客中心停车场](https://www.amap.com/place/B0LGACMSB5) | [六星街景区游客中心](https://www.amap.com/place/B0KUG5TDTT) | [143.3公里 · 2小时2分钟](https://www.amap.com/ssr/dir?type=0&fname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E4%B8%9C%E9%97%A8%E6%96%B0%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E5%81%9C%E8%BD%A6%E5%9C%BA&flat=44.617101&flon=81.386762&fid=B0LGACMSB5&fpoitype=150904&dname=%E5%85%AD%E6%98%9F%E8%A1%97%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&dlat=43.930931&dlon=81.310694&did=B0KUG5TDTT&dpoitype=070201&policy=1) | G30连霍高速 G3016清伊高速 宁远路 |
 | M03 | [六星街景区游客中心](https://www.amap.com/place/B0KUG5TDTT) | [天鹅泉湿地公园北停车场](https://www.amap.com/place/B0K0LAWSSI) | [42.8公里 · 1小时](https://www.amap.com/ssr/dir?type=0&fname=%E5%85%AD%E6%98%9F%E8%A1%97%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&flat=43.930931&flon=81.310694&fid=B0KUG5TDTT&fpoitype=070201&dname=%E5%A4%A9%E9%B9%85%E6%B3%89%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD%E5%8C%97%E5%81%9C%E8%BD%A6%E5%9C%BA&dlat=43.707739&dlon=81.631730&did=B0K0LAWSSI&dpoitype=150904&policy=1) | 南环路 220省道 014乡道 |
 | M19 | [天鹅泉湿地公园北停车场](https://www.amap.com/place/B0K0LAWSSI) | [那拉提旅游风景区游客中心](https://www.amap.com/place/B0JD1C6VQO) | [225.4公里 · 2小时38分钟](https://www.amap.com/ssr/dir?type=0&fname=%E5%A4%A9%E9%B9%85%E6%B3%89%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD%E5%8C%97%E5%81%9C%E8%BD%A6%E5%9C%BA&flat=43.707739&flon=81.631730&fid=B0K0LAWSSI&fpoitype=150904&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&dlat=43.319864&dlon=84.029772&did=B0JD1C6VQO&dpoitype=070201&policy=1) | 003乡道 578国道 S12高伊高速 |
 | M07 | [那拉提旅游风景区游客中心](https://www.amap.com/place/B0JD1C6VQO) | [那拉提哈茵赛滑雪度假区](https://www.amap.com/place/B0J3VSW3WJ) | [3.1公里 · 8分钟](https://www.amap.com/ssr/dir?type=0&fname=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83&flat=43.319864&flon=84.029772&fid=B0JD1C6VQO&fpoitype=070201&dname=%E9%82%A3%E6%8B%89%E6%8F%90%E5%93%88%E8%8C%B5%E8%B5%9B%E6%BB%91%E9%9B%AA%E5%BA%A6%E5%81%87%E5%8C%BA&dlat=43.299825&dlon=84.045825&did=B0J3VSW3WJ&dpoitype=080106&policy=1) | 内部道路 Z789 |
@@ -53,6 +54,12 @@
 M35 到达口进城与 M05 去机场分开计算，实际按指定上车点重算。M03 + M19 经天鹅泉到那拉提共 268.2 公里，M06 从伊宁直达那拉提 249.5 公里，二选一。M20 回伊宁 248.5 公里。M01 + M02 共 267.4 公里，两个门之间另算，南门按开放情况只出。M07 有内部道路，不等于私家车能开到雪具大厅。M09 只用于辨认机场旁雪场。M04 是另一条支线，不能用来推定从那拉提顺路。
 
 <a name="sayram-day"></a>
+### 住在东门外，次日进不了园
+
+[东门回伊宁 M37](../maps.html#M37) 从东门新游客中心停车场到六星街景区游客中心。高德样本 143.3 公里、122 分钟、通行费约 50 元，比从南门走 M02 多 26.7 公里和 19 分钟。冬季驾驶按 155–185 分钟，另留 15 分钟休息。10:20 出发约 13:10–13:40 到。住宿到停车场、六星街到酒店另算。
+
+已在东门外，须先确认东门准出、[果子沟回城方向放行](https://www.xjhc.gov.cn/xjhc/c113468/202512/17b5bcf513614754828ef071598a0d34.shtml)。没得到确认就留在安全住处。已在园内听从现场引导，不能自行折返。正常东进南出仍走 M02。[分时行程](../days.html?line=B#d3)可试排 D3 直接回城或东门续住后 D4 回城。
+
 ### 赛里木湖东门进、南门出
 
 [打开 D3 环湖地图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#sayram)。从[东门新游客中心停车场](https://www.amap.com/place/B0LGACMSB5)接入环湖路，逆时针经东北岸、北岸和西岸到南门。M01、M02 只计伊宁往返景区的 267.4 公里。
@@ -196,7 +203,7 @@ M31 的高德方案含阿禾公路路段，须核实[本季通行条件](https:/
 
 ## 先认停车场和门区
 
-[分段地图](../maps.html#M01)上起终点沿用高德的 36 段路线。点「定位」可用紫圈标出附近的一个地点。原始结果有坐标、没有地点编号时，保留高德原名供重搜。位置接近的门和车场在长途图上会重合。下表所列地点不自动并入导航，路线里程和车程保持原值。
+[分段地图](../maps.html#M01)上起终点沿用高德的 37 段路线。点「定位」可用紫圈标出附近的一个地点。原始结果有坐标、没有地点编号时，保留高德原名供重搜。位置接近的门和车场在长途图上会重合。下表所列地点不自动并入导航，路线里程和车程保持原值。
 
 | 出发位置 | 参考点 | 需要另算的部分 |
 |---|---|---|

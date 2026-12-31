@@ -4,8 +4,8 @@
   const $=id=>document.getElementById(id);
   const short={yin:'伊宁市区',sayram:'赛湖与果子沟',swan:'天鹅泉',nalati:'那拉提镇',hayinsai:'两座雪场',kurd:'库尔德宁',
     urc:'乌市',tianchi:'天池',nanshan:'南山',turpan:'吐鲁番',altay:'阿勒泰市区',buerjin:'布尔津',hemu:'禾木',chong:'冲乎尔镇',jiangjun:'将军山'};
-  const order=[null,3,3,4,4,7,4,5,5,5,2,3,4,7,5,4,1,2,3,4,6,5,6,2,3,4,7,5,6,3,3,5,5,6,6,1,1];
-  const suggested={1:'08:45',2:'16:10',3:'09:45',7:'10:30',19:'12:00',20:'10:30',21:'10:30',23:'16:00',24:'16:00',27:'14:45',29:'10:00',30:'12:15',31:'11:00',32:'15:30'};
+  const order=[null,3,3,4,4,7,4,5,5,5,2,3,4,7,5,4,1,2,3,4,6,5,6,2,3,4,7,5,6,3,3,5,5,6,6,1,1,3];
+  const suggested={1:'08:45',2:'16:10',3:'09:45',7:'10:30',19:'12:00',20:'10:30',21:'10:30',23:'16:00',24:'16:00',27:'14:45',29:'10:00',30:'12:15',31:'11:00',32:'15:30',37:'10:20'};
   const first={B:1,A:10,C:18};
   let n=0, r, group, q, minimum, maximum;
   const pin=i=>'M'+String(i).padStart(2,'0');
@@ -110,7 +110,7 @@
       .filter(o=>Array.isArray(o?.legs)&&o.legs.includes(n)&&clean(o.name).trim()&&point(o));
     const extra=records.filter(o=>!r.href.includes(o.url));
     const near=extra.filter(o=>o.nearby),enroute=extra.filter(o=>!o.nearby);
-    const hints={1:'计划东门进，环湖另算。',2:'计划南门出，先核当天放行。',3:'到北停车场，离开时再选下一段。',19:'从北停车场去那拉提游客中心。',25:'从北停车场折返伊宁。',6:'从伊宁直达，不在天鹅泉停靠。',20:'从那拉提返回伊宁。'};
+    const hints={1:'计划东门进，环湖另算。',2:'计划南门出，先核当天放行。',37:'仅限已在东门外、确认准出且回程放行。',3:'到北停车场，离开时再选下一段。',19:'从北停车场去那拉提游客中心。',25:'从北停车场折返伊宁。',6:'从伊宁直达，不在天鹅泉停靠。',20:'从那拉提返回伊宁。'};
     const next={1:[2,'M02 南门返程'],2:[1,'M01 东门去程'],3:[19,'M19 继续去那拉提'],19:[3,'M03 先到天鹅泉']};
     const onward=next[n];
     $('stop-hop').hidden=!onward;
@@ -220,11 +220,12 @@
     if(slack<0)msg.push('按较长车程，日落后约 '+span(-slack)+' 才到。请缩短或改日。');
     else msg.push('按较长车程，到达时距日落约 '+span(slack)+'。'+(slack<30?'余量偏紧，先删减行程。':''));
     if(n===1)msg.push('这里只到赛湖东门，湖内行车和南门回伊宁另算。');
+    if(n===37)msg.unshift('先确认东门准出、果子沟返程放行，未确认先留在安全住处。园内听从引导，不自行折返。');
     if([8,9].includes(n))msg.push('这是那拉提国际滑雪场，去哈茵赛应看 M07。');
     if(n===30)msg.push('提前核实 S232 放行、禾木停车和进村末班接驳。');
     const ahe=n===31?XJWeek.ahe(start,late):null;
     if(ahe)msg.unshift(ahe.rule+ahe.note+'<a href="'+clean(ahe.source)+'" target="_blank" rel="noopener noreferrer">本季通告 ↗</a> ');
-    out.className=slack<30||start<origin.rise||ahe?'warn':'note';
+    out.className=n===37||slack<30||start<origin.rise||ahe?'warn':'note';
     const gate=ahe?'以上按本段冬季车程预留和所填休息时间推算。检查点位置和放行另核。':'若要在日落前留半小时，最迟约 <strong>'+time(before)+'</strong> 出发。';
     out.innerHTML='2/'+day+' 预计 <strong>'+time(early)+(late!==early?'–'+time(late):'')+
       ' 抵达</strong>。'+gate+msg.join('');
@@ -242,10 +243,11 @@
     $('road-id').value=String(i);
     const rev=reverse(i);
     $('reverse').hidden=!rev;
-    if(rev)text('reverse','看反向 '+pin(rev));
+    if(rev)text('reverse',i===1?'东门直接回城 M37':'看反向 '+pin(rev));
     text('km',r.km.toFixed(1)+' km');
     text('duration',span(r.minutes));
     text('winter',range(r.winter));
+    $('east-warning').hidden=i!==37;
     text('via',r.roads+'。'+(r.toll!==null?'当时导航通行费约 '+p.money(r.toll)+'，春节另核。':'未见通行费数字，请另核。'));
     $('drive-live').href=r.href[2];
     $('other-leg').href='trip.html#drive-'+segment;

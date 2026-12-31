@@ -248,7 +248,7 @@ class PageLinks(HTMLParser):
                         leg = re.search(r"\blegs\s*:\s*\[\s*(\d{1,2})\b", entry)
                         title = re.search(r'''\bname\s*:\s*(["'])([^\n]*?)\1\s*[,}]''', entry+"}")
                         date = re.search(r'''\bchecked\s*:\s*["'](\d{4}-\d\d-\d\d)["']''', entry)
-                        if leg and title and 1 <= int(leg[1]) <= 36:
+                        if leg and title and 1 <= int(leg[1]) <= 37:
                             yield dict(url=match[2], name=clean(title[2]), page=self.page, script=src,
                                        route=route, anchor=f"M{int(leg[1]):02}", date=date[1] if date else "")
                             continue
@@ -371,7 +371,7 @@ def describe(url, entries, snapshots):
             prefix = road or ("赛湖" if lake else "高德")
             record["title"] = f"{prefix} · {start} → {end}"
             if road:
-                record["date"] = "2026-12-30 导航记录"
+                record["date"] = "2026-12-31 16:25 导航记录" if road == "M37" else "2026-12-30 导航记录"
             elif lake:
                 record["date"] = "2026-12-31 白天预测"
             return finish("地图与路程", "高德重算", TODAY,
@@ -586,7 +586,7 @@ def collect():
         for entry in entries:
             page = entry["page"]
             if entry.get("script") == "assets/roads.js":
-                # Only the map presents all endpoints and all 36 re-routing links.
+                # Only the map presents all endpoints and all 37 re-routing links.
                 if page != "maps.html":
                     continue
                 route_id = next((v["road"] for v in entries if v.get("road")), "")

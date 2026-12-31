@@ -80,12 +80,12 @@ def draw(directory, n):
 def main():
     output = ['// Local terrain from Mapzen Terrarium. See tools/relief.py and docs/04-maps.md.',
               'window.XJRelief = {']
-    for n in range(1,37):
+    for n in range(1,38):
         item = draw(Path(sys.argv[1]),n)
         output.append('  '+str(n)+':'+json.dumps(item,separators=(',',':'))+',')
     output.append('};')
     (ROOT/'assets/relief.js').write_text('\n'.join(output)+'\n', encoding='utf-8',newline='\n')
-    print('36 terrain panels',sum(map(len,output)), 'characters')
+    print('37 terrain panels',sum(map(len,output)), 'characters')
 
 
 if __name__ == '__main__':

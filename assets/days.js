@@ -45,6 +45,9 @@
         return {...result,service,duty};
       },
       ahe,
+      eastReturnDay(week) {
+        return week[2].variant==='eastback'?3:week[3].variant==='eastback'?4:0;
+      },
       roadParam(day,row) {
         // Travel times can cross midnight. Keep the source day and signed minutes together.
         return row.kind==='road' && row.code ? [row.code,day,row.start,row.pause||0].join('.') : '';
@@ -144,7 +147,8 @@
     33:['altay','altay',2.5,10,15,'金山广场 → 将军山 A 区'],
     34:['altay','altay',3.6,10,15,'将军山 A 区 → 金山广场'],
     35:['yin','yin',4.1,15,20,'伊宁机场国内到达 → 六星街'],
-    36:['urc','urc',22.7,35,45,'天山机场北航站楼 → 博物馆']
+    36:['urc','urc',22.7,35,45,'天山机场北航站楼 → 博物馆'],
+    37:['sayram','yin',143.3,155,185,'赛湖东门 → 伊宁六星街']
   };
   const examples = {
     A:[[1380,'温州 UQ2544',570,'回温州 HU7819'],[1470,'温州 UQ2546',535,'回杭州 CZ6979']],
@@ -159,7 +163,7 @@
   let settings, flights, rental, week, active;
   const charter=()=>rental?.mode==='charter';
   const endDay=()=>plan.line==='A'&&rental?.endDay===5?5:6;
-  const skipLake=()=>['stay','stuck'].includes(settings[3].variant);
+  const skipLake=()=>['stay','stuck','eastback'].includes(settings[3].variant);
   function carConflict(d,message) {
     (d.carIssues??=[]).push(message);
     alertDay(d,message);
@@ -256,9 +260,11 @@
     }
     if (line==='B') {
       if(n>=4 && startPlace==='sayram') {
-        pick('暂缓转场','人车仍在赛湖东门',{stuck:'暂留东门，重新核实道路'},
+        const choices={stuck:'暂留东门，重新核实道路'};
+        if(n===4) choices.eastback='确认放行后从东门回伊宁 · M37';
+        pick('暂缓转场','人车仍在赛湖东门',choices,
           '停止套用伊宁出发的计划，先找安全住处。','问景区与交通部门东门至伊宁当天如何走。没有核实返城时刻之前，后续各天暂停排程。');
-        d.linked='D3 未经南门返回伊宁。M02 从南门起算，不能用它推算东门返城时刻。';
+        if(d.variant!=='eastback') d.linked='D3 未经南门返回伊宁。M02 从南门起算，不能用它推算东门返城时刻。';
       } else switch(n) {
         case 2: pick('伊宁市内','取车，在市内热身',{old:'伊犁老城',museum:'州博物馆',rest:'只取车补给',east:'下午到赛湖东门，住一晚'},
           '晚起就跳过老城或博物馆，晚上仍要备好明天的简餐。','取车太迟或车况不合格，留在伊宁，联系门店换车。赛湖预约未确认就先问接驳。',
@@ -267,16 +273,17 @@
           '不加月亮湾，少停方案比常规少用 55 分钟。东门已超过少停方案的最晚出发时刻，就不按原主线走。','果子沟或景区不放行就留伊宁。入园后临时关闭路段，听从现场疏导，重算可用出口与回程。不要自行掉头。',
           '东门进，沿北岸转西岸，南门按开放情况只出。只在开放岸线上看湖，严禁上冰下水。');
           if(startPlace==='sayram'){
-            pick('东门出发','东门进，南门出，回伊宁',{lite:'少停，保留午餐',main:'主线常规停留',moon:'常规＋月亮湾',stuck:'封路，暂留东门'},
+            pick('东门出发','东门进，南门出，回伊宁',{lite:'少停，保留午餐',main:'主线常规停留',moon:'常规＋月亮湾',stuck:'封路，暂留东门',eastback:'不入园，确认放行后从东门回伊宁 · M37'},
               '不加月亮湾。先确认预约和南门放行，晚开就少停。','东门无法进，先问门外的住宿和返城道路。不能把南门回伊宁的车程当成东门回程。',
               '按 D2 已把车开到东门附近安排。若酒店在园内，要重新核进出次数、预约和开放时段。');
             if(config.variant==='stay')d.variant='stuck';
-          }else if(config.variant==='stuck'){
+          }else if(['stuck','eastback'].includes(config.variant)){
             d.variant='stay';
           }
-          d.extra = config.extra ?? (['stay','stuck'].includes(d.variant)?0:15); break;
+          d.extra = config.extra ?? (['stay','stuck','eastback'].includes(d.variant)?0:15); break;
         case 4: pick('那拉提','经天鹅泉去那拉提',{via:'天鹅泉再去那拉提',direct:'跳过天鹅泉直达',kurd:'改住库尔德宁两晚',stay:'取消转场，留伊宁'},
           '晚出发就直接走 M06。雾凇和晨雾不一定出现，不等天气，不再加草原项目。','那拉提方向封路就留伊宁，取消镇上两晚、雪课和接驳，分别问退改。');
+          if(config.variant==='eastback') d.variant='stay';
           if(d.variant==='kurd'){
             d.short='库尔德宁';d.title='改去库尔德宁，住两晚';
             d.cut='整段替换那拉提，不经过天鹅泉。先核实住处、准入、车牌和中沟放行。';
@@ -533,6 +540,7 @@
     if(d.variant==='stuck') {
       d.title = '道路受阻，留在'+names[d.place];
       d.short = '暂缓返程';
+      if(d.place==='sayram'&&d.n===3)d.backup='留在东门外，确认住宿和预约退改。D4 确认东门准出且回程放行后，才可改选 M37 回伊宁。';
       alertDay(d,'已模拟封路留宿。原住宿及回程可能失效，联系车行、酒店和航司。');
     } else if(d.variant==='stay') {
       d.title = '取消当天远行，留在'+names[d.place];
@@ -626,18 +634,37 @@
   }
   function routeB(d) {
     const v = d.variant;
+    if(v==='eastback'){
+      d.short='东门返伊宁';
+      d.title=d.n===3?'不入园，从赛湖东门回伊宁':'东门续住后回伊宁，取消山区转场';
+      d.advice='M37 只从东门新游客中心停车场算到六星街。先核实东门准出、果子沟及返城方向放行，未确认就留在安全住处。';
+      d.cut='不再加环湖或其他景点。按实际住处重算两端接驳，日照或休息不足就暂留东门。';
+      d.backup='已经在园内时听从现场引导，不能自行折返。M37 不含园内到东门的路程，也不能从南门套用。';
+      alertDay(d,'东门准出且果子沟回程放行才走 M37，未确认先留在安全住处。');
+      alertDay(d,d.n===4?'D3 在东门续住，D4–6 改住伊宁。重核车房、天鹅泉、山区住宿和活动退改。':
+        '取消环湖，重核门票、自驾预约和车费退改。回伊宁后再核次日出发条件。');
+      const earlyLunch=d.clock>=720;
+      if(earlyLunch) meal(d,'出发前简餐',45,'已到午餐时间，先在东门住处吃饭。重新核算日照，时间不够就续住。');
+      add(d,'退房，到东门停车场核实放行',20,'从门外住处出发的预留时间，按实际门牌重算。先备水和简餐。');
+      drive(d,37,15,'确认获准驶出且回伊宁方向通行后再走。');
+      d.eastArrival=d.clock;
+      if(!earlyLunch) meal(d,'简餐和休息',45,'回到伊宁后用餐。晚出发先带好简餐，中途只在确认开放的安全停车区停靠。');
+      add(d,'伊宁入住，确认后续安排',40,'按实际住处核对入住时间、车位和退改条件。');
+      return;
+    }
     switch(d.n) {
       case 2:
         if(v==='east'){
-          d.short='东门过夜'; d.title=skipLake()?'到赛湖东门附近暂住，次日行程待定':'下午提前到赛湖东门，明早入园';
+          const returning=settings[3].variant==='eastback';
+          d.short='东门过夜'; d.title=returning?'下午去东门外过夜，次日不入园':skipLake()?'到赛湖东门附近暂住，次日行程待定':'下午提前到赛湖东门，明早入园';
           d.cut='省去老城和博物馆。取车晚、门外住宿未落实或果子沟不能通行，改回伊宁市内方案。';
-          d.backup=skipLake()?'D3 已模拟封路。尚未出发时建议直接改住伊宁，已经到东门就找续住和返城方案。':'先核实东门周边冬季住宿、供暖、晚餐和车位。当天不默认能提前入园，车牌预约仍按 D3 查。';
+          d.backup=returning?'若尚未出发且无须到东门，直接住伊宁。已经到东门就确认返城放行与续住。':skipLake()?'D3 已模拟封路。尚未出发时建议直接改住伊宁，已经到东门就找续住和返城方案。':'先核实东门周边冬季住宿、供暖、晚餐和车位。当天不默认能提前入园，车牌预约仍按 D3 查。';
           add(d,charter()?'和司机试装行李、备好两天简餐':'试车、补油、备好两天简餐',60,
             (charter()?'五位乘客加司机共六人，试装时也要带上司机行李。':'五人按实际坐法试装。')+'先确认 G30 和东门外住处的通行情况。');
           meal(d,'伊宁市内午餐',55,'早一点吃完，留出风雪和途中休息时间。');
           drive(d,1,15,'经果子沟到东门参照点。确认住宿在检票口外、冬季有车位。');
           add(d,'从东门参照点去住处，办理入住',45,'按东门周边预留 45 分钟，订好民宿后再按实际位置核车程。');
-          alertDay(d,skipLake()?'D3 暂留东门。请重排伊宁住宿、环湖预约和包车。':'D2 改住东门，伊宁首段连住改为 D1、D3 分开订。用车按整段重新询价，不能沿用伊宁市区出发的 D3 单日包车报价。');
+          alertDay(d,returning?'D3 拟经 M37 回伊宁，先核东门出口、果子沟返程放行和住宿退改。':skipLake()?'D3 暂留东门。请重排伊宁住宿、环湖预约和包车。':'D2 改住东门，伊宁首段连住改为 D1、D3 分开订。用车按整段重新询价，不能沿用伊宁市区出发的 D3 单日包车报价。');
           break;
         }
         if(v==='rest') {inTown(d);break;}
@@ -883,7 +910,7 @@
       if(d.shift>0) alertDay(d,'前一天结束较晚。按前一晚收尾到次晨留足 9 小时休息，今天的首项顺延 '+span(d.shift)+' 至 '+clock(d.actual,i)+'。先核定时预约。');
       if(d.actual>=1440) alertDay(d,'首项已排到次日，原计划失效。请改选留宿、取消活动或重新安排行程。');
       meal(d,'早餐、集合和出发前检查',45,'看天气、交警和景区公告，确认驾驶员状态，带齐水、简餐和保暖用品。');
-      const lakeTrip = plan.line==='B' && i===3 && !restoring;
+      const lakeTrip = plan.line==='B' && i===3 && !restoring && d.variant!=='eastback';
       if(!lakeTrip && d.extra) add(d,'额外等候',d.extra,'模拟延误或临时调整。');
       if(i===2) {
         d.carStart=d.clock;
@@ -1012,6 +1039,7 @@
       put('早餐后开始',clock(d.actual,d.n));
       if(d.drive) put((d.nt?.route==='ski'?'雪场往返参考':'分段行车')+' · '+Number(d.km.toFixed(1))+' 公里',span(d.drive));
       if(d.lake) { put('东门 → 南门',clock(d.lake.enter,d.n)+' → '+clock(d.lake.leave,d.n)); put('预计回到伊宁',clock(d.lake.back,d.n)); }
+      else if(d.variant==='eastback') put('预计回到伊宁六星街',clock(d.eastArrival,d.n));
       else if(d.nt&&!d.nt.unavailable) put('游客中心出发 → 回到中心',clock(d.nt.start,d.n)+' → '+clock(d.nt.back,d.n));
       else put('预计结束',clock(d.end,d.n));
     }
@@ -1051,7 +1079,9 @@
     $('lake-split').hidden=plan.line!=='B';
     const lake=!!week[2].lake;
     $('split-try').textContent=east?(lake?'改回 D2 住伊宁，D3 往返':'改回 D2、D3 住伊宁'):'改为 D2 下午开到东门附近住一晚';
-    $('split-now').textContent=!lake?(east?'D2 已到东门，D3 模拟封路。暂不计算环湖和南门返城，先核续住与东门出路。':'D3 已取消环湖，D2、D3 均住伊宁。只调整住处不会恢复环湖。'):east?
+    const returning=XJWeek.eastReturnDay(week);
+    $('split-now').textContent=returning?'D2 住东门，'+(returning===4?'D3 续住，D4 取消山区转场，':'D3 不入园，')+
+      '确认放行才走 M37 回伊宁。原环湖和南门返程均不计。':!lake?(east?'D2 已到东门，D3 模拟封路。暂不计算环湖和南门返城，先核续住与东门出路。':'D3 已取消环湖，D2、D3 均住伊宁。只调整住处不会恢复环湖。'):east?
       '当前已把 M01 移到 D2。D3 湖内主线加回城约 181 公里，冬季行车留 5 小时 5 分至 5 小时 30 分。先落实东门外住处、停车、退改和道路放行。':
       '当前 D2 住伊宁。若 D3 环湖往返，三段冬季行车留 7 小时 35 分至 8 小时 30 分。改住东门会减少伊宁市内游览时间，需要另查住宿和用车报价。';
     $('intro').textContent = plan.line+' 线 · '+plan.lines[plan.line]+'进出。'+
@@ -1100,7 +1130,7 @@
       pieces.push('时间紧时，'+d.cut,'遇天气变化，'+d.backup);
     } else if(!d.blocked) {
       pieces.push(clock(d.rows[0].start,d.n)+'–'+clock(d.end,d.n)+(d.drive?' · 行车 '+span(d.drive):'')+
-        (d.lake?' · '+clock(d.lake.leave,d.n)+' 出园，'+clock(d.lake.back,d.n)+' 回伊宁':''));
+        (d.variant==='eastback'?' · M37 '+clock(d.eastArrival,d.n)+' 回伊宁':d.lake?' · '+clock(d.lake.leave,d.n)+' 出园，'+clock(d.lake.back,d.n)+' 回伊宁':''));
     }
     if(d.alerts.length) pieces.push(...d.alerts.map(a=>'提醒 · '+a));
     return pieces.join('\n');

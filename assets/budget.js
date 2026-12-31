@@ -174,17 +174,20 @@
       r.layout=typeof layout==='string'&&own(layouts,layout)?layout:'unknown';
       const east=d2.variant==='east';
       const noLake=!d3.lake;
-      const stop=east&&noLake;
+      const returnDay=window.XJWeek.eastReturnDay(week);
+      const stop=d4.place==='sayram';
       const forest=d4.variant==='kurd';
-      const town=d4.variant==='stay';
+      const town=d4.variant==='stay'||returnDay===4;
       const noSwan=d4.variant!=='via';
       const noSki=d5.variant!=='ski';
       const noVisit=town||stop||['early','rest'].includes(d5.variant);
-      Object.assign(r,{east,noLake,stop,forest,town,noSwan,noSki,noVisit,noMixed:east||noLake});
+      Object.assign(r,{east,noLake,stop,returnDay,forest,town,noSwan,noSki,noVisit,noMixed:east||noLake});
       if(east) notices.push('D2 住赛湖东门，需改订住宿和整段用车。');
       if(d3.variant==='moon') notices.push('D3 加月亮湾，重新核对里程和车辆费用。');
       if(noLake) notices.push((stop?'D3 暂留东门，后续转场待核。':'D3 不环湖。')+'原入园和车辆费用暂不计。');
-      if(town) notices.push('D4 留伊宁，取消那拉提两晚。');
+      if(returnDay) notices.push((returnDay===4?'D3 东门续住，D4 回伊宁，改订 D4–6 伊宁三晚，山区行程取消。':'D3 从东门回伊宁。')+
+        'M37 仅在确认放行后使用。按新里程重核用车，已扣的不可退费用只记一次。');
+      else if(town) notices.push('D4 留伊宁，取消那拉提两晚。');
       if(forest) notices.push('D4 改走库尔德宁，原那拉提和雪课不计。');
       if(d4.variant==='direct') notices.push('D4 直达那拉提，不计天鹅泉。');
       if(d5.variant==='early') notices.push('D5 提前回伊宁，核对第二晚住宿、景区和雪课退改。');
@@ -200,7 +203,7 @@
       r.entry=r.skiVisit?'ski':r.grass;
       // Preserve existing v1 loss keys for the original east/forest branches.
       key=(east?'E':'')+(noLake?'L':'')+(forest?'F':town?'T':noSwan?'D':'')+(noSki?'R':'')+
-        (d5.variant==='early'?'A':d5.variant==='field'?'G'+(d5.nt?.key||''):d5.variant==='rest'?'N':'')+(d3.variant==='moon'?'M':'');
+        (d5.variant==='early'?'A':d5.variant==='field'?'G'+(d5.nt?.key||''):d5.variant==='rest'?'N':'')+(d3.variant==='moon'?'M':'')+(returnDay?'B'+returnDay:'');
     }
     if(blocked){
       key+='Z';
@@ -486,7 +489,7 @@
     $('budget-itinerary').hidden=!isEstimate()||!activePlan.key;
     show('budget-route-title',status.blocked?'D7 返程待重排':'按当前行程核价');
     show('budget-route-note',activePlan.notices.join('')+'未使用的原报价会保留。共同退改损失填在接送一栏，个人损失填在各自的其他自选里。');
-    $('budget-return').href='days.html?line='+XJ.line+'&date='+XJ.date+(activePlan.stop?'#d3':status.blocked?'#d6':'');
+    $('budget-return').href='days.html?line='+XJ.line+'&date='+XJ.date+(activePlan.returnDay?'#d'+activePlan.returnDay:activePlan.stop?'#d3':status.blocked?'#d6':'');
     const alert=$('budget-stale');
     alert.hidden=!isEstimate()||(!status.stale&&!status.planWarnings.length);
     alert.textContent=warningFor(status)+status.planWarnings.join('');
@@ -833,7 +836,8 @@
     const lines=[title,complete?'五人总花费 '+money(c.subtotal)+'，平均每人 '+average(c.subtotal):
       '已填小计 '+(c.known.length?money(c.subtotal):'待填')+(c.missing.length?'，尚有 '+c.missing.length+' 项':'')+'，暂不结清。'];
     if(isEstimate()){
-      if(XJ.line==='B') lines.push('当前行程 · '+branchName(status.branch));
+      if(XJ.line==='B') lines.push('当前行程 · '+branchName(status.branch)+
+      (activePlan.returnDay?' · D'+activePlan.returnDay+' 核实放行后从东门经 M37 回伊宁，不环湖':''));
       lines.push(...activePlan.notices);
       if(status.foodSamples) lines.push(foodWarning(status));
       if(status.stale) lines.push(warningFor(status));

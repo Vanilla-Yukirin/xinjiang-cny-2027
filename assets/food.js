@@ -70,7 +70,7 @@
       const has=k=>d.rows.some(r=>r.code===k);
       const snow=has(7)||has(11), valley=d.variant==='field'||d.variant==='forest';
       const zone=has(10)?'tianchi':has(11)?'nanshan':has(7)?'hayinsai':has(3)?'swan':
-        valley?null:has(1)?d.origin:has(12)&&d.variant==='full'?'jiaohe':has(14)?'kaner':d.place;
+        valley?null:has(1)||(has(37)&&lunch.start<d.rows.find(r=>r.code===37).start)?d.origin:has(12)&&d.variant==='full'?'jiaohe':has(14)?'kaner':d.place;
       const label=({tianchi:'天山天池',nanshan:'丝绸之路雪场',hayinsai:'哈茵赛',swan:'天鹅泉一带',
         jiaohe:'吐鲁番交河故城附近',kaner:'吐鲁番坎儿井乐园附近'})[zone] || name[zone] ||
         (d.variant==='forest'?'库尔德宁中沟':'那拉提草原');
@@ -232,6 +232,7 @@
     const evening=m.type==='dinner';
     if(evening){
       if(d.n===1)tips.push('前台值夜也要另问夜宵和便利店营业。');
+      if(next?.variant==='eastback')tips.push(map('37','明天从东门回城',next)+'先问能否准备五人早餐和简餐。若不放行，核实续住和餐食。');
       if(d.n===2&&next.rows.some(r=>r.code===18||r.code===29))tips.push(map(next.variant==='chong'?'29':'18','进禾木前',next)+'在县城备好 '+week.slice(0,6).filter(x=>x.place==='hemu').length+' 晚的水和两程简餐。');
       if(d.place==='hemu')tips.push(link('stories.html#X19','新村美食街')+'和老村分开。先约走得到的晚饭，核对末班接驳。');
       if(d.n===1||d.n===6){
@@ -253,6 +254,7 @@
       else tips.push(link(dayLink(d.n),'午饭后'+done)+(has(33)?'行李先问寄存，去将军山另打车。':'留足交接时间。'));
     }
     if(!evening){
+      if(has(37))tips.push(map('37','东门回伊宁')+'先核东门与果子沟放行。五人带好水和简餐，晚出发先吃饭，桥面和应急车道不安排停靠。');
       if(has(1)||has(2))tips.push(link('stories.html#X17','果子沟补给经历')+'先在出城前解决餐食和如厕，回程单独核可停的服务区。桥面和应急车道不安排停靠。');
       const anchors={swan:['03','天鹅泉北停车场'],tianchi:['10','天池游客中心停车场'],nanshan:['11','丝绸之路停车场'],
         jiaohe:['12','交河游客中心停车场'],kaner:['14','坎儿井乐园停车场'],buerjin:[has(32)?'32':has(21)?'21':has(22)?'22':'17','老码头东侧停车场']};

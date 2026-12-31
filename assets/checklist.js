@@ -14,15 +14,16 @@
     const stayKey=week.slice(0,6).map(d=>d.place).join('/');
     const carKey=window.XJWeek.carKey(line,XJ.date);
     const ili=line==='B', east=ili&&d2.place==='sayram';
-    const cancel=ili&&!d3.lake, blocked=ili&&d3.place==='sayram';
+    const returnDay=window.XJWeek.eastReturnDay(week);
+    const cancel=ili&&!d3.lake, blocked=ili&&d4.place==='sayram';
     const forest=ili&&d4.place==='kurd', city=ili&&d4.place==='yin';
     const direct=ili&&d4.variant==='direct';
     const early=ili&&d5.variant==='early', rest=ili&&!d5.localOnly&&d5.variant==='rest';
     const field=ili&&d5.variant==='field', late=ili&&!blocked&&!!d7.blocked;
     const endDay=line==='A'&&rental?.endDay===5?5:6;
     const delayDrop=week[endDay-1].place!==d1.place;
-    const lakeKey=blocked?'held':east?'east':cancel?'cancel':'';
-    const laterKey=blocked?'held':city?'city':forest?'forest':direct?'direct':'';
+    const lakeKey=returnDay?'eastback'+returnDay:blocked?'held':east?'east':cancel?'cancel':'';
+    const laterKey=returnDay===4?'eastback4':blocked?'held':city?'city':forest?'forest':direct?'direct':'';
     const grass=field?d5.nt:null;
     const visitKey=early?'early':rest?'rest':grass?'field'+grass.key:field?'field':'';
     // Keep unmodified v1 tasks. Recheck only days whose actual stop or activity changed.
@@ -32,7 +33,7 @@
       d5.localOnly?d5.variant:'',d6.localOnly?d6.variant:'']:dayKeys;
     const key=[...changes,endDay===5?'d5':''].filter(Boolean).join('/');
     const nights=week.slice(0,6).filter(d=>d.place==='hemu').length;
-    return {ili,east,cancel,blocked,forest,city,direct,early,rest,field,grass,late,endDay,delayDrop,
+    return {ili,east,cancel,blocked,returnDay,forest,city,direct,early,rest,field,grass,late,endDay,delayDrop,
       week,stayKey,carKey,lakeKey,laterKey,visitKey,key,dayKeys,nights,away:!!d7.blocked,
       turpan:d4.place==='turpan',last:places[d6.place]};
   }
@@ -77,6 +78,7 @@
     museum:['新疆博物馆','https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/5dde59aa445a4fc0937af923da432b5b.shtml'],
     skiA:['南山雪场','https://www.wlmqx.gov.cn/wlmqx/c128455/202612/582bd700c5e04fdb808320192c29b192.shtml'],
     lakeMap:['环湖时间表','trip.html#sayram'],
+    eastBack:['M37 东门回伊宁','maps.html?line=B&date='+XJ.date+'#M37'],
     skiB:['哈茵赛价表','https://wlmq.bendibao.com/tour/20261224/69420.shtm'],
     swan:['天鹅泉区间车','https://www.xjyn.gov.cn/xjyn/c113637/202612/0c7056b1c7e542a7a66845fa8fa8b335.shtml'],
     forest:['中沟冬季通行提示','https://www.ctnews.com.cn/dongtai/m/content/2026-12/22/content_195925.html'],
@@ -110,7 +112,8 @@
         '回阿勒泰前核实 G217，遇管制先留在安全住处。'+(route.nights?'不要把出山推到赶航班当天。':'')];
     }
     if(route.blocked) return ['人车暂留东门，先联系住处和交通部门。未确认东门返城道路前，不套用南门出发的 M02。','暂停后续转场，重核山里住宿、用车、返程航班及退改。确认人车回到伊宁后再排余下行程。'];
-    const lake=route.cancel?'取消环湖后留在伊宁，联系景区与承运方核对退改，若之后再去须重新确认车辆名额。':
+    const lake=route.returnDay?'D'+route.returnDay+' 先核东门准出和果子沟返程方向放行。受阻留在安全住处，不从园内自行折返。':
+      route.cancel?'取消环湖后留在伊宁，联系景区与承运方核对退改，若之后再去须重新确认车辆名额。':
       (route.east?'D2 果子沟受阻先留伊宁。已住东门、D3 无法进园时留在安全住处，问清东门返城路线。':
         '果子沟或赛湖管制，先留在伊宁。')+'未确认出入口和回程条件就不进湖，不上冰、不下水。';
     const mountain=route.city?'取消山区两晚后，落实伊宁续住和用车退改。':
@@ -137,7 +140,8 @@
         d6.variant==='recover'?'D6 先核两段道路，再定能否回阿勒泰。':'D6 回阿勒泰。');
     }
     if(route.blocked) return 'D2 '+date(1)+' 住东门，D3 '+date(2)+' 取消环湖、暂留东门。后续转场和返航安排暂缓，先核能否安全回伊宁。';
-    const lake=route.cancel?'D2–3 留伊宁，D3 '+date(2)+' 不去赛湖，先处理退改。':
+    const lake=route.returnDay?'D2 '+date(1)+' 住东门，'+(route.returnDay===4?'D3 续住，':'')+'D'+route.returnDay+' '+date(route.returnDay-1)+' 确认放行后经 M37 回伊宁，不环湖。':
+      route.cancel?'D2–3 留伊宁，D3 '+date(2)+' 不去赛湖，先处理退改。':
       (route.east?'D2 '+date(1)+' 下午到赛湖东门附近过夜，次日入园。':'D2 住伊宁。')+
       'D3 '+date(2)+' 入赛湖，提前三天即 '+date(-1)+' 查车辆名额和车牌补录。';
     const later=route.city?'D4 起留伊宁，取消山区两晚。':'D4 '+date(3)+(route.forest?' 去库尔德宁镇':route.direct?' 直达那拉提镇':' 经天鹅泉去那拉提镇')+
@@ -165,7 +169,8 @@
       ['东门过夜','先核果子沟与东门外住处，再走 M01','下午从伊宁出发，带好两天简餐和五份行李，先问停车和供暖。住宿不等于获准入园。出发晚、驾驶员疲劳或道路未放行就先留伊宁，重排住宿和用车。',['gorge','hotel','roadMap']]:
       route.cancel?['留伊宁','改为市内休息与补给','不再为明早环湖赶时间。先落实留城用车和退改，若去州博物馆要核春节开放。',['city','budget']]:
       ['留伊宁','核实明天的预约、果子沟和两道门','备好午餐、水和保暖用品。对照预约上的日期、车牌和车型，再确认东门进、南门出是否可行。',['lake','gorge','lakeMap']];
-    const third=route.blocked?
+    const eastBack=['东门回城','确认东门准出及果子沟返程放行','五人不入园。先核东门停车场、回伊宁方向和可用日照，再走 M37。备水和简餐，核对房费、车费和预约退改。未放行就暂留东门。',['eastBack','road','gorge','hotel']];
+    const third=route.returnDay===3?eastBack:route.blocked||route.returnDay===4?
       ['暂留东门','先找安全住处，重新核实返城道路','确认人车位置与供暖、餐食、停车。向景区和交通部门问东门返伊宁路线，M02 从南门起算，不能用于这次返城。',['road','hotel','gorge']]:
       route.cancel?['留伊宁','核实取消环湖和原订单处理结果','不前往赛湖。查退款或改期状态，确认明天从伊宁出发的车辆、住宿和道路。',['budget','plan']]:
       [east?'东门起步':'赛里木湖',east?'从东门出发前确认预约和返城出口':'查果子沟管制、入园与离湖时间',
@@ -177,7 +182,7 @@
       ['重新安排','跟进放行和续住','只按现场放行和可用日照安排返程。补齐水和食物，未解除管制就继续落实住处。',['weather','road']],
       ['核实返程','优先处理车辆改约和改签','确认人车是否已回到伊宁。仍滞留就通知车行、住宿与航司，重约交接地点，按实际位置处理送机。',['rental','flight']]];
     if(route.city) return [second,third,
-      ['留伊宁','取消进山并核对续住','确认 D4、D5 伊宁的房间、停车和原景区订单退改。',['hotel','budget']],
+      route.returnDay===4?eastBack:['留伊宁','取消进山并核对续住','确认 D4、D5 伊宁的房间、停车和原景区订单退改。',['hotel','budget']],
       ['伊宁市内','只安排已核实开放的市内活动','先问州博物馆或街区当天是否开放。留足休息时间，核对第二天的车辆交接。',['city','rental']],
       ['伊宁','确认用车结束地点和送机','核对市内交通、最后一晚入住和送机时间。',['hotel','flight']]];
     const fourth=forest?
@@ -274,9 +279,9 @@
     const town=route.forest?'库尔德宁镇':'那拉提镇';
     const lastNights=route.city?'D4–6 继续住伊宁。':route.early?'D4 住'+town+'，D5–6 改住伊宁，核减一晚的退改。':
       route.late?'D4–5 住'+town+'，D6 先核当地续住及伊宁退订。':'D4–5 住'+town+'，D6 住伊宁。';
-    const rooms=!route.ili?lodging():route.blocked?'首晚伊宁，次晚东门。D3 暂留东门，原定回城和后续住处均需重新联系。':firstNights+lastNights;
+    const rooms=!route.ili||route.returnDay?lodging():route.blocked?'首晚伊宁，次晚东门。D3 暂留东门，原定回城和后续住处均需重新联系。':firstNights+lastNights;
     book('rooms',3,route.away?'核实续住和原订房退改':'确认六晚住宿与免费取消截止',rooms+'逐段核对供暖、停车、早餐和床位。两间方案须确认三名成人可以同住。先到者办入住，晚到者跨午夜也要保留首晚。',['hotel']);
-    if(route.east) book('east-room',3,'先核实东门检票口外住宿','问冬季是否营业、当天不入园能否到店、晚餐、供暖、跨夜停车和次晨出车。若必须入园才能入住，先核 D2 预约与进出次数，再决定是否订房。',['hotel','lake','gorge']);
+    if(route.east) book('east-room',3,'先核实东门检票口外住宿',route.returnDay?'核实检票口外住宿、跨夜车位、供暖和简餐。若人车须先入园，不套用这条退路。':'问冬季是否营业、当天不入园能否到店、晚餐、供暖、跨夜停车和次晨出车。若必须入园才能入住，先核 D2 预约与进出次数，再决定是否订房。',['hotel','lake','gorge']);
     if(!charter){
       book('rental',2,'落实一辆车和能承担雪路的驾驶员','五人含司机。优先七座四驱 SUV，六座四驱备选。2+3+2 前两排坐满才可整排放倒第三排。2+2+3 或 2+2+2 要留一人坐第三排，核分折和五份行李实装。按一人驾驶安排休息，没把握就减行程或询当地包车。',['rental','pack','contract']);
       book('cover',2,'看清车辆保障与延还条件','核驾驶证、四条雪地胎、防滑链和合同行驶范围。问清免赔额、轮胎玻璃底盘、单方事故、雪地拖救、押金、装备不符退订和封路延还费用。',['rent']);

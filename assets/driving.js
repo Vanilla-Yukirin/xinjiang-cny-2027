@@ -45,6 +45,9 @@
   }
   function alternatives(active){
     const current=active.days;
+    const returnDay=XJWeek.eastReturnDay(current);
+    if(returnDay) return '<h3>东门返伊宁</h3><p class="warn">D2 住东门，'+(returnDay===4?'D3 续住，取消山区两晚。':'')+
+      '<a href="'+dayLink('B',returnDay)+'">D'+returnDay+' 按 M37 回城</a>，须先确认东门及果子沟返程放行。未计环湖和南门路段。</p>';
     if(!current[2].lake) return '<h3>赛湖日已调整</h3><p class="warn">'+
       (current[1].place==='sayram'?'已经在东门，暂不计算南门回城。':'当前取消了环湖。')+
       '确认开放后，先到<a href="'+dayLink('B',3)+'">D3 分时行程</a>重排，再对比驾驶时长。</p>';

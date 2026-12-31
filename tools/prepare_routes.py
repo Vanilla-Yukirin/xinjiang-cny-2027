@@ -1,6 +1,6 @@
 """Build offline route diagrams and approximate terrain profiles from reviewed map exports.
 
-Run with a directory containing route-01.json ... route-36.json from the 2026-12-30
+Run with a directory containing route-01.json ... route-37.json from the 2026-12-30/31
 map lookup and xjdem-9-x-y.png (Mapzen Terrarium, see docs/04-maps.md).
 Each export contains summary[0] (visible navigation summary) and data[0].pts
 (GCJ-02 lon/lat road vertices). No cookies, tokens or original browser data
@@ -114,7 +114,7 @@ def build(directory):
     html = (ROOT / 'trip.html').read_text('utf-8')
     source = {int(n):json.loads(d) for n,d in re.findall(r'^ +(\d+):(\{"minutes":.+?\})(?:,|$)',html,re.M)}
     rows = BeautifulSoup(html,'html.parser').select('tr[id^="drive-M"]')
-    assert len(rows) == len(source) == 36
+    assert len(rows) == len(source) == 37
     routes = {}
     frames = {}
     pins = {}

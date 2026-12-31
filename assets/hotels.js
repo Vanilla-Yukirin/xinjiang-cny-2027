@@ -56,9 +56,12 @@
     const week = window.XJWeek.read(XJ.line,XJ.date);
     airportDays = [week[0],week[6]];
     const nights = week.slice(0,6).map(d=>d.place);
-    return {nights, stayKey:nights.join('/'), stale:week[6].blocked===true};
+    return {nights, stayKey:nights.join('/'), stale:week[6].blocked===true, returnDay:window.XJWeek.eastReturnDay(week)};
   };
   function stayReference(s){
+    if(state.returnDay && s.entry.place==='east'){
+      return routeLink('01','D2 六星街去东门')+'，'+routeLink('37','D'+state.returnDay+' 东门回六星街')+'。先核返程放行，住处到东门停车场另算。';
+    }
     if(state.stale && s.entry.place==='east'){
       return routeLink('01','伊宁至东门去程')+'仅作定位参考，东门返城路线和放行时间待核。';
     }
@@ -69,7 +72,8 @@
     const first = s.start===0, last = s.start+s.length===6;
     const notes = [];
     if(first) notes.push('分批入住，问清夜间前台、跨日留房和取车地点。');
-    if(place==='east') notes.push(state.stale ?
+    if(place==='east') notes.push(state.returnDay ?
+      '住在检票口外。核对供暖、餐食、停车和续住，D'+state.returnDay+' 先确认东门驶出及返城放行。' : state.stale ?
       '暂留东门附近。先问能否续住、供暖餐食和停车，再确认返城放行。南门出发的 M02 不能代替东门返城路线。' :
       '先问春节营业、D2 不买景区票能否到店、跨夜停车和餐食。住宿不能代替 D3 车辆预约。');
     if(place==='nlt') notes.push('核对到镇时间、雪场接驳和退改。只住一晚时提前确认次日退房。');
@@ -77,7 +81,7 @@
     if(place==='tuf') notes.push('去回两天都要查风区。遇管制先问续住或取消条件。');
     if(place==='hmu') notes.push('核实车位、末班接驳和封路延住。');
     if(place==='brz') notes.push('问清进出山管制时能否续住、改期和寄存行李。');
-    if(place==='yin' && s.start===2) notes.push('从赛湖返城可能晚到，问清留房时限。');
+    if(place==='yin' && s.start===(state.returnDay||3)-1) notes.push('从赛湖返城可能晚到，问清留房时限。');
     if(place==='yin' && s.start===4) notes.push('提前回伊宁，另核山里原订房的退费。');
     if(s.length===6) notes.push('六晚都在城里，先查连续房态、停车和原转场订单的退改。');
     if(last) notes.push(state.stale ?
@@ -194,7 +198,7 @@
     const raw = XJ.read('hotels');
     const saved = raw?.version===1 ? raw : {};
     const codes = plan.nights.map(d=>hotelCode[d]);
-    state = {version:1, stayKey:plan.stayKey, stale:plan.stale, east:codes[1]==='east',
+    state = {version:1, stayKey:plan.stayKey, returnDay:plan.returnDay, stale:plan.stale, east:codes[1]==='east',
       timing:readTiming(saved.timing||{}), stays:[], archive:{...saved.archive},
       splits:{...saved.splits}, amount:null, complete:false};
 
@@ -457,12 +461,14 @@
       (t.arriveAt?'预计 '+t.arriveAt+' 到市区酒店，请按贵店位置核对接机车程。':'到店时间待核，请告知接机车程。')+
       '若航班延误或过了午夜，怎样保留 '+stamp(0)+' 的首晚房间并办理入住？有分批接机服务吗？');
     if(state.east && !state.stale && s.start===0) parts.push('若次日去赛湖的路受管制，能否临时续住两晚？请另列条件和房价。');
-    if(state.east && s.start===2 && s.entry.place==='yin') parts.push('我们将从赛湖回城。如遇管制导致晚到或跨午夜，能否保留房间或改期？');
+    if(state.east && s.start===(state.returnDay||3)-1 && s.entry.place==='yin') parts.push('我们将从赛湖回城。如遇管制导致晚到或跨午夜，能否保留房间或改期？');
     if(s.start+s.length===6 && state.stale) parts.push('我们还没确定何时能离开当地。如需继续住，能否告知每晚房价、延住和提前退房规则？');
     if(s.start+s.length===6 && !state.stale) parts.push('返程 '+t.flight+'。'+
       (t.lobby?'计划 '+t.lobby+' 到大堂。':'')+(t.pickup?'预计 '+t.pickup+' 上车离店。':'')+
       '能否提前退房、打包早餐并安排送机？');
-    const extra = state.stale && s.entry.place==='east' ? '我们暂时留在东门。请告知今天的餐食、住宿、停车、供暖和明天续住安排。' : places[s.entry.place].ask;
+    const extra = state.returnDay && s.entry.place==='east' ?
+      '我们不入园。住处是否在检票口外，不买景区票能否开到店、过夜停车？请问到东门停车场多久，封路时有餐食、能续住吗？' :
+      state.stale && s.entry.place==='east' ? '我们暂时留在东门。请告知今天的餐食、住宿、停车、供暖和明天续住安排。' : places[s.entry.place].ask;
     if(extra) parts.push(extra);
     parts.push('如有接送，烦请说明上下车地点、时段、五人带五份行李是否要分车，及分批接送费用。谢谢！');
     return parts.join('\n');
@@ -620,7 +626,8 @@
     const timing = timingInfo();
     const lines = ['2027 春节新疆住宿 · '+XJ.line+' 线 · '+stamp(0)+'–'+stamp(6)+' · 五位成人',
       latest.final,'首晚 '+timing.first,'返程 '+timing.last];
-    if(state.east && !state.stale) lines.push('东门过夜 · 核实春节营业、D2 到店和过夜停车。D3 入园须另约车辆，果子沟管制时改留伊宁。');
+    if(state.returnDay) lines.push('住东门外，D'+state.returnDay+' 核实放行后走 M37 回伊宁，不入园。受阻时先联系住处续住。');
+    else if(state.east && !state.stale) lines.push('东门过夜 · 核实春节营业、D2 到店和过夜停车。D3 入园须另约车辆，果子沟管制时改留伊宁。');
     lines.push(el('hotel-days-note').textContent);
     latest.rows.forEach(({s,q,nights,subtotal,cancel,pending})=>{
       const lodging = q.name.trim() ? ' · '+q.name.trim() : '';
@@ -754,7 +761,7 @@
   });
   function sync(){
     const plan = lodgingPlan();
-    if(plan.stayKey!==state.stayKey || plan.stale!==state.stale){
+    if(plan.stayKey!==state.stayKey || plan.stale!==state.stale || plan.returnDay!==state.returnDay){
       load();
       return;
     }

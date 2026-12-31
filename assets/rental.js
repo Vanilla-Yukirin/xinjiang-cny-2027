@@ -36,6 +36,8 @@
     const km=window.XJWeek.drives(week).reduce((n,d)=>n+d.km,0);
     const path='调整后 · '+items.join('。');
     let ask='请按调整后的实际地点、用车日和返还地点重报。城市内接送、暂缓转场和退改各怎么计费？';
+    const returnDay=window.XJWeek.eastReturnDay(week);
+    if(returnDay) ask+='不环湖。'+date(returnDay)+' 拟从赛湖东门外经果子沟回伊宁。请核对返程方向放行、停车和里程，封路续住或改期怎么收费？';
     if(hasLake) ask+=original.plate+(east?'请确认东门过夜停车和次日接送。':'');
     if(grass) ask+='请单独确认本车能否进入那拉提'+grass.label+'这一段，核实车辆核载、冬季准入、油费、停车、入园收费与封路退改。如须换区间车，如何改价？';
     else if(field) ask+='那拉提只到游客中心换区间车，请核停车或接送位置、等候时长及费用。';
@@ -59,7 +61,9 @@
     if (!onLake()) return;
     $('east-state').textContent = east ? 'D2 取车后住赛湖东门，D3 环湖回伊宁' : 'D2 住伊宁，D3 伊宁往返赛湖';
     $('kurd-state').textContent = kurd ? 'D4–6 库尔德宁两晚，中沟进出' : 'D4–6 那拉提两晚，去程按经天鹅泉询价';
-    if(!hasLake) $('east-state').textContent=east?'D2 东门过夜，D3 暂留东门':'D2–3 留在伊宁，不环湖';
+    const returnDay=window.XJWeek.eastReturnDay(week);
+    if(returnDay) $('east-state').textContent='D2 住东门，'+(returnDay===4?'D3 续住，D4':'D3')+' 确认放行后经 M37 回伊宁，不环湖';
+    else if(!hasLake) $('east-state').textContent=east?'D2 东门过夜，D3 暂留东门':'D2–3 留在伊宁，不环湖';
     if(state.carKey) $('kurd-state').textContent=week.slice(3,6).map(d=>'D'+d.n+' '+
       (d.variant==='field'?(d.nt?.label||'草原区间车'):d.choices[d.variant]||d.short)).join(' · ');
     $('east-link').href = 'days.html?line=B&date='+plan.date+'#d2';

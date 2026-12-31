@@ -1,4 +1,4 @@
-// 36 个编号和点位由 docs/04-maps.md 对照 assets/roads.js。路线取舍见 docs/02-days.md。
+// 37 个编号和点位由 docs/04-maps.md 对照 assets/roads.js。路线取舍见 docs/02-days.md。
 // 公告及地点依据见 docs/03-driving.md、docs/07-review.md。补给搜索仅供查图。fromPin 按高德结果坐标定位，打开名称按原名重搜，不代表已确认入口。
 window.XJNotes = [
   {
@@ -17,9 +17,11 @@ window.XJNotes = [
       </ul>`
   },
   {
-    line: "B", id: "sayram", title: "果子沟与赛里木湖进出", legs: [1, 2], days: "D3",
+    line: "B", id: "sayram", title: "果子沟与赛里木湖进出", legs: [1, 2, 37], days: "D3，东门续住可看 D4",
     stops: [
       {legs:[1], kind:"东门停车", name:"赛里木湖国家级风景名胜区东门新游客中心停车场", url:"https://www.amap.com/place/B0LGACMSB5", checked:"2026-12-30", side:"东门进，先看放行", note:"M01 只到新游客中心。问清验票排队、自驾准入、南门状态，再决定少停还是完整环湖。", source:"https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&if=33333333&of=30000000&refid=18024458&sid=1335"},
+      {legs:[37], kind:"东门返程", name:"赛里木湖国家级风景名胜区东门新游客中心停车场", url:"https://www.amap.com/place/B0LGACMSB5", checked:"2026-12-31", side:"从门外停车场算起", note:"先核东门准出和果子沟返程放行。未确认就暂留安全住处，已入园听现场指引。", source:"https://www.xjhc.gov.cn/xjhc/c113468/202512/17b5bcf513614754828ef071598a0d34.shtml"},
+      {legs:[37], kind:"回伊宁", name:"六星街景区游客中心", url:"https://www.amap.com/place/B0KUG5TDTT", checked:"2026-12-31", side:"返抵伊宁城区", note:"六星街为市区参照点，按实际酒店重算最后一段。若 D4 才回城，取消当天下山后再去那拉提的安排。"},
       {legs:[2], kind:"南门出园", name:"赛里木湖国家级风景名胜区(南门)", url:"https://www.amap.com/place/B0FFLAZCNW", checked:"2026-12-30", side:"只出，出门后接返程", note:"先在园内确认出口和 G30 路况。M02 从南门算，未覆盖东门直接返城。", source:"https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&if=33333333&of=30000000&refid=18024458&sid=1335"},
       {legs:[1], kind:"入园后可选", name:"赛里木湖国家级风景名胜区月亮湾停车场", url:"https://www.amap.com/search?query=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA", ll:[81.376214,44.606013], nearby:true, checked:"2026-12-31", side:"东门接入岔口往返", note:"到岔口后再去月亮湾。高德样本往返约 2.6 公里、4 分钟，另留停留时间。未确认允许折返就跳过。", fromPin:true, source:"https://www.amap.com/ssr/dir?type=0&fname=%E4%B8%9C%E9%97%A8%E6%8E%A5%E5%85%A5%E5%B2%94%E5%8F%A3&flon=81.366631&flat=44.614971&dname=%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E5%9B%BD%E5%AE%B6%E7%BA%A7%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E6%9C%88%E4%BA%AE%E6%B9%BE%E5%81%9C%E8%BD%A6%E5%9C%BA&dlon=81.376214&dlat=44.606013&policy=1"},
       {legs:[1], kind:"入园后主线", name:"赛里木湖国家级风景名胜区博尔罕山景点", url:"https://www.amap.com/place/B0KAUHCZMC", ll:[81.264341,44.666856], nearby:true, checked:"2026-12-31", side:"东门向北岸", note:"这是环湖的第一段终点。先查开放和停车，环湖各段的时间不含在 M01 中。"}
@@ -30,6 +32,7 @@ window.XJNotes = [
         <li><strong>停车与接驳</strong>　按<a href="https://www.xjboz.gov.cn/xjboz/c125795/202608/80097089e11f4d4db3e3fa1760c3e443.shtml" target="_blank" rel="noopener noreferrer">核载收费口径</a>和<a href="https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335" target="_blank" rel="noopener noreferrer">景区冬季公告</a>核车票、车牌和预约日。未约上自驾，先问东门停车、区间车和末班返程。只在指定点停车，不上冰、不下水。</li>
         <li><strong>补给待核</strong>　伊宁出发前加油、带午饭。分方向查<a href="https://www.amap.com/search?query=G30%20%E9%9C%8D%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">霍城沿线服务区</a>，核实加油、洗手间及能否驶入。果子沟桥面和应急车道不作停靠点。<a href="stories.html#X17">X17</a> 提及观景台公厕与返程收费站附近的服务区，未核方向、入口和本季开放，别靠这一处安排全程休息。</li>
         <li><strong>调整预案</strong>　<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/yxfc/202511/0c53c095c2604f009c6e3a145966ce14.shtml" target="_blank" rel="noopener noreferrer">果子沟路段</a>曾有<a href="https://www.xjhc.gov.cn/xjhc/c113468/202512/17b5bcf513614754828ef071598a0d34.shtml" target="_blank" rel="noopener noreferrer">临时管制</a>。往返都核路况。出发时未放行就留伊宁。入园前致电 0909-7659990 问出口，晚到先删月亮湾，按<a href="trip.html#sayram">环湖图</a>重算。南门关闭就听现场指引换出口。</li>
+        <li><strong>已经住在东门外</strong>　确认东门准出、果子沟返程放行后，才可用 <a href="#M37">M37 东门回城</a> 替代环湖和 M02。10:20 从停车场出发，冬季按 13:10–13:40 到六星街试排，含 15 分钟休息。若未放行就续住，已在园内不自行折返。</li>
       </ul>`
   },
   {
@@ -222,7 +225,7 @@ window.XJTransfers = [
   {"legs":[5],"title":"伊宁出发 · 米卡送机","note":"米卡 2/13、2/14 入住的豪华三人间套餐列 10:00–21:00 拼车，提前 1 天约。每房每次入住限 1 份、2 人，两间只接送 4 人。另问第 5 人和行李。","refs":[["米卡 2/13","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-13&days=1&quantity=2&adult=5"],["米卡 2/14","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135675422&atime=2027-02-14&days=1&quantity=2&adult=5"]]},
   {"legs":[5],"title":"去伊宁机场 · 神州取还","note":"神州伊宁机场店在飞机场路 237 号，机场 3 号停车场取还，常规全天。六星街到国内出发口的导航时间不含进停车场和验车，提前问春节交车位置。","refs":[["神州伊宁机场店","https://service.zuche.com/dept/detail.do?deptId=5845"]]},
   {"legs":[35],"title":"还车后回城 · 神州停车场","note":"神州机场店在机场 3 号停车场。若订单选伊宁火车站店，取还在车站对面东停车场，常规 09:00–21:00。按实际交车点另查回酒店的车程。","refs":[["神州机场店","https://service.zuche.com/dept/detail.do?deptId=5845"],["神州火车站店","https://service.zuche.com/dept/detail.do?deptId=75770"]]},
-  {"legs":[1],"title":"赛湖东门 · 过夜停车","note":"蓝湖国际 A 座在净海路净海商业中心 7 号楼，西海路另有全季。两家都列免费停车及充电设施。先问能否不进检票口开到店、夜间通行和充电收费，与东门游客中心分开定位。","refs":[["蓝湖国际 A 座","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=131954056&atime=2027-02-09&days=1&quantity=3&adult=5"],["赛湖全季","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135241080&atime=2027-02-09&days=1&quantity=2&adult=5"]]},
+  {"legs":[1,37],"title":"赛湖东门 · 过夜停车","note":"蓝湖国际 A 座在净海路净海商业中心 7 号楼，西海路另有全季。两家都列免费停车及充电设施。先问能否不进检票口开到店、夜间通行和充电收费，与东门游客中心分开定位。","refs":[["蓝湖国际 A 座","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=131954056&atime=2027-02-09&days=1&quantity=3&adult=5"],["赛湖全季","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135241080&atime=2027-02-09&days=1&quantity=2&adult=5"]]},
   {"legs":[19,6],"title":"进那拉提镇 · 到店停车","note":"花筑·原野旅途在光明路 102 号，店内专属停车场标免费、免预约。到镇后按门牌去住处，先问春节七座车位和清雪。游客中心到店的车程另算。","refs":[["花筑·原野旅途","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=135158498&atime=2027-02-11&days=2&quantity=3&adult=5"]]},
   {"legs":[20],"title":"那拉提返伊宁 · 出车准备","note":"住天马街 1 号那拉提丽呈，可先问充电车位能否用。店页列免费停车，充电费用另核。返程导航从景区游客中心起算，按酒店实际出发点重查。","refs":[["那拉提丽呈","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=129079917&atime=2027-02-11&days=2&quantity=3&adult=5"]]},
   {"legs":[4],"title":"去库尔德宁 · 油站线索","note":"扶光·摄影之家地址写巩留 X737 中国石油加油站向东约 500 米，店页列免费停车。油站只作认路线索，未核是否顺路、油品和营业时间，在伊宁先补足油。","refs":[["扶光·摄影之家","https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=122917116&atime=2027-02-11&days=2&quantity=2&adult=5"]]},
