@@ -140,7 +140,7 @@
     return r.line+' '+p.lines[r.line]+' · '+(r.date===8?'初三':'初四');
   }
   function flights(r){
-    return 'flights.html?date='+r.date+'&amp;type='+level+'&amp;p='+r.origin.join(',');
+    return 'flights.html?line='+r.line+'&amp;date='+r.date+'&amp;type='+level+'&amp;p='+r.origin.join(',');
   }
   function card(r){
     const fare=mode==='air';

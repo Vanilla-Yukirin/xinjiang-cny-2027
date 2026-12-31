@@ -306,14 +306,20 @@
     try{raw=localStorage.getItem(localKey)}
     catch{$('selectionMsg').textContent='无法读取本机配票，可改用之前复制的链接。';return}
     if(!raw){$('selectionMsg').textContent='这台设备的当前浏览器还没有保存配票。';return}
-    $('selectionMsg').textContent=applyPlan(raw)?'已恢复本机配票。预算记录未改变。':'记录不完整或票表版本不同，已保留当前选择。';
+    if(!applyPlan(raw)){
+      $('selectionMsg').textContent='记录不完整或票表版本不同，已保留当前选择。';
+      return;
+    }
+    // Only an explicit restore changes the date on this device. Shared links stay read-only.
+    window.XJ?.choose(window.XJ.line,Number(day));
+    $('selectionMsg').textContent='已恢复 2/'+Number(day)+' 出发的本机配票。预算记录未改变。';
   });
   $('shareSelection').addEventListener('click',async()=>{
     const raw=currentPlan();
     if(!raw)return;
     const id=++version;
     const page=/^https?:$/.test(location.protocol)?new URL('flights.html',location.origin+location.pathname).href:'https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html';
-    const link=page+'?'+raw;
+    const link=page+'?'+raw+(window.XJ?'&line='+window.XJ.line:'');
     try{
       await navigator.clipboard.writeText(link);
       if(version===id)$('selectionMsg').textContent='已复制配票分享链接；同伴打开后可直接预览这套组合，不会覆盖各自浏览器已存的配票。';

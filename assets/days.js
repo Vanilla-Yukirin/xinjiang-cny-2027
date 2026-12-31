@@ -104,7 +104,13 @@
   const light = (code,i) => window.XJSun?.lookup?.(code,dayNumber(i)) || null;
   const escapes = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
   const esc = v => String(v).replace(/[&<>"']/g,c=>escapes[c]);
-  const link = (target,caption) => '<a href="'+target+'">'+caption+'</a>';
+  const link = (target,caption) => {
+    // These links are built after the static navigation has been initialized.
+    if (/^(?:rental|trip|maps|flights)\.html(?:#|$)/.test(target)) {
+      target=target.replace('.html','.html?line='+plan.line+'&amp;date='+plan.date);
+    }
+    return '<a href="'+target+'">'+caption+'</a>';
+  };
   const isClock = v => typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
   const valid = (n,a,b) => Number.isInteger(n) && n>=a && n<=b;
   const waitList = [0,15,30,45,60,90,120,180];
@@ -1019,7 +1025,7 @@
       row.nt ? link(esc(d.nt.href.replace('#nalati','&ntLeg='+row.nt+'#nalati')),'草原详图 ↗') :
       row.log && d.lake.enter<1440 ? link('trip.html?date='+plan.date+'&amp;lake='+d.lake.enter+'&amp;pace='+
         Number(d.variant==='lite')+'&amp;moon='+Number(d.variant==='moon')+'#sayram','环湖详图 ↗') :
-      row.kind==='flight' ? link('flights.html?date='+plan.date,'核对航班 ↗') :
+      row.kind==='flight' ? link('flights.html','核对航班 ↗') :
       row.kind==='food' ? link('food.html?line='+plan.line+'&amp;date='+plan.date+'#menu-'+d.n,'看当日备餐 ↗') : '';
     return '<li class="event '+row.kind+(row.caution?' dark':'')+'"><div class="when">'+clock(row.start,d.n)+
       (row.end===row.start?'':'<span class="end-time">–'+clock(row.end,d.n)+'</span>')+'</div>'+
