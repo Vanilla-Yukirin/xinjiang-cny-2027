@@ -605,8 +605,8 @@
     nt.minutes=d.drive;
     nt.margin=1050-nt.back;
     const note='预计 '+clock(nt.back,d.n)+' 回游客中心，';
-    if(nt.margin<=0)alertDay(d,note+(nt.margin?'比本团 17:30 提醒线晚 '+span(-nt.margin):'正好 17:30，已无额外余量')+'。请提早折返、缩线或取消。');
-    else d.advice+=(d.advice?' ':'')+note+'距本团 17:30 提醒线还余 '+span(nt.margin)+'。实际按当日放行和收车时间调整。';
+    if(nt.margin<=0)alertDay(d,note+(nt.margin?'比 17:30 返程提醒线晚 '+span(-nt.margin):'正好 17:30，已无额外余量')+'。请提早折返、缩线或取消。');
+    else d.advice+=(d.advice?' ':'')+note+'距 17:30 返程提醒线还余 '+span(nt.margin)+'。实际按当日放行和收车时间调整。';
     const sunset=light('nalati',d.n)?.set;
     if(sunset!=null&&d.clock+30>sunset)alertDay(d,'按回镇另留 30 分钟算，预计晚于当地日落 '+hhmm(sunset)+'。请缩短游览或取消，不赶夜路。');
   }
@@ -622,7 +622,7 @@
             (charter()?'五位乘客加司机共六人，试装时也要带上司机行李。':'五人按实际坐法试装。')+'先确认 G30 和东门外住处的通行情况。');
           meal(d,'伊宁市内午餐',55,'早一点吃完，留出风雪和途中休息时间。');
           drive(d,1,15,'经果子沟到东门参照点。确认住宿在检票口外、冬季有车位。');
-          add(d,'从东门参照点去住处，办理入住',45,'此处仅计本团预留。没有定位前不能保证酒店就在停车场旁。');
+          add(d,'从东门参照点去住处，办理入住',45,'按东门周边预留 45 分钟，订好民宿后再按实际位置核车程。');
           alertDay(d,skipLake()?'D3 暂留东门。请重排伊宁住宿、环湖预约和包车。':'D2 改住东门，伊宁首段连住改为 D1、D3 分开订。用车按整段重新询价，不能沿用伊宁市区出发的 D3 单日包车报价。');
           break;
         }
@@ -669,7 +669,7 @@
             add(d,'住处到游客中心，核实中沟放行',45,'只走现场允许路段。确认车辆、雪地胎和防滑设备符合当天规定。');
             add(d,'中沟开放区域，先看一处',150,'喀峰大本营、齐梦德等仅作候选。活动窗口含等候、停车和步行，没有逐段车程依据，按当日撤离时间缩短。');
             meal(d,'简餐和取暖',45,'自带干粮，先问可休息区域。');
-            add(d,'按中沟指定路线返回',90,'本团机动时间，实际返程以现场指示为准。若无法按时返回就缩短游览。');
+            add(d,'按中沟指定路线返回',90,'预留机动返程时间，以现场放行指示为准；时间偏紧就缩短游览。');
             alertDay(d,'景区内时间是试排，未计入驾驶公里和车程，确认实际通行后再决定进入多远。');
           }
           break;
@@ -840,7 +840,7 @@
       d.shift = d.actual - requested;
       d.clock = d.actual-45;
       if(d.linked) alertDay(d,d.linked);
-      if(d.shift>0) alertDay(d,'前一天结束较晚。按本团预留 9 小时间隔，今天的首项顺延 '+span(d.shift)+' 至 '+clock(d.actual,i)+'。先核定时预约。');
+      if(d.shift>0) alertDay(d,'前一天结束较晚。按前一晚收尾到次晨留足 9 小时休息，今天的首项顺延 '+span(d.shift)+' 至 '+clock(d.actual,i)+'。先核定时预约。');
       if(d.actual>=1440) alertDay(d,'首项已排到次日，原计划失效。请改选留宿、取消活动或重新安排行程。');
       meal(d,'早餐、集合和出发前检查',45,'看天气、交警和景区公告，确认驾驶员状态，带齐水、简餐和保暖用品。');
       const lakeTrip = plan.line==='B' && i===3 && !restoring;
@@ -917,8 +917,8 @@
     const {inBy,outBy,liteBy,sunset,reserve}=d.lake;
     const places = d.rows.find(row=>row.log).log.filter(x=>x.name.includes('午餐') || x.name==='克勒涌珠');
     const waypoints = places.map(x=>x.name.split(' · ')[0]+' '+hhmm(outBy-(d.lake.leave-x.leave))).join('、');
-    const why = sunset===null ? '日照数据暂缺，只能按团内 17:00 参考，不能判断剩余白天。' :
-      '取伊宁、赛湖两地更早的日落 '+hhmm(sunset)+'，倒扣回程 2 小时 40 分、休息 15 分和本团另留的 30 分钟，再与 17:00 取更早值。';
+    const why = sunset===null ? '日照数据暂缺，暂按 17:00 出园线参考，不能判断剩余白天。' :
+      '取伊宁、赛湖两地更早的日落 '+hhmm(sunset)+'，倒扣回程 2 小时 40 分、休息 15 分和额外 30 分钟缓冲，再与 17:00 取更早值。';
     const margin = reserve<0 ? '预计晚 '+span(-reserve) : '预计还余 '+span(reserve);
     const test=d.lake.daylight;
     const check=test?'<p>若等到日出再走，保留较晚的出发时刻，城际按冬季上限。'+
@@ -987,7 +987,7 @@
       (d.config.start&&!d.flightConflict?'按手填时刻试排，点“恢复当天”重新读取。':'')+airNote+
       (d.n===7 && !d.blocked && d.config.terminal!=null?'提前量按本页所选，点“恢复当天”取消覆盖。':'')+'</p>' :
       '<p class="muted">早餐安排在开始前 45 分钟。'+(d.n===2 && isClock(rental?.pickup) ? '取车时刻默认读自用车页。' : '')+
-      (d.nt?'车程按那拉提详图的冬季预留试排，17:30 是本团提醒线，实际以当日开放、收车和放行为准。':
+      (d.nt?'车程按那拉提详图的冬季预留试排，17:30 为建议返程提醒线，实际以当日开放、收车和放行为准。':
         '车程按冬季预留'+(d.config.fast?'下限试算，不能按此赶路。':'上限试排。'))+'行车时间不含休息和游览。</p>';
     const warnings = d.alerts.length ? '<div class="issues warn" role="status"><ul>'+d.alerts.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>' : '';
     const advice = d.advice ? '<div><h3>出发前先核对</h3><p>'+d.advice+'</p></div>' : '';

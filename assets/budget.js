@@ -280,7 +280,7 @@
       }
     }else{
       if(!r.noLake){
-        ticket('lakePass','赛里木湖门票','五名同行者 35 × 5，包价已含填 0。司机另购票且由本团承担时，只补未含部分。'+links.lake,175);
+        ticket('lakePass','赛里木湖门票','五人 35 × 5，包价已含填 0；若需承担司机门票，只补未含部分。'+links.lake,175);
         ticket('lakeCar','赛湖车辆或换乘费','六座、七座车均按一辆 180 元。包价已含填 0，改乘区间车按五人实际填。'+links.car,180);
       }
       if(r.noSwan && book.swan!=='skip'){
@@ -495,7 +495,7 @@
       const {branch,conflict,modified,stale,issue}=quote;
       const sample=sampleNote(quote.samples);
       const state = issue || (conflict ? '行程为“'+branchName(status.branch)+'”，报价为“'+branchName(branch)+'”。请核对报价页，或另询后手填。' :
-        !info ? (last?'原方案已清空或不完整，保留本页金额。':'先在报价页补齐本组数据。') :
+        !info ? (last?'原方案已清空或不完整，保留本页金额。':'先去对应页面补齐当前路线报价。') :
         (last&&last.signature!==info.signature?'报价或所选方案已变，未自动更新。':last?'来源与上次导入一致。':'尚未导入。'));
       return `<article class="card">
         <h3><a href="${url}?line=${XJ.line}&amp;date=${XJ.date}">${title} ↗</a></h3>
@@ -738,7 +738,7 @@
     const checked=complete?'合计':'已填小计';
     show('split-column',checked);
     show('split-state',label()+'　'+books[view]+'账。'+(isEstimate()?foodWarning(status):'')+(complete?'五人花费已填齐。':
-      (stale?'仍含待复核的旧报价。':'还有 '+missing.length+' 项待核。')+'以下只分摊已填部分，不能据此结清。'));
+      (stale?'仍含待复核的旧报价。':'还有 '+missing.length+' 项待填。')+'下表先按已填金额试算分摊。'));
     $('split-rows').innerHTML=people.map(i=>{
       const init=known.some(r=>r.owner===i);
       const remain=missing.filter(r=>r.owner===i).length;
