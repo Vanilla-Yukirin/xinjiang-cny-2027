@@ -18,7 +18,7 @@
     hemu:['禾木村老村','禾木村新村','先问住宿能否供餐、要不要提前订。选能从住处走到的点，天黑后不为吃饭临时跨村。','stories.html#X19','住宿区域']
   };
   const planned=url=>{
-    if(!/^(?:days|maps|trip|flights|hotels|rental)\.html#/.test(url))return url;
+    if(!/^(?:days|maps|trip|flights|arrival|hotels|rental|nalati|sayram|book|stories)\.html#/.test(url))return url;
     const [file,anchor]=url.split('#');
     return file+'?line='+p.line+'&date='+(file==='flights.html'?'0':'')+p.date+'#'+anchor;
   };
@@ -117,6 +117,7 @@
     if(overlap)return [2,'只赶上部分时段，先备餐'];
     return [3,m.n===1?'按平日时段赶不上，途中先吃':m.n===7?'离店前赶不上，前晚备餐':'不在平日营业时段，另备餐'];
   }
+  const places=k=>'eats.html?zone='+encodeURIComponent(k)+'&line='+p.line+'&date='+p.date;
   function choices(m){
     if(!m.zone)return '';
     const serves=o=>(o.days==null||Array.isArray(o.days)&&o.days.includes(m.n)) &&
@@ -135,7 +136,7 @@
           '<p>'+xp([o.dish,o.price||'价格待核'].filter(Boolean).join(' · '))+'</p>'+
           '<small'+(match[0]?' class="late"':'')+'>'+xp([hours,match[1]].filter(Boolean).join(' · ')+checked)+'</small>'+
           (o.note?'<p>'+xp(o.note)+'</p>':'')+'</div>';
-      }).join('')+'<small>春节先问营业、排队、五人桌和最后点单。到店路程另算，参考价不计入账本。</small></details>';
+      }).join('')+'<small>春节先问营业、排队、五人桌和最后点单。到店路程另算，参考价不计入账本。</small>'+link(places(m.zone),'查片区点评和店址')+'</details>';
   }
   // Hotel dates cover the previous night, including an intentional split in the same town.
   const hotelCode={yin:'yin',sayram:'east',nalati:'nlt',kurd:'kdn',urc:'urc',turpan:'tuf',altay:'aat',buerjin:'brz',hemu:'hmu'};
@@ -380,6 +381,23 @@
   function paintValues(){
     for(const m of menu) mealInput(m.id).value=costs[m.id]?.raw||'';
   }
+  let selectedDay=/^#menu-([1-7]|all)$/.exec(location.hash)?.[1]||'1';
+  function showMeals(){
+    for(const a of $('menu-days').querySelectorAll('a')){
+      if(a.hash==='#menu-'+selectedDay)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    }
+    for(const box of $('menu').children){
+      box.classList.toggle('not-current',selectedDay!=='all'&&box.id!=='menu-'+selectedDay);
+    }
+  }
+  function openDay(){
+    const match=/^#menu-([1-7]|all)$/.exec(location.hash);
+    if(!match)return;
+    selectedDay=match[1];showMeals();
+    $('menu-days').scrollIntoView?.({block:'start'});
+  }
+  window.addEventListener('hashchange',openDay);
   function load(){
     week=XJWeek.read();
     const arrival=week[0].rows.at(-1);
@@ -394,6 +412,8 @@
     $('menu').innerHTML=week.map((d,i)=>table(d,sections[i])).join('');
     $('menu-days').innerHTML=week.map(d=>'<a href="#menu-'+d.n+'">D'+d.n+' · '+dayDate(d.n)+'<small>'+
         (d.n!==7?name[d.place]:d.blocked?'改签中':'分批离店')+'</small></a>').join('');
+    $('menu-days').insertAdjacentHTML('beforeend','<a href="#menu-all">七天<small>全部展开</small></a>');
+    showMeals();
     const stops=sections.flat().filter(m=>m.type==='lunch'&&m.carry);
     $('food-summary').textContent=p.line+' 线 · '+p.lines[p.line]+'，'+dayDate(1)+'–'+dayDate(7)+'。'+
       (stops.length?'优先备好 '+stops.map(m=>'D'+m.n).join('、')+' 的午餐。':'午餐先按住处或市内解决，前一天确认营业。')+
@@ -406,13 +426,13 @@
       const [a,b,tip,src,title]=area[k];
       const nights=week.filter(d=>d.place===k && d.n<7).map(d=>'D'+d.n);
       return '<article class="area"><h3>'+name[k]+'</h3><small>'+nights.join('、')+' 过夜</small>'+
-        '<p>'+tip+'</p><div>'+search(a)+search(b)+'</div>'+link(src,title)+
+        '<p>'+tip+'</p><div>'+link(places(k),'看本区餐馆')+search(a)+search(b)+'</div>'+link(src,title)+
         (k==='yin'?link('stories.html#X02','冬日外围街区'):'')+'</article>';
     }).join('');
     $('other-food').hidden=p.line!=='B';
     $('huocheng-food').innerHTML=p.line==='B'?choices({zone:'huocheng'}):'';
     const bounds=p.line==='C'?[4500,6000]:[4000,5500];
-    $('allowance').innerHTML=mealDays()+'<a href="book.html#budget">路书原分项</a>按六天口径预留五人 '+p.money(bounds[0])+'–'+p.money(bounds[1])+
+    $('allowance').innerHTML=mealDays()+link('book.html#budget','路书原分项')+'按六天口径预留五人 '+p.money(bounds[0])+'–'+p.money(bounds[1])+
       '，平均每人每天约 '+p.money(Math.round(bounds[0]/30))+'–'+p.money(Math.round(bounds[1]/30))+'（含随车干粮与饮水）。';
     const amount=sum(menu.map(m=>rates[m.type]*5));
     $('suggestion').textContent='每人每次按早餐 '+rates.breakfast+' 元、午餐 '+rates.lunch+' 元、晚餐或晚到补餐 '+rates.dinner+
@@ -451,5 +471,5 @@
   window.addEventListener('storage',e=>{if(!e.key||/\/(flights|days|food|rental|hotels)$/.test(e.key))load();});
   window.addEventListener('pageshow',e=>{if(e.persisted)load();});
   load();
-  if(/^#menu-[1-7]$/.test(location.hash))$(location.hash.slice(1)).scrollIntoView?.();
+  openDay();
 })();

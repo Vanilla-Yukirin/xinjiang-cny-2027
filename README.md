@@ -25,7 +25,7 @@
 | 分开查交通 | [每人选票](flights.html) · [到齐、早走与返工](arrival.html) · [周边机场、火车与站场接驳](rail.html) |
 | 比较用车 | [选车、试装和分摊](rental.html) · [租车实价与门店](car-prices.html) · [当地包车](charter.html) |
 | 安排住宿 | [六晚分房](hotels.html) · [查酒店与房价](hotel-prices.html) · [留房和接送机](hotel-transfer.html) |
-| 确定餐饮和开销 | [七天餐饮](food.html) · [五人账本](budget.html) · [三线比较](compare.html) |
+| 确定餐饮和开销 | [每日用餐和备餐](food.html) · [按地找餐馆](eats.html) · [五人账本](budget.html) · [三线比较](compare.html) |
 | 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工清单](checklist.html) · [封路与应急电话](detour.html) |
 | 回看原始材料 | [小红书与评论](stories.html) · [来源](sources.html) · [元旦原案](original.html) · [逐项审阅](review.html) · [12 月 31 日合订版](book.html) |
 

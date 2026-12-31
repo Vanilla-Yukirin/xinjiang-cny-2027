@@ -7,10 +7,16 @@
 <meta name="description" content="看五人每天在哪儿用餐，按行程准备简餐、核实早餐时刻和春节营业，分别计算早餐与其他餐费。">
 <link rel="stylesheet" href="assets/kit.css">
 <style>
-.menu-jump{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:13px 0}
+.menu-jump{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:13px 0}
 .menu-jump a{padding:10px 12px;border:1px solid var(--line);background:white;border-radius:11px;text-decoration:none;font-weight:600;line-height:1.45}
 .menu-jump a small{display:block;font-weight:400}
-.menu-jump a:hover,.menu-day:target{outline:2px solid var(--pine)}
+.menu-jump a:hover{outline:2px solid var(--pine)}
+.menu-jump a[aria-current]{color:white;background:var(--pine)}
+.menu-jump a[aria-current] small{color:inherit}
+.menu-jump a{overflow-wrap:anywhere;font-size:14px;padding:9px 8px;text-align:center}
+@media screen{.menu-day.not-current{display:none}}
+@media(max-width:920px){.menu-jump{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:370px){#menu-days a,#menu-days small{font-size:12px;padding-inline:1px}}
 .food-section{margin-top:25px}
 .menu-day{padding:18px 22px}
 .menu-day .row{justify-content:space-between}
@@ -90,7 +96,7 @@
 <body>
 <header class="top wrap">
  <a href="index.html">← 新疆冬日路书</a>
- <nav><a href="days.html">七天时间表</a><a href="hotel-prices.html">问早餐</a><a href="packing.html">装行李</a><a href="budget.html">五人账本</a></nav>
+ <nav><a href="eats.html">按地找餐馆</a><a href="days.html">七天时间表</a><a href="hotel-prices.html">问早餐</a><a href="packing.html">装行李</a><a href="budget.html">五人账本</a></nav>
 </header>
 <main class="wrap">
  <section class="hero">
@@ -103,25 +109,14 @@
  <section class="panel" aria-labelledby="food-title">
   <h2 id="food-title">备餐提醒</h2>
   <p id="food-summary"></p>
-  <nav class="menu-jump" id="menu-days" aria-label="每天晚餐所在地和返程"></nav>
   <p class="warn" id="meal-warning"></p>
-  <div class="row actions no-print"><a href="#areas">按片区找餐馆</a><a href="#meals">逐餐核对</a><a href="#bill">五人花费</a><a href="#backup">备餐与问店</a></div>
- </section>
- <section class="panel" id="areas">
-  <h2>到哪一带找吃的</h2>
-  <p class="muted">先按过夜区域查看吃饭和补给的位置。下方<a href="#meals">逐餐安排</a>把酒店早餐、途中简餐和提前备餐分开列。</p>
-  <div class="zone-grid food-section" id="zones"></div>
-  <details class="food-section" id="other-food">
-   <summary>有些店不该为了吃饭专程绕路</summary>
-   <p><a href="stories.html#X17">X17 的春节经历</a>中，作者放弃进湖后才去了霍城。下方保留这顿饭的实际花费，店址和春节营业还要另核。评论另提艾山江水煎包，未给出明确分店，暂不放入行程。</p>
-   <div id="huocheng-food"></div>
-   <p><a href="maps.html?line=B#M20">那拉提至伊宁的返程</a>以回城验车为先，霍城没有排进 D6。赛湖日也不要为专程吃饭挤掉休息和回程时间。</p>
-  </details>
+  <div class="row actions no-print"><a href="eats.html">按地找餐馆</a><a href="#meals">逐餐核对</a><a href="#areas">住宿片区</a><a href="#bill">五人花费</a><a href="#backup">备餐与问店</a></div>
  </section>
  <section id="meals" class="food-section" aria-labelledby="menu-title">
   <h2 id="menu-title">每天在哪儿碰头</h2>
-  <p class="muted">按<a href="days.html">每日时间表</a>和北京时间试排。早餐含集合，晚到补餐含入住。展开酒店看上一晚对应房型的早餐份数和供餐时间。春节另核营业与打包，途中简餐先备好。路线改动后只复用同一天、同一走法的金额。</p>
+  <p class="muted">按<a href="days.html">每日时间表</a>和北京时间试排。早餐含集合，晚到补餐含入住。酒店早餐跟前一晚房型核对。餐馆按用餐片区列候选，常规营业时间和参考人均不计入账本。春节另核营业、最后点单和路程。</p>
   <p class="muted">每一项填五人共同承担的总额。房费或套餐含餐时只填补差，全含可填 0，未问清留空。各自付的机场餐另记在个人自选。</p>
+  <nav id="menu-all" aria-label="查看某天或整周"><div class="menu-jump" id="menu-days"></div></nav>
   <div id="menu"></div>
  </section>
  <section class="panel" id="bill" aria-labelledby="bill-title">
@@ -149,6 +144,17 @@
    <span id="copy-status" role="status"></span>
   </div>
   <textarea hidden id="food-copy" rows="8" readonly aria-label="手动复制餐饮摘要"></textarea>
+ </section>
+ <section class="panel" id="areas">
+  <h2>各住宿片区怎么备餐</h2>
+  <p class="muted">先按过夜区域查看吃饭和补给的位置。<a href="#meals">逐餐安排</a>把酒店早餐、途中简餐和提前备餐分开列。</p>
+  <div class="zone-grid food-section" id="zones"></div>
+  <details class="food-section" id="other-food">
+   <summary>有些店不该为了吃饭专程绕路</summary>
+   <p><a href="stories.html#X17">X17 的春节经历</a>中，作者放弃进湖后才去了霍城。对照<a href="eats.html?line=B&amp;zone=huocheng">同名线索和高德候选</a>时请认准店招，不能把原帖两人的实付当成另一家店的报价。评论另提艾山江水煎包，未给出明确分店，暂不放入行程。</p>
+   <div id="huocheng-food"></div>
+   <p><a href="maps.html?line=B#M20">那拉提至伊宁的返程</a>以回城验车为先，霍城没有排进 D6。赛湖日也不要为专程吃饭挤掉休息和回程时间。</p>
+  </details>
  </section>
  <section class="panel" id="backup">
   <h2>晚到、封路和春节歇业</h2>

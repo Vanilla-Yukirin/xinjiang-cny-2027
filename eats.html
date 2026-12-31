@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按地找餐馆 · 新疆冬日路书</title>
+<meta name="description" content="按线路和片区找餐馆，查看门店位置、常规营业时段、菜品和消费记录，核对春节营业后再安排五人用餐。">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+.eat-search{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.eat-search label{font-weight:700}
+.eat-search input{flex:1 1 18rem}
+.eat-search button,.eat-areas button,#eat-copy{min-height:43px}
+.eat-areas{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 12px}
+.eat-areas button span{margin-left:.55em;font-size:13px;font-variant-numeric:tabular-nums;font-weight:400}
+.eat-areas button:disabled{opacity:1;color:var(--muted);background:var(--fog);border-color:var(--line);cursor:default}
+.eat-heading{justify-content:space-between;margin:24px 0 8px}
+.eat-heading h2{margin:0}
+.eat-heading a{font-size:14px}
+#eat-hint{margin-bottom:15px}
+#eat-copy-box{display:block;width:100%;margin:8px 0}
+#eat-copy-status:not(:empty){display:block;margin:5px 0}
+#eat-results{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));align-items:start}
+.eat-place{font-size:15px}
+.eat-place header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.eat-place h3{margin:0;font-size:19px}
+.eat-place .label{font-size:13px;color:var(--rust);font-weight:600}
+.eat-place .place{margin:6px 0}
+.eat-distance{font-size:14px;margin:4px 0}
+.eat-distance a{margin-inline:.3em}
+.eat-place details{font-size:13px;margin-bottom:10px}
+.eat-place dl{margin:0;border-block:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;padding-block:12px}
+.eat-place dt{color:var(--muted)}
+.eat-place dd{margin:0}
+.eat-place .cost{color:var(--pine);font-weight:650}
+.eat-place .review,.eat-place .note{margin:12px 0}
+.eat-place .links{font-size:14px;margin-top:13px}
+.eat-place .links small{margin-left:auto}
+.eat-place .review a{margin-inline-end:7px}
+#eat-results .panel:only-child{grid-column:1/-1}
+@media(max-width:680px){
+ .eat-search label{flex-basis:100%}
+ .eat-search input{flex-basis:9em;width:0}
+ .eat-areas{gap:6px}
+ .eat-areas button{padding:7px 9px}
+ .eat-place dl{gap:6px 10px}
+ .eat-place .links small{margin-left:0}
+ .eat-heading{gap:8px;margin-top:18px}
+}
+@media print{.eat-place{break-inside:avoid}.eat-place a{text-decoration:none;color:inherit}#eat-results{display:block}.eat-place+.eat-place{margin-top:10px}}
+</style>
+<script src="assets/roads.js" defer></script>
+<script src="assets/food-places.js" defer></script>
+<script src="assets/eats.js" defer></script>
+<script src="assets/planner.js" defer></script>
+</head>
+<body>
+<header class="top wrap">
+ <a href="index.html#stay">← 食宿预算</a>
+ <nav aria-label="用餐与行程"><a href="food.html#meals">每日用餐</a><a href="hotels.html">住处和早餐</a><a href="days.html">七天时间表</a><a href="budget.html">五人账本</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="eyebrow">新疆冬日路书　/　食宿预算</div>
+  <h1>按地找餐馆</h1>
+  <p>先选当天所在的片区，再核对分店、菜品和价格。五个人吃了多少钱，回<a href="food.html#meals">每日用餐</a>按实际金额填。</p>
+ </section>
+ <noscript><p class="warn">按片区查店需要 JavaScript。也可以先看<a href="food.html#backup">备餐与问店建议</a>。</p></noscript>
+ <div id="plan-switch"></div>
+ <section class="panel no-print" aria-label="选择片区">
+  <div class="eat-search" role="search">
+   <label for="eat-query">在本线找店</label>
+   <input type="search" id="eat-query" maxlength="64" placeholder="地名、店名或菜品" autocomplete="off" aria-controls="eat-areas eat-results">
+   <button type="button" id="eat-clear">清空</button>
+  </div>
+  <div id="eat-areas" class="eat-areas" role="group" aria-label="本线片区和记录数"></div>
+  <p class="muted" id="eat-total" role="status"></p>
+ </section>
+ <section aria-labelledby="eat-title">
+  <div class="row eat-heading">
+   <h2 id="eat-title">片区餐馆</h2>
+   <div class="row no-print"><a id="eat-route" href="maps.html">看路线</a><button type="button" id="eat-copy">复制本区链接</button></div>
+  </div>
+  <span class="muted no-print" id="eat-copy-status" role="status"></span>
+  <input id="eat-copy-box" class="no-print" type="text" aria-label="本区公开链接" readonly hidden>
+  <p id="eat-hint" class="muted"></p>
+  <div id="eat-results" class="grid2"></div>
+ </section>
+ <section class="panel" aria-labelledby="eat-ask">
+  <h2 id="eat-ask">到店前，先问这几句</h2>
+  <p>我们五个人，春节当天几点开门、最晚几点点单？能坐一桌吗？有节日套餐或最低消费吗？七座车在哪儿能停、怎么收费？</p>
+  <p class="muted">常规时间按北京时间列出。直线距离只看方位，往返、排队和上菜另留时间。历史实付只对应当时那一餐，<a href="food.html#bill">五人餐费</a>需另填。</p>
+ </section>
+</main>
+<footer class="wrap"><nav aria-label="路书分类"><a href="index.html#routes">路线</a><a href="index.html#traffic">交通</a><a href="index.html#stay">食宿预算</a><a href="index.html#ready">行前</a><a href="index.html#read">资料</a></nav></footer>
+</body>
+</html>

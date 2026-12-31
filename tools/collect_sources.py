@@ -28,7 +28,7 @@ PAGES = {
     "hotels.html": "六晚分房", "hotel-prices.html": "住宿查价", "hotel-transfer.html": "接送机",
     "rental.html": "五人用车", "car-prices.html": "租车实价", "charter.html": "包车试算", "budget.html": "预算",
     "checklist.html": "行前检查", "detour.html": "封路与求助", "packing.html": "行李", "stories.html": "冬游笔记",
-    "maps.html": "分段地图", "stops.html": "沿途补给", "food.html": "七天餐饮", "compare.html": "方案比较", "weather.html": "二月气温",
+    "maps.html": "分段地图", "stops.html": "沿途补给", "food.html": "七天餐饮", "eats.html": "餐馆与点评", "compare.html": "方案比较", "weather.html": "二月气温",
 }
 DOCS = ("", "机票", "七天路线", "冬季自驾", "高德分段", "费用依据", "小红书", "旧案复核", "三地航班", "住宿查价")
 AIRPORTS = dict(urc="乌鲁木齐", yin="伊宁", aat="阿勒泰", khn="南昌", sha="上海",
@@ -264,11 +264,12 @@ class PageLinks(HTMLParser):
                     entry = text[text.rfind("{", 0, match.start()):text.find("}", match.end())+1]
                     fields = dict(re.findall(r'''\b(zone|name|checked)\b["']?\s*:\s*["']([^"'\n]+)["']''', entry))
                     zone = fields.get("zone", "")
-                    zones = {"A":"urc turpan tianchi nanshan jiaohe kaner", "C":"altay buerjin hemu",
+                    zones = {"A":"urc turpan tianchi nanshan jiaohe kaner", "C":"altay buerjin hemu chong",
                              "B":"yin sayram nalati kurd swan hayinsai huocheng"}
                     route = next((k for k, v in zones.items() if zone in v.split()), "")
                     yield dict(url=match[2], name=clean(fields.get("name","")), page=self.page, script=src,
-                               route=route, date=fields.get("checked",""), anchor="areas" if zone=="huocheng" else "meals")
+                               route=route, date=fields.get("checked",""), food_zone=zone,
+                               anchor="eat-title" if self.page == "eats.html" else "areas" if zone=="huocheng" else "meals")
                     continue
                 before = text[max(0, match.start()-100):match.start()]
                 after = text[match.end():match.end()+100]
@@ -398,10 +399,14 @@ def describe(url, entries, snapshots):
     if host == "www.amap.com":
         place = next((e for e in entries if e.get("script")=="assets/food-places.js"),None)
         if place and p.path.startswith("/place/"):
-            record.update(title=place["name"] or title, date=place.get("date") or stamp)
+            record.update(title=place["name"] or title, date=place.get("date") or stamp,
+                          foodZone=place.get("food_zone", ""), lines=place.get("route") or line)
             return finish("餐饮", "高德店铺", TODAY, "仅核过地图资料。春节营业、最后点单、排队、停车和当天价格请问店家。")
-        if first["page"] == "food.html" and "query" in params:
-            record.update(title=clean(params["query"][0]), lines="B" if "霍城" in url else line)
+        if first["page"] in ("food.html", "eats.html") and "query" in params:
+            term = clean(params["query"][0])
+            record.update(title=term, lines="B" if "霍城" in term else line)
+            if "霍城" in term:
+                record["foodZone"] = "huocheng"
             return finish("餐饮", "高德搜餐饮", TODAY, "名称只用于检索。请先向门店核地址、春节营业时间、停车和实际价格。")
         if first.get("script") == "assets/roadnotes.js" and "query" in params:
             record["title"] = clean(params["query"][0])
