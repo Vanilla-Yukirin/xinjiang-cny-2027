@@ -14,7 +14,7 @@
   const params=new URLSearchParams(location.search);
   const qs=params.get('p');
   let level=/^[012]$/.test(params.get('type'))?Number(params.get('type')):2;
-  let cities=qs===null?['hgh','sha','wnz','khn','']:normalize(qs.split(','));
+  let cities=normalize(qs?.split(','));
   let mode=Object.hasOwn(bookTitles,params.get('mode'))?params.get('mode'):'air';
   const all=()=>[8,9].flatMap(date=>['B','A','C'].map(line=>({line,date,key:line+date,base:'?line='+line+'&date='+date})));
   const sum=a=>a.reduce((x,y)=>x+y,0);
@@ -118,8 +118,9 @@
     let stat='';
     if(!real) {
       for(const [key,q] of Object.entries(check.quotes)){
-        const title=q.conflict?(key==='flights'&&source?.capacity?'原票档需重配':'行程不符'):q.stale?'需重核':q.modified?'已手改':q.imported?'已导入':'报价';
+        const title=q.conflict?(key==='flights'&&source?.capacity?'原票档需重配':'行程不符'):q.stale?'需重核':q.imported?'已导入':'来源报价';
         stat+=row(xpField(key,q)+' · '+(q.samples>0&&!q.stale&&!q.conflict?title+'含示例':title),(q.conflict||q.stale)?'待核':money(q.amount));
+        if(q.modified)stat+=row(xpField(key,q)+' · 账内手改',q.stale?'需重核':money(q.entered));
       }
       if(!check.blocked && source?.complete&&check.quotes.flights.amount!=null) {
         stat+=row('所存班次最晚落地',fmt(date,source.lastArrival))+row('所存班次最早返程',fmt(date+6,source.firstReturn))+
@@ -147,7 +148,7 @@
     const head='<header class="'+r.line.toLowerCase()+'"><h3>'+r.line+' · '+p.lines[r.line]+'</h3><span class="small">'+
       (r.date===8?'初三':'初四')+' · 2/'+r.date+'–'+(r.date+6)+' · 请 '+(r.date-7)+' 天起</span></header>';
     const price=maybe(r.amount)?money(r.amount):fare?'待配齐':'待补齐';
-    const links='<div class="links">'+(fare?'<a href="'+flights(r)+'">看十程票档 →</a>':'<a href="budget.html'+r.base+'">打开账本 →</a>')+
+    const links='<div class="links">'+(fare?'<a href="'+flights(r)+'">看十程票档 →</a>':'<a href="budget.html'+r.base+'&amp;view='+mode+'">打开'+(mode==='actual'?'实付':'预估')+'账本 →</a>')+
       '<a href="days.html'+r.base+'">七天行程</a>'+
       (fare?'':'<a href="rental.html'+r.base+'">车</a><a href="hotels.html'+r.base+'">房</a>')+'</div>';
     return '<article id="choice-'+r.key+'">'+head+'<div class="summary"><div class="figure">'+price+'</div><p class="tip">'+
@@ -179,13 +180,19 @@
     $('copy-link').hidden=!fare;
     $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人待选出发地。选齐后可比较符合条件的组合。';
     $('offer-hint').textContent=fare?'点每组下方的票档核对具体班次和余票。往返耗时包括中转等待。不同城市也可能共用一段航班。换票或调费率后从机票页存入预算。':
-      '已填小计不含留空项；本地账本保存在当前浏览器，发群同步可点上方「复制比较摘要」。';
+      '小计只算账内已填金额。来源报价供核对，手改后按账内金额算。账本保存在当前浏览器，可复制摘要发给同伴。';
     document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     showLastCity();
     cards=all().map(fare?airline:ledger);
     const limited=cards.filter(r=>r.limited);
     const ordered=cards.filter(r=>maybe(r.amount)&&!r.limited);
     if(mode!=='actual')ordered.sort((a,b)=>a.amount-b.amount);
+    for(const a of document.querySelectorAll('a[href^="budget.html"]:not(#matrix a)')){
+      const target=new URL(a.href);
+      if(fare)target.searchParams.delete('view');
+      else target.searchParams.set('view',mode);
+      a.setAttribute('href','budget.html'+target.search+target.hash);
+    }
     $('matrix').innerHTML=cards.map(card).join('');
     const capacityNote=limited.length?limited.length+' 组有余票或限购冲突，保留试算金额，暂不排名。':'';
     $('ranking').textContent=capacityNote+(limited.length&&!ordered.length?'请按人数核实同价票或重选航班。':rank(ordered));
@@ -203,9 +210,6 @@
     if(mode==='air'){
       url.searchParams.set('p',cities.join(','));
       url.searchParams.set('type',level);
-    }else{
-      url.searchParams.delete('p');
-      url.searchParams.delete('type');
     }
     try{history.replaceState(null,'',url);}catch{}
     render();

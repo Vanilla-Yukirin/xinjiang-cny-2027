@@ -437,7 +437,7 @@
     const amount=sum(menu.map(m=>rates[m.type]*5));
     $('suggestion').textContent='每人每次按早餐 '+rates.breakfast+' 元、午餐 '+rates.lunch+' 元、晚餐或晚到补餐 '+rates.dinner+
       ' 元，另留 '+rates.supplies+' 元作整趟补给。全用示例，五人共 '+p.money(amount)+'。有套餐或早饭已含时记得改金额。';
-    $('open-book').href='budget.html?line='+p.line+'&date='+p.date+'#quotes';
+    $('open-book').href='budget.html?line='+p.line+'&date='+p.date+'&view=estimate#quotes';
     paintValues();display();
   }
   function preset(remove){

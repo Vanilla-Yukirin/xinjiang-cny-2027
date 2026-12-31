@@ -94,6 +94,7 @@
       '<a href="rental.html?line=B&amp;date='+date+'#request">比较单车和包车报价</a></p>';
   }
   function draw(){
+    XJ.linkPlan(XJ.line,date);
     for(const button of document.querySelectorAll('[data-weekday]'))button.setAttribute('aria-pressed',String(Number(button.dataset.weekday)===date));
     const lines=['B','A','C'].map(current);
     const scale=Math.max(1,...lines.flatMap(row=>row.each.map(r=>r.minutes)));

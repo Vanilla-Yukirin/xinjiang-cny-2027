@@ -472,6 +472,13 @@
       if(stale) staleKeys.push(key);
       const [title,page]=sources[key];
       quotes[key]={title,page,amount:info?info.price/100:null,branch:selected,conflict,issue,imported,modified,stale};
+      if(modified){
+        // Only sum complete monetary fields. Origins, vehicle mode and layout
+        // belong to the signature, not to the price in this ledger.
+        const costs=key==='flights'?fields.slice(0,5):key==='rental'?fields.slice(2):fields;
+        const unavailable=key==='rental'&&rules.noMixed&&book.mode==='mixed';
+        quotes[key].entered=!unavailable&&costs.every(Number.isInteger)?total(costs)/100:null;
+      }
       if(key==='flights' && stale && airReview.length) quotes.flights.reviewPeople=airReview;
       if(key==='food') Object.assign(quotes.food,{breakfast:info?info.breakfast/100:null,meals:info?info.meals/100:null,
         samples:info?.samples??null,partial,importedSamples:(imported||partial)&&validCount(last.samples)?last.samples:0});
@@ -838,6 +845,9 @@
     activePlan=tripRules();
     const b=active(), estimate=isEstimate();
     const opened=first?[0]:people.filter(i=>$('traveler-'+i)?.open);
+    const compare=$('compare-books');
+    compare.href='compare.html?line='+XJ.line+'&date='+XJ.date+'&mode='+view;
+    compare.textContent='比较六组'+books[view];
     show('budget-title',label());
     show('view-label',estimate?'预估账 · 可导入报价，门票有参考价，未确认的条件单独列出。':
       '实付账 · 只记录已经发生的实际消费。预估和实付独立保存，未付或金额未定请留空。');
@@ -902,7 +912,8 @@
     const focus=document.activeElement;
     const range=focus?.selectionStart!=null?[focus.selectionStart,focus.selectionEnd]:null;
     if(!sync){
-      view=raw.view==='actual'?'actual':'estimate';
+      const requested=new URLSearchParams(location.search).get('view');
+      view=own(books,requested)?requested:location.hash==='#quotes'?'estimate':raw.view==='actual'?'actual':'estimate';
       $('batch-amount').value='';
       $('batch-kind').value='cover';
       $('budget-missing').open=false;
@@ -1032,6 +1043,10 @@
     if(d.view){
       if(view!==d.view){
         view=d.view;
+        const url=new URL(location.href);
+        url.searchParams.set('view',view);
+        if(!isEstimate()&&url.hash==='#quotes')url.hash='overview';
+        try{history.replaceState(null,'',url);}catch{}
         $('batch-amount').value='';
         dismiss();render();
       }

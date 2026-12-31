@@ -2369,7 +2369,7 @@ function syncLedger(){
   const qs=`?line=${line}&date=${d}`;
   if($('budget-link'))$('budget-link').href='budget.html'+qs;
   if($('calc-budget-link'))$('calc-budget-link').href='budget.html'+qs;
-  if($('compare-link'))$('compare-link').href='compare.html?mode=estimate';
+  if($('compare-link'))$('compare-link').href='compare.html'+qs+'&mode=estimate';
   const box=$('ledger-sync');
   if(!box)return;
   const saved=window.XJ?.read('budget',line,d);
@@ -2378,7 +2378,7 @@ function syncLedger(){
   if(amt!==null){
     const review=saved.stale||saved.blocked||saved.planWarnings?.length||saved.ticketReview?.length;
     const tag=review?'待复核金额':saved.complete?'预估金额':'已填小计';
-    box.innerHTML=`<strong>${label} · 账本上次保存的${tag} ${money(amt)}</strong>（人均约 ${money(amt/5)}）。若刚改过路线或单项报价，<a href="budget.html${qs}">打开五人账本，重新导入或手填新报价 →</a>`;
+    box.innerHTML=`<strong>${label} · 账本上次保存的${tag} ${money(amt)}</strong>（人均约 ${money(amt/5)}）。若刚改过路线或单项报价，<a href="budget.html${qs}&amp;view=estimate#quotes">打开预估账，重新导入或手填新报价 →</a>`;
     box.hidden=false;
   }else{
     box.hidden=true;

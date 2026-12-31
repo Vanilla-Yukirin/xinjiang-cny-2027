@@ -178,7 +178,7 @@
       showSavedAirports();
       const params='?line='+lines[b]+'&date='+Number(day);
       $('openHotel').href='hotel-transfer.html'+params+'#hotel-times';
-      $('openBudget').href='budget.html'+params+'#overview';
+      $('openBudget').href='budget.html'+params+'&view=estimate#quotes';
       $('openDays').href='days.html'+params;
       $('savedTools').hidden=false;
       $('budgetMsg').textContent='已保存本机机票报价和机场接驳时间，'+route+'，五人含税估算 '+money(result.fares.reduce((s,v)=>s+v,0))+(capacity?'。查票时有余位或限购冲突。保留接驳时间，重配后再导入或按新报价手填。':'。请到账本确认导入，尚未锁价或锁位。');
