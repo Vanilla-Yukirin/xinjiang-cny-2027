@@ -279,7 +279,7 @@ const nalati = (() => {
   $('nt-check').classList.toggle('warn',!open||late||route==='air');
   $('nt-check').textContent=!open?'暂停通行时不沿导航绕过管制。不确定能否下山就提前调整行程。':(late?
     (start<600?'早于样本中区间车售票和雪场日场的 10:00，先确认自驾入园时间。':'建议把完整游览移到 D5。晚到只在确认开放、返程和日照均有余量时选短线。'):r.intro)+' '+(open&&end===r.short?'这只模拟放行至中途的情况。不要把折返点当作允许自行掉头的位置。':'');
-  $('nt-bus').innerHTML=route==='ski'?'先问雪场当日接驳点和回程班次。冬季公示写明航空凭证免雪票不适用节假日，春节按付费规划。<a href="book.html#budget">雪票和教学费另计</a>。':
+  $('nt-bus').innerHTML=route==='ski'?'先问雪场当日接驳点和回程班次。冬季公示写明航空凭证免雪票不适用节假日，春节按付费规划。<a href="budget.html?line=B#ticket-title">雪票和教学费另计</a>。':
     r.label+'区间车往返 '+r.price+' 元/人，五人共 '+(r.price*5)+' 元。'+(route==='air'?'索道含指定区间车的组合另选，68 元/人，五人 340 元。':'')+'先确认当天班次和终点，不套用自驾车程。';
   state.back=false;
   const shortPlan=parts.length===2 && open;

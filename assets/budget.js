@@ -528,7 +528,7 @@
         !info ? (last?'原方案已清空或不完整，保留本页金额。':'先去对应页面补齐当前路线报价。') :
         (last&&last.signature!==info.signature?'报价或所选方案已变，未自动更新。':last?'来源与上次导入一致。':'尚未导入。'));
       return `<article class="card">
-        <h3><a href="${url}?line=${XJ.line}&amp;date=${XJ.date}">${title} ↗</a></h3>
+        <h3><a href="${url}?line=${XJ.line}&amp;date=${XJ.date}">${title} →</a></h3>
         <span class="price">${info?money(info.price):conflict?'需复核':'待补齐'}</span>
         <p>${info?.detail || (key==='flights'?(issue?'当前机票方案需复核。':'配齐五人后在机票页保存本线路。'):'完整报价才可导入。')}</p>
         ${sample?'<p class="changed">'+sample+'</p>':''}

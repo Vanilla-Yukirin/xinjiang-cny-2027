@@ -455,7 +455,7 @@
     if($('ho-overview').firstChild)
       $('ho-caption').textContent='每格列本店最低五人试算价和免费取消截止时间（北京时间）。未计另加早餐、押金与接送。点价格看条件。横线表示暂无可试算价。';
     $('ho-houses').innerHTML = houses.length ? houses.map(house).join('') :
-      '<p><a href="#hotel-offers">查看住宿区域与地图 ↗</a></p>';
+      '<p><a href="#hotel-offers">查看住宿区域与地图 ↓</a></p>';
     summary();
   }
 
