@@ -8,7 +8,7 @@
 
 **[先算五人含税机票](flights.html)**　江西具体机场和五人分布待定。各自选出发地和去回航班，默认每人每程含 20 公斤托运，分列票价、机建和燃油估算。五地往返三个集合机场的两组日期共 60 组单程。筛选后缺任一人的往返报价，该目的地暂不合计。点“查票”重查余位和出票价。[五地航班与日期选择](docs/01-flights.md) · [三地列表起价与班次明细](docs/08-airports.md)
 
-**[飞乌市转火车，还是直飞](flights.html#rail)**　按五人中最晚落地和最早起飞的航班查接驳，也能单算温州改萧山、杭州改上海、上饶或赣州接昌北。1 月同星期车次仅用于试排，点击车次看原查询，按实际上车日重查春节车票。[铁路行李](packing.html#rail-bags)会合计随身包和取回的托运箱。
+**[飞乌市转火车，还是直飞](rail.html#rail)**　按五人中最晚落地和最早起飞的航班查接驳，也能单算温州改萧山、杭州改上海、上饶或赣州接昌北。1 月同星期车次仅用于试排，点击车次看原查询，按实际上车日重查春节车票。[铁路行李](packing.html#rail-bags)会合计随身包和取回的托运箱。
 
 [第五人从哪里出发](docs/08-airports.md#第五人从哪里出发)　四地各一人时，对照第五人五种出发地的含税总额。也可在[试选页](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html)任意留一个人待定，展开两张表切换城市。不同城市可能共用同一段航班，超出当时余位或单笔限购的组合只作试算。
 
@@ -22,6 +22,7 @@
 | --- | --- |
 | 看线路与日程 | [三线总图](trip.html) · [伊宁](ili.html) · [乌鲁木齐](urumqi.html) · [阿勒泰](altay.html) · [七日时间表](days.html) |
 | 查景区和道路 | [赛里木湖](sayram.html) · [那拉提](nalati.html) · [地图与补给](maps.html) · [预约与电话](entry.html) |
+| 分开查交通 | [每人选票](flights.html) · [到齐、早走与返工](arrival.html) · [周边机场、火车与站场接驳](rail.html) |
 | 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工和应急](checklist.html) |
 | 回看原始材料 | [小红书与评论](stories.html) · [来源](sources.html) · [元旦原案](original.html) · [逐项审阅](review.html) · [12 月 31 日合订版](book.html) |
 
@@ -37,7 +38,7 @@
 
 车程、费用和适用条件见[逐日方案](docs/02-days.md)、[高德逐段路线](docs/04-maps.md)、[票价及算法](docs/05-cost.md)。本地打开 [trip.html](trip.html) 可离线读路书、切换日期和试算预算。资料核对日为 2026 年 12 月 30 日，赛湖及那拉提的白天车程于 12 月 31 日更新。票价、车房库存和春节当日路况在预订与出发前按实时信息复核。
 
-[机铁换乘表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html#ground)　乌鲁木齐、杭州、上海、南昌共 18 段双向驾车和虹桥 T2 两段步行。按五人的航班倒推能接上的车次，区分车站、航站楼和进出方向。[查看各段取点与预留算法](docs/01-flights.md#车站和机场接驳12-月-31-日)
+[机铁换乘表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rail.html#ground)　乌鲁木齐、杭州、上海、南昌共 18 段双向驾车和虹桥 T2 两段步行。按五人的航班倒推能接上的车次，区分车站、航站楼和进出方向。[查看各段取点与预留算法](docs/01-flights.md#车站和机场接驳12-月-31-日)
 
 ## B 线飞伊宁的时间和费用
 
@@ -112,7 +113,7 @@
 
 [下载整站 ZIP](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip)，完整解压后从 `index.html` 进入。地图图形和路书可离线查看。浏览器对本地文件的存储可能按页面隔离，跨页面导入请在同一浏览器的 Pages 站点使用。纸质备份可打印时间表、退改清单和分摊结果。压缩包不含浏览器里填写的资料。
 
-更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改 `sayram.html` 的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动 `nalati.html` 的地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。调整 `assets/hotel-data.js` 后，运行 `python tools/hotel_docs.py` 更新住宿记录。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
+修改 `assets/flight-fares.js` 票档或 `assets/flight-core.js` 税费、余位判断后，运行 `python tools/fare_preview.py` 更新比较页。原始行序影响已保存的选票，换表需同步配票版本。修改 `sayram.html` 的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动 `nalati.html` 的地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。调整 `assets/hotel-data.js` 后，运行 `python tools/hotel_docs.py` 更新住宿记录。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
 
 ```powershell
 python tools/fare_preview.py --check

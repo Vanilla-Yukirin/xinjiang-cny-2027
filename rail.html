@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="比较单人和五人换机场的差价，按航班核对候车、转站和过夜时间。">
+<title>换机场与机铁接驳 · 2027 春节新疆</title>
+<link rel="stylesheet" href="assets/flights.css">
+</head>
+<body data-flight-page="rail">
+<header>
+ <div class="wrap">
+  <nav><a href="flights.html#group" data-flight="flights.html#group">← 返回五人配票</a><a href="trip.html">七日路书 →</a></nav>
+  <div class="intro">
+   <div class="kicker">2027 春节　／　新疆五人同行</div>
+   <h1>换机场与机铁接驳</h1>
+   <p>比较单人和五人换机场的差价，按航班核对候车、转站和过夜时间。</p>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+<nav class="air-steps" aria-label="机票与接驳">
+  <a href="flights.html" data-flight="flights.html"><small>01</small> 选航班</a>
+  <a href="arrival.html" data-flight="arrival.html"><small>02</small> 集合与返工</a>
+  <a href="#alternatives" aria-current="page"><small>03</small> 机铁接驳</a>
+</nav>
+<div id="flight-notice" role="status" hidden></div>
+
+ <section class="panel flight-context" aria-label="本次配票">
+  <div class="head"><h2 id="flight-label">本次配票</h2><a href="flights.html#detail" data-flight="flights.html#detail">调整出发地与班次 →</a></div>
+  <p id="flight-people"></p>
+  <div class="field" id="dates" role="group" aria-label="行程日期">
+   <button type="button" data-date="08">初三 · 2/8–14</button>
+   <button type="button" data-date="09">初四 · 2/9–15</button>
+  </div>
+  <p class="muted" id="flight-policy"></p>
+ </section>
+ <section class="panel rail-settings" id="timing" aria-label="换乘时间设置"><details id="timingSettings"></details><p id="timeError" role="alert" hidden></p></section>
+ <section class="panel" id="alternatives" aria-labelledby="option-title">
+  <div class="head">
+    <h2 id="option-title">换机场或接火车，最多能省多少？</h2>
+    <a href="flights.html#group" data-flight="flights.html#group">改五人出发地 →</a>
+  </div>
+  <p>先按含 20 公斤托运的票档比机票差价，再扣异地交通、转站、额外住宿和异地还车等增量。单人改出发地时，按上方日期和筛选自动取备选航班。五人可比较飞乌市后接火车或不同城市进出。</p>
+  <div class="choice-grid">
+    <label>比较范围<select id="with-who"></select></label>
+    <label>原定往返城市<select id="with-base"></select></label>
+    <label id="with-origin-field" hidden>备选出发与返回城市<select id="with-origin"></select></label>
+    <label>备选飞抵<select id="with-in"></select></label>
+    <label>备选回程从哪飞<select id="with-out"></select></label>
+  </div>
+  <div id="with-lines"></div>
+  <div id="with-home-fields" hidden>
+    <p><strong>住处往返备选机场</strong>　单人试算，沿用<a href="#timing">上方机场提前量、出机场时间和到岗设置</a>。下面只填地面交通，含换乘、等车和过夜等待，未核实可留空。</p>
+    <div class="choice-grid">
+      <label><span id="with-start-label">住处到机场（分钟）</span><input id="with-start" type="number" inputmode="numeric" min="0" max="2880" placeholder="不含提前到机场的时间"></label>
+      <label><span id="with-home-label">出机场到家（分钟）</span><input id="with-home" type="number" inputmode="numeric" min="0" max="2880" placeholder="不含等行李和出机场"></label>
+    </div>
+  </div>
+  <div class="choice-grid">
+    <label>比较范围内额外开支（元）<input id="with-cost" inputmode="decimal" type="number" step=".01" min="0" max="1000000" placeholder="铁路、接驳、住宿等"></label>
+    <label>新疆落地至集合地（分钟）<input id="with-time-in" type="number" inputmode="numeric" min="0" max="2880" placeholder="含出机场、候车和乘车"></label>
+    <label>新疆集合地至起飞（分钟）<input id="with-time-out" type="number" inputmode="numeric" min="0" max="2880" placeholder="含转站、候车和值机"></label>
+  </div>
+  <div id="with-result" role="status"></div>
+  <p class="muted">接驳试算独立于账本。点页面内的返回或切页链接，地址会带上试排车次、换乘和费用。发群请用选票页的匿名链接。切换日期或方案会清空本区输入。为提醒核查首末班，22:00 至次日 06:00 暂按夜间标记，实际车次和能否衔接须另查。异地还车先问清调车费。</p>
+  <details class="option-more" id="rail" open>
+   <summary id="rail-title">接火车来得及吗？核对车次、换站和多住费用</summary>
+   <p class="rail-lead"><b>先看能否同日接上。</b>12 月 31 日查价时春节火车票尚未开售。下表取 2027 年 1 月 9–13 日的同星期车次，按北京时间试排，只列部分直达班次。样本的班次、票价和余票都可能变化。</p>
+   <div id="rail-preview" aria-live="polite"></div>
+   <details class="rail-help" id="ground">
+    <summary>车站和机场相隔多远？按方向看高德接驳</summary>
+    <p>12 月 31 日白天逐向查高德，取当时首条驾车方案。下方的<strong>换乘预留</strong>用于筛选车次，可以在相应车次下改。先查航班、航站楼和行李，再核实当天上车区。</p>
+    <ul>
+     <li>驾车时间按样本的 1.5 倍向上取整到 5 分钟。机场去车站另加找车 20 分钟、进站安检候车 45 分钟。车站去机场另加出站找车 30 分钟、从落客区到值机区 15 分钟。</li>
+     <li>以上都是团内预留。机场落地后取行李、出机场和起飞前到场时间另按<a href="#timing">本页换乘设置</a>计算，别重复扣除。晚上到站请重查能否接车、进站和候车。</li>
+     <li>杭州萧山按 T4，浦东和昌北按 T2 作定位参照。虹桥先按 T1 驾车，确认航班在虹桥 T2 时可改选步行。高德显示的是枢纽之间的步行连通段。从站台到值机区，还要留出换层和找入口的时间。</li>
+     <li>五人一起接送需另算司机位，出发前向接送方核对车型、五个箱子和随身包的空间、夜间费、等候和过路费。导航只说明路线，车费另填。</li>
+    </ul>
+    <div id="ground-hubs"></div>
+   </details>
+   <details class="rail-help">
+    <summary>怎么选车次、算行李和转场费？</summary>
+    <ul>
+     <li>首末班按收录的车站和席别比较。打开 12306 按实际乘车日重查，尤其要核对同城的不同车站。2026 年调图后车次字头已更改，详见<a href="https://www.12306.cn/mormhweb/zxdt/202611/t20261105_46591.html" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">铁路公告</a>和<a href="https://news.cctv.com/2026/11/13/ARTIx7G5NK4FcDTueGNugE7E261113.shtml" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">普速车次说明</a>。</li>
+     <li>动车组看每件外部三边之和，至多 130 厘米。普通成人随身包和取回的托运箱一起按 20 公斤核。<a href="https://help.12306.cn/cms/answer/h5/001531826612098986493440b580b2e0" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">12306 携带品规定</a>　<a id="rail-luggage" href="packing.html#rail-bags">按五人箱包检查 →</a></li>
+     <li>上海虹桥站接浦东机场，要先到虹桥 2 号航站楼站。市域机场线到浦东 1 号 2 号航站楼站约 39 分钟，反向约 40 分钟，<a href="https://service.shmetro.com/yygg/4735.htm" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">单程全价 ¥26</a>。按<a href="https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html" data-date="2026-12-31" target="_blank" rel="noopener noreferrer">4 月 1 日起的运行图</a>，去浦东 05:45–22:00，去虹桥 06:00–22:15，间隔 15 分钟。进出站、步行、候车另计，出发前复核新图。</li>
+     <li>卧铺按查询页所列价格估算，铺位不同可能加价。站外交通、住宿、异地还车等费用填在下方，按本次比较人数合计。本区仅独立试算差价，不影响原配票和五人账本。</li>
+    </ul>
+   </details>
+   <div class="preset-bar" id="rail-plan">
+    <button type="button" data-rail="yin">乌市转伊宁</button>
+    <button type="button" data-rail="aat">乌市转阿勒泰</button>
+    <button type="button" data-rail="wnz">温州改萧山</button>
+    <button type="button" data-rail="hgh">杭州改上海</button>
+    <button type="button" data-rail="khn">江西接昌北</button>
+   </div>
+   <p>快捷切换会重设上方备选组合和接驳输入，保留五人原票。乌市按全组试算，周边机场按一人试算，若有多人同城请先选好比较对象。江西接昌北先举上饶的例子，可改赣州或南昌本地。<a href="#with-who">调整组合 ↑</a></p>
+   <label id="rail-jx-field" hidden>江西接驳（往返同城）<select id="rail-jx"><option value="">南昌本地，不接火车</option><option value="上饶">上饶</option><option value="赣州">赣州西 / 赣州</option></select></label>
+   <p id="rail-scope" role="status"></p>
+   <div id="rail-legs"></div>
+   <label id="rail-home-field" hidden><span id="rail-home-label">返程到站后回家（分钟）</span><input type="number" id="rail-home" min="0" max="1440" inputmode="numeric" placeholder="仅填下火车后到家的时间"></label>
+   <p id="rail-play" role="status"></p>
+   <div id="rail-handoff" hidden></div>
+   <label id="rail-extra-field" hidden>额外住宿、接驳等合计（元，不含已列火车和已选机场线票款）<input type="number" id="rail-extra" inputmode="decimal" min="0" max="1000000" step=".01" placeholder="本区单独计算，没有填 0"></label>
+   <p id="rail-total" role="status"></p>
+   <p>按北京时间计算。换乘分钟含车站进出、安检候车和市内交通，机场值机提前量和出机场时间另按<a href="#timing">上方设置</a>计算。系统优先试排有 30 分钟机动余量的车次，再尽量少过夜。余量不足的车次也可能列出，30 分钟只是团内参考。换乘时间留空时，按可用时间初筛，填入分钟后再判断。能否接上要按实际路况、检票和航班情况确认。历史同星期车次仅供试排，购票前到 <a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">12306</a> 核准实际乘车日、站名、余票和停检时间。</p>
+  </details>
+  <details class="option-more">
+   <summary>铁路起售日和江西备选机场</summary>
+   <p>如果飞乌市再转火车去伊宁或阿勒泰，先核到达日和上下车站名，再对照上方最晚落地与最早起飞。去程次日才到时，D2 取车和行程都要顺延。返程先回到车站所在城市，留出时间应对晚点。</p>
+   <p>按<a href="https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0" target="_blank" rel="noopener noreferrer">12306 含当天 15 天预售期</a>倒推，若临时调整以铁路新公告为准。下表按实际乘车日计算。<a href="https://www.12306.cn/index/view/infos/sale_time.html" target="_blank" rel="noopener noreferrer">查上车站起售时刻 ↗</a>　<a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">核车次、票价与余票 ↗</a></p>
+   <p id="rail-dates"></p>
+   <p>周边出发先比温州改杭州、杭州改上海，或从江西所在地到南昌。按自己的住处分别查去回车票、机场换乘和末班，上海航班要分清虹桥和浦东。以下仅是江西支线查询方向，尚未确认春节实际票价，不能直接加进五人总额。</p>
+   <ul class="jx-list">
+    <li><a href="https://jx.ifeng.com/c/8xC2FxB6Hcm">赣州黄金</a>先查经北京大兴的 <a href="https://flyteam.jp/flightnumber/CZ5878">CZ5878</a>、<a href="https://flyteam.jp/flightnumber/CZ6902">CZ6902</a>，另核回程。<a href="https://jx.ifeng.com/c/8xF7Bh8ktyq">瑞金</a>单列。</li>
+    <li><a href="https://jx.ifeng.com/c/8xWu1fF8qRD">上饶</a>经首都、<a href="https://i.ifeng.com/c/8x5QCgyNhrN">井冈山</a>经天府，注意换机场和过夜。</li>
+    <li><a href="https://mh.jdz.gov.cn/zwzx/gzdt/t1111243.shtml">景德镇</a>、<a href="https://aviability.com/zh-hans/airport/jiu-jiujiang-lushan/destinations">九江</a>、<a href="https://aviability.com/zh-hans/airport/yic-yichun-yichun-mingyueshan/destinations">宜春</a>先复核西安等同场中转，旧换季表只作线索。</li>
+   </ul>
+  </details>
+ </section>
+ <nav class="flight-return" aria-label="继续规划"><a href="flights.html#group" data-flight="flights.html#group">← 带设置回到配票</a><a href="arrival.html#timing" data-flight="arrival.html#timing">集合与返工 →</a></nav>
+ <noscript>请启用 JavaScript 试算。<a href="book.html#compare">查看路书内静态比价表</a></noscript>
+</main>
+<footer class="wrap"><a href="index.html">路书目录</a><a href="budget.html">五人预算</a>
+ <span>机票取自 2026 年 12 月 30 日携程样本。<a href="flights.html#rules" data-flight="flights.html#rules">计价与行李规则</a></span>
+</footer>
+<script src="assets/planner.js"></script>
+<script src="assets/flight-fares.js"></script>
+<script src="assets/flight-core.js"></script>
+<script src="assets/flight-tools.js"></script>
+<script src="assets/rail-data.js"></script>
+<script src="assets/rail-connect.js"></script>
+<script src="assets/connections.js"></script>
+<script src="assets/rail-draft.js"></script>
+</body>
+</html>

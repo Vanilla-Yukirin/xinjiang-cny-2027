@@ -48,7 +48,7 @@
     const n=d.n, here=name[d.place], start=name[d.origin];
     const food=d.rows.filter(r=>r.kind==='food'), first=food[0], last=food[food.length-1];
     const slot=r=>range(r.start,r.end,n);
-    if(n===1)return [row(d,'dinner',here+' · 分批抵达',slot(last),'这里只是末班抵达后入住、补餐的时段。最好在途中吃饭，先到的人备水和干粮，不等齐开餐。','flights.html#timing',true,d.place,last)];
+    if(n===1)return [row(d,'dinner',here+' · 分批抵达',slot(last),'这里只是末班抵达后入住、补餐的时段。最好在途中吃饭，先到的人备水和干粮，不等齐开餐。','arrival.html#timing',true,d.place,last)];
     if(n===7&&d.blocked) return [row(d,'breakfast',here+' · 原送机失效','按续住重排','先和住处确认今天的餐食，记录改签与额外支出。原机场行程已暂停。',dayLink(7),true)];
     const breakfast=row(d,'breakfast',start+' · 住处',slot(first),n===7?'最早一组含起床和退房时间，其他人按各自班次安排。问清酒店能否提前打包。':
       '含集合和探路准备。核实房费含几份、几点开餐，赶不上就前一晚备好。',dayLink(n),first.start<540||n===7,d.origin,first);

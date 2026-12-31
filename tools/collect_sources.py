@@ -24,7 +24,7 @@ PAGES = {
     "book.html": "合订版", "ili.html": "伊宁攻略", "urumqi.html": "乌市攻略", "altay.html": "阿勒泰攻略",
     "sayram.html": "赛里木湖", "nalati.html": "那拉提", "entry.html": "入园预约",
     "winter.html": "冬季穿搭", "review.html": "原案复核",
-    "trip.html": "路线总览", "flights.html": "机票比选", "days.html": "分时行程",
+    "trip.html": "路线总览", "flights.html": "机票比选", "arrival.html": "集合与返工", "rail.html": "机铁接驳", "days.html": "分时行程",
     "hotels.html": "住宿", "rental.html": "租车包车", "budget.html": "预算",
     "checklist.html": "行前检查", "packing.html": "行李", "stories.html": "冬游笔记",
     "maps.html": "分段地图", "food.html": "七天餐饮", "compare.html": "方案比较", "weather.html": "二月气温",
@@ -293,12 +293,10 @@ class PageLinks(HTMLParser):
 
 
 def fares():
-    text = (ROOT / "flights.html").read_text(encoding="utf-8")
-    data = re.search(r'<script[^>]*id="fares"[^>]*>(.*?)</script>', text, re.S)
-    if not data:
-        return {}
+    source = (ROOT / "assets/flight-fares.js").read_text(encoding="utf-8")
+    data = json.loads(source.split('window.XJFlightFares =', 1)[1].strip().removesuffix(';'))
     result = {}
-    for key, info in json.loads(data[1]).items():
+    for key, info in data.items():
         times = {str(row.get("time", "")) for row in [info] + info.get("rows", [])}
         times = sorted(t for t in times if re.fullmatch(r"\d\d:\d\d", t))
         if times:
