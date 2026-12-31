@@ -447,7 +447,7 @@
     }else{
       last += parts?'填入起飞时刻、送机（0–1440 分）和提前量（0–720 分）后倒推离店。':'填入起飞时刻和总预留（0–2160 分）后倒推离店。';
     }
-    last += earliest!==null && earliest<600?'早班请提前还车、约车，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
+    last += earliest!==null && earliest<600?'早班请提前结束用车并约好送机，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
     return {arrival,arriveAt,first,flight,last,pickup,lobby,readyAt,leaveAt,wait};
   }
 

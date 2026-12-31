@@ -122,7 +122,7 @@ footer p+p{margin-top:8px}
       const [title,url]=XJContacts.sources[source];
       return '<div>'+name+' '+link('tel:'+number.replaceAll('-',''),number,'call')+link(url,title,'cite')+'</div>';
     }).join('');
-    return '<aside id="help"><b>临时封路或晚到</b><p>先确认安全停车和续住，再核放行、还车和航班。已关闭的路段按现场指引调整。</p>'+
+    return '<aside id="help"><b>临时封路或晚到</b><p>先确认安全停车和续住，再核放行、用车变更和航班。已关闭的路段按现场指引调整。</p>'+
       '<div class="phones">'+list+'</div>'+
       '<p class="hint">电话和导航要有信号。车行、保险和酒店的联系电话另存在自己手机里。'+
       link('checklist.html'+query()+'#road-exit','看分区提醒')+' · '+link('trip.html#drive','预约和路况入口')+'</p></aside>';

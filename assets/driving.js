@@ -48,8 +48,9 @@
     const returnDay=XJWeek.eastReturnDay(current);
     if(returnDay) return '<h3>东门返伊宁</h3><p class="warn">D2 住东门，'+(returnDay===4?'D3 续住，取消山区两晚。':'')+
       '<a href="'+dayLink('B',returnDay)+'">D'+returnDay+' 按 M37 回城</a>，须先确认东门及果子沟返程放行。未计环湖和南门路段。</p>';
-    if(!current[2].lake) return '<h3>赛湖日已调整</h3><p class="warn">'+
-      (current[1].place==='sayram'?'已经在东门，暂不计算南门回城。':'当前取消了环湖。')+
+    if(current[2].place==='sayram') return '<h3>暂留东门</h3><p class="warn">未获放行就续住，不计返城里程。人车都在门外，确认东门准出和返程通行后，按实际放行日选择'+
+      '<a href="'+dayLink('B',3)+'">D3 直接回城</a>或<a href="'+dayLink('B',4)+'">D4 续住后回城</a>，再对比驾驶时长。</p>';
+    if(!current[2].lake) return '<h3>赛湖日已调整</h3><p class="warn">当前取消了环湖。'+
       '确认开放后，先到<a href="'+dayLink('B',3)+'">D3 分时行程</a>重排，再对比驾驶时长。</p>';
     const days=XJ.read('days','B',date)||{};
     const car=XJ.read('rental','B',date)||{};

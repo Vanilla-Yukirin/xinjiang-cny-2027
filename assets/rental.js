@@ -13,7 +13,7 @@
   let state, groups, east, kurd, hasLake, week, times;
   const canSplit = () => onLake() && !east && hasLake;
   function carIssue(key=state.mode){
-    if(week[6].blocked) return '第六晚仍未回到机场城市。暂停市区还车和原行程比价，先确认续住、延租、改签及安全返程。';
+    if(week[6].blocked) return '第六晚仍未回到机场城市。暂停原定车辆交接和比价，先确认续住、用车延期、改签及安全返程。';
     if(state.endDay===5 && week[5].drive>0) return 'D6 仍有行车路段。改为 D6 还车或另约往返接送，再核用车总价。';
     return times[key]?.issue||'';
   }
@@ -313,15 +313,15 @@
     $('change-route').href='days.html?line='+plan.line+'&date='+plan.date;
     $('route-block').hidden=!carIssue();
     $('route-block').textContent=carIssue();
-    $('pick-date').textContent = date(2)+'取车';
-    $('drop-date').textContent = date(state.endDay)+'还车';
+    $('pick-date').textContent = date(2)+'开始用车';
+    $('drop-date').textContent = (week[6].blocked?'原定 ':'')+date(state.endDay)+'结束用车';
     $('return-choice').hidden = plan.line !== 'A';
     for (const option of $('end-day').options) option.textContent = 'D'+option.value+' · '+date(+option.value);
     $('end-day').value = String(state.endDay);
-    const m = duration();
-    $('duration').textContent = m === null ? '请补全取还车时刻' : '询价时段 '+elapsed(m);
+    const m = week[6].blocked ? null : duration();
+    $('duration').textContent = week[6].blocked ? '原时段仅供核对，结束用车时间待重排' : m === null ? '请补全取还车时刻' : '询价时段 '+elapsed(m);
     $('billing').textContent = m === null ? '' : '，合 '+Math.floor(m/1440)+' 天'+(m%1440 ? '又 '+elapsed(m%1440) : '')+'。若不足一天按一天计，折合 '+Math.ceil(m/1440)+' 天。';
-    $('price-scope').textContent = plan.line+' 线 · '+(m === null ? '取还时刻待填' : period())+'。'+
+    $('price-scope').textContent = plan.line+' 线 · '+(week[6].blocked ? '用车时间待重排' : m === null ? '取还时刻待填' : period())+'。'+
       (onLake() && !hasLake ? '已取消环湖，不计赛湖单日用车。' : east ? '东门过夜，M01 计入 D2。D3 只计湖内和 M02 回伊宁，单日包车不参与比价。' :
         onLake() ? '单日包车时，原租车停用一天，仍收整段租金。只把 D3 自驾费用换成当天的包车费用。' : '自驾与包车分别按整段行程询价。');
     drawLetter();
