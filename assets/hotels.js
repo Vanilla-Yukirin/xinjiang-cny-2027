@@ -146,7 +146,7 @@
     el('hotel-air-link').href='flights.html?line='+XJ.line+'&date='+pad(XJ.date);
     text('hotel-use-air',state.stale?'仅采用落地与进城数据':'采用已选航班时刻及接驳');
     if(!f){
-      text('hotel-air-note','本组尚无完整的五人航班记录。可手填，或去机票页选好后存入预算。');
+      text('hotel-air-note','暂未读取到完整的五人航班记录；可直接手填，或先去机票页选好保存。');
       return;
     }
     const info = [same?'已采用机票页记录。':'机票页已有记录，尚未同步或已手填修改。'];
@@ -491,7 +491,7 @@
       <div class="hotel-fields">
         <label>本段分房<select data-setting="mode" id="hotel-mode-${i}">${types.map(key=>
           `<option value="${key}">${roomTypes[key].label}</option>`).join('')}</select></label>
-        <label>酒店公开名称（选填）<input type="text" autocomplete="off" maxlength="60" id="hotel-name-${i}" data-setting="name" placeholder="只记店名，不填订单和个人信息"></label>
+        <label>酒店名称（选填）<input type="text" autocomplete="off" maxlength="60" id="hotel-name-${i}" data-setting="name" placeholder="例如：全季伊宁北京路店"></label>
       </div>
       <div class="warn" id="hotel-review-${i}" hidden>
         <p id="hotel-review-note-${i}" role="status"></p>
@@ -637,7 +637,7 @@
       lines.push(cancel+'（北京时间）');
       if(todo.length) lines.push('待核　'+todo.join('、'));
     });
-    lines.push('仅供比价，房态和退改条件请以店方确认为准。');
+    lines.push('房态、含税结算价与退改截止时间以酒店确认为准。');
     return lines.join('\n');
   }
 
@@ -741,7 +741,7 @@
       if(summary) box.hidden=true;
       const ok = await XJ.copy(summary ? summaryText() : box.value,box);
       if(snapshot!==latest){ if(summary) box.hidden=true; return; }
-      note.textContent = ok ? '已复制，请核对后自行发送。' : '请手动复制选中的文字。';
+      note.textContent = ok ? '已复制，可直接发给酒店或同伴核对。' : '请手动复制选中的文字。';
     }
   });
   el('hotel-use-air').addEventListener('click',()=>{

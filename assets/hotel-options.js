@@ -253,7 +253,7 @@
     }
     transfers.hidden=!rows.length;
     transfers.innerHTML=rows.length?rows.join('')+
-      '<small>仅核对所选试算价，未约车。每间每次入住限 1 份、2 名成人，提前 1 天约。问清往返次数、上车点、分批和大件行李。</small>':'';
+      '<small>按所选套餐规则推算：每间每次入住通常限 1 份（2 名成人）、需提前 1 天预约，订房后记得向酒店确认往返次数、上车点、分批接送及大件行李。</small>':'';
   }
   window.addEventListener('hoteltransferchange',showTransfers);
 
