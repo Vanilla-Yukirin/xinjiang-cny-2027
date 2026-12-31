@@ -17,13 +17,13 @@
     const returnDay=window.XJWeek.eastReturnDay(week);
     const cancel=ili&&!d3.lake, blocked=ili&&d4.place==='sayram';
     const forest=ili&&d4.place==='kurd', city=ili&&d4.place==='yin';
-    const direct=ili&&d4.variant==='direct';
+    const direct=ili&&d4.variant==='direct', swanBack=ili&&d4.variant==='swanback';
     const early=ili&&d5.variant==='early', rest=ili&&!d5.localOnly&&d5.variant==='rest';
     const field=ili&&d5.variant==='field', late=ili&&!blocked&&!!d7.blocked;
     const endDay=line==='A'&&rental?.endDay===5?5:6;
     const delayDrop=week[endDay-1].place!==d1.place;
     const lakeKey=returnDay?'eastback'+returnDay:blocked?'held':east?'east':cancel?'cancel':'';
-    const laterKey=returnDay===4?'eastback4':blocked?'held':city?'city':forest?'forest':direct?'direct':'';
+    const laterKey=returnDay===4?'eastback4':blocked?'held':swanBack?'swanback':city?'city':forest?'forest':direct?'direct':'';
     const grass=field?d5.nt:null;
     const visitKey=early?'early':rest?'rest':grass?'field'+grass.key:field?'field':'';
     // Keep unmodified v1 tasks. Recheck only days whose actual stop or activity changed.
@@ -33,7 +33,7 @@
       d5.localOnly?d5.variant:'',d6.localOnly?d6.variant:'']:dayKeys;
     const key=[...changes,endDay===5?'d5':''].filter(Boolean).join('/');
     const nights=week.slice(0,6).filter(d=>d.place==='hemu').length;
-    return {ili,east,cancel,blocked,returnDay,forest,city,direct,early,rest,field,grass,late,endDay,delayDrop,
+    return {ili,east,cancel,blocked,returnDay,forest,city,direct,swanBack,early,rest,field,grass,late,endDay,delayDrop,
       week,stayKey,carKey,lakeKey,laterKey,visitKey,key,dayKeys,nights,away:!!d7.blocked,
       turpan:d4.place==='turpan',last:places[d6.place]};
   }
@@ -78,6 +78,7 @@
     museum:['新疆博物馆','https://wlt.xinjiang.gov.cn/wlt/jgzn/202412/5dde59aa445a4fc0937af923da432b5b.shtml'],
     skiA:['南山雪场','https://www.wlmqx.gov.cn/wlmqx/c128455/202612/582bd700c5e04fdb808320192c29b192.shtml'],
     lakeMap:['环湖时间表','sayram.html#sayram'],
+    swanBack:['M25 天鹅泉回伊宁','maps.html?line=B&date='+XJ.date+'#M25'],
     eastBack:['M37 东门回伊宁','maps.html?line=B&date='+XJ.date+'#M37'],
     skiB:['哈茵赛价表','https://wlmq.bendibao.com/tour/20261224/69420.shtm'],
     swan:['天鹅泉区间车','https://www.xjyn.gov.cn/xjyn/c113637/202612/0c7056b1c7e542a7a66845fa8fa8b335.shtml'],
@@ -116,7 +117,8 @@
       route.cancel?'取消环湖后留在伊宁，联系景区与承运方核对退改，若之后再去须重新确认车辆名额。':
       (route.east?'D2 果子沟受阻先留伊宁。已住东门、D3 无法进园时留在安全住处，问清东门返城路线。':
         '果子沟或赛湖管制，先留在伊宁。')+'未确认出入口和回程条件就不进湖，不上冰、不下水。';
-    const mountain=route.city?'取消山区两晚后，落实伊宁续住和用车退改。':
+    const mountain=route.swanBack?'天鹅泉先核回伊宁方向放行。返程受阻就近找安全住处，暂停后续市内安排。':
+      route.city?'取消山区两晚后，落实伊宁续住和用车退改。':
       route.late?'暂缓回伊宁，先续住并联系车行、航司和两头酒店，D7 送机重新确认。':
       route.forest?'库尔德宁降雪闭园就不进山。已到镇上先问能否续住，放行后再经 M28 回伊宁。中沟原路进出，不穿越。':
       '那拉提封路就不进山，改留伊宁。已进山时先核安全返程窗口，必要时取消活动或续住。';
@@ -144,7 +146,8 @@
       route.cancel?'D2–3 留伊宁，D3 '+date(2)+' 不去赛湖，先处理退改。':
       (route.east?'D2 '+date(1)+' 下午到赛湖东门附近过夜，次日入园。':'D2 住伊宁。')+
       'D3 '+date(2)+' 入赛湖，提前三天即 '+date(-1)+' 查车辆名额和车牌补录。';
-    const later=route.city?'D4 起留伊宁，取消山区两晚。':'D4 '+date(3)+(route.forest?' 去库尔德宁镇':route.direct?' 直达那拉提镇':' 经天鹅泉去那拉提镇')+
+    const later=route.swanBack?'D4 '+date(3)+' 天鹅泉确认放行后走 M25 回伊宁，取消山区两晚。':
+      route.city?'D4 起留伊宁，取消山区两晚。':'D4 '+date(3)+(route.forest?' 去库尔德宁镇':route.direct?' 直达那拉提镇':' 经天鹅泉去那拉提镇')+
       (route.early?'，D5 提前回伊宁。':route.late?'，D6 暂缓返程。':'，住两晚，D6 回伊宁。');
     return lake+later+(route.field?'D5 '+date(4)+' '+(route.grass?route.grass.label+'，先确认车辆能否进入。':'乘草原区间车，核对停靠和末班。'):'');
   }
@@ -182,6 +185,7 @@
       ['重新安排','跟进放行和续住','只按现场放行和可用日照安排返程。补齐水和食物，未解除管制就继续落实住处。',['weather','road']],
       ['核实返程','优先处理车辆改约和改签','确认人车是否已回到伊宁。仍滞留就通知车行、住宿与航司，重约交接地点，按实际位置处理送机。',['rental','flight']]];
     if(route.city) return [second,third,
+      route.swanBack?['天鹅泉回城','确认返程放行再走 M25','核天鹅泉套票是否含区间车。回程从北停车场出发，先问交通管制，确认伊宁续住、用车变更和山区退改。',['swanBack','swan','hotel','rental']]:
       route.returnDay===4?eastBack:['留伊宁','取消进山并核对续住','确认 D4、D5 伊宁的房间、停车和原景区订单退改。',['hotel','budget']],
       ['伊宁市内','只安排已核实开放的市内活动','先问州博物馆或街区当天是否开放。留足休息时间，核对第二天的车辆交接。',['city','rental']],
       ['伊宁','确认用车结束地点和送机','核对市内交通、最后一晚入住和送机时间。',['hotel','flight']]];

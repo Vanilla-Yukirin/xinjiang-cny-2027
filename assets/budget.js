@@ -177,17 +177,19 @@
       const returnDay=window.XJWeek.eastReturnDay(week);
       const stop=d4.place==='sayram';
       const forest=d4.variant==='kurd';
-      const town=d4.variant==='stay'||returnDay===4;
-      const noSwan=d4.variant!=='via';
+      const swanBack=d4.variant==='swanback';
+      const town=swanBack||d4.variant==='stay'||returnDay===4;
+      const noSwan=!swanBack&&d4.variant!=='via';
       const noSki=d5.variant!=='ski';
       const noVisit=town||stop||['early','rest'].includes(d5.variant);
-      Object.assign(r,{east,noLake,stop,returnDay,forest,town,noSwan,noSki,noVisit,noMixed:east||noLake});
+      Object.assign(r,{east,noLake,stop,returnDay,forest,town,swanBack,noSwan,noSki,noVisit,noMixed:east||noLake});
       if(east) notices.push('D2 住赛湖东门，需改订住宿和整段用车。');
       if(d3.variant==='moon') notices.push('D3 加月亮湾，重新核对里程和车辆费用。');
       if(noLake) notices.push((stop?'D3 暂留东门，后续转场待核。':'D3 不环湖。')+'原入园和车辆费用暂不计。');
       if(returnDay) notices.push((returnDay===4?'D3 东门续住，D4 回伊宁，改订 D4–6 伊宁三晚，山区行程取消。':'D3 从东门回伊宁。')+
         'M37 仅在确认放行后使用。按新里程重核用车，已扣的不可退费用只记一次。');
-      else if(town) notices.push('D4 留伊宁，取消那拉提两晚。');
+      if(swanBack) notices.push('D4 天鹅泉经 M25 回伊宁，保留天鹅泉费用。D4–6 住伊宁，重核山区住宿、雪课和用车退改。');
+      else if(town&&!returnDay) notices.push('D4 留伊宁，取消那拉提两晚。');
       if(forest) notices.push('D4 改走库尔德宁，原那拉提和雪课不计。');
       if(d4.variant==='direct') notices.push('D4 直达那拉提，不计天鹅泉。');
       if(d5.variant==='early') notices.push('D5 提前回伊宁，核对第二晚住宿、景区和雪课退改。');
@@ -202,7 +204,7 @@
       if(r.skiVisit) r.visit='哈茵赛';
       r.entry=r.skiVisit?'ski':r.grass;
       // Preserve existing v1 loss keys for the original east/forest branches.
-      key=(east?'E':'')+(noLake?'L':'')+(forest?'F':town?'T':noSwan?'D':'')+(noSki?'R':'')+
+      key=(east?'E':'')+(noLake?'L':'')+(forest?'F':swanBack?'Y':town?'T':noSwan?'D':'')+(noSki?'R':'')+
         (d5.variant==='early'?'A':d5.variant==='field'?'G'+(d5.nt?.key||''):d5.variant==='rest'?'N':'')+(d3.variant==='moon'?'M':'')+(returnDay?'B'+returnDay:'');
     }
     if(blocked){
@@ -223,6 +225,7 @@
     if(r.skiVisit && unavailableFares(r).includes(b.valley)) warnings.push('D5 去哈茵赛，请核准免票自驾或手填雪场进出费用。若不进景区或改去草原，请先改七天表。');
     if(!r.key) return warnings;
     if(r.noMixed && b.mode==='mixed') warnings.push((r.east?'D2 已开到东门':'D3 取消环湖')+'，请把单日包车改成全程自驾或全程包车。');
+    if(r.swanBack && b.swan==='skip') warnings.push('D4 仍去天鹅泉，请核对门票和区间车。已包含或确认为免费时才填 0。');
     if(r.noSwan && b.swan!=='skip') warnings.push('D4 不经过天鹅泉，请把购票方式改为“本次不去”。');
     if(r.forest && !r.noVisit && !['custom','skip'].includes(b.valley)) warnings.push('改走库尔德宁，请选择手填森林费用或本次不进景区。');
     if(r.forest && !r.noVisit && b.valley==='custom' && cents(b.values.forestPrice)===null) warnings.push('库尔德宁需另核门票和换乘总价。');
@@ -288,7 +291,9 @@
         ticket('lakePass','赛里木湖门票','五人 35 × 5，包价已含填 0；若需承担司机门票，只补未含部分。'+links.lake,175);
         ticket('lakeCar','赛湖车辆或换乘费','六座、七座车均按一辆 180 元。包价已含填 0，改乘区间车按五人实际填。'+links.car,180);
       }
-      if(r.noSwan && book.swan!=='skip'){
+      if(r.swanBack && book.swan==='skip'){
+        ticket('swanConflict','天鹅泉购票待核','本次仍去天鹅泉，核对购票方式。',null,{invalid:true,focus:'choose-swan'});
+      }else if(r.noSwan && book.swan!=='skip'){
         ticket('swanConflict','天鹅泉安排待改','原价保留，本次不计。',null,{invalid:true,focus:'choose-swan'});
       }else if(book.swan==='single'){
         ticket('swanPass','天鹅泉门票','35 元/人只是待核占位，五人暂留 175 元，参考价不会自动填入。');
@@ -623,7 +628,7 @@
     const lake=isEstimate()&&!r.noLake?'<p class="guide">'+lakeMode+' · '+car+'。'+lakeGuide+'</p>'+
       (review.includes('lake')?`<label class="check recheck"><input type="checkbox" id="confirm-lake">
         已按本次用车核对赛湖门票、车辆或换乘费。两栏仅填未含部分，已包含的填 0。</label>`:''):'';
-    const swan=select('choose-swan','天鹅泉购票方式',{single:'门票和区间车分开买',bundle:'套票已含区间车',skip:'本次不去'},b.swan,r.noSwan?['single','bundle']:[]);
+    const swan=select('choose-swan','天鹅泉购票方式',{single:'门票和区间车分开买',bundle:'套票已含区间车',skip:'本次不去'},b.swan,r.noSwan?['single','bundle']:r.swanBack?['skip']:[]);
     const other=r.noVisit||r.forest;
     const choices=r.skiVisit?{...travel,custom:'手填入园和雪场接驳费'}:r.forest?{...travel,pending:'待核对',custom:'手填库尔德宁报价',skip:'本次不进景区'}:travel;
     const unavailable=unavailableFares(r);

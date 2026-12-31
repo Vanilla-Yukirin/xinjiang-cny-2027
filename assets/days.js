@@ -144,6 +144,7 @@
     22:['buerjin','altay',110.6,110,120,'布尔津 → 阿勒泰市'],
     23:['tianchi','urc',68.4,70,80,'天池游客中心 → 乌市'],
     24:['nanshan','urc',55,75,90,'丝绸之路雪场 → 乌市'],
+    25:['swan','yin',40.4,80,90,'天鹅泉北停车场 → 伊宁六星街'],
     26:['altay','altay',13,25,30,'金山广场 → 雪都机场'],
     27:['nalati','nalati',3.2,10,15,'哈茵赛雪场 → 游客中心'],
     29:['buerjin','chong',71,80,90,'布尔津 → 冲乎尔镇'],
@@ -287,7 +288,7 @@
             d.variant='stay';
           }
           d.extra = config.extra ?? (['stay','stuck','eastback'].includes(d.variant)?0:15); break;
-        case 4: pick('那拉提','经天鹅泉去那拉提',{via:'天鹅泉再去那拉提',direct:'跳过天鹅泉直达',kurd:'改住库尔德宁两晚',stay:'取消转场，留伊宁'},
+        case 4: pick('那拉提','经天鹅泉去那拉提',{via:'天鹅泉再去那拉提',swanback:'已到天鹅泉，确认放行后回伊宁 · M25',direct:'跳过天鹅泉直达',kurd:'改住库尔德宁两晚',stay:'取消转场，留伊宁'},
           '晚出发就直接走 M06。雾凇和晨雾不一定出现，不等天气，不再加草原项目。','那拉提方向封路就留伊宁，取消镇上两晚、雪课和接驳，分别问退改。');
           if(config.variant==='eastback') d.variant='stay';
           if(d.variant==='kurd'){
@@ -357,7 +358,8 @@
             pick('滞留处理','先解决从禾木出山的问题',{stuck:'仍封路，留禾木',recover:'已放行，重算两段回城',buer:'只到布尔津'},
               '取消所有观光。两段路均要重核，日照或驾驶员状态不允许就停布尔津。','无合适返城窗口就留在能安全住宿的地方，并处理明天的机票。');
             d.linked = 'D5 未出山。不能直接套用布尔津出发的车程，先处理改签。';
-          } else pick('阿勒泰','回阿勒泰市区并还车',{back:'回市区还车',mount:'还车后打车去将军山',stuck:'道路关闭，留布尔津'},
+          } else pick('阿勒泰',charter()?'回阿勒泰市区结束包车':'回阿勒泰市区并还车',
+            {back:charter()?'回市区结束包车':'回市区还车',mount:charter()?'结束包车后另约车去将军山':'还车后打车去将军山',stuck:'道路关闭，留布尔津'},
             '晚到或缆车停运就取消将军山。','若回城路段封闭就留在布尔津，提前处理航班和延还车。'); break;
       }
     }
@@ -703,10 +705,21 @@
           alertDay(d,'D4–5 两晚改住库尔德宁，取消那拉提、哈茵赛和天鹅泉，车、房和景点预算全部复核。');
           break;
         }
-        if(v==='via') {
+        if(v==='via'||v==='swanback') {
+          if(v==='via') d.backup='出发前封路就留伊宁。已到天鹅泉再遇管制，确认返程放行后改选 M25。两边都受阻就近找安全住处。取消进山后，核对两晚住宿、雪课和接驳退改。';
           drive(d,3,0,'英塔木镇，停车后按现场指引换乘。');
           add(d,'天鹅泉栈道',70,'含进出和换乘预留。仅在开放观景台看越冬天鹅，晨雾与雾凇看天气。');
           meal(d,'简餐和休息',45,'先问沿途餐饮，备份干粮。不等拍照光线。');
+          if(v==='swanback'){
+            d.title='天鹅泉返回伊宁，取消进山';d.short='天鹅泉回城';
+            d.advice='已到天鹅泉、那拉提方向受阻时，先向交警确认回伊宁方向放行。';
+            d.cut='时间紧就缩短栈道停留。若出发前就知道两边受阻，改选留伊宁。';
+            d.backup='返程也受阻就近找安全住处。未回伊宁前，后续留城、还车和送机安排都要重排。';
+            drive(d,25,0,'仅在确认返程放行后从北停车场出发。六星街至实际住宿地另算。');
+            add(d,'伊宁入住，处理退改',40,'核 D4–6 伊宁三晚。联系山区住处、景区、雪场和车行，核对退改费用。');
+            alertDay(d,'M25 返城后 D5 留伊宁，D6 在市区结束用车。保留天鹅泉费用，重核房费、用车和退改损失。');
+            break;
+          }
           drive(d,19,25,'经 578 国道、S12 方向，按当天放行走。');
         } else {
           d.title = '跳过天鹅泉，直达那拉提';
@@ -779,9 +792,31 @@
     add(d,'停车，换上山区间车',45,'先问检票截止、返程排队和下山末班车，现场调整。');
     meal(d,'午餐与休息',45,'提前备好简餐，不赌山上餐饮。');
     add(d,'天池开放步道',short?60:135,'只走开放区域。天色转差就收队，不为了索道多等。');
-    add(d,'集合，换区间车下山',60,'仅为排队和换乘预留。先核末班，别卡点。');
+    const descent=add(d,'集合，换区间车下山',60,'仅为排队和换乘预留。先核末班，别卡点。');
     drive(d,23);
+    const back=d.clock;
     if(d.n===6 && endDay()===6) returnCar(d);
+    if(d.n===6 && settings[2].variant!=='stay') alertDay(d,'D2 也排了天池。若只想改期，先回 D2 选留城，再核预约和用车。');
+    const sunset=light('urc',d.n)?.set;
+    const handoff=d.carEnd!=null && isClock(rental?.dropoff) ? d.carEnd-back : 0;
+    const deadline=Math.min(sunset??Infinity,handoff?minute(rental.dropoff)-handoff:Infinity);
+    const move=d.n===2?'建议 D2 留城。D6 已回乌市、有车、能预约且来得及交车再补。':'D6 优先按约结束用车，来不及就留城。';
+    d.advice='先核检票截止、下山末班和排队时间。'+(d.n===2?'取车晚先缩短步道，来不及就留城。':move);
+    if(!Number.isFinite(deadline)) return;
+    const queue=deadline-(back-descent.start);
+    if(queue<0){
+      alertDay(d,'用车约定太早，无法按本日时段往返天池。先重约或取消。');
+      return;
+    }
+    const basis=(sunset!=null?'乌市日落约 '+hhmm(sunset)+'。':'')+
+      (handoff?'按 '+rental.dropoff+(charter()?' 结束包车':' 还车')+'，到市区后还要留 '+span(handoff)+'。':'');
+    descent.detail=basis+'按本次下山和 M23 车程倒推，最晚 '+hhmm(queue)+' 集合，'+hhmm(deadline)+' 前回到乌市博物馆一带。实际末班或路况要求更早就提前。';
+    if(back>deadline){
+      const shorter=d.n===2 && !short;
+      alertDay(d,'预计 '+clock(back,d.n)+' 回乌市，超过试排上限 '+hhmm(deadline)+'。'+
+        (shorter?'改短线约 '+clock(back-75,d.n)+' 回城。':'')+
+        (shorter&&back-75<=deadline?'先核景区末班，再改短线或留城。':move));
+    }
   }
   function routeA(d) {
     const v=d.variant;
@@ -903,9 +938,11 @@
         returnCar(d);
         add(d,'入住阿勒泰市，核明天送机',40,'先确认早班机接送，再看有无时间上山。');
         if(v==='mount') {
-          drive(d,33,0,'还车后打车。',true);
-          add(d,'将军山 A 区观光',90,'先核观光缆车、上下站和返程打车，天气不佳就删去。');
+          d.advice='预计 '+clock(d.carEnd,d.n)+(charter()?' 结束包车':' 还车')+'。先寄存行李，再约能载五名乘客的往返车。';
+          drive(d,33,0,'从金山广场起算，按住处重查接送点和等车时间。',true);
+          add(d,'将军山 A 区观光',90,'先核开放区域、观光缆车末班和返程上车点。排队或叫车来不及就留城。');
           drive(d,34,0,'按住宿位置另算。',true);
+          if(d.clock>(light('altay',d.n)?.set??Infinity)) alertDay(d,'按此试排回市区已过日落，建议取消将军山，优先安排明日送机。');
         }break;
     }
   }
@@ -1134,7 +1171,7 @@
   function dayText(d,detail) {
     const pieces=['D'+d.n+' · '+date(d.n)+' '+weekday(d.n)+' · '+d.title+' · '+endName(d)];
     if(d.variant) pieces.push(d.choices[d.variant]);
-    if(d.variant==='chong') pieces.push(d.advice);
+    if(['chong','mount'].includes(d.variant)||d.rows.some(row=>row.code===23)) pieces.push(d.advice);
     if(d.ahe) pieces.push('阿禾公路本季通告 '+d.ahe.source);
     if(d.nt&&!d.nt.unavailable)pieces.push('游客中心 '+clock(d.nt.start,d.n)+' 出发，预计 '+clock(d.nt.back,d.n)+' 返回。先核当日放行和最晚折返。');
     if(d.lake) pieces.push('团内出园判断 · '+hhmm(d.lake.inBy)+' 前从东门开出，'+hhmm(d.lake.outBy)+' 前出南门。实际按日照、管制和路况调整。');

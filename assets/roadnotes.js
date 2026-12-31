@@ -217,7 +217,7 @@ window.XJNotes = [
   {
     line: "C", id: "jiangjun", title: "将军山 A 区半日备选", legs: [33, 34], days: "D6 备选",
     stops: [
-      {legs:[33,34], kind:"雪场停车", name:"将军山国际滑雪度假区A区停车场", url:"https://www.amap.com/place/B0JKT7AZ2D", checked:"2026-12-30", side:"将军山 A 区", note:"只作上下客参照。先问当日开放入口、归还雪具截止和返城车，再留还车时间。", source:"https://wlt.xinjiang.gov.cn/wlt/5sjhxc/202104/af85431243384a7ca7f245fce718bda4.shtml"}
+      {legs:[33,34], kind:"雪场停车", name:"将军山国际滑雪度假区A区停车场", url:"https://www.amap.com/place/B0JKT7AZ2D", checked:"2026-12-30", side:"将军山 A 区", note:"只作上下客参照。先在市区还车或结束包车、寄存行李，再核开放入口和能载五人的往返车。", source:"https://wlt.xinjiang.gov.cn/wlt/5sjhxc/202104/af85431243384a7ca7f245fce718bda4.shtml"}
     ],
     intro: "先解决出山和还车。天气、开放区和返程接送都合适再去将军山。",
     html: `<p><strong>高德定位</strong>　M33 从<a href="https://www.amap.com/place/B038A0LRQZ" target="_blank" rel="noopener noreferrer">阿勒泰金山广场</a>去<a href="https://www.amap.com/place/B0JKT7AZ2D" target="_blank" rel="noopener noreferrer">将军山国际滑雪度假区 A 区停车场</a>，M34 回城。这里只借停车场定位打车，实际接送按开放区域和司机约定。</p>
