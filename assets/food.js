@@ -169,7 +169,28 @@
     }
     return byNight;
   }
-  // Only express terms printed on the matched room plan. No breakfast values enter the ledger.
+  // 携程房型链接里的酒店早餐政策只补常规时段。含早份数、补差和账本仍各按原有口径。
+  const morningPolicy={
+    135675422:{hours:'08:30–10:30',fee:35},
+    130512921:{hours:'07:30–10:30',fee:88,venue:'欢朋餐厅'},
+    135313574:{hours:'08:00–10:00',fee:58},
+    129079917:{hours:'08:00–10:00',fee:null,venue:'丽呈澜熙餐厅'},
+    129806913:{hours:'08:00–10:30',fee:40},
+    131954056:{warn:'住客提到淡季人少时曾停供，先问是否开餐。'},
+    134175404:{},128790151:{fee:35},122917116:{},
+    123593764:{hours:'08:00–10:30',warn:'酒店政策写成人加早免费，房价标无早，供餐与费用待核。'},
+    108843906:{hours:'07:00–11:00',fee:70},
+    133269753:{fee:48},
+    134540576:{hours:'08:30–11:00',fee:48},
+    122404549:{venue:'MOMO早餐厅'}
+  };
+  const mealTime=/(\d\d):(\d\d)[–-](\d\d):(\d\d)/;
+  function policyFor(h,o){
+    // 两个对应页面分别未见早餐政策和餐厅名。
+    if(h.id==='135675422'&&o.in==='2027-02-14'&&o.mode==='221')return;
+    if(h.id==='122404549'&&o.in==='2027-02-12'&&o.mode==='23')return;
+    return morningPolicy[h.id];
+  }
   function service(h,o,m){
     let rule=o.breakfast||'早餐待问';
     if(rule.startsWith('每日餐食不同'))rule=h.id==='134540576'&&o.in==='2027-02-13'&&p.date+m.n-1===14?'2/14 每间 2 早':'当日是否含早待核';
@@ -183,7 +204,15 @@
       else if(extra)people='若五人都吃，另付 '+(5-portions)+' 份共 ¥'+(5-portions)*Number(extra[1]);
       else if(portions)people='少 '+(5-portions)+' 份，补差待问';
     }
-    const hours=rule.match(/(\d\d):(\d\d)[–-](\d\d):(\d\d)/);
+    const policy=policyFor(h,o);
+    let hours=rule.match(mealTime),supplement='';
+    if(policy&&!hours&&!none){
+      // 部分时段已记在酒店政策或同一入住段的其他房型，只复用时刻。
+      const times=new Set(h.offers.filter(r=>r.in===o.in&&r.out===o.out).map(r=>r.breakfast?.match(mealTime)?.[0]).filter(Boolean));
+      const time=policy.hours||h.front?.match(/早餐仅标 ([\d:–-]+)/)?.[1]||(times.size===1?[...times][0]:'');
+      hours=time.match(mealTime);
+      if(hours)supplement=' · 常规早餐 '+time+(policy.fee?'，成人加早 ¥'+policy.fee+'/人':policy.fee===null?'，加早价待问':'');
+    }
     const {start,end}=m.slot;
     let state='unknown',hint='开餐与收餐时间待问';
     if(none){state='none';hint='先备早餐'}
@@ -197,7 +226,11 @@
       else {state='open';hint='时段覆盖，另留集合时间'}
     }
     if(['early','late','shift'].includes(state))people=portions?'最多含 '+portions+' 人，打包另问':'';
-    return {state,html:'<p>'+link(o.url,roomText(o))+xp(rule)+(people?' · '+xp(people):'')+
+    if(policy?.warn&&['open','short'].includes(state)){
+      hint=(state==='short'?hint+'。':'')+'当日供餐待核，提前备好';
+      state='unknown';
+    }
+    return {state,html:'<p>'+link(o.url,roomText(o))+xp(rule+supplement)+(people?' · '+xp(people):'')+
       '<small'+(state==='open'?'':' class="late"')+'>'+hint+'</small></p>'};
   }
   function breakfast(m,stay){
@@ -205,7 +238,9 @@
     const items=stay.hotels.map(({h,offers})=>{
       const terms=offers.map(o=>{const result=service(h,o,m);levels.add(result.state);return result.html});
       const feedback=[h.heat,h.review].filter(s=>s?.includes('早餐')).join('');
-      return '<div><b>'+xp(h.name)+'</b><small>'+xp(h.address)+' · '+xp(h.checked)+' 查阅</small>'+terms.join('')+
+      const source=offers.find(o=>policyFor(h,o)?.venue),warn=morningPolicy[h.id]?.warn;
+      return '<div><b>'+xp(h.name)+'</b><small>'+xp(h.address)+' · '+xp(h.checked)+' 查阅</small>'+
+        (source?link(source.url,policyFor(h,source).venue):'')+(warn?'<small class="late">'+xp(warn)+'</small>':'')+terms.join('')+
         '<small>'+xp(h.parking)+(feedback?' '+xp(feedback):'')+' '+link(h.reviewUrl,'住客点评')+'</small></div>';
     });
     const has=k=>levels.has(k);
@@ -216,7 +251,7 @@
       has('late')&&has('early')?'时段错开，前晚另备':
       has('late')?'已列时段均已收餐，前晚问能否留餐':
       has('early')?'早于已列开餐时间，前晚备好':
-      has('unknown')?'供餐时间待问，先备早餐':'样本酒店不供早餐，提前备好';
+      has('unknown')?'供餐或时段待问，先备早餐':'样本酒店不供早餐，提前备好';
     const nights=dayDate(stay.start+1)+'–'+dayDate(stay.end+1);
     const html='<details class="food-hotels" id="morning-'+m.n+'"><summary>'+xp(stay.label)+' · '+tip+'</summary>'+
       '<small>'+link(hotelLink(m.n-1),nights+' 住宿')+'按相同入住段列携程样本。店名相同也要核房型、早餐券和春节供餐。两间方案先确认三人能同住。</small>'+
