@@ -984,6 +984,18 @@
 
   window.XJBudget=Object.freeze({inspect});
   if(!$('budget-title') || !$('quote-cards')) return;
+  // Print all five itemizations, then restore the editor's expanded sections.
+  const printOpened=new Set();
+  window.addEventListener('beforeprint',()=>{
+    for(const card of all('#personal-list details:not([open])')){
+      printOpened.add(card);
+      card.open=true;
+    }
+  });
+  window.addEventListener('afterprint',()=>{
+    for(const card of printOpened)card.open=false;
+    printOpened.clear();
+  });
   const warning=document.createElement('p');
   warning.id='budget-stale';
   warning.className='warn';

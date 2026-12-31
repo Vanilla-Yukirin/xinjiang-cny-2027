@@ -83,7 +83,8 @@
   }
   function card(o){
     const point=place(o), area=text(o.area), addr=point?text(o.address):'';
-    const address=[area&&area!==addr?area:'',addr?'高德地址　'+addr:'门店地址未核'].filter(Boolean).join(' · ');
+    const locationLabel=[area&&area!==addr?area:'',addr?'高德地址':'门店地址未核'].filter(Boolean).join(' · ');
+    const address=esc(locationLabel)+(addr?' <span class="street">'+esc(addr)+'</span>':'');
     const pointInfo=point&&Array.isArray(o.ll)&&o.ll.length===2&&o.ll.every(Number.isFinite)&&Math.abs(o.ll[0])<=180&&Math.abs(o.ll[1])<=90?
       distance(o)+'<details class="muted"><summary>高德坐标与估距</summary>店铺经度 '+o.ll[0]+'，纬度 '+o.ll[1]+'。直线距离按高德两点坐标和地球平均半径 6,371 公里估算，步行、驾车与景区接驳另查。</details>':'';
     const title=o.closed?'已标停业，先换店':point?'高德地点':'仅有店名，分店未核';
@@ -98,7 +99,7 @@
     const evidence=reviewUrl&&(review||when)?link(reviewUrl,reviewLabel):reviewLabel;
     const day=iso(o.checked);
     return '<article class="panel eat-place"><header><h3>'+esc(o.name)+'</h3><span class="'+(point&&!o.closed?'pill':'label')+'">'+title+'</span></header>'+
-      '<p class="place">'+esc(address)+'</p>'+pointInfo+
+      '<p class="place">'+address+'</p>'+pointInfo+
       '<dl>'+pair('菜品',text(o.dish)||'尚未核实')+pair('花费',amount,'cost')+
       pair('平日',o.closed?'停业记录，需再确认':hours(o.hours))+pair('春节','营业和最后点单时间未核')+'</dl>'+
       '<p class="review"><small>'+evidence+'</small> '+esc(review)+'</p>'+

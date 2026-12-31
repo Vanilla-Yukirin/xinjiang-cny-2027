@@ -44,10 +44,23 @@
  .eat-areas{gap:6px}
  .eat-areas button{padding:7px 9px}
  .eat-place dl{gap:6px 10px}
+ .eat-place .street{display:inline-block;max-width:100%;text-wrap:balance}
  .eat-place .links small{margin-left:0}
  .eat-heading{gap:8px;margin-top:18px}
 }
-@media print{.eat-place{break-inside:avoid}.eat-place a{text-decoration:none;color:inherit}#eat-results{display:block}.eat-place+.eat-place{margin-top:10px}}
+@media print{
+ .eat-place,#eat-ask{break-inside:avoid}
+ .eat-place a{text-decoration:none;color:inherit}
+ #eat-results{display:block}
+ .eat-heading,.eat-place{margin:5px 0}
+ #eat-results .eat-place{font-size:10pt;padding:8px 12px;line-height:1.4}
+ .eat-place h3{font-size:12pt}
+ .eat-place dl{grid-template-columns:auto 1fr auto 1fr;gap:5px 10px;padding-block:6px}
+ .eat-place :is(.place,.eat-distance,.review,.note,.links){margin:5px 0;font-size:9.5pt}
+ .eat-place details:not([open]){display:none}
+ .eat-place .note{padding:5px 7px}
+ #eat-hint{margin:2px 0 6px}
+}
 </style>
 <script src="assets/roads.js" defer></script>
 <script src="assets/food-places.js" defer></script>

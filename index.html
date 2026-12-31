@@ -88,6 +88,7 @@ header .quick{display:flex;gap:18px}
 .home-pane a[hidden],.home-pane[hidden],[hidden]{display:none!important}
 footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-size:13px;color:var(--mute)}
 #matches{margin:12px 0;color:var(--mute)}
+#matches a{display:inline-block;margin-left:12px;line-height:2.3;color:var(--green);font-weight:650}
 @media(max-width:860px){
  .home-pane .shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
  .groups a{padding:7px 11px}
@@ -118,6 +119,27 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-si
  .lead .start{gap:7px}
 }
 @media print{.home-rail,#matches{display:none}.home-pane[hidden],.home-pane a[hidden]{display:block!important}.home-pane .shortcuts a{padding:6px;font-size:9pt}.home-pane{break-inside:avoid}header{padding:7px 0}.cover .lead{padding-block:4px}}
+@media print{
+ body{background:white;line-height:1.4}
+ main,header,footer{width:100%}
+ .cover{background:white;border-radius:0;border-block:1px solid var(--line)}
+ .cover .lead{padding:8px 0;display:flex;align-items:center;justify-content:space-between}
+ .cover h1{font-size:21pt}
+ .lead p{font-size:10pt;max-width:none}
+ .lead .start{display:flex;margin:0;gap:10px}
+ .lead .start a{font-size:10pt;padding:0;background:none;color:var(--green)}
+ .lead .start span{display:none}
+ .home-pane{margin:7px 0}
+ .home-pane h2{font-size:11pt;margin:0 0 5px}
+ .home-pane .shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .home-pane .shortcuts a{padding:4px 7px;border-radius:5px}
+ .home-pane .shortcuts b{font-size:10pt;line-height:1.4}
+ .home-pane .shortcuts b::after{display:none}
+ .home-pane .shortcuts span{font-size:9pt;line-height:1.32;margin-top:2px}
+ .home-pane .shortcuts .full-width :is(b,span){display:inline;margin-right:10px}
+ footer,footer a{font-size:9.5pt;margin-block:0;padding-block:3px}
+ footer{margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -153,8 +175,8 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-si
    <h1 id="featured">新疆七日</h1>
    <p>初三或初四出发，七天六晚。<br>伊宁看赛湖，乌市去天池，阿勒泰住雪村。</p>
    <div class="start">
-    <a class="primary" href="trip.html">打开路线地图<span aria-hidden="true">→</span></a>
-    <a class="air" href="days.html">七天时间表<span aria-hidden="true">↗</span></a>
+    <a class="primary" href="trip.html" data-terms="路线总览 三条线 总图 路线对比 地图 曲线 里程 车程">打开路线地图<span aria-hidden="true">→</span></a>
+    <a class="air" href="days.html" data-terms="行程 日程 每天 每日 分时 时间轴 时间安排 路线 7天 7日 七日 出发 赶路 晚到 日落 D1 D2 D3 D4 D5 D6 D7">七天时间表<span aria-hidden="true">↗</span></a>
    </div>
   </div>
  </section>
@@ -230,17 +252,19 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-si
  const menu=document.querySelector('.groups'),links=Array.from(menu.querySelectorAll('a'));
  const search=document.getElementById('find'),matches=document.getElementById('matches');
  const panels=Array.from(document.querySelectorAll('.home-pane'));
- const items=panels.flatMap(panel=>Array.from(panel.querySelectorAll('a'),a=>({
-   a,panel,words:(a.textContent+' '+a.dataset.terms+' '+a.getAttribute('href')).toLowerCase().replace(/\s+/g,'')
- })));
+ const norm=s=>s.normalize('NFKC').toLowerCase();
+ const keywords=a=>norm([a.textContent,a.dataset.terms,a.getAttribute('href').split(/[?#]/)[0]].join(' ')).replace(/\s+/g,'');
+ const mainLinks=Array.from(document.querySelectorAll('.start a'));
+ const items=panels.flatMap(panel=>Array.from(panel.querySelectorAll('a'),a=>({a,panel,words:keywords(a)})));
  function route(){
    const requested=location.hash.slice(1);
    return panels.find(el=>el.id===requested)?.id||'routes';
  }
  function render(){
-   const query=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+   const query=norm(search.value).trim().split(/\s+/).filter(Boolean);
    const selected=route(),shown=new Set();
-   let count=0;
+   const featured=query.length?mainLinks.filter(a=>query.every(x=>keywords(a).includes(x))):[];
+   let count=featured.length;
    for(const item of items){
      const hit=query.length?query.every(x=>item.words.includes(x)):item.panel.id===selected;
      item.a.hidden=!hit;
@@ -253,6 +277,12 @@ footer{border-top:1px solid var(--line);padding-top:17px;margin-top:25px;font-si
    }
    matches.hidden=!query.length;
    matches.textContent=count?'找到 '+count+' 个入口':'没有匹配的入口。试试地名、机票、七座或退订。';
+   for(const a of featured){
+     const dest=document.createElement('a');
+     dest.href=a.getAttribute('href');
+     dest.textContent=a.firstChild.textContent;
+     matches.append(dest);
+   }
  }
  menu.addEventListener('click',e=>{
    const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;

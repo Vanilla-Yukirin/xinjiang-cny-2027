@@ -112,7 +112,22 @@
  .ledger .hero p{max-width:none;padding:0}
  .ledger .stats{display:flex}
  .ledger .panel{break-inside:auto}
- .ledger :is(.traveler,.stats,.table-wrap){break-inside:avoid}
+ .ledger :is(.traveler,.stats,.table-wrap,#cash,.card),.ledger #split:not(:has(details[open])){break-inside:avoid}
+ .ledger .panel{line-height:1.4;margin-block:8px;padding:10px}
+ .ledger :is(h2,h3,summary){break-after:avoid}
+ .ledger .subhead,.ledger .guide,.ledger .fields,.ledger .stats,.ledger .note{margin-top:6px}
+ .ledger :is(.fine,.guide,label,.field-label,.expense p,.card p,.traveler summary span){font-size:9.5pt}
+ .ledger #personal-list{display:block;margin-top:9px}
+ .ledger #personal-list .traveler{margin-top:7px;padding:7px 10px;border-radius:6px}
+ .ledger .traveler summary{font-size:11pt}
+ .ledger .traveler .fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px}
+ .ledger .expense{gap:2px}
+ .ledger input:not([type=checkbox]),.ledger select,.ledger .expense .price{padding:3px 6px;min-height:0;height:auto;font-size:10pt}
+ .ledger .bill{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:7px}
+ .ledger .card{padding:8px 10px;gap:5px}
+ .ledger #shared-cost,.ledger #tickets{break-inside:avoid}
+ .ledger #split .split a,.ledger #batch,.ledger #split details:not([open]){display:none}
+ .ledger .audit .table-wrap{break-inside:auto}
 }
 </style>
 </head>

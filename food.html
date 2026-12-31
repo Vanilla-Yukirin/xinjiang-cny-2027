@@ -59,7 +59,7 @@
 .menu-day .timing span:first-of-type{display:block}
 #suggestion{margin-top:9px}
 #food-copy{margin-top:15px}
-@media(max-width:780px){
+@media screen and (max-width:780px){
  .menu-jump{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .menu-jump a{padding:9px 6px;font-size:14px}
  .menu-jump a small{font-size:12px}
@@ -73,15 +73,27 @@
  .snacks .entry input{width:115px}
 }
 @media print{
- .menu-day,.area,.slice{break-inside:avoid}
+ .menu-day,.area,.slice,#areas:not(:has(details[open])),#backup{break-inside:avoid}
  .menu-day:has(details[open]),.slice:has(details[open]){break-inside:auto}
  .where details>div{break-inside:avoid}
  .where details a,.meal-tips a{display:inline;font-size:9pt;color:inherit;text-decoration:none}
  .menu-day{margin:6px 0;padding:10px}
- .menu-day .slice{padding:6px 0;grid-template-columns:110px 1fr 88px;gap:12px}
+ .menu-day .slice{padding:6px 0;grid-template-columns:105px 1fr 105px;gap:12px}
+ .menu-day .where{grid-column:2;grid-row:auto;line-height:1.36}
+ .menu-day header{padding-bottom:4px}
+ .menu-day header a,.where>small:has(>a:only-child){display:none}
+ .where small,.where p{margin:3px 0 0}
+ .food-hotels,.food-spots{font-size:9.5pt;margin-top:4px;padding:4px 7px}
+ .where details summary{font-size:9.5pt}
+ .food-section h2,.food-section p,.panel h2{margin-block:4px}
+ .food-section .muted,.food-section .entry{font-size:9.5pt}
+ .food-stats,.snacks,#bill,.area-grid,.food-section>h2{break-inside:avoid}
+ .menu-day .timing .pill{padding:1px 5px}
+ .menu-day .timing,.menu-day .entry{line-height:1.35}
  .timing,.timing b,.entry,.where,.where small{font-size:10pt}
  .entry input{padding:2px 5px}
- .menu-day footer,.where a,.menu-jump{display:none}
+ .menu-day footer.row{display:block!important;padding-top:2px;text-align:right;font-size:9pt}
+ .menu-day footer a,.where a,.menu-jump{display:none}
  .food-stats{display:flex;justify-content:space-around}
 }
 </style>

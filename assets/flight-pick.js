@@ -43,7 +43,8 @@ function leg(k,back,b,r,origin,isPreview){
   }
   if(!isPreview&&options.length>1){
     html+='<select aria-label="第'+(active+1)+'人'+from[origin]+'往返'+to[b]+label+'" data-leg="'+k+'">'+
-      options.map(f=>'<option value="'+raw.rows.indexOf(f)+'"'+(r===f?' selected':'')+'>'+optText(f)+'</option>').join('')+'</select>';
+      options.map(f=>'<option value="'+raw.rows.indexOf(f)+'"'+(r===f?' selected':'')+'>'+optText(f)+'</option>').join('')+'</select>'+
+      '<div class="fixed print-fare" aria-hidden="true">'+optText(r)+'</div>';
   }else{
     html+='<div class="fixed">'+optText(r)+'</div>';
   }

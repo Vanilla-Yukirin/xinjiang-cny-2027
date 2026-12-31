@@ -103,34 +103,45 @@
  .itinerary .event :is(th,td){padding:6px 4px}
 }
 @media print{
- @page{size:A4;margin:11mm}
- .itinerary{font-size:10pt;line-height:1.45}
+ @page{size:A4;margin:10mm 11mm}
+ .itinerary{font-size:10pt;line-height:1.4}
  .itinerary :is(.week,.legend,.controls,.day-nav,.copy-tools,.hero svg,#copy-box,.explain,.source-list,.save-card,#plan-switch){display:none!important}
  .itinerary .day-card[hidden]{display:block!important}
- .itinerary .day-info{display:block}
  .itinerary .air-strip,.itinerary #lake-split{display:none}
- .itinerary .hero{padding:0;margin:0 0 6px;border-bottom:1px solid #305654}
- .itinerary .hero h1{font-size:16pt;margin:3px 0}
- .itinerary .hero p{margin:3px 0 7px;font-size:10pt}
- .itinerary .day-card{break-before:page;margin:0;padding:0;border:0}
+ .itinerary .hero{padding:0;margin:0 0 5px;border-bottom:1px solid #305654}
+ .itinerary .hero h1{font-size:16pt;margin:2px 0}
+ .itinerary .hero p{margin:2px 0 5px;font-size:10pt;max-width:none}
+ .itinerary #day-cards{counter-reset:sheet-day}
+ .itinerary .day-card{counter-increment:sheet-day;break-before:page;margin:0;padding:0;border:0}
  .itinerary .day-card:first-child{break-before:auto}
- .itinerary .event,.itinerary .day-info>div{break-inside:avoid}
- .itinerary .event{grid-template-columns:85px 1fr;gap:7px}
- .itinerary .event .what{padding:3px 0 4px 12px}
- .itinerary .event .what::before{top:9px}
- .itinerary .event .when{padding:3px 0;font-size:9pt}
- .itinerary .event .what strong,.itinerary .day-info h3{font-size:11pt}
- .itinerary .event .what p,.itinerary .day-info>div,.itinerary .issues,.itinerary .day-summary{font-size:9.5pt}
- .itinerary .event .what .source,.itinerary .sun-row span{font-size:9pt}
- .itinerary .day-info>div,.itinerary .issues,.itinerary .day-summary{padding:7px 9px;margin:0 0 7px}
- .itinerary .day-info :is(ul,li,p,h3),.itinerary .issues li,.itinerary .event p{margin-block:2px}
- .itinerary .day-info .sun-row{padding:4px 0}
- .itinerary .day-info .day-weather{break-inside:auto}
- .day-weather .climate-row{padding:3px 0}
- .itinerary .day-weather small,#sun-time .sun-at{font-size:9pt}
+ .itinerary .day-head h2{margin:2px 0}
+ .itinerary .day-card>.muted{font-size:9.5pt}
+ .itinerary .day-card>:is(.note,.warn,.day-summary){padding:5px 9px;margin:4px 0;font-size:9.5pt;line-height:1.4}
+ .itinerary .day-card>:is(.note,.warn) p,.itinerary .issues li{margin-block:2px}
  .itinerary .day-summary b{font-size:11pt}
- .itinerary .two-cols{grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);gap:14px;margin-top:8px}
+ /* Let the two lists balance independently instead of stranding the narrow weather column. */
+ .itinerary .two-cols{display:block;margin-top:8px}
+ .itinerary .schedule,.itinerary .day-info{display:block;columns:2;column-gap:6mm;column-rule:1px solid #d2e1dc}
  .itinerary .schedule{margin:0}
+ .itinerary .two-cols h3{break-after:avoid;margin-bottom:4px}
+ .itinerary .event{display:block;break-inside:avoid;border-left:2px solid #91bcb1;padding:2px 0 3px 8px}
+ .itinerary .event.dark{border-color:#b74d24}
+ .itinerary .event .when{float:left;margin-right:8px;padding:0;font-size:9.5pt;line-height:1.55}
+ .itinerary .event .what{padding:0;border:0}
+ .itinerary .event .what::before{display:none}
+ .itinerary .event .what strong,.itinerary .day-info h3{font-size:10.5pt}
+ .itinerary .event .what p,.itinerary .day-info>div,.itinerary .event details{font-size:9.5pt;line-height:1.4}
+ .itinerary .event .what p{clear:left;margin:2px 0}
+ .itinerary .event .what .source,.itinerary .sun-row span,.itinerary .day-weather small,#sun-time .sun-at{font-size:9pt}
+ .itinerary .event :is(details,.table-wrap){margin:4px 0}
+ .itinerary .event details table{font-size:9.5pt}
+ .itinerary .event :is(td,th){padding:3px 4px}
+ .itinerary .day-info{margin-top:10px;break-inside:avoid}
+ .itinerary .day-info::before{display:block;column-span:all;content:"D" counter(sheet-day) " · 出行提醒与备选";font-weight:700;font-size:12pt;border-top:1px solid #99b6b1;padding:5px 0;break-after:avoid}
+ .itinerary .day-info>div{padding:4px 8px;margin:0 0 5px;border-radius:5px;break-inside:avoid}
+ .itinerary .day-info :is(ul,li,p,h3){margin-block:2px}
+ .itinerary .day-info .sun-row,.itinerary .day-weather .climate-row{padding:3px 0;margin:0;break-inside:avoid}
+ .itinerary .day-info .day-weather{break-inside:auto}
  .itinerary #daylight{break-inside:avoid}
 }
 .solar-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}

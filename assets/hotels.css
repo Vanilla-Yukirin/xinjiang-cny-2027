@@ -185,6 +185,7 @@
  #hotel-options #ho-print th{background:#eef5f2}
  #hotel-options #ho-print tr{break-inside:avoid}
  #hotel-options #ho-print td{vertical-align:middle}
+ #hotel-options #ho-print :is(th,td):nth-child(3){white-space:nowrap;width:6em;text-align:right;font-variant-numeric:tabular-nums}
  #hotel-options .ho-summary{margin:4px 0;padding:5px}
  #hotel-options .ho-summary *{font-size:10pt!important}
 }

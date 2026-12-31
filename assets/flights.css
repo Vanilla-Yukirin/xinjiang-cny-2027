@@ -129,6 +129,7 @@ tfoot td small{display:block;font-size:12px;color:var(--cream);font-weight:400}
 .caption{font-size:13.5px;margin-bottom:8px}
 .caption a{font-size:13px;font-weight:600}
 .leg select{width:100%;height:38px;padding:4px 8px;font-size:13.5px;background:#fbfcfa}
+.leg .print-fare{display:none}
 .fixed{font-size:13.5px;background:var(--fog);border-radius:8px;padding:8px 10px;border:1px solid var(--line)}
 .route{gap:10px;align-items:baseline;margin:11px 0 3px}
 .route b{font-size:22px;line-height:1.2;font-weight:700}
@@ -280,4 +281,66 @@ a.flight-next{border-radius:8px;padding:9px 12px;background:var(--teal);text-dec
  .flight-context.panel{display:block!important}
  .flight-context :is(a,button){display:none}
  #price-log:not([open]){display:none}
+ /* Allow the arrival cards and the return table to paginate separately. */
+ body:is([data-flight-page="arrival"],[data-flight-page="flights"]){background:white;font-size:10pt;line-height:1.42}
+ :is([data-flight-page="arrival"],[data-flight-page="flights"]) .intro{padding:4px 0 9px}
+ :is([data-flight-page="arrival"],[data-flight-page="flights"]) h1{font-size:18pt;margin:3px 0 5px}
+ :is([data-flight-page="arrival"],[data-flight-page="flights"]) .intro p{font-size:10pt;max-width:none}
+ :is([data-flight-page="arrival"],[data-flight-page="flights"]) .panel{margin:9px 0;padding:10px 12px;border-radius:6px;break-inside:auto}
+ :is([data-flight-page="arrival"],[data-flight-page="flights"]) .head{gap:4px 10px;margin-bottom:5px;break-after:avoid}
+ :is([data-flight-page="arrival"],[data-flight-page="flights"]) h2{font-size:14pt}
+ [data-flight-page="arrival"] #dates,#timing .head>a{display:none}
+ [data-flight-page="arrival"] #timingSettings{margin:7px 0;padding:6px 9px}
+ #meetingCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;break-inside:avoid}
+ .meet-card{gap:5px;padding:8px;border-radius:6px;overflow-wrap:anywhere}
+ .meet-card .top{gap:2px 6px;flex-wrap:wrap}
+ .meet-card :is(p,dl){font-size:9.5pt;line-height:1.42}
+ .meet-card dl{grid-template-columns:auto minmax(0,1fr);gap:4px}
+ .meet-card .play{padding:5px 7px}
+ #homeDetails{break-inside:avoid}
+ /* Fit all three destinations on paper, including the AAT total and warning tags. */
+ #group .tablebox,#homeDetails .tablebox{overflow:visible;border-radius:5px}
+ :is(#group,#homeDetails) table{width:100%;table-layout:fixed;white-space:normal}
+ :is(#group,#homeDetails) tr{break-inside:avoid}
+ :is(#group,#homeDetails) :is(th,td){font-size:10pt;padding:5px 6px;overflow-wrap:anywhere;line-height:1.4}
+ #homeDetails thead th:first-child{width:15%}
+ #homeDetails td span,#group :is(th,td) small{font-size:9pt}
+ #group thead th:first-child{width:11%}
+ #group thead th:nth-child(2){width:12%}
+ #group table select{width:100%;min-width:0;padding:2px 0;font-size:10pt;appearance:none;border:none;background:none}
+ #group .jump{text-decoration:none}
+ #group tbody td small{margin:1px 0 0 3px;padding:1px 3px}
+ #group tfoot tr.total strong{font-size:12pt}
+ #group tfoot tr,#group tfoot :is(b,small){color:var(--ink);background:white}
+ #group tfoot tr :is(td,th){border-bottom-color:var(--line)}
+ #group tfoot tr.total{border-block:1.5pt solid var(--teal)}
+ #caveat{margin-top:6px;break-inside:avoid}
+ [data-flight-page="flights"] .panel:first-of-type{display:block!important}
+ [data-flight-page="flights"] :is(.filters,.bagbar) button:not([aria-pressed=true]),.bagbar .rule-link{display:none!important}
+ [data-flight-page="flights"] :is(.filters,.bagbar) button[aria-pressed=true]{font-size:10pt;padding:2px 6px;background:white;color:var(--ink)}
+ .filters,.bagbar{gap:6px 12px}
+ .bagbar,#dateDiff{margin-top:5px;padding:4px 0;border:0;font-size:9.5pt}
+ #detail{break-before:page}
+ #cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .ticket{min-width:0;border-radius:7px;overflow:visible;overflow-wrap:anywhere}
+ .stub{padding:8px}
+ .stub .top,.amount{gap:3px 7px;flex-wrap:wrap}
+ .stub h3{font-size:13pt}
+ .amount strong{font-size:16pt}
+ .leg{margin:0 8px;padding:9px 0;min-width:0}
+ .leg select:has(+ .print-fare){display:none}
+ .leg .print-fare{display:block}
+ .leg .hidden-tip button{display:none}
+ .caption{gap:5px;flex-wrap:wrap;margin-bottom:5px}
+ .route{gap:5px;margin:6px 0 2px}
+ .route b{font-size:13pt}
+ .route span::before,.route span::after{display:none}
+ .detail,.charge,.fixed,.note,.hidden-tip,.alert{font-size:9.5pt;line-height:1.4}
+ .detail,.charge{margin-top:5px}
+ .charge{padding-top:5px}
+ .fixed,.hidden-tip,.alert{padding:5px 7px}
+ .footnote{margin:7px 0;break-inside:avoid}
+ details#rules{margin:7px 0;padding:7px 10px}
+ details#rules[open] .rate{display:flex!important}
+ details#rules .rate button{display:none}
 }

@@ -44,9 +44,22 @@
  .pit p{font-size:14px}
 }
 @media print{
+ @page{size:A4;margin:10mm}
+ body{line-height:1.44}
  .hero p,.days,#plan-switch,#selection a,.pit nav,.leg-title>a{display:none}
- .leg-title{break-after:avoid}.pit{padding-bottom:8px}.rail{margin-top:9px}
- .pit p,.pit small,.pit h4,.bar span{font-size:10pt}a{text-decoration:none}
+ .hero{padding:0 0 5px;margin:0;border-bottom:1px solid #99b6b1}
+ .hero h1{font-size:17pt;margin:3px 0}
+ #selection{margin-top:9px;break-after:avoid}
+ #stop-count,.leg-state{font-size:10pt;margin:3px 0 6px}
+ #stop-list .panel{padding:8px 12px;margin:7px 0}
+ .leg-title,.leg-state,#stop-count{break-after:avoid}
+ .leg-title h3{font-size:12pt}
+ .note,.warn{font-size:10pt;line-height:1.4;padding:6px 10px;margin:6px 0}
+ .pit{padding-bottom:7px}
+ .pit small,.pit h4{margin:2px 0}
+ .rail{margin-top:7px}
+ .pit p,.pit small,.pit h4,.bar span{font-size:10pt}
+ a{text-decoration:none}
 }
 </style>
 <script defer src="assets/planner.js"></script>

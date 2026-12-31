@@ -580,3 +580,49 @@ body.chapter .title-link h2{margin:0}
  .chapter .route-block td:last-child{max-width:106px}
 }
 @media print{.chapter .route-block tr,.chapter .chapter-next,.chapter .panel h2{break-after:avoid}.chapter .route-block tbody tr{break-after:auto;break-inside:avoid}}
+
+/* 打印总览时，地图与当前线路的车程同页，三条路线另起一页。 */
+@media print{
+ .chapter #home{margin-bottom:0}
+ .chapter #home .page-note{margin:3pt 0 6pt;line-height:1.5}
+ .chapter #home #plan .map-top{padding:6pt 9pt;gap:3pt}
+ .chapter #home #plan .atlas{grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
+ .chapter #home #plan .map-key,.chapter #home #plan .leg-top{padding:5pt 7pt}
+ .chapter #home #plan .leg-top small,.chapter #home #plan .town-options button[aria-pressed=false]{display:none}
+ .chapter #home #plan .leg{
+   margin:0;min-width:0;flex:1 0 auto;padding:4pt 7pt;gap:1pt 4pt;line-height:1.4;
+   grid-template-columns:max-content minmax(0,1fr) max-content
+ }
+ .chapter #home #plan .leg .day{padding:0 2pt;min-width:0;font-size:9pt}
+ .chapter #home #plan .leg .where,.chapter #home #plan .leg .time{font-size:10pt}
+ .chapter #home #plan .leg .km{grid-column:1/-1;text-align:right;font-size:9.25pt;word-break:keep-all}
+ .chapter #home #plan .map-info{padding:6pt 8pt}
+ .chapter #home #plan .map-foot{padding:5pt 8pt;gap:2pt 7pt;line-height:1.45}
+ .chapter #home #plan #map-extra{padding:3pt 5pt;margin:3pt 7pt 6pt;width:calc(100% - 14pt)}
+ .chapter #home #town-choice{padding-top:4pt}
+ .chapter #home #town-choice p{font-size:9.5pt;line-height:1.45;margin:3pt 0 0}
+ .chapter #home #plan .town-options button{padding:1pt 7pt}
+ .chapter #home + #days{break-before:page}
+ .chapter #home + #days .rcard{padding:12pt 9pt;box-shadow:none}
+}
+/* 保留纸面四列表头，避免窄屏卡片规则把每一笔费用拆成四行。 */
+@media print{
+ .chapter #review-box{font-size:11pt;line-height:1.65;margin:0;padding:8pt 10pt}
+ .chapter #review-box::details-content{content-visibility:visible}
+ .chapter #review-box summary::after,.chapter #review-box td+td::before{display:none;content:none}
+ .chapter #review-box h3{font-size:13pt;margin:12pt 0 5pt;break-after:avoid}
+ .chapter #review-box h3:nth-of-type(3){break-before:page;margin-top:0}
+ .chapter #review-box .scroll{overflow:visible;border:none;margin:9pt 0;break-inside:avoid}
+ .chapter #review-box table{display:table;width:100%;table-layout:fixed;font-size:10.5pt;line-height:1.55}
+ .chapter #review-box thead{display:table-header-group;position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+ .chapter #review-box tbody{display:table-row-group}
+ .chapter #review-box tr{display:table-row;margin:0;border:0;overflow:visible;break-inside:avoid}
+ .chapter #review-box :is(th,td){
+   display:table-cell;width:auto;padding:8pt 5pt;border:1px solid var(--line);
+   font-size:inherit;white-space:normal;vertical-align:top
+ }
+ .chapter #review-box tbody td:first-child{background:transparent;color:var(--ink);font-weight:600}
+ .chapter #review-box .scroll:last-of-type th:first-child{width:25%}
+ .chapter #review-box .scroll:last-of-type th.num{width:13%}
+ .chapter #review-box .num{text-align:right;white-space:nowrap}
+}
