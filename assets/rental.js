@@ -182,6 +182,70 @@
   function timing(key,endDay=state.endDay) {
     return XJWeek.carTime(plan.line,plan.date,{...state,mode:key,endDay});
   }
+  const hmDay=t=>t<1440?hm(t):t<2880?'次日 '+hm(t):Math.floor(t/1440)+' 天后 '+hm(t);
+  function serviceLine(s) {
+    const distance=s.km?'已量约 '+s.km.toFixed(1)+' 公里'+(s.viaHotel?'（两景点间 8.2 公里暂计 D4，实际经酒店另核）':''):
+      s.ski?'镇上接驳另核，若本车获准进哈茵赛再加 '+s.ski.toFixed(3)+' 公里':
+      s.village?'不跨村，问留车费':'本地里程及留车费另核';
+    return 'D'+s.n+' '+hmDay(s.from)+'–'+hmDay(s.to)+'，'+elapsed(s.to-s.from)+'，'+distance;
+  }
+  function serviceLetter(key) {
+    const limits=state.limits[key];
+    const terms=[];
+    if(validLimit('hours',limits.hours)&&limits.hours)terms.push(limits.hours+' 小时');
+    if(validLimit('km',limits.km)&&limits.km)terms.push(limits.km+' 公里');
+    return ['预计每天接送和等候时段（含中途停留，按实际接送点、休息及路况调整）',
+      ...times[key].service.map(s=>serviceLine(s)+'。'),
+      '请逐日核对能否安排，另算酒店接送、市区和未量路段。'+(terms.length?'请确认每日是否含 '+terms.join('、')+'。':'')+
+      '请写明起止计费点、等候是否计时、每天含几小时和几公里、超出怎么取整、单价和预计补差。'].join('\n');
+  }
+  function validLimit(id,raw) {
+    return raw==='' || (cents(raw)>0 && (id!=='hours'||Number(raw)<=24));
+  }
+  function serviceFields(key) {
+    if(key==='self')return '';
+    const owner=key==='mixed'?'单日包车':'全程包车';
+    const input=(id,label)=>'<label>'+label+'<input type="text" inputmode="decimal" maxlength="10" placeholder="未提供" '+
+      'aria-label="'+owner+label+'" data-limit="'+id+'" data-owner="'+key+'" aria-describedby="caps-'+key+'"></label>';
+    return '<p id="window-'+key+'"></p><details><summary>核每日时段、超时和超公里</summary>'+
+      '<div class="fields">'+input('hours','每日含几小时')+input('km','每日含几公里')+'</div>'+
+      '<p class="muted">按合同选填，未报或不限就留空。时段含停留、等候，里程只计已量的参照路段。市区、酒店绕行和计费起止点另核。</p>'+
+      '<div id="service-'+key+'"></div></details><p id="caps-'+key+'" role="status"></p>';
+  }
+  function showService(key) {
+    const {service}=times[key],limits=state.limits[key];
+    const longest=service.reduce((a,b)=>a.to-a.from>=b.to-b.from?a:b);
+    $('window-'+key).textContent=(service.length>1?'预计最长时段 · ':'预计接送 · ')+serviceLine(longest);
+    let invalid=false;
+    for(const el of $('quote-'+key).querySelectorAll('[data-limit]')){
+      const bad=!validLimit(el.dataset.limit,el.value.trim());
+      el.setAttribute('aria-invalid',String(bad));
+      invalid ||= bad;
+    }
+    const gaps=[];
+    $('service-'+key).innerHTML=service.map(s=>{
+      const extra=[];
+      // Compare minutes and metres before rounding for display. The carrier
+      // determines billable units and whether waiting or approach miles count.
+      if(!invalid && limits.hours) {
+        const excess=(s.to-s.from)*100-60*cents(limits.hours);
+        if(excess>0)extra.push('多 '+(excess/100)+' 分钟');
+      }
+      if(!invalid && limits.km){
+        const excess=Math.round(s.km*1000)-10*cents(limits.km);
+        if(excess>0)extra.push('多 '+(excess/1000)+' 公里');
+        if(s.ski && Math.round(s.ski*1000)>10*cents(limits.km))extra.push('进雪场时另核超公里');
+      }
+      if(extra.length)gaps.push('D'+s.n+(s.village?' 如按待命计时，':' ')+extra.join('、'));
+      return '<p>'+serviceLine(s)+'</p>';
+    }).join('');
+    const status=$('caps-'+key);
+    status.hidden=!(invalid||limits.hours||limits.km);
+    status.className=invalid||gaps.length?'warn':'muted';
+    status.textContent=invalid?'每日时长须为 0 到 24 之间的正数，公里数须大于 0，最多两位小数。可留空。':
+      gaps.length?gaps.join('。')+'。按合同复核，补差只填进其他未含费，已含填 0。':
+      '已量路段和试排时段未超过填写的额度。未量里程、未填额度和实际计费另核。';
+  }
   function matchTiming() {
     const endDay=state.endDay===5&&week[5].drive>0 ? 6 : state.endDay;
     const key=state.kind;
@@ -203,6 +267,7 @@
     const next=issue?matchTiming():null;
     $('schedule-fit').className=issue?'warn':'note';
     $('schedule-fit').textContent='按'+source+'和分时行程，'+names[key]+'预计 D'+(2+Math.floor(slot.start/1440))+' '+hm(slot.start)+' 开始，'+end+length+'。'+
+      (key==='mixed'?'其中单日包车预计 '+serviceLine(slot.service[0])+'。':'')+
       (issue?(key===state.mode?'':issue)+(next?'调整后需核对新报价。':'请回分时行程核对延误、取车和返程安排。'):'如需改变时间，先核对分时安排。');
     $('align-slot').hidden=!next;
     if(next)$('align-slot').textContent='改用 D2 '+next.pickup+' 至 D'+next.endDay+' '+next.dropoff+' 询价';
@@ -255,6 +320,7 @@
       '您好，想问 2027 年春节用车，时间按北京时间。'+head,
       time,
       oneDay ? (week[2].variant==='moon'?'往返含月亮湾约 334.4 公里，先确认岔口能否折返。':'往返含湖内主线约 331.8 公里，开放范围以当天为准。') : r.days.filter(Boolean).join('。\n')+'。\n预估'+r.km+'。',
+      ...(self?[]:[serviceLetter(state.kind)]),
       vehicle,
       (oneDay ? r.plate : r.ask)+(self?'':' 请确认包车能否入园、司机是否另购票、票费谁承担和不能入园时的接驳。请从实测空间扣除司机行李。'),
       fee,
@@ -297,7 +363,12 @@
     return base+(routeKey ? '|'+routeKey : '')+(itinerary ? '~'+itinerary : '');
   }
   function stale(key) {
-    return !!state.basis[key] && state.basis[key] !== signature(key);
+    return !!state.basis[key] && (state.basis[key]!==signature(key) ||
+      (key!=='self' && state.duty[key]!==times[key]?.duty));
+  }
+  function acceptBasis(key) {
+    state.basis[key]=signature(key);
+    if(key!=='self')state.duty[key]=times[key].duty;
   }
   function cents(v) {
     if (typeof v !== 'string' || !/^\d{1,8}(?:\.\d{1,2})?$/.test(v)) return null;
@@ -308,6 +379,7 @@
     const missing = [];
     if (duration() === null) missing.push('取还时刻');
     if(carIssue(key)) missing.push('先核对行程和用车时间');
+    if(key!=='self' && Object.entries(state.limits[key]).some(([id,raw])=>!validLimit(id,raw))) missing.push('核对每日时长和公里额度');
     const owners = key === 'mixed' ? ['self','mixed'] : [key];
     for (const owner of owners) if (stale(owner)) missing.push('重核'+names[owner]+'报价');
     let sum = 0, count = 0;
@@ -321,7 +393,7 @@
   function drawFields() {
     const tips = {
       self:'整段租金含全部租期。未含的保障、冬胎、防滑链、超时等合并填入其他未含费。',
-      mixed:'只填赛湖单日包车。另付的司机票、餐费、超时费及原租车当天留停费填入其他未含费。原租金和其余自驾日费用取自自驾栏。',
+      mixed:'只填赛湖单日包车。另付的司机票、餐费、超时超公里费及原租车当天留停费填入其他未含费。原租金和其余自驾日费用取自自驾栏。',
       charter:'只填带司机的整段包车价。未含的司机票、食宿、超时超公里、补充保障等填入其他未含费。五名乘客的门票和景区车辆费在预算页另核。'
     };
     $('quotes').innerHTML = modes().map(key => {
@@ -334,13 +406,15 @@
             'type="text" inputmode="decimal" placeholder="待核" autocomplete="off" aria-label="'+field.note+'，元" aria-describedby="amount-guide error-'+key+'"></label>'
           ).join('')+'</div>';
       }).join('');
-      return '<article class="quote" id="quote-'+key+'"><h3>'+title+'</h3><p class="muted">'+tips[key]+'</p>'+contents+
+      return '<article class="quote" id="quote-'+key+'"><h3>'+title+'</h3><p class="muted">'+tips[key]+'</p>'+serviceFields(key)+contents+
         '<p id="error-'+key+'" class="warn" hidden>报价须大于 0，其他费用可填 0。只输入数字，最多两位小数。</p>'+
-        '<div id="review-'+key+'" hidden><p class="warn">用车条件已改。旧金额已保留，请核对新路线、时段和油路停车费，复核前不计入预算。</p>'+
+        '<div id="review-'+key+'" hidden><p class="warn">旧金额已保留。请核对路线、时段、油路停车费'+(key==='self'?'':'及每日超时超公里补差')+'，复核前不计入预算。</p>'+
         '<button type="button" data-review="'+key+'">已按新条件核过本栏费用</button></div>'+
         '<p id="sub-'+key+'" class="muted"></p></article>';
     }).join('');
-    $('quotes').querySelectorAll('input').forEach(input => { input.value = state.values[input.dataset.field] || ''; });
+    $('quotes').querySelectorAll('input').forEach(input => {
+      input.value=input.dataset.limit?state.limits[input.dataset.owner][input.dataset.limit]:state.values[input.dataset.field]||'';
+    });
     $('totals').innerHTML = modes().map(key =>
       '<article class="result" id="result-'+key+'"><label class="choice"><input type="radio" name="budget-mode" value="'+key+'">'+
       '<strong>'+names[key]+'</strong></label><div id="line-'+key+'"></div><a href="#quote-'+key+'">查看报价 ↑</a></article>'
@@ -350,6 +424,7 @@
     const results = {};
     $('branch-review').hidden = !modes().some(stale);
     for (const key of modes()) {
+      if(key!=='self')showService(key);
       let invalid = false;
       for (const field of fields(visible(key))) {
         const input = $('fee-'+field.id);
@@ -455,12 +530,23 @@
       layout:typeof data.layout === 'string' && Object.hasOwn(layouts,data.layout) ? data.layout : '232',
       pickup:validTime(data.pickup,week[1].carStart<1440&&!week[1].extra?hm(week[1].carStart):'10:00'), dropoff:validTime(data.dropoff,'18:00'),
       endDay:plan.line === 'A' && data.endDay === 5 ? 5 : 6,
-      values:{}, checks:{}, basis:{}, bagBasis:{}
+      values:{}, checks:{}, basis:{}, bagBasis:{}, limits:{}, duty:{}, checkedDuty:{}
     };
     groups = formGroups();
     const permittedChecks = ['model','bags','winter','plate','plan','cover','inspect','provider','service'];
     for (const key of storedModes()) {
       const stored = data.checks?.[key];
+      if(key!=='self') {
+        const limit=id=>{
+          const v=data.limits?.[key]?.[id];
+          return typeof v==='string'?v.slice(0,10):'';
+        };
+        state.limits[key]={hours:limit('hours'),km:limit('km')};
+        for(const field of ['duty','checkedDuty']){
+          const stamp=data[field]?.[key];
+          if(typeof stamp==='string' && stamp.length<=512)state[field][key]=stamp;
+        }
+      }
       if(typeof data.bagBasis?.[key]==='string') state.bagBasis[key]=data.bagBasis[key];
       state.checks[key] = Array.isArray(stored) ? permittedChecks.filter(k => stored.includes(k)) : [];
       if (previous !== current || carKey!==previousCar) state.checks[key] = state.checks[key].filter(k => !['plate','plan','cover','service'].includes(k));
@@ -481,6 +567,10 @@
     drawSeats();
     drawBranches();
     drawTrip();
+    for(const key of modes()) {
+      if(key!=='self' && state.checkedDuty[key]!==times[key].duty)
+        state.checks[key]=state.checks[key].filter(k=>k!=='service');
+    }
     drawFields();
     drawChecks();
     update();
@@ -528,20 +618,34 @@
     $('copy-status').textContent = copied ? '询价稿已复制。' : '已选中文本，请长按或按 Ctrl+C 复制。';
   });
   $('quotes').addEventListener('input',e => {
-    const {field,owner} = e.target.dataset;
+    const {field,owner,limit} = e.target.dataset;
+    if(limit) {
+      state.limits[owner][limit]=e.target.value.trim();
+      reopen(['service'],[owner],'包车每日额度已变');
+      times[owner]=timing(owner);
+      if(state.kind===owner)drawLetter();
+      update();
+      return;
+    }
     if (!field) return;
     const input = e.target.value.trim();
     if (cents(input) === null) delete state.values[field];
     else state.values[field] = input;
     if (fields(visible(owner)).some(f => Object.hasOwn(state.values,f.id))) {
-      state.basis[owner] ||= signature(owner);
-    } else delete state.basis[owner];
+      if(!state.basis[owner])acceptBasis(owner);
+      // Editing only part of an old quote must not silently approve it if
+      // the group switches back to the previous itinerary.
+      else if(owner!=='self' && stale(owner))state.duty[owner]='review';
+    } else {
+      delete state.basis[owner];
+      delete state.duty[owner];
+    }
     update();
   });
   $('quotes').addEventListener('click',e => {
     const key = e.target.dataset.review;
     if (!key || !modes().includes(key)) return;
-    state.basis[key] = signature(key);
+    acceptBasis(key);
     update();
   });
   $('totals').addEventListener('change',e => {
@@ -558,6 +662,8 @@
   });
   $('checklist').addEventListener('change',() => {
     state.checks[state.mode] = Array.from($('checklist').querySelectorAll('input:checked'), input => input.value);
+    if(state.checks[state.mode].includes('service'))state.checkedDuty[state.mode]=times[state.mode].duty;
+    else delete state.checkedDuty[state.mode];
     if(state.checks[state.mode].includes('bags')) state.bagBasis[state.mode]=XJTrunk.checkKey(state.mode);
     else delete state.bagBasis[state.mode];
     if(checks().every(([key])=>state.checks[state.mode].includes(key))) $('bag-review').hidden=true;

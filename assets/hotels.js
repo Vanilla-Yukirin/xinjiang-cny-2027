@@ -176,7 +176,7 @@
     if(state.stale){text('hotel-modes','现有返程未接通，临时询价只供核对各段，不合计六晚。');return;}
     const totalFor=mode=>{
       const all=stays.map(s=>evaluate({...s,entry:{...s.entry,quotes:{...s.entry.quotes},mode}},latest.now));
-      return all.some(r=>r.pending||r.missing)?null:sum(all.map(r=>r.subtotal));
+      return all.some(r=>r.pending||r.subtotal===null)?null:sum(all.map(r=>r.subtotal));
     };
     const a=totalFor('221'), b=totalFor('23');
     const status=a===null||b===null?'两套都填全并确认三人入住后比较。':
@@ -271,13 +271,20 @@
     }
     return raw;
   }
-  function quoteData(length,mode,place,q = {}){
+  function terms(place,q = {}){
     return {
-      name:typeof q.name === 'string' ? q.name.slice(0,60) : '',
       policy:Object.hasOwn(policyLabels,q.policy) ? q.policy : 'unknown',
       until:typeof q.until === 'string' && /^\d{4}-\d{2}-\d{2}T\d\d:\d\d$/.test(q.until) ? q.until : '',
       triple:q.triple === true,
-      checks:Object.fromEntries(Object.keys(checksFor(place)).map(key=>[key,q.checks?.[key] === true])),
+      checks:Object.fromEntries(Object.keys(checksFor(place)).map(key=>[key,q.checks?.[key] === true]))
+    };
+  }
+  function quoteData(length,mode,place,q = {}){
+    const prior = typeof q.review?.name==='string' ? q.review : null;
+    return {
+      name:typeof q.name === 'string' ? q.name.slice(0,60) : '',
+      ...terms(place,prior?{}:q),
+      ...(prior?{review:{name:prior.name.slice(0,60),edited:prior.edited===true,...terms(place,prior)}}:{}),
       prices:Array.from({length},(_,d)=>roomTypes[mode].names.map((_,r)=>{
         const price = q.prices?.[d]?.[r];
         return typeof price === 'string' ? price.slice(0,15) : '';
@@ -287,6 +294,24 @@
   function quote(s){
     const {place,mode,quotes} = s.entry;
     return quotes[place+mode] ??= quoteData(s.length,mode,place);
+  }
+  // Keep the previous terms visible as a draft. Other pages must not treat
+  // those terms as a confirmed triple room or a new cancellation deadline.
+  function confirmName(s,q){
+    Object.assign(q,terms(s.entry.place,q.review));
+    delete q.review;
+    el('hotel-name-'+s.i).defaultValue=q.name;
+  }
+  function editName(s,q,input){
+    const oldName=input.defaultValue.trim();
+    q.name=input.value;
+    if(q.review){
+      if(!q.review.edited && q.name.trim()===q.review.name) confirmName(s,q);
+    }else if(oldName && oldName!==q.name.trim() && (q.triple || q.policy!=='unknown' || q.until ||
+      Object.values(q.checks).some(Boolean) || q.prices.some(row=>row.some(p=>p.trim())))){
+      q.review={name:oldName,edited:false,...terms(s.entry.place,q)};
+      Object.assign(q,terms(s.entry.place));
+    }
   }
   const city = s => places[s.entry.place].name;
   const room = s => roomTypes[s.entry.mode];
@@ -298,18 +323,18 @@
   function evaluate(s,now){
     const q = quote(s);
     const rows = q.prices.map(row=>row.map(cents));
-    const nights = rows.map(row=>row.includes(null) ? null : sum(row));
+    const nights = rows.map(row=>q.review || row.includes(null) ? null : sum(row));
     const missing = rows.flat().filter(p=>p===null).length;
-    const pending = s.entry.mode === '23' && !q.triple;
+    const pending = !q.review && s.entry.mode === '23' && !q.triple;
     const refundable = q.policy === 'free';
     const cutoff = refundable && q.until && q.until < iso(s.start+s.length) ? q.until : '';
-    let cancel = policyLabels[q.policy];
+    let cancel = q.review?'店名已变，退改待复核':policyLabels[q.policy];
     if(refundable){
       if(!q.until) cancel = '待填免费取消截止时间';
       else if(!cutoff) cancel = '截止时间到了退房日或更晚，请复核';
       else cancel = (cutoff <= now ? '已过免费取消截止 ' : '免费取消截止 ') + cutoff.replace('T',' ');
     }
-    return {s,q,nights,missing,pending,cancel,cutoff,subtotal:missing ? null : sum(nights)};
+    return {s,q,nights,missing,pending,cancel,cutoff,subtotal:missing || q.review ? null : sum(nights)};
   }
   function calculate(){
     const now = nowStamp();
@@ -318,7 +343,7 @@
     const missing = sum(rows.map(r=>r.missing));
     const pending = rows.filter(r=>r.pending);
     const count = sum(stays.map(s=>s.length * room(s).names.length));
-    const total = missing ? null : sum(nights);
+    const total = nights.includes(null) ? null : sum(nights);
     state.complete = !state.stale && total !== null && !pending.length;
     state.amount = state.complete ? total/100 : null;
     return {now, rows, missing, pending, count, total, filled:nights.filter(n=>n!==null).length};
@@ -331,18 +356,23 @@
       return v!=='' && isMinutes(Number(v),minuteLimits[key]) ? Number(v) : null;
     };
     const saved = flightTimes();
+    const outdated = keys => keys.some(key=>t.adopted.includes(key) && t[key]!==saved?.[key]);
+    const arrivalChanged = outdated(['arrivalDay','arrival','exitMinutes','intoMinutes']);
+    const parts = t.returnMode==='parts';
+    const departureChanged = outdated(parts?['departure','outMinutes','earlyMinutes']:['departure']);
     const source = fields => {
       const adopted = fields.filter(k=>t.adopted.includes(k));
       if(!adopted.length) return '手填';
-      if(adopted.some(k=>t[k]!==saved?.[k])) return adopted.length===fields.length?'上次采用的机票记录':'上次采用的机票记录和手填';
       return adopted.length===fields.length?'机票页已存方案':'机票页和手填';
     };
     const [d1,d7] = airportDays;
-    const arrival = t.arrival ? stamp(+t.arrivalDay)+' '+t.arrival+' 落地' :
+    const arrival = arrivalChanged?'落地时刻待核':t.arrival ? stamp(+t.arrivalDay)+' '+t.arrival+' 落地' :
       (t.arrivalDay==='1'?stamp(1)+' 落地，时刻待定':'最晚落地时刻待定');
     const exit = duration('exitMinutes'), into = duration('intoMinutes');
     let first = arrival+'。', arriveAt = '';
-    if(t.arrival && exit!==null && into!==null){
+    if(arrivalChanged){
+      first += '此前采用的抵达或接机记录已变。表内保留原值，请重新采用航班或手填变动项，再估算留房时间。';
+    }else if(t.arrival && exit!==null && into!==null){
       const city = 1440*Number(t.arrivalDay)+minute(t.arrival)+exit+into;
       const compare = Number.isInteger(d1.cityArrival) && (d1.config?.start ||
         (saved?.exitMinutes!=null && saved?.intoMinutes!=null));
@@ -359,14 +389,16 @@
       first += '填好落地时刻、出机场（0–720 分）和进城（0–1440 分）后估算到店时间。';
     }
     first += '首晚仍从 '+stamp(0)+' 订起，按实际住址确认到店时间、夜间前台和延误留房。'
-      + (t.arrivalDay==='0' && t.arrival && t.arrival<'06:00'?'凌晨到达请再核对是否应选择次日。':'')
+      + (!arrivalChanged && t.arrivalDay==='0' && t.arrival && t.arrival<'06:00'?'凌晨到达请再核对是否应选择次日。':'')
       + (state.east?'跨日到伊宁时，先保证驾驶员休息，再决定是否转场。':'');
     if(state.stale) return {arrival,arriveAt,first,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
-    const flight = t.departure ? stamp(6)+' '+t.departure+' 起飞' : '最早起飞时刻待定';
-    const parts = t.returnMode==='parts', out=duration('outMinutes'), early=duration('earlyMinutes');
+    const flight = departureChanged?'起飞时刻待核':t.departure ? stamp(6)+' '+t.departure+' 起飞' : '最早起飞时刻待定';
+    const out=duration('outMinutes'), early=duration('earlyMinutes');
     const total = parts ? (out!==null && early!==null ? out+early : null) : duration('buffer');
     let last = flight+'。', pickup = '', lobby = '';
-    if(t.departure && total!==null){
+    if(departureChanged){
+      last += '此前采用的返程或送机记录已变。表内保留原值，请重新采用航班或手填变动项，再倒推离店时间。';
+    }else if(t.departure && total!==null){
       const leave = minute(t.departure)-total;
       const compare = Number.isInteger(d7.departHotel) && (d7.config?.start || saved?.returnMode);
       const earlier = compare ? Math.min(leave,d7.departHotel) : leave;
@@ -383,7 +415,7 @@
     }else{
       last += parts?'填入起飞时刻、送机（0–1440 分）和提前量（0–720 分）后倒推离店。':'填入起飞时刻和总预留（0–2160 分）后倒推离店。';
     }
-    last += t.departure && t.departure<'10:00'?'早班请提前还车、约车，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
+    last += !departureChanged && t.departure && t.departure<'10:00'?'早班请提前还车、约车，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
     return {arrival,arriveAt,first,flight,last,pickup,lobby};
   }
 
@@ -433,6 +465,10 @@
           `<option value="${key}">${roomTypes[key].label}</option>`).join('')}</select></label>
         <label>酒店公开名称（选填）<input type="text" autocomplete="off" maxlength="60" id="hotel-name-${i}" data-setting="name" placeholder="只记店名，不填订单和个人信息"></label>
       </div>
+      <div class="warn" id="hotel-review-${i}" hidden>
+        <p id="hotel-review-note-${i}" role="status"></p>
+        <button type="button" class="btn" data-confirm-name="${i}" aria-describedby="hotel-review-note-${i}">已按当前酒店核对下方价格和条件</button>
+      </div>
       ${entry.mode==='23' ? `<label class="hotel-choice hotel-triple"><input type="checkbox" id="hotel-triple-${i}" data-setting="triple">酒店已确认每晚可住三名成人，床位和加床费已核清</label>` : ''}
       <div class="hotel-prices" style="--rooms:${names.length}">
         <div class="hotel-spread"><strong>每间每晚含税价（元）</strong>
@@ -465,14 +501,15 @@
     </article>`;
   }
   function populate(s){
-    const i = s.i, q = quote(s);
+    const i = s.i, q = quote(s), shown = q.review || q;
     el('hotel-mode-'+i).value = s.entry.mode;
+    el('hotel-name-'+i).defaultValue = q.review?.name || q.name;
     el('hotel-name-'+i).value = q.name;
-    if(s.entry.mode==='23') el('hotel-triple-'+i).checked = q.triple;
+    if(s.entry.mode==='23') el('hotel-triple-'+i).checked = shown.triple;
     q.prices.forEach((row,d)=>row.forEach((value,r)=>{el('hotel-price-'+i+'-'+d+'-'+r).value=value;}));
-    el('hotel-policy-'+i).value = q.policy;
-    el('hotel-until-'+i).value = q.until;
-    for(const key of Object.keys(checksFor(s.entry.place))) el('hotel-check-'+i+'-'+key).checked = q.checks[key];
+    el('hotel-policy-'+i).value = shown.policy;
+    el('hotel-until-'+i).value = shown.until;
+    for(const key of Object.keys(checksFor(s.entry.place))) el('hotel-check-'+i+'-'+key).checked = shown.checks[key];
   }
   function renderStays(){
     showStayChoice();
@@ -489,12 +526,14 @@
   function showSummary(result){
     const {now,rows,missing,pending,count,filled} = result;
     const total = state.stale ? null : result.total;
-    const check = pending.length ? pending.map(r=>dayLabel(r.s)+' '+city(r.s)).join('、')+' 尚未确认三人同住。' : '';
+    const review = rows.filter(r=>r.q.review);
+    const check = (review.length ? review.map(r=>dayLabel(r.s)+' '+city(r.s)).join('、')+' 店名已变，核对后再合计。' : '')+
+      (pending.length ? pending.map(r=>dayLabel(r.s)+' '+city(r.s)).join('、')+' 尚未确认三人同住。' : '');
     const average = total===null ? '' : (total%5?'约 ':'')+money(Math.round(total/5));
     text('hotel-rooms',count+' 间夜');
     text('hotel-progress',filled+' / 6 晚');
-    text('hotel-amount',state.stale?'暂停合计':total===null ? '待补齐' : (pending.length?'试算 ':'')+money(total));
-    text('hotel-average',state.stale?'暂停分摊':total===null ? '待补齐' : (pending.length?'试算 ':'')+average);
+    text('hotel-amount',state.stale||review.length?'暂停合计':total===null ? '待补齐' : (pending.length?'试算 ':'')+money(total));
+    text('hotel-average',state.stale||review.length?'暂停分摊':total===null ? '待补齐' : (pending.length?'试算 ':'')+average);
     const status = state.stale ? '返程待重排。当前为临时询价，原报价已单独保留。请先确认哪些房间要续住或取消。'+check : (missing ? '还差 '+missing+' 间夜的有效价格，暂不合计。' : '')+check+
       (state.complete?'六晚报价已齐，预算按当前分房和房价计算。付款前请再核对房态和退订条件。':
         pending.length&&!missing?'确认后才会计入住宿预算。':'');
@@ -521,18 +560,21 @@
     for(const row of latest.rows){
       const {s,q,nights,subtotal,pending,missing,cutoff,cancel} = row;
       const i = s.i;
+      el('hotel-review-'+i).hidden=!q.review;
+      text('hotel-review-note-'+i,q.review?'原店为「'+q.review.name+'」。请按当前酒店核对房价、'+
+        (s.entry.mode==='23'?'三人入住、':'')+'退改和接送。修改旧值、取消不符的勾选后再确认。':'');
       let bad = false;
       nights.forEach((price,d)=>{
-        text('hotel-night-'+i+'-'+d,price===null?'待填':money(price));
+        text('hotel-night-'+i+'-'+d,q.review?'待复核':price===null?'待填':money(price));
         q.prices[d].forEach((value,r)=>{
           const invalid = value.trim()!=='' && cents(value)===null;
           if(invalid) bad=true;
           el('hotel-price-'+i+'-'+d+'-'+r).setAttribute('aria-invalid',String(invalid));
         });
       });
-      text('hotel-result-'+i,missing ? '还差 '+missing+' 间夜' : (pending?'本段试算 ':'本段合计 ')+money(subtotal));
+      text('hotel-result-'+i,q.review?'本段待复核':missing ? '还差 '+missing+' 间夜' : (pending?'本段试算 ':'本段合计 ')+money(subtotal));
       text('hotel-price-note-'+i,bad?'请填非负金额，最多两位小数。':pending?'待核三人入住':'');
-      el('hotel-until-label-'+i).hidden = q.policy!=='free';
+      el('hotel-until-label-'+i).hidden = (q.review || q).policy!=='free';
       text('hotel-cancel-'+i,cutoff>latest.now?'':cancel);
       el('hotel-inquiry-'+i).value = inquiry(s,timing);
       text('hotel-copy-status-'+i,'');
@@ -551,6 +593,7 @@
       const lodging = q.name.trim() ? ' · '+q.name.trim() : '';
       lines.push('',dayLabel(s)+' '+city(s)+lodging+'　'+span(s)+'　'+room(s).label,
         '房型顺序　'+room(s).names.join(' / '));
+      if(q.review){lines.push('店名已变，原房价、入住和退改条件待复核。');return;}
       nights.forEach((n,d)=>{
         const prices = q.prices[d].map(x=>cents(x)===null?'待询':money(cents(x))).join(' + ');
         lines.push(stamp(s.start+d)+'　'+prices+' = '+(n===null?'待补齐':money(n)));
@@ -589,8 +632,8 @@
   }
   function change(e){
     const input = e.target;
-    if((input.tagName==='SELECT' || input.type==='checkbox') !== (e.type==='change')) return;
     const {timing,setting,night,room:r,check} = input.dataset;
+    if(setting!=='name' && (input.tagName==='SELECT' || input.type==='checkbox') !== (e.type==='change')) return;
     if(timing){
       state.timing[timing]=input.value;
       state.timing.adopted=state.timing.adopted.filter(k=>k!==timing);
@@ -600,15 +643,25 @@
     const card = input.closest('[data-stay]');
     if(!card) return;
     const s = stays[Number(card.dataset.stay)], q = quote(s);
-    if(setting==='mode'){
+    if(setting==='name'){
+      const changed=q.name!==input.value;
+      if(changed) editName(s,q,input);
+      if(e.type==='change') input.defaultValue=input.value;
+      if(!changed) return;
+    }else if(setting==='mode'){
       s.entry[setting] = input.value;
       renderStays();
       el(input.id).focus({preventScroll:true});
-    }else if(setting==='triple') q.triple=input.checked;
-    else if(setting) q[setting]=input.value;
-    else if(night!==undefined) q.prices[night][r]=input.value;
-    else if(check) q.checks[check]=input.checked;
-    else return;
+    }else{
+      const shown=q.review || q;
+      if(setting==='triple') shown.triple=input.checked;
+      else if(setting) shown[setting]=input.value;
+      else if(night!==undefined) q.prices[night][r]=input.value;
+      else if(check) shown.checks[check]=input.checked;
+      else return;
+      if(q.review) q.review.edited=true;
+      else el('hotel-name-'+s.i).defaultValue=q.name;
+    }
     refresh();
   }
   function fill(s){
@@ -623,6 +676,7 @@
       });
     }
     if(changed){
+      if(quote(s).review) quote(s).review.edited=true;
       populate(s);
       refresh();
     }
@@ -633,8 +687,15 @@
   document.querySelector('.lodging main').addEventListener('click',async e=>{
     const b = e.target.closest('button');
     if(!b) return;
-    const {allRooms,fill:index,copy} = b.dataset;
-    if(allRooms){
+    const {allRooms,fill:index,copy,confirmName:selection} = b.dataset;
+    if(selection!==undefined){
+      const s=stays[Number(selection)], q=quote(s);
+      if(q.review){
+        confirmName(s,q);
+        refresh();
+        el('hotel-name-'+s.i).focus({preventScroll:true});
+      }
+    }else if(allRooms){
       stays.forEach(s=>{s.entry.mode=allRooms;});
       renderStays();
       refresh();

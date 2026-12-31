@@ -379,6 +379,9 @@
       if((source.carKey||'')!==rules.carKey) return '用车日期或路段已变，请按实际行程重核里程和报价。';
       const timing=window.XJWeek.carTime?.(rules.line,date,source);
       if(timing?.issue) return timing.issue;
+      if(source.complete && ['mixed','charter'].includes(source.mode) &&
+         (!timing?.duty || source.duty?.[source.mode]!==timing.duty))
+        return '请按当前包车接送时段和每日里程重新核对超时、超公里及等候费用。原报价已保留。';
     }
     return source.stale===true?'原报价已失效，请先在报价页复核，或按新价格手填。':'';
   }
@@ -413,7 +416,8 @@
     const mode=source.mode;
     if(!allowedModes(line).includes(mode) || [source.includesFuel,source.includesTolls,source.includesParking].includes(false)) return null;
     return {price,mode,detail:option+modes[mode]+'，含油费、通行费和停车费',
-      signature:signature([price,mode,source.layout,source.pickup,source.dropoff,source.endDay,...(source.carKey?[source.carKey]:[])])};
+      signature:signature([price,mode,source.layout,source.pickup,source.dropoff,source.endDay,...(source.carKey?[source.carKey]:[]),
+        ...(mode==='self'?[]:[source.duty?.[mode]])])};
   }
   function currentFields(key,book){
     const value=id=>cents(book.values[id]);
@@ -626,8 +630,8 @@
       select('choose-road','油费、通行费和停车费',{all:'已计入用车总价',split:'在基础价上仅补未含费用'},b.road[b.mode]);
     const details = {
       self:'一辆车，基本和补充保障、冬胎及超时费都要核对。',
-      mixed:r.noMixed?'当前走法无法套用伊宁往返的赛湖单日包车，请改用车方式并核退改。':'原车整段租金仍付，赛湖当天另加包车，只算实际发生的油路停车。',
-      charter:'填整段包车和未含的司机食宿、超时等费用，别再填自驾租金。'
+      mixed:r.noMixed?'当前走法无法套用伊宁往返的赛湖单日包车，请改用车方式并核退改。':'原车整段租金仍付，赛湖当天另加包车，核对等候、超时和超公里，只算实际发生的油路停车。',
+      charter:'填整段包车和未含的司机食宿、等候、超时及超公里费用，别再填自驾租金。'
     };
     $('vehicle-guide').innerHTML=details[b.mode]+' 两种计费方式的金额分开保留。<a href="rental.html">用车页</a>合计已包含油路停车。'+links.rental;
     $('vehicle-cost').innerHTML=rows.filter(r=>r.category==='vehicle').map(priceRow).join('');

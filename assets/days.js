@@ -21,7 +21,19 @@
         const handoff=days.find(d=>Number.isInteger(d.carEnd));
         const end=handoff?(handoff.n-2)*1440+handoff.carEnd:null;
         const issue=days.flatMap(d=>d.carIssues||[]).join(' ');
-        return {issue,start,end,elapsed:end===null?null:end-start};
+        const result={issue,start,end,elapsed:end===null?null:end-start};
+        if(!['mixed','charter'].includes(vehicle?.mode))return result;
+        // A supplier can charge for waiting too. Don't use driving minutes or
+        // the self-drive D2–D6 rental period as a driver's daily service time.
+        const single=vehicle.mode==='mixed';
+        const service=window.XJWeek.drives(days).filter(({n})=>single?n===3:n<=(handoff?.n||6)).map(({n,km,legs})=>{
+          const d=days[n-1];
+          return {n,from:d.carStart??d.actual,to:d.serviceEnd,km:Math.round(km*1000)/1000,
+            ski:d.nt?.key==='ski'?d.nt.km:0,viaHotel:legs.includes(15),village:d.origin==='hemu'&&d.place==='hemu'};
+        });
+        const limits=vehicle.limits?.[vehicle.mode];
+        const duty=JSON.stringify([service.map(s=>[s.n,s.from,s.to,s.km,s.ski||0]),Number(limits?.hours)||0,Number(limits?.km)||0]);
+        return {...result,service,duty};
       },
       roadParam(day,row) {
         // Travel times can cross midnight. Keep the source day and signed minutes together.
@@ -708,7 +720,7 @@
           add(d,'交河故城',120,'冬季走开放区域，末班或天气不允许就缩短。');
           add(d,'乘接驳回停车点',25,'实际按景区排队时间调整。');
         }
-        add(d,'到高昌区入住',40,'M15 仅量交河与坎儿井两景点。经酒店的实际路程另查。','stop',{code:15});
+        add(d,'到高昌区入住',40,'M15 仅量交河与坎儿井两景点。经酒店的实际路程另查。','stop',{code:15,km:8.2});
         break;
       case 5:
       case 6:
@@ -822,6 +834,8 @@
       else if(plan.line==='A') routeA(d);
       else routeC(d);
       if(i===endDay() && d.place!==main()) carConflict(d,'D'+i+' 仍在'+names[d.place]+'，无法按原约定在'+names[main()]+(charter()?'结束包车。请重约接送并核对费用。':'还车。请提前联系车行确认续租和保险。'));
+      // Exclude dinner, hotel rest and any independent taxi trips after handoff.
+      d.serviceEnd=d.carEnd??d.clock;
       restUntil(d,1125,'回住处休息、整理行李');
       meal(d,i===6?'晚餐，核对送机和航班':'晚餐，核对明日安排',60,
         i===6?'分别核对起飞时刻、托运和送机。早睡，不再临时加点。':'先问餐厅节日营业，晚到用备用餐。驾驶员优先休息。');
