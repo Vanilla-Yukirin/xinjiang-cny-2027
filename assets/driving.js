@@ -87,7 +87,7 @@
       '<p>按 D3 选的「'+current[2].choices[current[2].variant]+'」试排。当前 D2 住'+(east?'东门附近':'伊宁')+
       '。换住宿时，D3 改用对应的参考出发时间，保留排队和休息安排。包车能减少自己开车的时间，不能延长白天。</p>'+
       '<p class="muted">「白天再走」从<a href="days.html?line=B&amp;date='+date+'#daylight">出发地日出</a>和计划出发时间中取较晚的一个。城际车程按冬季上限，'+
-      '<a href="maps.html#M01">伊宁出发</a>留 3 小时和 15 分钟休息，东门住处至检票口试留 20 分钟。两种走法都另计手续和<a href="maps.html#M02">南门返程</a>。山影、天气和管制可能缩短可用时间。</p>'+
+      '<a href="maps.html?line=B&amp;date='+date+'#M01">伊宁出发</a>留 3 小时和 15 分钟休息，东门住处至检票口试留 20 分钟。两种走法都另计手续和<a href="maps.html?line=B&amp;date='+date+'#M02">南门返程</a>。山影、天气和管制可能缩短可用时间。</p>'+
       '<div class="lake-choices">'+cards+'</div>'+
       '<p class="muted">出园上限按日落前另留半小时倒推，遇管制听从现场安排。D2 市内短途另算。'+
       '<a href="'+dayLink('B',2)+'">调整 D2 住宿</a> · <a href="'+dayLink('B',3)+'">核对 D3 站序</a> · '+

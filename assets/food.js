@@ -20,7 +20,7 @@
   const planned=url=>{
     if(!/^(?:days|maps|trip|flights|arrival|hotels|rental|nalati|sayram|book|stories)\.html#/.test(url))return url;
     const [file,anchor]=url.split('#');
-    return file+'?line='+p.line+'&date='+(file==='flights.html'?'0':'')+p.date+'#'+anchor;
+    return file+(file==='stories.html'?'?plan=':'?line=')+p.line+'&date='+(file==='flights.html'?'0':'')+p.date+'#'+anchor;
   };
   const link=(url,label)=>'<a href="'+xp(planned(url))+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'')+'>'+xp(label)+' ↗</a>';
   const search=q=>link('https://www.amap.com/search?query='+encodeURIComponent(q),q);

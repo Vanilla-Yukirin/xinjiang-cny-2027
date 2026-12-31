@@ -196,8 +196,9 @@
     temporary=true;
   }
   function updateLinks(trial,active,view){
-    for(const a of document.querySelectorAll('.hotel-ref a[href^="maps.html"],#hotel-areas a[href^="maps.html"]')){
-      a.href='maps.html?line='+XJ.line+'&date='+XJ.date+a.hash;
+    for(const a of document.querySelectorAll(':is(.hotel-ref,#hotel-areas) a:is([href^="maps.html"],[href^="sayram.html"])')){
+      const page=a.getAttribute('href').split(/[?#]/)[0];
+      a.href=page+'?line='+XJ.line+'&date='+XJ.date+a.hash;
     }
     for(const link of document.querySelectorAll('a[data-lodge]')){
       const [file,fragment]=link.dataset.lodge.split('#');

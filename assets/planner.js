@@ -31,7 +31,10 @@
   const search = new URLSearchParams(location.search);
   const routePage={ 'ili.html':'B','sayram.html':'B','nalati.html':'B','urumqi.html':'A','altay.html':'C' };
   const chapter=document.body?.dataset.routeLine;
-  let line = hasLine(chapter) ? chapter : hasLine(search.get('line')) ? search.get('line') : hasLine(current.line) ? current.line : 'B';
+  // Reading pages keep the return route separate from the optional line filter.
+  const reading=/\/(?:stories|sources)\.html$/.test(location.pathname);
+  const requested=search.get('line') || (reading ? search.get('plan') : null);
+  let line = hasLine(chapter) ? chapter : hasLine(requested) ? requested : hasLine(current.line) ? current.line : 'B';
   let date = hasDate(search.get('date')) ? Number(search.get('date')) : hasDate(current.date) ? +current.date : 8;
   function key(part, route, day) {
     if (!hasLine(route) || !hasDate(day) || !/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(part)) throw new Error('Invalid plan key');
@@ -42,7 +45,7 @@
   // even if the reader has a different plan saved on this device.
   const links=Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
     const href=a.getAttribute('href');
-    if(!/^(?:index|trip|days|hotels|hotel-prices|hotel-transfer|rental|maps|stops|food|eats|flights|budget|packing|checklist|detour|weather|book|ili|sayram|nalati|urumqi|altay|entry|winter|review|arrival|rail|car-prices|charter)\.html(?:[?#]|$)/.test(href))return [];
+    if(!/^(?:index|trip|days|hotels|hotel-prices|hotel-transfer|rental|maps|stops|food|eats|flights|budget|packing|checklist|detour|weather|book|ili|sayram|nalati|urumqi|altay|entry|winter|review|arrival|rail|car-prices|charter|sources|stories)\.html(?:[?#]|$)/.test(href))return [];
     const url=new URL(href,location.href);
     if(url.searchParams.has('date'))return [];
     const fixed=routePage[href.split(/[?#]/)[0]]||url.searchParams.get('line')||({'#sayram':'B','#nalati':'B','#plan-c':'C'})[url.hash];
@@ -64,7 +67,8 @@
       if(a.getAttribute('href')!==previous)continue;
       const url=new URL(href,location.href);
       if(href==='index.html'&&directory)url.hash=directory;
-      url.searchParams.set('line',fixed||route);
+      const library=/^(?:sources|stories)\.html/.test(href);
+      url.searchParams.set(library&&!fixed?'plan':'line',fixed||route);
       url.searchParams.set('date',href.startsWith('flights.html')?String(+day).padStart(2,'0'):+day);
       item.previous=href.split(/[?#]/)[0]+url.search+url.hash;
       a.setAttribute('href',item.previous);

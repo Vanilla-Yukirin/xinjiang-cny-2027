@@ -20,6 +20,7 @@
     for (const name of names) get(key).add(new Option(name, name));
   }
   const query = new URLSearchParams(location.search);
+  const origin = /^[ABC]$/.test(query.get('plan')) ? query.get('plan') : window.XJ?.line;
   for (const key of keys) {
     if ([...get(key).options].some(option => option.value === query.get(key))) {
       get(key).value = query.get(key);
@@ -60,10 +61,19 @@
     for (const [page,anchor] of Object.entries(row.refs)) {
       const doc = page.startsWith('docs/');
       const url = doc ? 'https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/' + page + '?plain=1' : page;
-      // The same booking dates can belong to different departures after a detour.
-      const route = page === 'eats.html' && row.foodZone ? '?zone='+encodeURIComponent(row.foodZone) :
-        (page === 'hotel-prices.html' && anchor === 'hotel-options' || page === 'food.html') && /^[ABC]$/.test(row.lines) ? '?line='+row.lines : '';
-      refs.append(link(data.pages[page] || page, url + route + (anchor ? '#' + anchor : ''), doc));
+      const ref = link(data.pages[page] || page, url + (anchor ? '#' + anchor : ''), doc);
+      if (!doc && page !== 'original.html') {
+        // A specific source owns its route. General links retain the reader's group
+        // and departure even when the index is showing all three routes.
+        const fixed = {'ili.html':'B','sayram.html':'B','nalati.html':'B','urumqi.html':'A','altay.html':'C'}[page];
+        const chosen = fixed || (/^[ABC]$/.test(row.lines) ? row.lines : get('line').value || origin);
+        const dest = new URL(ref.href);
+        if (page === 'eats.html' && row.foodZone) dest.searchParams.set('zone',row.foodZone);
+        if (chosen) dest.searchParams.set(page === 'stories.html' ? 'plan' : 'line',chosen);
+        if (window.XJ) dest.searchParams.set('date',page === 'flights.html' ? '0' + window.XJ.date : window.XJ.date);
+        ref.href = dest.href;
+      }
+      refs.append(ref);
     }
     entry.append(tags, heading, meta, element('p',row.limit,'ref-why'), refs);
     return entry;
@@ -89,6 +99,7 @@
 
   function filter() {
     const line = get('line').value;
+    window.XJ?.linkPlan(line || origin,window.XJ.date);
     const words = get('q').value.trim().toLowerCase().replace(/赛里木湖/g, '赛湖').split(/\s+/);
     const attributes = ['topic', 'kind', 'when'].filter(key => get(key).value);
     selected = records.filter(({row,text}) =>

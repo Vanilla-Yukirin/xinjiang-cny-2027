@@ -28,6 +28,7 @@
   }
   const safeNumber = n => typeof n==='number' && cents(n)!==null;
   const external = (url,title) => '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+' ↗</a>';
+  const planLink = (page,caption,hash='') => '<a href="'+page+'.html?line='+XJ.line+'&amp;date='+XJ.date+hash+'">'+caption+'</a>';
   const links = {
     pool:external('https://touch.piao.qunar.com/touch/detail.htm?id=2885','天池票价'),
     ancient:external('https://touch.piao.qunar.com/touch/detail.htm?id=12609','交河套票'),
@@ -251,7 +252,7 @@
       const amount = invalid || held ? null : fixed!==undefined ? fixed*100 : cents(book.values[key]);
       rows.push({key,name,category,owner,help,reference,focus,amount,editable:fixed===undefined&&!invalid});
     };
-    add('hotel','六晚房费','hotel',{help:'<a href="hotels.html">住宿页</a>按实际房间数合计。'});
+    add('hotel','六晚房费','hotel',{help:planLink('hotels','住宿页')+'按实际房间数合计。'});
     add('breakfast','房费未含的早餐','daily',{help:'六次早餐合计，只计五人另付的部分。'});
     add('meals','午晚餐、干粮和水','daily',{help:'只计另外购买的部分，不重复加早餐或包车已含餐费。'});
     const m = book.mode;
@@ -301,7 +302,7 @@
       }else if(book.swan==='bundle') ticket('swanBundle','天鹅泉含车套票','只填一次五人含车总价。'+links.swan);
       else ticket('swanSkip','天鹅泉','本次不去。',null,{fixed:0});
       if(r.forest&&!r.noVisit&&book.valley==='custom'){
-        ticket('forestPrice','库尔德宁景区合计','单独核对五人门票、车辆和接驳。原那拉提手填价已保留。<a href="entry.html#drive">景区与车辆要求</a>');
+        ticket('forestPrice','库尔德宁景区合计','单独核对五人门票、车辆和接驳。原那拉提手填价已保留。'+planLink('entry','景区与车辆要求','#drive'));
       }else if(unavailableFares(r).includes(book.valley)){
         ticket('valleyConflict',r.forest?'库尔德宁安排待选':'那拉提安排待改','原价保留，本次不计。',null,{invalid:true,focus:'choose-valley'});
       }else if(!estimate || book.valley==='custom'){
@@ -656,7 +657,7 @@
       mixed:r.noMixed?'当前走法无法套用伊宁往返的赛湖单日包车，请改用车方式并核退改。':'原车整段租金仍付，赛湖当天另加包车，核对等候、超时和超公里，只算实际发生的油路停车。',
       charter:'填整段包车和未含的司机食宿、等候、超时及超公里费用，别再填自驾租金。'
     };
-    $('vehicle-guide').innerHTML=details[b.mode]+' 两种计费方式的金额分开保留。<a href="rental.html">用车页</a>合计已包含油路停车。'+links.rental;
+    $('vehicle-guide').innerHTML=details[b.mode]+' 两种计费方式的金额分开保留。'+planLink('rental','用车页')+'合计已包含油路停车。'+links.rental;
     $('vehicle-cost').innerHTML=rows.filter(r=>r.category==='vehicle').map(priceRow).join('');
     ticketFields(b,rows);
   }
@@ -679,7 +680,9 @@
         [links.ski,links.pass,links.coach].join(' · ');
     }else{
       $('ski-guide').innerHTML=(XJ.line==='A'?'南山丝绸之路':'吉克普林或将军山')+
-        '的雪票、雪具和教学按本地报价填写。只坐缆车或玩其他项目，选择不滑雪，费用记入其他自选。<a href="trip.html#days">查看雪场安排</a>';
+        '的雪票、雪具和教学按本地报价填写。只坐缆车或玩其他项目，选择不滑雪，费用记入其他自选。'+
+        (XJ.line==='A' ? planLink('urumqi','查看南山安排','#nanshan') :
+          planLink('days','D4 禾木行程','#d4')+' · '+planLink('altay','D6 将军山观光','#jiangjun'));
     }
     $('personal-list').innerHTML=people.map(i=>{
       const items=rows.filter(r=>r.owner===i);

@@ -286,7 +286,7 @@ function lakeSchedule(){
  const outlook=slack<0?'已比建议出园时刻晚 '+driveTime(-slack)+'，请减停或改走景区确认的短线。时间仍不够就取消环湖。':
   slack===0?'已没有额外延误余量，建议先减停。':'还余 '+driveTime(slack)+'。排队、清雪和停车会占用这段时间。';
  $('lake-return').classList.toggle('warn',slack<=0);
- $('lake-return').innerHTML='<strong>东门至南门共 '+driveTime(t-start)+'。</strong>按 <a href="maps.html#M02">M02 冬季预留</a>，出园后行车 2 小时 15 分至 2 小时 40 分，另加 15 分钟休息，约 '+lakeClock(t+150)+'–'+lakeClock(t+175)+' 到伊宁。<br>'+
+ $('lake-return').innerHTML='<strong>东门至南门共 '+driveTime(t-start)+'。</strong>按 <a href="maps.html?line=B&amp;date='+date+'#M02">M02 冬季预留</a>，出园后行车 2 小时 15 分至 2 小时 40 分，另加 15 分钟休息，约 '+lakeClock(t+150)+'–'+lakeClock(t+175)+' 到伊宁。<br>'+
  '<strong>按日照建议 '+lakeClock(limit)+' 前出南门。</strong>'+outlook+
  '取沿线较早日落 '+lakeClock(sunset)+'，倒扣 2 小时 40 分车程、15 分钟休息和 30 分钟余量，再与 17:00 取较早值。仅供试排，山区可能更早变暗。'+
  '<a href="days.html?line=B&amp;date='+date+'#d3">查看 D3 行程与日照 ↗</a>';

@@ -257,6 +257,7 @@
   };
   const $ = id => document.getElementById(id);
   const args = new URLSearchParams(location.search);
+  const origin = /^[ABC]$/.test(args.get('plan')) ? args.get('plan') : window.XJ?.line;
   let line = routes.find(([code]) => code === args.get('line'))?.[0] || '';
 
   function element(tag, content, cls) {
@@ -280,9 +281,10 @@
     const day = /^([ABC])([1-7])$/.exec(s.go);
     const [path, label] = day ? ['days.html#d' + day[2], '看 ' + day[1] + ' 线 D' + day[2]] : destinations[s.go];
     const url = new URL(path, location.href);
-    const route = day ? day[1] : s.routes.length === 1 ? s.routes : line;
+    const route = day ? day[1] : s.routes.length === 1 ? s.routes : line || origin;
     if (route && !path.startsWith('trip.html')) url.searchParams.set('line', route);
-    if (['8', '9'].includes(args.get('date'))) url.searchParams.set('date', args.get('date'));
+    const date = window.XJ?.date || Number(args.get('date'));
+    if ([8,9].includes(date)) url.searchParams.set('date', path.startsWith('flights.html') ? '0' + date : date);
     return link(label + ' →', url.href);
   }
 
@@ -381,6 +383,7 @@
     try { history.replaceState(null, '', url.href); } catch { /* 离线文件仍可本页筛选 */ }
   }
   function filter(sync = false) {
+    window.XJ?.linkPlan(line || origin,window.XJ.date);
     const topic = $('topic').value, focus = $('focus').value, scope = $('scope').value;
     const terms = $('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const counts = {'': 0, A: 0, B: 0, C: 0};

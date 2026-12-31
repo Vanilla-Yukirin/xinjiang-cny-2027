@@ -420,8 +420,27 @@
         (pick?'<p>已选　'+esc(pick.name)+' · '+esc(pick.offer.breakfast)+' · '+esc(pick.offer.note)+'</p>':'')+'</article>';
     }).join('');
   }
+  function checkArea(s){
+    // A chapter can describe an alternative that the traveller has not selected.
+    const box=$('ho-area'), code=query.get('area');
+    const request={kdn:['B',4,'库尔德宁镇',2],yin:['B',2,'伊宁',0],hmu:['C',3,'禾木',2],tuf:['A',4,'吐鲁番',1]};
+    box.hidden=true;
+    box.replaceChildren();
+    if(!Object.hasOwn(request,code))return;
+    const [line,day,place,length]=request[code];
+    if(line!==plan.line || day!==Number(query.get('stay')) || day<=s.start || day>s.end)return;
+    if(s.code===code && (!length || (s.start===day-1 && s.length===length)))return;
+    const when=s.code===code ? Math.min(day+1,6) : s.code==='aat' ? 2 : day;
+    box.textContent='攻略里是 D'+day+' 住'+place+(length?' '+length+' 晚':'')+'。当前行程为 '+s.days+' 住'+s.city+'，下方房价按当前行程显示。';
+    const edit=document.createElement('a');
+    edit.href='days.html?line='+line+'&date='+plan.date+'#d'+when;
+    edit.textContent='去 D'+when+' 核对住宿地点和晚数 →';
+    box.append(edit);
+    box.hidden=false;
+  }
   function show(){
     const s = stays[current];
+    checkArea(s);
     picks = [];
     root.querySelectorAll('[data-ho-mode]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.hoMode)));
     const houses = housesFor(s).sort((a,b)=>Number(!!b.offers.length)-Number(!!a.offers.length));
@@ -530,6 +549,7 @@
     const hold=context.blocked;
     const id='1'+plan.line+plan.date+next.map(s=>s.code+s.length).join('')+(hold?'hold':'');
     const changed=id!==signature, first=!signature;
+    const keepDay=!first && signature[1]===plan.line ? stays[current]?.start+1 : 1;
     signature=id;
     stays=next;
     blocked=hold;
@@ -540,8 +560,8 @@
     }
     if(changed){
       current=0;
-      const day=Number(query.get('stay'));
-      if(first && Number.isInteger(day) && day>=1 && day<=6)
+      const day=first?Number(query.get('stay')):keepDay;
+      if(Number.isInteger(day) && day>=1 && day<=6)
         current=Math.max(0,stays.findIndex(s=>day>s.start && day<=s.end));
       const raw=first?query.get('hv'):'';
       view=/^(?:all|221|23)-[01]{3}$/.test(raw)?raw:'all-000';

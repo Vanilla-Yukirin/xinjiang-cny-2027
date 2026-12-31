@@ -51,6 +51,7 @@
       .ref-tags {gap:4px 7px}
     }
   </style>
+  <script defer src="assets/planner.js"></script>
   <script defer src="assets/refs.js"></script>
   <script defer src="assets/sources.js"></script>
 </head>
@@ -58,7 +59,7 @@
   <header class="wrap top" id="top">
     <a href="index.html">← 新疆路书首页</a>
     <nav aria-label="相关页面">
-      <a href="trip.html">完整路书</a>
+      <a href="book.html">合订版路书</a>
       <a href="flights.html">机票比选</a>
       <a href="checklist.html">行前检查</a>
     </nav>
@@ -69,7 +70,7 @@
       <h1 id="title">来源与行前复核</h1>
       <p>先选路线，再看哪些事要在预订前、出发前和当天确认。点标题打开原网站，点「路书引用」回到采用这条资料的页面。<a href="#method">怎么看记录日期</a></p>
     </section>
-    <noscript><p class="warn">索引需要 JavaScript。也可以从<a href="trip.html">完整路书</a>按章节查看引用。</p></noscript>
+    <noscript><p class="warn">索引需要 JavaScript。也可以从<a href="book.html">合订版路书</a>按章节查看引用。</p></noscript>
     <details class="panel ref-pending" id="pending">
       <summary>订票前要补的几件事</summary>
       <div class="grid3">
@@ -126,7 +127,7 @@
         <p id="count" class="muted" role="status" aria-live="polite"></p>
       </div>
       <p class="warn" id="empty" hidden>没有符合条件的来源。可以减少关键词或<a href="#filters" id="reset-link">清空筛选</a>。</p>
-      <p class="warn" id="failed" hidden>来源索引未加载。可以先从<a href="trip.html">完整路书</a>回查。</p>
+      <p class="warn" id="failed" hidden>来源索引未加载。可以先从<a href="book.html">合订版路书</a>回查。</p>
       <div class="grid2 ref-list" id="list"></div>
       <div class="row ref-actions">
         <button class="primary" type="button" id="more" hidden>查看更多</button>
@@ -136,13 +137,13 @@
     <section class="panel" id="method">
       <h2>怎么看记录日期</h2>
       <p><strong>机票按北京时间记录。</strong> 机票页保留 2026 年 12 月 30 日的携程样本，标题日期是出行日，点外链会按当前实时票价和余位重查。</p>
-      <p><strong>高德路线分两批记录。</strong> 12 月 30 日记录了 36 段城际与市区常规路线，12 月 31 日补录了<a href="maps.html#M37">东门回伊宁</a>、<a href="rail.html#ground">四城 20 段机铁接驳</a>，以及赛湖 11 段与那拉提 18 段白天分时预测。点外链会按实时路况重新算路。</p>
+      <p><strong>高德路线分两批记录。</strong> 12 月 30 日记录了 36 段城际与市区常规路线，12 月 31 日补录了<a href="maps.html?line=B#M37">东门回伊宁</a>、<a href="rail.html#ground">四城 20 段机铁接驳</a>，以及赛湖 11 段与那拉提 18 段白天分时预测。点外链会按实时路况重新算路。</p>
       <p><strong>经验与公告分开看。</strong> 旅客笔记、求助帖和历史封路用于避坑和选点；票价、预约和车辆放行规则以景区及交警当日公告为准。</p>
       <p><strong>离线打包查看。</strong>可<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip">下载全站压缩包</a>，解压后从 index.html 打开即可离线查阅路书与地图图形；外链与实时查票需联网。</p>
     </section>
   </main>
   <footer class="wrap">
-    <nav aria-label="页尾导航"><a href="index.html">返回首页</a><a href="trip.html">完整路书</a><a href="#top">回到页首 ↑</a></nav>
+    <nav aria-label="页尾导航"><a href="index.html">返回首页</a><a href="book.html">合订版路书</a><a href="#top">回到页首 ↑</a></nav>
   </footer>
 </body>
 </html>

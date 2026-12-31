@@ -286,7 +286,7 @@
     $('east-warning').hidden=i!==37;
     text('via',r.roads+'。'+(r.toll!==null?'当时导航通行费约 '+p.money(r.toll)+'，春节另核。':'未见通行费数字，请另核。'));
     $('drive-live').href=r.href[2];
-    $('other-leg').href='book.html#drive-'+segment;
+    $('other-leg').href='book.html?line='+group.line+'&date='+p.date+'#drive-'+segment;
     $('road-date').innerHTML=Array.from({length:7},(_,k)=>'<option value="'+(p.date+k)+'">D'+(k+1)+' · 2/'+(p.date+k)+'</option>').join('');
     const slot=readSlot(shared);
     setSlot(slot||localSlot(),!!slot);
@@ -295,6 +295,15 @@
     text('notes-title',group.title);
     text('road-intro',group.intro);
     $('stop-notes').innerHTML=group.html;
+    // The road notes are inserted after the shared navigation is initialized.
+    for(const a of $('stop-notes').querySelectorAll('a[href]')){
+      const href=a.getAttribute('href');
+      if(!/^(?:maps|sayram|stories)\.html#/.test(href))continue;
+      const url=new URL(a.href);
+      url.searchParams.set(href.startsWith('stories.')?'plan':'line',group.line);
+      url.searchParams.set('date',p.date);
+      a.href=url.href;
+    }
     $('neighbours').innerHTML=group.legs.map(k=>'<button type="button" data-road="'+k+'" aria-pressed="'+(i===k)+'">'+pin(k)+' · '+points(k).join(' → ')+'</button>').join('');
     text('all-roads',group.line+' · '+p.lines[group.line]+'　'+legs.length+' 段导航');
     $('road-list').innerHTML=legs.map(k=>'<a href="#'+pin(k)+'" data-road="'+k+'"'+(k===n?' aria-current="true"':'')+'><b>'+pin(k)+'</b><span>'+points(k).join(' → ')+'</span><b>'+roads[k].km.toFixed(1)+' km</b><small>冬季 '+range(roads[k].winter)+'</small></a>').join('');
