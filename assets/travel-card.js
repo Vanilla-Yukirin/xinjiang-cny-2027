@@ -52,6 +52,8 @@ figure svg{width:100%;display:block}
 figcaption{padding:10px 13px 12px}
 figcaption b{color:#093e3e;font-size:15px}
 figcaption p{margin:4px 0 0;font-size:14px}
+.road-supplies{margin-top:9px;border-top:1px solid #aac7be;padding-top:7px}
+.road-supplies small{display:block;margin-top:4px}
 figure:target{border:2px solid #19665f}
 .edges{margin-top:15px;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
@@ -137,13 +139,18 @@ footer p+p{margin-top:8px}
   function figure(d,r){
     const tag=routeCode(r.code),reference=r.kind!=='road';
     const road=XJRoads[r.code],drawing=XJFigure.draw(r.code,true);
+    const supplies=drawing.supply||[];
+    const refuel=supplies.length?'<div class="road-supplies"><b>补给备选</b> · 12 月 31 日查图，春节另核。'+
+      supplies.map(o=>'<p>'+link(o.url,o.name)+' · '+(o.km===null?'另导航':'沿线约 '+o.km+' 公里')+
+        ' · '+escape(o.brief)+'</p>').join('')+
+      '<small>按轨迹投影估计位置。核同向入口，错过继续走。绕行和停留另留时间。</small></div>':'';
     const param=reference?'':'&drive='+XJWeek.roadParam(d.n,r);
     const url='maps.html'+query()+param+'#'+tag;
     const alt=reference?'这段暂按两景点直连测算。订房后用交河到酒店、酒店到坎儿井两段替换，别重复加里程。':
       '预留 '+fmt(r.minutes)+(r.pause?'，另休息 '+fmt(r.pause):'')+'。';
     return '<figure id="d'+d.n+tag+'">'+drawing.map+'<figcaption><b>'+tag+' · '+
       escape(XJFigure.points(r.code).join(' → '))+'</b>'+
-      '<p>'+road.km.toFixed(1)+' km · '+alt+'</p><p>'+escape(road.roads)+'。</p>'+
+      '<p>'+road.km.toFixed(1)+' km · '+alt+'</p><p>'+escape(road.roads)+'。</p>'+refuel+
       '<p class="maplinks">'+link(road.href[2],'高德导航 ↗')+link(url,'地形和车程 ↗')+'</p></figcaption></figure>';
   }
   function lake(d,row){

@@ -196,6 +196,9 @@ class PageLinks(HTMLParser):
             path = ROOT / src
             if not path.is_file():
                 continue
+            if src == "assets/roadnotes.js" and self.page != "maps.html":
+                # Day cards reuse the same mapped supply stops and links.
+                continue
             if src == hotel_docs.DATA:
                 # The food planner reuses these room plans. Index the primary evidence once.
                 if self.page == "hotels.html":
@@ -250,6 +253,7 @@ class PageLinks(HTMLParser):
                         date = re.search(r'''\bchecked\s*:\s*["'](\d{4}-\d\d-\d\d)["']''', entry)
                         if leg and title and 1 <= int(leg[1]) <= 37:
                             yield dict(url=match[2], name=clean(title[2]), page=self.page, script=src,
+                                       supply=bool(re.search(r"\bsupply\s*:", entry)),
                                        route=route, anchor=f"M{int(leg[1]):02}", date=date[1] if date else "")
                             continue
                 yield dict(url=html.unescape(match[2]), name=label[1] if label else "",
@@ -358,6 +362,10 @@ def describe(url, entries, snapshots):
         if first.get("script") == "assets/roadnotes.js" and "query" in params:
             record["title"] = clean(params["query"][0])
             return finish("地图与路程", "高德搜补给", TODAY, "仅为关键词搜索。具体门店、营业时间、油品和能否顺路停靠均待核。")
+        supply = next((e for e in entries if e.get("supply")), None)
+        if supply:
+            record.update(title=supply["name"], date=supply["date"]+" 查地点与评价")
+            return finish("地图与路程", "高德补给点", TODAY, "公里数按轨迹比例估算。详情营业时间和旅客评价均非春节承诺，须核实同侧入口、油号、供油和开放状态。")
         road = next((e["road"] for e in entries if e.get("road")), "")
         lake = any(e.get("lake") for e in entries)
         if "fname" in params and "dname" in params:

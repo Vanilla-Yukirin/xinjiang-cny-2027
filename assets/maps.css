@@ -10,6 +10,12 @@
 .map-control label{font-size:18px;font-weight:700}
 #road-id{font-size:15px;width:100%;text-overflow:ellipsis}
 #reverse,#copy-map{font-size:13px;padding:5px 9px}
+#supply-picks:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px 5px}
+#supply-picks :is(button,a){font-size:14px;line-height:1.4}
+#supply-picks button{min-height:42px;padding:5px 10px;border-radius:10px;border-color:#d6cde3;color:#49396a;background:#f9f6fc}
+#supply-picks button[aria-pressed=true]{border-color:#49396a;color:#fff;background:#49396a}
+#supply-picks small{color:inherit;display:block;font-size:12px;font-weight:400}
+#spot-readout a{color:inherit}
 #spot-readout{padding:6px 14px;font-size:14px;color:#592062;background:#f6effa;overflow-wrap:anywhere;font-weight:650}
 #stop-title{scroll-margin-top:20px}
 #route-links{margin-top:12px;font-size:14px;overflow-wrap:anywhere}

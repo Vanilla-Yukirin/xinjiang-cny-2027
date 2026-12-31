@@ -4,6 +4,8 @@ window.XJNotes = [
   {
     line: "B", id: "yin", title: "伊宁机场、六星街与老城", legs: [35, 5], days: "D1–2、D6–7",
     stops: [
+      {legs:[1,5,35], kind:"市区补油", name:"中国石化加油站(解放西路)", url:"https://www.amap.com/place/B0FFGE87W9", ll:[81.262165,43.95729], supply:"解放西路", brief:"24 小时 · 先核辅路入口", nearby:true, checked:"2026-12-31", side:"G218 南侧，按可进入的辅路走", note:"高德列 24 小时。若在城西取还车，按门店入口重算绕行，别在上高架后临时改道。"},
+      {legs:[4,6,20,28], kind:"市区补油", name:"中国石化伊宁环城东路加油站", url:"https://www.amap.com/place/B03E70M8L0", ll:[81.355754,43.930691], supply:"环城东路", brief:"24 小时 · 城东备选", nearby:true, checked:"2026-12-31", side:"英阿亚提路与北环路交叉口西北侧", note:"高德列 24 小时。适合在城东取车时先查，离开主路再补油会绕行，还车前先问油量和小票要求。"},
       {legs:[1,2,3,4,5,6,20,25,28,35], kind:"市内集合", name:"六星街景区游客中心", url:"https://www.amap.com/place/B0KUG5TDTT", checked:"2026-12-30", side:"以六星街游客中心代市区", note:"先在酒店放行李。跨城前在市区把油、热水和一顿简餐备好。返城后按实际酒店另算一程。", source:"https://www.xjyl.gov.cn/xjylz/c112876/202603/57d55fb6219a4daba874221b4b9bbf3d.shtml"},
       {legs:[35], kind:"分批接机", name:"伊犁伊宁国际机场(国内到达)", url:"https://www.amap.com/place/B03E700I4W", checked:"2026-12-30", side:"按国内到达出口约车", note:"先确认航班实际到达和取行李时间，五个人分批到可直接去酒店。"},
       {legs:[5], kind:"送机", name:"伊犁伊宁国际机场(国内出发)", url:"https://www.amap.com/place/B03E700HGC", checked:"2026-12-30", side:"按国内出发楼层下车", note:"D6 先还车。D7 从住处出发，另留绕到上客点、排队和托运时间。"}
@@ -19,6 +21,10 @@ window.XJNotes = [
   {
     line: "B", id: "sayram", title: "果子沟与赛里木湖进出", legs: [1, 2, 37], days: "D3，东门续住可看 D4",
     stops: [
+      {legs:[1], kind:"停车休息", name:"果子沟口停车区(连霍高速连云港方向)", url:"https://www.amap.com/place/B0FFGOP6L3", ll:[80.954827,44.329266], supply:"果子沟口", brief:"去程看连云港方向 · 入场前核开放", nearby:false, checked:"2026-12-31", side:"G30 去东门，核连云港方向", note:"高德 2026-01-08 的评价提到停车、洗手间和加油。不要靠这一条评论决定油量。只走同向开放的出口，桥面不停车。"},
+      {legs:[2,37], kind:"停车休息", name:"果子沟口停车区(连霍高速霍尔果斯方向)", url:"https://www.amap.com/place/B0FFGOOKNU", ll:[80.95686,44.330773], supply:"果子沟口", brief:"返程看霍尔果斯方向 · 先核入口", nearby:false, checked:"2026-12-31", side:"G30 回伊宁，核霍尔果斯方向", note:"两侧点位非常近。按路牌核对分流口，不能跨车道找对向停车区。2026-06-18 的评价提到店少、车位有限，冬季另问。"},
+      {legs:[2,37], kind:"停车休息", name:"服务区(清伊高速伊宁方向)", url:"https://www.amap.com/place/BZEOI0001T", ll:[80.990452,43.99662], supply:"清伊服务区", brief:"返伊方向 · 设施待核", nearby:false, checked:"2026-12-31", side:"G3016 回伊宁一侧", note:"高德只标有服务区，餐厅、洗手间、供油和冬季开放均待核。看见入口临时关闭就放弃。"},
+      {legs:[2,37], kind:"返程补油", name:"高速公路加油加气站(伊宁方向)", url:"https://www.amap.com/place/B0G3T5NWX4", ll:[81.147041,43.968276], supply:"英也尔补油", brief:"伊宁方向 · 高德列 24 小时", nearby:false, checked:"2026-12-31", side:"清伊高速南侧，伊宁方向", note:"高德列 24 小时，地址含 K46+300。提前确认油号与同侧入口。走其他路线回城就另找油站。"},
       {legs:[1], kind:"东门停车", name:"赛里木湖国家级风景名胜区东门新游客中心停车场", url:"https://www.amap.com/place/B0LGACMSB5", checked:"2026-12-30", side:"东门进，先看放行", note:"M01 只到新游客中心。问清验票排队、自驾准入、南门状态，再决定少停还是完整环湖。", source:"https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&if=33333333&of=30000000&refid=18024458&sid=1335"},
       {legs:[37], kind:"东门返程", name:"赛里木湖国家级风景名胜区东门新游客中心停车场", url:"https://www.amap.com/place/B0LGACMSB5", checked:"2026-12-31", side:"从门外停车场算起", note:"先核东门准出和果子沟返程放行。未确认就暂留安全住处，已入园听现场指引。", source:"https://www.xjhc.gov.cn/xjhc/c113468/202512/17b5bcf513614754828ef071598a0d34.shtml"},
       {legs:[37], kind:"回伊宁", name:"六星街景区游客中心", url:"https://www.amap.com/place/B0KUG5TDTT", checked:"2026-12-31", side:"返抵伊宁城区", note:"六星街为市区参照点，按实际酒店重算最后一段。若 D4 才回城，取消当天下山后再去那拉提的安排。"},
@@ -30,14 +36,15 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M01 经 G3016、G30 去<a href="https://www.amap.com/place/B0LGACMSB5" target="_blank" rel="noopener noreferrer">东门新游客中心停车场</a>。湖内计划沿北岸转西岸，M02 从<a href="https://www.amap.com/place/B0FFLAZCNW" target="_blank" rel="noopener noreferrer">南门</a>回伊宁。南门只出，能否出要看当天开放情况。</p>
       <ul>
         <li><strong>停车与接驳</strong>　按<a href="https://www.xjboz.gov.cn/xjboz/c125795/202608/80097089e11f4d4db3e3fa1760c3e443.shtml" target="_blank" rel="noopener noreferrer">核载收费口径</a>和<a href="https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335" target="_blank" rel="noopener noreferrer">景区冬季公告</a>核车票、车牌和预约日。未约上自驾，先问东门停车、区间车和末班返程。只在指定点停车，不上冰、不下水。</li>
-        <li><strong>补给待核</strong>　伊宁出发前加油、带午饭。分方向查<a href="https://www.amap.com/search?query=G30%20%E9%9C%8D%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">霍城沿线服务区</a>，核实加油、洗手间及能否驶入。果子沟桥面和应急车道不作停靠点。<a href="stories.html#X17">X17</a> 提及观景台公厕与返程收费站附近的服务区，未核方向、入口和本季开放，别靠这一处安排全程休息。</li>
+        <li><strong>果子沟口停车</strong>　去东门找连云港方向，回伊宁找霍尔果斯方向。两边图标相距很近，按路牌核同侧入口，错过就继续走。伊宁出发前加油、带午饭。也可查<a href="https://www.amap.com/search?query=G30%20%E9%9C%8D%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">霍城沿线服务区</a>，核实加油、洗手间及能否驶入。果子沟桥面和应急车道不作停靠点。<a href="stories.html#X17">X17</a> 提及观景台公厕与返程收费站附近的服务区，未核方向、入口和本季开放，别靠这一处安排全程休息。</li>
         <li><strong>调整预案</strong>　<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/yxfc/202511/0c53c095c2604f009c6e3a145966ce14.shtml" target="_blank" rel="noopener noreferrer">果子沟路段</a>曾有<a href="https://www.xjhc.gov.cn/xjhc/c113468/202512/17b5bcf513614754828ef071598a0d34.shtml" target="_blank" rel="noopener noreferrer">临时管制</a>。往返都核路况。出发时未放行就留伊宁。入园前致电 0909-7659990 问出口，晚到先删月亮湾，按<a href="trip.html#sayram">环湖图</a>重算。南门关闭就听现场指引换出口。</li>
-        <li><strong>已经住在东门外</strong>　确认东门准出、果子沟返程放行后，才可用 <a href="#M37">M37 东门回城</a> 替代环湖和 M02。10:20 从停车场出发，冬季按 13:10–13:40 到六星街试排，含 15 分钟休息。若未放行就续住，已在园内不自行折返。</li>
+        <li><strong>已经住在东门外</strong>　确认东门准出、果子沟返程放行后，才可用 <a href="maps.html#M37">M37 东门回城</a> 替代环湖和 M02。10:20 从停车场出发，冬季按 13:10–13:40 到六星街试排，含 15 分钟休息。若未放行就续住，已在园内不自行折返。</li>
       </ul>`
   },
   {
     line: "B", id: "swan", title: "天鹅泉停靠或直接进镇", legs: [3, 19, 25], days: "D4",
     stops: [
+      {legs:[3,19,25], kind:"镇上补油", name:"中国石化英塔木加油站", url:"https://www.amap.com/place/B03E70M6MN", ll:[81.696157,43.74086], supply:"英塔木", brief:"24 小时 · 镇上另算绕行", nearby:true, checked:"2026-12-31", side:"英塔木乡，离开湿地停车场另导航", note:"高德列 24 小时。与天鹅泉北停车场分开，可能绕行。出城前先加好油，错过就按剩余油量改计划。"},
       {legs:[3,19,25], kind:"停车与换乘", name:"天鹅泉湿地公园北停车场", url:"https://www.amap.com/place/B0K0LAWSSI", checked:"2026-12-30", side:"英塔木镇北停车场", note:"贵重物品随身带。问区间车上车处、末班和票内是否含车。结束后选 M19 或 M25。", source:"https://www.xjyn.gov.cn/xjyn/c113637/202612/0c7056b1c7e542a7a66845fa8fa8b335.shtml"}
     ],
     intro: "当天带全部行李，先给那拉提入住留时间，雾凇随天气。",
@@ -51,6 +58,11 @@ window.XJNotes = [
   {
     line: "B", id: "nalati", title: "那拉提镇、草原换乘与直返", legs: [6, 20], days: "D4–6",
     stops: [
+      {legs:[4,6,19], kind:"停车休息", name:"拜什墩服务区(高伊高速高密方向)", url:"https://www.amap.com/place/B0FFI8S6AU", ll:[82.090438,43.659], supply:"拜什墩", brief:"高密方向 · 热水另核", nearby:false, checked:"2026-12-31", side:"S12 高密方向，去那拉提或库尔德宁", note:"2026-01-09 的高德评价提到去库尔德宁途中停靠，6 月有旅客提到热水。冬季设施另核，车上自带热水。"},
+      {legs:[6,19], kind:"停车休息", name:"木斯服务区(高伊高速高密方向)", url:"https://www.amap.com/place/B0FFHIAO4C", ll:[82.759428,43.589911], supply:"木斯", brief:"07:00–23:45 · 设施另核", nearby:false, checked:"2026-12-31", side:"S12 高密方向，去那拉提", note:"高德列 07:00–23:45。2026 年 4 月与 5 月的评价对开水和卫生间能否使用说法不同。前一处能休息就不必等到这里。"},
+      {legs:[6,19,20], kind:"镇上补油", name:"中国石油伊犁新源那拉提天河加油站", url:"https://www.amap.com/place/B0FFGBAF8G", ll:[83.994889,43.329843], supply:"天河加油站", brief:"07:00–24:00 · 别靠深夜补油", nearby:true, checked:"2026-12-31", side:"那拉提镇音加尔村，按加油站入口导航", note:"高德详情列 07:00–24:00，2026-09-27 的评价说全天。按较短时间规划，别把补油留到深夜。去程和返程的进站道路可能不同。"},
+      {legs:[20], kind:"停车休息", name:"木斯服务区(高伊高速伊宁方向)", url:"https://www.amap.com/place/B0FFHIAO39", ll:[82.758608,43.591361], supply:"木斯", brief:"07:00–23:45 · 伊宁方向", nearby:false, checked:"2026-12-31", side:"S12 伊宁方向，从那拉提回城", note:"高德列 07:00–23:45。2026-10-05 有旅客提到加油，9 月有旅客提醒座位少。冬季油品和营业另问。"},
+      {legs:[20,28], kind:"停车休息", name:"拜什墩服务区(高伊高速伊宁方向)", url:"https://www.amap.com/place/B0FFI8S5YF", ll:[82.091749,43.661109], supply:"拜什墩", brief:"伊宁方向 · 热水另核", nearby:false, checked:"2026-12-31", side:"S12 伊宁方向，回伊宁时看路牌", note:"高德 2026-05-20 的评价提到开水，但冬季没有保证。两侧名称很像，务必核对伊宁方向。"},
       {legs:[6,7,8,19,20,27], kind:"游览换乘", name:"那拉提旅游风景区游客中心", url:"https://www.amap.com/place/B0JD1C6VQO", checked:"2026-12-30", side:"游客中心，非镇上客运站", note:"到此先核冬季开放路段、预约和车辆准入。M19 从天鹅泉来，M06 从伊宁直达，回伊宁用 M20。", source:"https://wlmq.bendibao.com/tour/20261228/69434.shtm"},
       {legs:[6,19,20,7,27], kind:"候选停车", name:"那拉提景区游客中心西停车场", url:"https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%99%AF%E5%8C%BA%E6%B8%B8%E5%AE%A2%E4%B8%AD%E5%BF%83%E8%A5%BF%E5%81%9C%E8%BD%A6%E5%9C%BA", ll:[84.026818,43.317496], nearby:true, checked:"2026-12-31", side:"游客中心附近", note:"高德标为西停车场。先问当日是否接待游客、能否过夜及到检票处怎样走。", fromPin:true, source:"https://wlmq.bendibao.com/tour/20261228/69434.shtm"},
       {legs:[6,19,20,7,27], kind:"门区辨认", name:"那拉提旅游风景区(北门)", url:"https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E6%97%85%E6%B8%B8%E9%A3%8E%E6%99%AF%E5%8C%BA%28%E5%8C%97%E9%97%A8%29", ll:[84.027638,43.321055], nearby:true, checked:"2026-12-31", side:"游客中心北侧", note:"这是地图标注的北门。自驾检票和区间车上车点以当天通知为准，勿直接开往未放行入口。", fromPin:true, source:"https://wlmq.bendibao.com/tour/20261228/69434.shtm"}
@@ -59,7 +71,7 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M06 从<a href="https://www.amap.com/place/B0KUG5TDTT" target="_blank" rel="noopener noreferrer">六星街一带</a>沿 S12 去<a href="https://www.amap.com/place/B0JD1C6VQO" target="_blank" rel="noopener noreferrer">那拉提游客中心</a>，与经天鹅泉的 M03、M19 二选一。M20 经 G218、S12 回伊宁。住宿、停车和还车都要按订单重设终点。</p>
       <ul>
         <li><strong>停车与接驳</strong>　<a href="https://wlmq.bendibao.com/tour/20261228/69434.shtm" target="_blank" rel="noopener noreferrer">冬季公示</a>列明五座、七座优惠，另写“7座以下四驱车”、雪地胎和驾龄满三年。拨 0999-5291888 报核载，问清七座准入、六座收费及包车能否进，按“智游那拉提”实名预约。不能自驾就问指定停车区和凭身份证乘区间车的位置。</li>
-        <li><strong>补给待核</strong>　空中草原与河谷草原分开问末班返程，上车前备水和简餐。回伊宁前查<a href="https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E9%95%87%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">镇上油站</a>及<a href="https://www.amap.com/search?query=S12%20%E9%AB%98%E4%BC%8A%E9%AB%98%E9%80%9F%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">沿途服务区</a>，别把草原站点当作补给点。</li>
+        <li><strong>高速休息</strong>　从伊宁向东，按入口看拜什墩、木斯的高密方向。回程按伊宁方向找，顺序相反。空中草原与河谷草原分开问末班返程，上车前备水和简餐。回伊宁前查<a href="https://www.amap.com/search?query=%E9%82%A3%E6%8B%89%E6%8F%90%E9%95%87%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">镇上油站</a>及<a href="https://www.amap.com/search?query=S12%20%E9%AB%98%E4%BC%8A%E9%AB%98%E9%80%9F%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">沿途服务区</a>，别把草原站点当作补给点。</li>
         <li><strong>调整预案</strong>　<a href="https://www.sina.cn/news/detail/5381765892150657.html" target="_blank" rel="noopener noreferrer">12 月 30 日日报</a>仅代表当天。遇<a href="https://www.sina.cn/news/detail/5371261859398814.html" target="_blank" rel="noopener noreferrer">降雪停运</a>看<a href="https://www.sina.cn/media/2043882691" target="_blank" rel="noopener noreferrer">最新动态</a>，取消草原或雪场。预报转差且道路仍放行，可提前回伊宁，不绕霍城或库尔德宁。</li>
       </ul>`
   },
@@ -81,6 +93,7 @@ window.XJNotes = [
   {
     line: "B", id: "kurd", title: "库尔德宁两晚替代方案", legs: [4, 28], days: "D4–6 备选",
     stops: [
+      {legs:[4,28], kind:"镇上补油", name:"中国石油伊犁巩留莫合加油站", url:"https://www.amap.com/place/B0FFKV66AR", ll:[82.650642,43.284173], supply:"莫合加油站", brief:"08:00–24:00 · 先问油号", nearby:true, checked:"2026-12-31", side:"莫乎尔乡库列村，核进出方向", note:"高德列 08:00–24:00。2026-12-24 有旅客提到近 9 点有人服务。7 月旅客提到 95 号油标注与现场不一致，先确认所需油号。"},
       {legs:[4,28], kind:"游客中心", name:"库尔德宁景区游客中心", url:"https://www.amap.com/place/B0HUMSUA7K", checked:"2026-12-30", side:"库尔德宁替代路线", note:"先问中沟一线当天开放到哪里、七座车能否进入。景区接驳和内部车程另算。", source:"https://www.ctnews.com.cn/dongtai/m/content/2026-12/22/content_195925.html"}
     ],
     intro: "选择云杉林就整段换掉那拉提两晚和滑雪，D6 回伊宁。",
@@ -135,6 +148,8 @@ window.XJNotes = [
   {
     line: "A", id: "turpan", title: "达坂城风区与吐鲁番过夜", legs: [12, 15, 14], days: "D4–5",
     stops: [
+      {legs:[12], kind:"停车休息", name:"盐湖服务区(连霍高速连云港方向)", url:"https://www.amap.com/place/B0FFGP1MDS", ll:[88.174353,43.389078], supply:"盐湖", brief:"去吐鲁番 · 先核风区放行", nearby:false, checked:"2026-12-31", side:"G30 连云港方向，乌市去吐鲁番", note:"2026-09-30 高德评价提到室内休息、热水，5 月有旅客提到快餐。冬季先核开放，自备午餐。遇风区管制在出发地改计划。"},
+      {legs:[14], kind:"停车休息", name:"盐湖服务区(连霍高速霍尔果斯方向)", url:"https://www.amap.com/place/B0FFG85DNC", ll:[88.175331,43.389531], supply:"盐湖", brief:"回乌市 · 只看霍尔果斯方向", nearby:false, checked:"2026-12-31", side:"G30 霍尔果斯方向，吐鲁番回乌市", note:"2026-12-24 有旅客提到停车、洗手间和热水。两边名称相近，先核通行和开放，只用同向入口。"},
       {legs:[12,15], kind:"景点停车", name:"交河故城游客中心停车场", url:"https://www.amap.com/place/B03E30LYIB", checked:"2026-12-30", side:"交河故城游客中心", note:"高德直连坎儿井乐园的 M15 未经过酒店。跨夜先回住处，隔天按酒店地址另查。", source:"https://touch.piao.qunar.com/touch/detail.htm?id=12609"},
       {legs:[14,15], kind:"景点停车", name:"坎儿井乐园停车场", url:"https://www.amap.com/place/B0FFJY1499", checked:"2026-12-30", side:"坎儿井乐园入口", note:"按乐园选票。参观后出发前先核达坂城风区通行情况。", source:"https://touch.piao.qunar.com/touch/detail.htm?id=186772"}
     ],
@@ -142,7 +157,7 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M12 从<a href="https://www.amap.com/place/B03DF016C6" target="_blank" rel="noopener noreferrer">乌市参照点</a>到<a href="https://www.amap.com/place/B03E30LYIB" target="_blank" rel="noopener noreferrer">交河故城游客中心停车场</a>，M14 自<a href="https://www.amap.com/place/B0FFJY1499" target="_blank" rel="noopener noreferrer">坎儿井乐园停车场</a>回城。M15 只连接两处停车场。住高昌区一晚，需另排往返酒店的路。</p>
       <ul>
         <li><strong>停车与接驳</strong>　核对<a href="https://touch.piao.qunar.com/touch/detail.htm?id=12609" target="_blank" rel="noopener noreferrer">交河故城</a>及<a href="https://touch.piao.qunar.com/touch/detail.htm?id=186772" target="_blank" rel="noopener noreferrer">坎儿井乐园</a>的票面名称，避开同名古村、民俗园。交河先问停车后如何到检票口、换乘末班与返回停车区的位置。</li>
-        <li><strong>补给待核</strong>　两地出发前分别补油，先查<a href="https://www.amap.com/search?query=G30%20%E8%BF%9E%E9%9C%8D%E9%AB%98%E9%80%9F%20%E8%BE%BE%E5%9D%82%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">达坂城沿线服务区</a>和<a href="https://www.amap.com/search?query=%E5%90%90%E9%B2%81%E7%95%AA%20%E9%AB%98%E6%98%8C%E5%8C%BA%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">高昌区油站</a>。核好行车方向、餐饮和营业时间再选休息点。</li>
+        <li><strong>盐湖服务区</strong>　去吐鲁番找连云港方向，回乌市找霍尔果斯方向。两地出发前分别补油，先查<a href="https://www.amap.com/search?query=G30%20%E8%BF%9E%E9%9C%8D%E9%AB%98%E9%80%9F%20%E8%BE%BE%E5%9D%82%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">达坂城沿线服务区</a>和<a href="https://www.amap.com/search?query=%E5%90%90%E9%B2%81%E7%95%AA%20%E9%AB%98%E6%98%8C%E5%8C%BA%20%E5%8A%A0%E6%B2%B9%E7%AB%99" target="_blank" rel="noopener noreferrer">高昌区油站</a>。核好行车方向、餐饮和营业时间再选休息点。</li>
         <li><strong>调整预案</strong>　<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202602/f1d03abf9af946cf964d520b2fd6e865.shtml" target="_blank" rel="noopener noreferrer">交通厅往年提示</a>将 G30、G312 达坂城至大河沿列入风区。强风预警或管制时不在两条路间盲目切换。D4 未出发就留乌市，D5 回程受阻就续住吐鲁番并动用 D6。</li>
       </ul>`
   },

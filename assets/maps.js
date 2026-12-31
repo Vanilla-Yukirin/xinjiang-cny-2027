@@ -77,12 +77,25 @@
   }
   // One pointer at a time. A POI is not the nearest road vertex or proof of access.
   const clean=v=>typeof v==='string'?v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'):'';
-  function stopXY(ll) {
-    const frame=window.XJRoadFrames?.[n];
-    if(!frame || !Array.isArray(ll) || ll.length!==2 || !ll.every(Number.isFinite))return null;
-    const [cx,cy,sx,sy]=frame, x=328+(ll[0]-cx)*sx, y=175-(ll[1]-cy)*sy;
-    return x>=10&&x<=646&&y>=10&&y<=340 ? [x.toFixed(2),y.toFixed(2)] : null;
+  let supply=[];
+  const stopXY=ll=>XJFigure.pointXY(n,ll);
+  function drawChoices(){
+    const bar=$('supply-picks');
+    if(!bar)return;
+    bar.hidden=!supply.length;
+    bar.innerHTML=supply.map(o=>{
+      const place=clean(o.supply);
+      if(!o.xy)return links(o.url,place+' · 图外');
+      const at=o.km===null?'另导航':'约 '+o.km+' km';
+      return '<button type="button" data-stop="'+o.url+'" aria-pressed="false">'+place+'<small>'+at+'</small></button>';
+    }).join('');
   }
+  $('supply-picks')?.addEventListener('click',e=>{
+    const target=e.target.closest('[data-stop]');
+    if(!target)return;
+    const b=Array.from($('route-links').querySelectorAll('button[data-supply]')).find(b=>b.dataset.supply===target.dataset.stop);
+    if(b)locateStop(b.getAttribute('aria-pressed')==='true'?null:b,false);
+  });
   function locateStop(button,scroll) {
     $('road-spot')?.remove();
     $('route-links').querySelectorAll('button').forEach(b=>{
@@ -91,6 +104,13 @@
     });
     $('spot-readout').hidden=!button;
     text('spot-readout',button?'紫圈只标当前一处 · '+button.dataset.label:'');
+    for(const b of $('supply-picks')?.querySelectorAll('button')||[]){
+      b.setAttribute('aria-pressed',String(b.dataset.stop===button?.dataset.supply));
+    }
+    const src=button?.dataset.supply&&supply.find(o=>o.url===button.dataset.supply);
+    if(src){
+      $('spot-readout').innerHTML=links(src.url,clean(src.name))+' · '+clean(src.brief);
+    }
     if(!button)return;
     // Scale near the edge of the diagram without moving the original location.
     const [x,y]=button.dataset.xy.split(' ').map(Number);
@@ -109,7 +129,8 @@
     const records=notes.filter(g=>g.line===group.line).flatMap(g=>g.stops||[])
       .filter(o=>Array.isArray(o?.legs)&&o.legs.includes(n)&&clean(o.name).trim()&&point(o));
     const extra=records.filter(o=>!r.href.includes(o.url));
-    const near=extra.filter(o=>o.nearby),enroute=extra.filter(o=>!o.nearby);
+    const index=o=>supply.findIndex(s=>s.url===o.url);
+    const near=extra.filter(o=>o.nearby),enroute=extra.filter(o=>!o.nearby).sort((a,b)=>index(a)-index(b));
     const hints={1:'计划东门进，环湖另算。',2:'计划南门出，先核当天放行。',37:'仅限已在东门外、确认准出且回程放行。',3:'到北停车场，离开时再选下一段。',19:'从北停车场去那拉提游客中心。',25:'从北停车场折返伊宁。',6:'从伊宁直达，不在天鹅泉停靠。',20:'从那拉提返回伊宁。'};
     const next={1:[2,'M02 南门返程'],2:[1,'M01 东门去程'],3:[19,'M19 继续去那拉提'],19:[3,'M03 先到天鹅泉']};
     const onward=next[n];
@@ -119,13 +140,16 @@
     text('show-stops',extra.length?'起终点和 '+extra.length+' 处参考点 ↓':'核对起终点 ↓');
     text('stop-title',pin(n)+' · '+points(n).join(' → '));
     text('stop-hint',(hints[n]||'')+'点地名用高德重查。停车、绕行和换乘另留时间。');
+    if(supply.length)$('stop-hint').append(' 补给点公里数按轨迹比例估算，按路牌核对同向入口。图中棕色虚线指向需另导航的点。营业时间以出发当天为准。');
     function row(o,mark) {
       const xy=!mark&&stopXY(o.ll);
       const label=clean(o.name);
+      const supplyInfo=supply[index(o)];
+      const distance=supplyInfo?.km!=null?' · 沿线约 '+supplyInfo.km+' 公里':'';
       const checked=/^\d{4}-\d\d-\d\d$/.test(o.checked||'')?' · '+o.checked+' 查图':'';
       const source=/^https:\/\/[a-z0-9.-]+\/[^\s"<>\\]*$/i.test(o.source||'')?'　'+links(o.source,'依据'):'';
-      const marker=mark?'<b>'+mark+'</b>':xy?'<button type="button" data-xy="'+xy.join(' ')+'" data-label="'+label+'" aria-label="切换图上标记 · '+label+'" aria-pressed="false">定位</button>':'<small>见高德</small>';
-      return '<div class="stop-row'+(mark==='终点'?' stop-end':'')+'">'+marker+'<div><strong>'+links(o.url,label)+'</strong><small>'+clean(o.kind||'沿途')+' · '+clean(o.side||'路侧和入口待核')+checked+(o.fromPin?' · 按名称重搜':'')+'</small></div>'+
+      const marker=mark?'<b>'+mark+'</b>':xy?'<button type="button" '+(supplyInfo?'data-supply="'+supplyInfo.url+'" ':'')+'data-xy="'+xy.join(' ')+'" data-label="'+label+'" aria-label="切换图上标记 · '+label+'" aria-pressed="false">定位</button>':'<small>见高德</small>';
+      return '<div class="stop-row'+(mark==='终点'?' stop-end':'')+'">'+marker+'<div><strong>'+links(o.url,label)+'</strong><small>'+clean(o.kind||'沿途')+distance+' · '+clean(o.side||'路侧和入口待核')+checked+(o.fromPin?' · 按名称重搜':'')+'</small></div>'+
         '<div>'+clean(o.note||'临行核实开放和通行条件。')+source+'</div></div>';
     }
     const edge=j=>{
@@ -152,7 +176,10 @@
   });
 
   function graph(){
-    const {map,levels,colors,label}=XJFigure.draw(n);
+    const drawing=XJFigure.draw(n);
+    const {map,levels,colors,label}=drawing;
+    supply=drawing.supply;
+    drawChoices();
     $('road-graphic').innerHTML=map;
     $('ground-legend').innerHTML='低处 '+levels[0]+' m 以下 '+colors.map(c=>'<i style="background:'+c+'"></i>').join('')+' '+levels.at(-1)+' m 以上';
     minimum=Math.min(...r.height);
