@@ -68,7 +68,7 @@
     $('gate-closure').textContent='本次不按原计划环湖，D3 赛湖单日包车和湖内自驾费暂停计入。原金额保留。';
     $('branch-note').hidden=!hasLake;
     $('branch-note').textContent = east ?
-      '东门过夜后，D3 若另包车，原租车会留在东门，没人把车开回伊宁。本组不另配司机，仅比较全程自驾和全程包车。此前单日包车的金额保留，暂不计入。' :
+      'D2 住东门时，D3 若另包车，原租车会留在东门无人开回伊宁，因此只比较全程自驾和全程包车（此前填过的单日包车金额保留，暂不计入）。' :
       'D3 可另询伊宁往返的单日包车。原租车当天留在伊宁，先确认停车地点、费用和取回时间。';
   }
 
@@ -271,9 +271,9 @@
         const shortest=sun.liteMargin<=0;
         const late=-(shortest?sun.liteMargin:sun.margin);
         notes.push('按冬季车程上限，'+(sun.start===sun.rise?'等到日出 ':'')+hmDay(sun.start)+' 出发，'+(shortest?'即使少停':'照此停留')+
-          (late?'仍比本团 '+hmDay(d.lake.outBy)+' 出园目标晚 '+late+' 分钟。':'出园已无机动时间。'));
+          (late?'仍比 '+hmDay(d.lake.outBy)+' 出园目标晚 '+late+' 分钟。':'出园已无机动时间。'));
       }
-      if(d.nt?.margin<=0)notes.push('预计 '+hmDay(d.nt.back)+' 回游客中心，本团 17:30 前返程已无余量。');
+      if(d.nt?.margin<=0)notes.push('预计 '+hmDay(d.nt.back)+' 回游客中心，距 17:30 返程提醒线已无余量。');
       if(notes.length)warnings.push('D'+n+' '+notes.join(''));
     }
     return warnings.length?'这些时段仅供询价。'+warnings.join('')+'请另报白天能走完的缩线方案，说明道路管制时如何改线或取消。':'';
@@ -333,7 +333,7 @@
     const issue=carIssue(state.kind);
     const unavailable = !!issue || (!oneDay && duration() === null);
     $('copy-letter').disabled = unavailable;
-    $('copy-status').textContent = unavailable ? issue || '请先补全取还车时刻。' : '仅复制，请自行核对后发送。';
+    $('copy-status').textContent = unavailable ? issue || '请先补全取还车时刻。' : '复制后可直接发给车行或包车司导询价。';
     const location = plan.lines[plan.line];
     const head = self ? '五人含司机，在'+location+'市区同店租还一辆车，按一人驾驶计划。' :
       '五名乘客，想包一辆带司机的车，共六人。请提供有资质的承运方、车辆及司机信息。';

@@ -296,7 +296,7 @@
     <textarea id="letter" rows="9" readonly aria-label="可复制的询价稿"></textarea>
     <div class="action">
       <button class="btn primary" type="button" id="copy-letter">复制询价稿</button>
-      <span id="copy-status" role="status" class="muted">仅复制，请自行核对后发送。</span>
+      <span id="copy-status" role="status" class="muted">复制后可直接发给车行或包车司导询价。</span>
     </div>
   </section>
 
@@ -312,7 +312,7 @@
     <p id="offer-window" class="note"></p>
     <details class="offer-method" id="car-sites">
       <summary>机场取车还是市区取车？查神州停车场和营业时段<span id="car-site-alert"></span></summary>
-      <p>询价稿默认市区同店，上面携程样本是机场交接。下面为神州官网 2026/12/31 所列网点，只核到常规时间和位置。春节排班、取还手续和车型另问各店。<strong>不要按神州的位置去找其他公司的车。</strong></p>
+      <p>询价稿默认市区同店，上方携程样本按机场交接。以下为神州官网 2026/12/31 所列网点与常规营业时间，春节排班和车型需另问门店；若订其他车行，请以该车行约定的交接车位为准。</p>
       <div data-car-sites="A" hidden>
         <p data-open="00:00" data-close="24:00"><a href="https://service.zuche.com/dept/detail.do?deptId=105555" target="_blank" rel="noopener noreferrer" data-topic="租车包车" data-route="A" data-date="2026-12-31">乌鲁木齐天山国际机场北航站楼服务点</a> · 00:00–24:00<br>P1 停车楼 6 层，E 区取车、D 区还车。<strong></strong></p>
         <p data-open="10:30" data-close="20:00"><a href="https://service.zuche.com/dept/detail.do?deptId=81657" target="_blank" rel="noopener noreferrer" data-topic="租车包车" data-route="A" data-date="2026-12-31">明园新时代大酒店自助点</a> · 10:30–20:00<br>友好北路 739 号酒店停车场。<strong></strong></p>
@@ -361,7 +361,7 @@
         <h2 id="charter-heading">五人加司机，包车多少钱？</h2></div>
       <a href="#plan-switch" id="hire-dates">换路线与出发日</a>
     </div>
-    <p>用<a id="hire-days" href="days.html">当前行程</a>的每日接送时间和已量里程，计算一辆车的基础价与超额，五人平摊。平台尚未确认逐站路线、四驱、雪地胎、行李和景区准入。试算不会改动你的正式报价。</p>
+    <p>按<a id="hire-days" href="days.html">当前行程</a>的每日接送时段和已量里程，试算一辆车的基础价与超时超公里费（五人平摊）；逐站路线、四驱雪地胎、行李空间和景区准入需下单前与司导确认。</p>
     <p class="warn" id="hire-daylight" hidden></p>
     <div id="hire-short" hidden>
       <h3 id="hire-mode">只包赛湖当天</h3>
@@ -418,7 +418,7 @@
       <p class="muted">油费 = 公里数 × 百公里油耗 × 单价 ÷ 100。这里只做试算，不改询价路线或车行报价。若包车已含油费，不要再计入。<span id="fuel-extra"></span></p>
     </details>
     <div id="quotes" class="quote-grid"></div>
-    <p class="muted">仅在本浏览器按路线、出发日分别记录金额、选项和核对进度。变更车型、时段或 B 线走法后，保留手填金额，原报价需复核才能用于预算。此处不填写车牌、订单或个人资料。</p>
+    <p class="muted">金额、选项和核对进度保存在当前浏览器（按路线和出发日分开记录）。变更车型、时段或 B 线走法后，原手填金额会保留，确认按新条件复核后即可计入预算。</p>
   </section>
 
   <section class="panel" id="compare" aria-labelledby="compare-title">
