@@ -26,12 +26,12 @@
 | 比较用车 | [选车、试装和分摊](rental.html) · [租车实价与门店](car-prices.html) · [当地包车](charter.html) |
 | 安排住宿 | [六晚分房](hotels.html) · [查酒店与房价](hotel-prices.html) · [留房和接送机](hotel-transfer.html) |
 | 确定餐饮和开销 | [每日用餐和备餐](food.html) · [按地找餐馆](eats.html) · [五人账本](budget.html) · [三线比较](compare.html) |
-| 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [行李](packing.html) · [分工清单](checklist.html) · [封路与应急电话](detour.html) |
+| 行前准备 | [穿搭作息](winter.html) · [历史气温](weather.html) · [箱包与装车](packing.html) · [采购与打包](supplies.html) · [分工清单](checklist.html) · [封路与应急电话](detour.html) |
 | 回看原始材料 | [小红书与评论](stories.html) · [来源](sources.html) · [元旦原案](original.html) · [逐项审阅](review.html) · [12 月 31 日合订版](book.html) |
 
 ## 三条线只选一条
 
-[五人行李表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/packing.html) · [自驾和包车比价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html) · [核座位与试放行李](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html#luggage)　同一浏览器、同一站点、同一路线与日期可以联动。试算与勾选进度保存在当前浏览器本地。解压后离线使用时，浏览器可能将不同本地页面的存储隔离。
+[箱包与装车](https://vanilla-yukirin.github.io/xinjiang-cny-2027/packing.html) · [采购与打包](https://vanilla-yukirin.github.io/xinjiang-cny-2027/supplies.html) · [自驾和包车比价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html) · [核座位与试放行李](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html#luggage)　同一浏览器、同一站点、同一路线与日期可以联动。试算与勾选进度保存在当前浏览器本地。解压后离线使用时，浏览器可能将不同本地页面的存储隔离。
 
 | 先想清楚最想玩什么 | 七天怎么排 | 主要取舍 |
 |---|---|---|

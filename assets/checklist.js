@@ -68,7 +68,7 @@
     rail:['12306 预售期','https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0'],
     railTime:['车站起售时间','https://www.12306.cn/index/view/infos/sale_time.html'],
     flight:['核对机票','flights.html'],hotel:['住宿询价','hotels.html'],rental:['用车比价','rental.html'],
-    pack:['打包行李','packing.html'],budget:['五人预算','budget.html'],plan:['七日安排','days.html'],
+    pack:['箱包与装车','packing.html'],supplies:['采购与打包','supplies.html'],budget:['五人预算','budget.html'],plan:['七日安排','days.html'],
     road:['路况网','http://cxfw.jtyst.xinjiang.gov.cn/'],weather:['新疆天气','https://www.weather.com.cn/xinjiang/'],
     risk:['冬季提示','https://www.yining.gov.cn/yining/wtjjgzf/202601/6483289efc7e4de1a969878c5c7da9c6.shtml'],
     rent:['租车提醒','https://scjgj.xinjiang.gov.cn/xjaic/tzgg/202408/b2891d9a2c0f405388845f90152fee4d.shtml'],
@@ -413,8 +413,8 @@
     }
     const last=stage('eve',-1,'出发前一天');
     if(route.ili&&!route.cancel) last('sayram-'+mode,4,'查 '+date(2)+' 赛湖车辆名额',date(-1)+' 是 D3 入园前三天。用“赛里木湖旅游”或同程核实车辆预约、车型、人数和车牌。车辆名额只在预约日有效，没约到先问区间车。若调换行程须先确认改约。',['lake']);
-    last('pack',0,'各自确认随身证件和行李','本人核对证件、行李尺寸和重量、保暖装备、个人用品及保险。把电子客票、保单和紧急联络方式离线存好在手机里。');
-    last('offline',5,'保存离线路书和联络方式','提前下载沿线路线和地图。把车行、保险、酒店、航司联系方式私下存好，带好水、干粮和充电设备。确认全员可查看这份清单。',['pack','plan']);
+    last('pack',0,'各自确认随身证件和行李','本人核对证件、行李尺寸和重量、保暖装备、个人用品及保险。把电子客票、保单和紧急联络方式离线存好在手机里。',['pack','supplies']);
+    last('offline',5,'保存离线路书和联络方式','提前下载沿线路线和地图。把车行、保险、酒店、航司联系方式私下存好，带好水、干粮和充电设备。确认全员可查看这份清单。',['supplies','plan']);
     const landing=stage('d1',0,'D1 · 各自落地');
     landing('land',1,'核对航班变化和接机点','落地后各自报平安。先到者直接进城，延误可能跨午夜时及时联系酒店留房，不在机场干等。',['flight']);
     landing('ready',2,'确认次日用车和装备','逐项确认次日门店或接送点、营业时间、车型和装备。留足休息时间，再决定何时出发。',['rental']);
@@ -672,8 +672,13 @@
         ${s.items.map(t=>t.owner?personRow(t):memberRow(t)).join('')}
       </article>`).join('');
     for(const a of document.querySelectorAll('header nav a,#check-steps a')){
-      const file=a.getAttribute('href').split('?')[0];
-      if(/^(days|packing|rental|hotels|flights|budget|food)\.html$/.test(file)) a.setAttribute('href',file+'?line='+XJ.line+'&date='+XJ.date);
+      const file=a.getAttribute('href').split(/[?#]/)[0];
+      if(!/^(days|packing|supplies|rental|hotels|flights|budget|food|maps|sayram|nalati)\.html$/.test(file))continue;
+      const target=new URL(a.href);
+      const route=/^(sayram|nalati)\./.test(file)?'B':XJ.line;
+      target.searchParams.set('line',route);
+      target.searchParams.set('date',file==='flights.html'?'0'+XJ.date:XJ.date);
+      a.setAttribute('href',file+target.search+target.hash);
     }
     $('check-vehicle').value=mode;
     quotes();

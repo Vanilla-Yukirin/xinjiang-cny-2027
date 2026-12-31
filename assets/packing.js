@@ -1,6 +1,31 @@
 (() => {
   'use strict';
   const plan=window.XJ, $=id=>document.getElementById(id);
+  const supplies=document.body.dataset.packView==='supplies';
+  $('pack-offline').hidden=location.protocol!=='file:';
+  let memoryOnly=false;
+  const peer=()=>supplies?'packing.html':'supplies.html';
+  const peerUrl=(hash,who)=>peer()+'?line='+plan.line+'&date='+plan.date+(who!=null?'&person='+who:'')+hash;
+  const targetPerson=new URLSearchParams(location.search).get('person');
+  const legacy=new Set(['#checklist','#checks-title','#progress-badge','#progress-list','#owners','#owner-title','#owner-stats',
+    '#progress','#items','#add-item','#item-name','#print-checks']);
+  function oldLink(){
+    if(supplies||!legacy.has(location.hash))return;
+    const hash=location.hash;
+    const target=peerUrl(hash,/^[0-5]$/.test(targetPerson)?targetPerson:null);
+    $('legacy-link').href=target;
+    if(memoryOnly){
+      $('pack-status').textContent='请先下载完整备份，切页后本次未保存的修改可能丢失。';
+      $('pack-status').className='warn';
+      $('storage-help').scrollIntoView();
+      return;
+    }
+    location.replace(target);
+  }
+  if(!supplies){
+    window.addEventListener('hashchange',oldLink);
+    if(legacy.has(location.hash)){oldLink();return;}
+  }
   const names={hard:'硬箱',soft:'可压缩软包',ski:'雪具包',cabin:'机舱随身包'};
   const seats={'232':'七座 2+3+2','223':'七座 2+2+3','222':'六座 2+2+2'};
   const actions={pending:'待核',owned:'已有',buy:'待买',bought:'已买',skip:'不带'};
@@ -23,7 +48,7 @@
   const size=r=>[r.l,r.w,r.h].map(v=>v===null?'待量':fmt(v)).join(' × ')+' cm';
   const litres=r=>r.l*r.w*r.h*r.qty/1000;
   const selectedBags=i=>state.bags.filter(r=>r.person===i);
-  const pendingItem=(name,custom=false)=>({name,custom,status:'pending',packed:false,owner:0});
+  const pendingItem=(name,custom=false)=>({name,custom,status:'pending',owner:0,packed:false});
   let state,lastSnapshot,active=1,owner=1,pendingBackup=null,fileToken=0;
   function emptyState(){
     return {
@@ -86,10 +111,12 @@
   function save(){
     const data=payload();
     const stored=plan.write('packing',data);
+    if(!stored)memoryOnly=true;
     lastSnapshot=JSON.stringify(data);
-    $('pack-status').textContent=stored?'已保存到本机。修改件数或增减箱包后，请重新确认本人的件数。':'当前页可继续填写。浏览器未允许保存，离开前请下载本方案备份。';
+    $('pack-status').textContent=stored?(supplies?'已保存到本机。装好公用品后，请实际携带人重新称重。':
+      '已保存到本机。修改件数或增减箱包后，请重新确认本人的件数。'):'当前页可继续填写。浏览器未允许保存，离开前请下载本方案备份。';
     $('pack-status').className=stored?'muted':'warn';
-    if(pendingBackup)clearBackup();
+    clearBackup();
   }
   const piecesText=t=>t.pieces+' 件'+(t.unknownQtyRows?'，另有 '+t.unknownQtyRows+' 行件数待填':'');
   const kgText=t=>t.weightPieces?fmt(t.kg)+' kg':'待称';
@@ -107,7 +134,13 @@
     }).join('');
     $('bag-rows').innerHTML=rows||'<div class="empty">还没登记行李。按上面的类别添加，或确认这位旅客没有行李。</div>';
   }
+  function personLink(){
+    const i=supplies?owner:active;
+    $('peer-person').href=peerUrl(supplies?'#bags':'#checklist',i||null);
+    $('peer-person').textContent=supplies?(i?'核对'+person(i)+'的箱包重量 →':'核对五人箱包和公用品重量 →'):'看'+person(i)+'的采购与打包清单 →';
+  }
   function updateBags(){
+    personLink();
     const t=summary();
     const metrics=[['列齐件数',t.confirmedPeople+' / 5 人'],['已录件数',t.pieces+' 件'],['已量 '+t.dimensionPieces+' 件',t.complete&&!t.pieces?'0 L':volumeText(t)],['已称 '+t.weightPieces+' 件',t.weightComplete&&!t.pieces?'0 kg':kgText(t)]];
     $('totals').innerHTML=metrics.map(([key,v])=>'<div>'+key+'<strong>'+v+'</strong></div>').join('');
@@ -169,6 +202,7 @@
     }).join('');
   }
   function contextual(){
+    if(supplies)return;
     const rental=plan.read('rental');
     const layout=typeof rental?.layout==='string'&&own(seats,rental.layout)?rental.layout:'232';
     document.querySelectorAll('[data-layout]').forEach(row=>row.classList.toggle('selected',row.dataset.layout===layout));
@@ -251,8 +285,22 @@
     }).join('');
     updateChecks();
   }
+  function shopping(){
+    const publicItems=checklist(0).filter(item=>item.status!=='skip');
+    const unassigned=publicItems.filter(item=>!item.owner).map(item=>item.name);
+    const buy=owners.flatMap(i=>checklist(i).filter(item=>item.status==='buy').map(item=>
+      person(i)+(i?'':item.owner?' · '+person(item.owner):' · 待认领')+'　'+item.name));
+    const rows=(items,empty)=>items.length?'<ul>'+items.map(s=>'<li>'+safeText(s)+'</li>').join('')+'</ul>':'<p class="muted">'+empty+'</p>';
+    $('shopping-summary').textContent='待买 '+buy.length+' 项 · 公用品待认领 '+unassigned.length+' 项';
+    $('shopping-list').innerHTML=rows(buy,'暂未标记待买物品。');
+    $('unclaimed').innerHTML=rows(unassigned,'没有待认领的公用品。');
+    const mine=owner?publicItems.filter(item=>item.owner===owner):[];
+    $('carried').hidden=!mine.length;
+    $('carried').textContent=mine.length?'另负责公用品　'+mine.map(item=>item.name+(item.packed?'（已装）':'')).join('、')+'。请在「公用」里勾选。':'';
+  }
   function updateChecks(){
-    drawRail();
+    personLink();
+    shopping();
     const mine=progress(checklist(owner));
     const all=progress(state.checks.flat());
     $('progress-badge').textContent='待买 '+all.buy+' 项 · 已装 '+all.packed+' / '+all.all;
@@ -271,7 +319,11 @@
       row.classList.toggle('skipped',item.status==='skip');
       row.classList.toggle('done',item.packed);
       row.querySelector('[data-change="status"]').value=item.status;
-      if(owner===0)row.querySelector('[data-change="owner"]').disabled=item.status==='skip';
+      if(owner===0){
+        const assigned=row.querySelector('[data-change="owner"]');
+        assigned.value=item.owner;
+        assigned.disabled=item.status==='skip';
+      }
       box.checked=item.packed;
       box.disabled=item.status==='buy'||item.status==='skip'||(owner===0&&!item.owner);
     });
@@ -298,22 +350,29 @@
     $('restore').disabled=true;
     $('backup-msg').textContent='';
   }
+  const bagEditor=rows=>JSON.stringify(rows.flatMap((r,i)=>r.person===active?[[i,r]]:[]));
   function showPlan(previous){
     $('scope').textContent=scope();
-    if(!previous)$('item-name').value='';
-    // The row index is part of each input. Keep an untouched traveller's editor and its focus.
-    const editor=rows=>JSON.stringify(rows.flatMap((r,i)=>r.person===active?[[i,r]]:[]));
-    if(!previous||editor(previous.bags)!==editor(state.bags))drawInputs();
-    updateBags();
-    if(!previous||JSON.stringify(previous.checks[owners.indexOf(owner)])!==JSON.stringify(checklist(owner)))drawChecks();
-    else updateChecks();
-    contextual();
+    document.querySelectorAll('[data-peer]').forEach(a=>{a.href=peerUrl(a.hash);});
+    if(supplies){
+      if(!previous){$('item-name').value='';$('item-name').setCustomValidity('');}
+      if(!previous||JSON.stringify(previous.checks[owners.indexOf(owner)])!==JSON.stringify(checklist(owner)))drawChecks();
+      else updateChecks();
+    }else{
+      // A change to supplies updates rail notes without replacing a traveller's inputs.
+      if(!previous||bagEditor(previous.bags)!==bagEditor(state.bags))drawInputs();
+      updateBags();
+      contextual();
+    }
   }
   function load(keep=false){
     const raw=plan.read('packing'), snapshot=JSON.stringify(raw);
     if(keep===true&&snapshot===lastSnapshot){contextual();return;}
     const previous=keep===true?state:null;
-    if(!previous)active=owner=1;
+    if(!previous){
+      active=/^[1-5]$/.test(targetPerson)?+targetPerson:1;
+      owner=targetPerson==='0'?0:active;
+    }
     lastSnapshot=snapshot;
     clearBackup();
     state=normalize(raw);
@@ -324,104 +383,148 @@
     $('pack-status').textContent=malformed?'此方案的本机清单格式无法读取。未载入旧数据，改动后将以当前清单保存。':
       raw?'已读取本方案上次填写的行李与清单。':'首次填写后自动保存在本机，六种路线和日期组合分开记录。';
   }
-  $('people').addEventListener('click',e=>{
-    const b=e.target.closest('[data-person]');
-    if(!b)return;
-    active=+b.dataset.person;
-    drawInputs();updateBags();
-    $('people').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-  });
-  $('add-bag').addEventListener('click',e=>{
-    const kind=e.target.closest('[data-kind]')?.dataset.kind;
-    if(!own(names,kind))return;
-    if(state.bags.length>=150){$('pack-status').textContent='已达 150 行，请先合并规格相同的箱包。';return}
-    state.bags.push({person:active,kind,qty:1,l:null,w:null,h:null,kg:null});
-    state.ready[active-1]=false;
-    drawInputs();updateBags();save();
-    $('bag-rows').querySelector('[data-row="'+(state.bags.length-1)+'"] input[data-field="l"]').focus({preventScroll:true});
-  });
-  $('bag-rows').addEventListener('click',e=>{
-    const b=e.target.closest('[data-remove]');
-    if(!b)return;
-    state.bags.splice(+b.dataset.remove,1);
-    state.ready[active-1]=false;
-    drawInputs();updateBags();save();
-  });
-  function editBag(e){
-    const el=e.target,k=el.dataset.field;
-    if(!k)return;
-    const row=state.bags[+el.closest('[data-row]').dataset.row];
-    const original=row[k];
-    if(k==='kind'&&own(names,el.value))row.kind=el.value;
-    else if(own(labels,k)){
-      const v=el.valueAsNumber;
-      const next=el.validity.valid&&validNumber(k,v)?v:null;
-      if(k==='qty'&&row.qty!==next)state.ready[active-1]=false;
-      row[k]=next;
-    }else return;
-    updateBags();
-    if(row[k]!==original)save();
+  // Both editors own different parts of the same v1 backup. A storage event
+  // can arrive after a local edit, so refresh before acting on a row index.
+  function syncBefore(same){
+    if(JSON.stringify(plan.read('packing'))===lastSnapshot)return true;
+    const before=state;
+    load(true);
+    if(!same||same(before))return true;
+    $('pack-status').className='warn';
+    $('pack-status').textContent='另一页已改动这条记录，本次没有覆盖。请按最新内容重新操作。';
+    return false;
   }
-  $('bag-rows').addEventListener('input',editBag);
-  $('bag-rows').addEventListener('change',editBag);
-  $('ready').addEventListener('change',()=>{
-    state.ready[active-1]=$('ready').checked&&!$('ready').disabled;
-    updateBags();save();
-  });
-  $('copy-load').addEventListener('click',async()=>{
-    const text=loadText(),box=$('load-copy');
-    const ok=await plan.copy(text,box);
-    if(text!==loadText()){box.hidden=true;return}
-    $('copy-msg').textContent=ok?'已复制装车需求，可直接发给车行核对。':'已选中下方内容，请手动复制。';
-  });
-  $('owners').addEventListener('click',e=>{
-    const b=e.target.closest('[data-owner]');
-    if(!b)return;
-    owner=+b.dataset.owner;
-    $('item-name').value='';
-    $('item-name').setCustomValidity('');
-    drawChecks();
-    $('owners').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-  });
-  $('items').addEventListener('change',e=>{
-    const el=e.target;
-    const item=checklist(owner)[+el.closest('[data-item]').dataset.item];
-    if(el.dataset.change==='status'){
-      item.status=el.value;
-      if(!isReady(item.status))item.packed=false;
-      if(item.status==='skip')item.owner=0;
-    }else if(el.dataset.change==='owner'){
-      item.owner=+el.value;
-      item.packed=false;
-    }else if(el.dataset.change==='packed'){
-      if(el.checked&&item.status==='pending')item.status='owned';
-      item.packed=el.checked&&isReady(item.status)&&(owner!==0||item.owner!==0);
+  const sameBags=before=>bagEditor(before.bags)===bagEditor(state.bags)&&before.ready[active-1]===state.ready[active-1];
+  const sameItem=index=>before=>{
+    const old=before.checks[owners.indexOf(owner)],next=checklist(owner);
+    return !!old[index]&&(!old[index].custom||old.length===next.length)&&JSON.stringify(old[index])===JSON.stringify(next[index]);
+  };
+  function bindBags(){
+    $('people').addEventListener('click',e=>{
+      const b=e.target.closest('[data-person]');
+      if(!b)return;
+      active=+b.dataset.person;
+      drawInputs();updateBags();
+      $('people').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    });
+    $('add-bag').addEventListener('click',e=>{
+      const kind=e.target.closest('[data-kind]')?.dataset.kind;
+      if(!own(names,kind))return;
+      syncBefore();
+      if(state.bags.length>=150){$('pack-status').textContent='已达 150 行，请先合并规格相同的箱包。';return}
+      state.bags.push({person:active,kind,qty:1,l:null,w:null,h:null,kg:null});
+      state.ready[active-1]=false;
+      drawInputs();updateBags();save();
+      $('bag-rows').querySelector('[data-row="'+(state.bags.length-1)+'"] input[data-field="l"]').focus({preventScroll:true});
+    });
+    $('bag-rows').addEventListener('click',e=>{
+      const b=e.target.closest('[data-remove]');
+      if(!b)return;
+      if(!syncBefore(sameBags))return;
+      state.bags.splice(+b.dataset.remove,1);
+      state.ready[active-1]=false;
+      drawInputs();updateBags();save();
+    });
+    function editBag(e){
+      const el=e.target,k=el.dataset.field;
+      if(!k||!syncBefore(sameBags))return;
+      const row=state.bags[+el.closest('[data-row]').dataset.row];
+      const original=row[k];
+      if(k==='kind'&&own(names,el.value))row.kind=el.value;
+      else if(own(labels,k)){
+        const v=el.valueAsNumber;
+        const next=el.validity.valid&&validNumber(k,v)?v:null;
+        if(k==='qty'&&row.qty!==next)state.ready[active-1]=false;
+        row[k]=next;
+      }else return;
+      updateBags();
+      if(row[k]!==original)save();
     }
-    updateChecks();save();
-  });
-  $('add-item').addEventListener('submit',e=>{
-    e.preventDefault();
-    const name=$('item-name').value.trim();
-    const items=checklist(owner);
-    if(!name||name.length>32||items.length>=100){
-      $('item-name').setCustomValidity(items.length>=100?'这份清单最多 100 项。':'请填写 1–32 字的物品名。');
-      $('item-name').reportValidity();
-      return;
+    $('bag-rows').addEventListener('input',editBag);
+    $('bag-rows').addEventListener('change',editBag);
+    $('ready').addEventListener('change',()=>{
+      const ready=$('ready').checked&&!$('ready').disabled;
+      if(!syncBefore(sameBags)||state.ready[active-1]===ready)return;
+      state.ready[active-1]=ready;
+      updateBags();save();
+    });
+    $('copy-load').addEventListener('click',async()=>{
+      syncBefore();
+      const text=loadText(),box=$('load-copy');
+      const ok=await plan.copy(text,box);
+      if(text!==loadText()){box.hidden=true;return}
+      $('copy-msg').textContent=ok?'已复制装车需求，可直接发给车行核对。':'已选中下方内容，请手动复制。';
+    });
+    const rail=$('rail-check');
+    const showRail=()=>{if(location.hash==='#rail-bags')rail.open=true};
+    showRail();
+    window.addEventListener('hashchange',showRail);
+    let foldAfterPrint=false;
+    window.addEventListener('beforeprint',()=>{if(!rail.open){foldAfterPrint=true;rail.open=true}});
+    window.addEventListener('afterprint',()=>{if(foldAfterPrint){rail.open=false;foldAfterPrint=false}});
+  }
+  function bindSupplies(){
+    function reveal(){
+      if(location.hash==='#shopping')$('shopping').open=true;
+      if(location.hash==='#print-checks')$('checklist').scrollIntoView();
     }
-    items.push(pendingItem(name,true));
-    $('item-name').value='';
-    drawChecks();save();
-  });
-  $('item-name').addEventListener('input',()=>$('item-name').setCustomValidity(''));
-  $('items').addEventListener('click',e=>{
-    const b=e.target.closest('[data-remove-item]');
-    if(!b)return;
-    const i=+b.dataset.removeItem;
-    if(!checklist(owner)[i]?.custom)return;
-    checklist(owner).splice(i,1);
-    drawChecks();save();
-  });
+    reveal();
+    window.addEventListener('hashchange',reveal);
+    $('owners').addEventListener('click',e=>{
+      const b=e.target.closest('[data-owner]');
+      if(!b||owner===+b.dataset.owner)return;
+      owner=+b.dataset.owner;
+      $('item-name').value='';
+      $('item-name').setCustomValidity('');
+      drawChecks();
+      $('owners').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    });
+    $('items').addEventListener('change',e=>{
+      const el=e.target,{value,checked}=el;
+      const index=+el.closest('[data-item]').dataset.item;
+      if(!syncBefore(sameItem(index)))return;
+      const item=checklist(owner)[index],before=JSON.stringify(item);
+      if(el.dataset.change==='status'){
+        item.status=value;
+        if(!isReady(item.status))item.packed=false;
+        if(item.status==='skip')item.owner=0;
+      }else if(el.dataset.change==='owner'){
+        item.owner=+value;
+        item.packed=false;
+      }else if(el.dataset.change==='packed'){
+        if(checked&&item.status==='pending')item.status='owned';
+        item.packed=checked&&isReady(item.status)&&(owner!==0||item.owner!==0);
+      }
+      updateChecks();
+      if(JSON.stringify(item)!==before)save();
+    });
+    $('add-item').addEventListener('submit',e=>{
+      e.preventDefault();
+      syncBefore();
+      const name=$('item-name').value.trim();
+      const items=checklist(owner);
+      if(!name||name.length>32||items.length>=100){
+        $('item-name').setCustomValidity(items.length>=100?'这份清单最多 100 项。':'请填写 1–32 字的物品名。');
+        $('item-name').reportValidity();
+        return;
+      }
+      items.push(pendingItem(name,true));
+      $('item-name').value='';
+      drawChecks();save();
+    });
+    $('item-name').addEventListener('input',()=>$('item-name').setCustomValidity(''));
+    $('items').addEventListener('click',e=>{
+      const b=e.target.closest('[data-remove-item]');
+      if(!b)return;
+      const i=+b.dataset.removeItem;
+      if(!syncBefore(sameItem(i))||!checklist(owner)[i]?.custom)return;
+      checklist(owner).splice(i,1);
+      drawChecks();save();
+    });
+  }
+  if(supplies)bindSupplies();else bindBags();
   $('download').addEventListener('click',()=>{
+    syncBefore();
     const backup={type:'xinjiang-packing',line:plan.line,date:plan.date,data:payload()};
     const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
     const a=document.createElement('a');
@@ -430,10 +533,11 @@
     setTimeout(()=>URL.revokeObjectURL(url),5000);
   });
   $('restore-file').addEventListener('change',async()=>{
+    const file=$('restore-file').files[0];
+    syncBefore();
     const token=++fileToken;
     pendingBackup=null;
     $('restore').disabled=true;
-    const file=$('restore-file').files[0];
     $('backup-msg').textContent='';
     if(!file)return;
     try{
@@ -447,23 +551,21 @@
       pendingBackup=normalize(backup.data);
       if(!pendingBackup)throw Error();
       $('restore').disabled=false;
-      $('backup-msg').textContent='已读取 '+scope()+' 的备份，含 '+pendingBackup.bags.length+' 行箱包。点击替换后会覆盖本方案的行李和打包清单。';
+      $('backup-msg').textContent='已读取 '+scope()+' 的备份，含 '+pendingBackup.bags.length+' 行箱包和 '+pendingBackup.checks.flat().length+' 项物品。替换后会覆盖两页的全部记录。';
     }catch{
-      if(token===fileToken)$('backup-msg').textContent='无法读取，请选用本页下载的有效 JSON 备份（不超过 1 MB）。';
+      if(token===fileToken)$('backup-msg').textContent='无法读取，请选择箱包或打包页下载的有效 JSON 备份（不超过 1 MB）。';
     }
   });
   $('restore').addEventListener('click',()=>{
     if(!pendingBackup)return;
+    if(!syncBefore(()=>false)){
+      $('backup-msg').textContent='本方案刚在另一页更新，已取消替换。若仍要覆盖两页，请重新选择备份。';
+      return;
+    }
     state=pendingBackup;clearBackup();showPlan();save();
     $('backup-msg').textContent='已恢复本方案的行李和打包清单。';
   });
-  const rail=$('rail-check');
-  const showRail=()=>{if(location.hash==='#rail-bags')rail.open=true};
-  showRail();
-  window.addEventListener('hashchange',showRail);
-  let foldAfterPrint=false;
-  window.addEventListener('beforeprint',()=>{if(!rail.open){foldAfterPrint=true;rail.open=true}});
-  window.addEventListener('afterprint',()=>{if(foldAfterPrint){rail.open=false;foldAfterPrint=false}});
+  window.addEventListener('beforeprint',()=>load(true));
   $('print').addEventListener('click',()=>window.print());
   window.addEventListener('planchange',load);
   // A suspended tab can miss storage events. Always read the current group, never replay a stale event value.

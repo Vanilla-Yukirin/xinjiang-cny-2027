@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五人采购与打包 · 新疆冬日路书</title>
+<meta name="description" content="按人准备冬装和随身物品，分配公用品，汇总待买和待认领物品，打印全员清单。">
+<link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/packing.css">
+<script src="assets/planner.js" defer></script>
+<script src="assets/packing.js" defer></script>
+</head>
+<body class="packing" data-pack-view="supplies">
+<header class="wrap top">
+ <a href="index.html#ready">← 行前准备</a>
+ <nav aria-label="行李与补给"><a href="packing.html#bags" data-peer>箱包和装车</a><a href="winter.html#tips">冬季穿搭</a><a href="food.html#backup">餐饮补给</a><a href="checklist.html">行前检查</a></nav>
+</header>
+<main class="wrap">
+ <section class="hero" aria-labelledby="title">
+  <div class="eyebrow">2027 春节 · 五人同行</div>
+  <h1 id="title">采购与打包清单</h1>
+  <p>先分清自己要买什么，再认领大家共用的物品。放进包里后，勾选「已打包」。</p>
+  <svg viewBox="0 0 320 180" fill="none" aria-hidden="true">
+   <path d="M6 169Q112 147 157 161T314 163" stroke="#bfdad4" stroke-width="3" stroke-linecap="round"/>
+   <g transform="rotate(8 180 90)">
+    <rect x="116" y="12" width="122" height="151" rx="13" fill="#84beb3"/>
+    <rect x="125" y="21" width="104" height="132" rx="7" fill="#fff8df"/>
+    <rect x="150" y="7" width="54" height="24" rx="7" fill="#efb65e"/>
+    <path d="M138 52l5 5 10-12M138 78l5 5 10-12M138 104l5 5 10-12M165 52h50M165 78h39M165 104h50M165 130h30" stroke="#22685e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="137" y="122" width="14" height="14" rx="3" stroke="#76a499" stroke-width="3"/>
+   </g>
+   <path d="M52 92h75l11 72H41z" fill="#efbd73"/><path d="M71 101V85a18 18 0 0 1 36 0v16" stroke="#f9e5bd" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+ </section>
+ <div id="plan-switch"></div>
+ <p id="pack-offline" class="warn no-print" hidden>离线文件可能无法共用浏览器记录。切页前先<a href="#storage-help">下载两页的完整备份</a>，到另一页核对本方案，缺少记录时再恢复。</p>
+ <noscript><p class="warn">启用 JavaScript 后可按人勾选物品。也可先看<a href="winter.html#tips">冬季穿搭</a>和<a href="food.html#backup">简餐建议</a>。</p></noscript>
+ <nav class="row jump-nav no-print" aria-label="采购与打包目录"><a href="#owners">选人或公用</a><a href="#shopping">待买和待认领</a><a href="#storage-help">本机备份</a><button id="print" type="button">打印全员打包清单</button></nav>
+ <section class="panel" id="checklist" aria-labelledby="checks-title">
+  <div class="row topline"><h2 id="checks-title">五人的准备进度</h2><strong id="scope" class="pill"></strong></div>
+  <p id="progress-badge" class="muted"></p>
+  <p class="muted">预置物品可选「不带」，自己添加的物品可移除。公用品只认领一次，重量由实际带它的人装好后再称。</p>
+  <div class="no-print">
+   <details class="supply-actions" id="shopping">
+    <summary id="shopping-summary">待买和待认领</summary>
+    <div class="grid2"><div><h3>待买</h3><div id="shopping-list"></div></div><div><h3>公用品待认领</h3><div id="unclaimed"></div></div></div>
+   </details>
+   <div id="progress-list" class="table-wrap" tabindex="0" aria-label="五人和公用品采购打包进度，可横向滚动"></div>
+   <div class="chips" id="owners" role="group" aria-label="选择清单归属"></div>
+   <p class="muted after">公用品先选负责人。待买的物品买好后改为「已买」再勾选打包。直接勾选「待核」物品会记为「已有」。</p>
+   <p id="carried" class="note" hidden></p>
+   <div class="item-head"><h3 id="owner-title"></h3><span class="muted" id="owner-stats"></span></div>
+   <progress id="progress" value="0" max="1" aria-label="当前清单已打包比例"></progress>
+   <div id="items"></div>
+   <form id="add-item">
+    <input id="item-name" type="text" autocomplete="off" maxlength="32" placeholder="补充物品名，最多 32 字" aria-label="新增物品名" required>
+    <button type="submit">＋ 添加到当前清单</button>
+   </form>
+   <p class="muted after"><a href="packing.html#bags" id="peer-person" data-peer>量箱包和核对重量 →</a></p>
+   <p class="muted" id="pack-status" role="status"></p>
+  </div>
+  <div id="print-checks" class="print-list"></div>
+ </section>
+ <section class="panel no-print" id="storage-help">
+  <h2>备份两页的记录</h2>
+  <p>按线路和出发日分开保存。下载的 JSON 包含五人箱包、件数确认和全部采购打包进度。恢复会同时替换这两页的记录。</p>
+  <p class="muted">换设备或离线打开后，若两页不能共享本机记录，切页前下载备份，再在另一页选择同一方案恢复。多人各自填的备份不能自动合并。</p>
+  <div class="row after">
+   <button id="download" type="button">下载本方案备份</button>
+   <label>选择本机备份 <input id="restore-file" type="file" accept=".json,application/json"></label>
+   <button id="restore" type="button" disabled>替换本方案两页记录</button>
+  </div>
+  <p id="backup-msg" role="status"></p>
+ </section>
+</main>
+<footer class="wrap"><nav><a href="index.html#ready">行前准备</a><a href="packing.html#rail-bags">铁路行李限额</a><a href="rental.html#luggage">试装一辆车</a></nav></footer>
+</body>
+</html>

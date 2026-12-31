@@ -3,122 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>五人的行李与采购清单 · 新疆冬日路书</title>
-<meta name="description" content="五人分别核对春节机票的托运重量，按含外轮尺寸汇总一辆车的装载需求，分人记录冬装、公用品采购与打包进度。">
+<title>五人箱包与装车 · 新疆冬日路书</title>
+<meta name="description" content="按人登记尺寸和重量，试算一辆车的装载需求，分别核对机票托运和铁路携带限制。">
 <link rel="stylesheet" href="assets/kit.css">
-<style>
-.packing :is(section,article,fieldset,div,label){min-width:0}
-.packing .hero p{max-width:65%}
-.packing .hero svg{position:absolute;right:3%;bottom:3%;width:30%;max-height:97%;z-index:-1}
-.packing .hero::after{display:none}
-.jump-nav{margin-block:14px;font-size:14px}
-.plan-label{margin:6px 0 12px}
-.topline{justify-content:space-between;margin-bottom:12px}
-.topline h2,.topline h3{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips button{min-height:42px}
-.people-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:16px 0}
-.people-list button{text-align:left;padding:11px 12px;overflow-wrap:anywhere}
-.people-list span{display:block;font-size:13px;font-weight:400;margin-top:3px}
-.people-list button[aria-pressed=true] span{color:#eaf7ee}
-.people-list button[aria-pressed=false] span{color:var(--muted)}
-.editor{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--fog)}
-.editor .chips{margin:10px 0}
-.bag-fields{display:grid;gap:10px;grid-template-columns:1.45fr .7fr repeat(4,1fr) auto;align-items:end;padding:13px 0;border-bottom:1px solid var(--line)}
-.bag-fields label,.item-row label{font-size:13px;color:var(--muted)}
-.bag-fields :is(input,select),.item-row select{display:block;width:100%;padding:8px;margin-top:3px;color:var(--ink)}
-.bag-fields input:invalid{background:#fff2e8;border-color:var(--rust)}
-.bag-fields .remove{color:var(--rust);min-height:41px}
-.bag-info{grid-column:1/-1;font-size:13px;color:var(--muted)}
-.empty{border:1px dashed #9cbab3;border-radius:10px;padding:18px 12px;margin:12px 0;font-size:14px;text-align:center}
-.confirm-list{display:block;font-size:15px;font-weight:600;padding-top:14px}
-#bag-error{margin:10px 0 0}
-#pack-status,#plan-note,#flight-note{margin-top:10px}
-.packing .summary-row{display:grid;grid-template-columns:minmax(84px,1fr) 3fr auto;gap:9px;align-items:center;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
-.summary-row .bar{height:10px;background:#e8eeed;border-radius:10px;overflow:hidden}
-.summary-row i{display:block;height:100%;border-radius:10px;background:#177b73}
-.summary-row.soft i{background:#779d6e}
-.summary-row.ski i{background:#bd7325}
-.summary-row.cabin i{background:#6089a9}
-.load-box{padding:15px;background:var(--fog);border-radius:13px}
-.load-box p:last-child{margin-top:12px}
-.packing table th[scope=row]{white-space:nowrap}
-.packing tr.selected td,.packing tr.selected th{background:var(--pale)}
-.packing .table-wrap{margin-bottom:8px}
-.packing .risk{color:var(--rust);font-weight:600}
-.packing .after{margin-top:14px}
-.packing .item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
-.packing .item-head h3{margin-bottom:0}
-.packing progress{display:block;appearance:none;width:100%;height:8px;border:none;background:var(--line);border-radius:4px;overflow:hidden;accent-color:var(--teal);margin:8px 0 12px}
-progress::-webkit-progress-bar{background:var(--line)}
-progress::-webkit-progress-value{background:var(--teal)}
-progress::-moz-progress-bar{background:var(--teal)}
-.item-row{display:grid;grid-template-columns:minmax(0,1fr) 132px 125px;align-items:center;gap:12px;border-top:1px solid var(--line);padding:9px 0}
-.item-row.public{grid-template-columns:minmax(0,1fr) 125px 132px 125px}
-.item-row select{font-size:15px;margin:0}
-.item-row .tick{font-size:14px;color:var(--ink);display:flex;min-height:42px;align-items:center}
-.tick input{flex:none}
-.item-row .remove{border:0;background:transparent;font-weight:400;text-decoration:underline;color:var(--rust);padding:4px 8px}
-.item-row.done .item-name{color:var(--muted)}
-.item-row.skipped .item-name{text-decoration:line-through;color:var(--muted)}
-#add-item{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-#add-item input{flex:1 1 180px;max-width:24em}
-#load-copy{line-height:1.55;margin-top:12px}
-#storage-help{padding-top:14px;border-top:1px solid var(--line);margin-top:16px}
-#storage-help input{max-width:100%}
-#copy-msg,#backup-msg{font-size:14px;color:var(--pine)}
-.print-list{display:none}
-@media(max-width:845px){
- .people-list{grid-template-columns:repeat(3,minmax(0,1fr))}
- .bag-fields{grid-template-columns:repeat(4,minmax(0,1fr))}
- .bag-fields label:first-child{grid-column:span 2}
- .bag-fields .remove{grid-area:1/4}
- .packing .hero svg{width:33%;right:1%}
- .packing .grid2{grid-template-columns:1fr}
-}
-@media(max-width:600px){
- .packing .hero p{max-width:100%;padding-bottom:65px}
- .packing .hero svg{width:142px;bottom:0;right:10px}
- .people-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .people-list button{padding:8px 10px}
- .editor{padding:11px}
- .bag-fields{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
- .bag-fields .remove{grid-area:2/2}
- .editor .chips button{flex:1 1 40%;padding:7px 4px}
- .packing .summary-row{grid-template-columns:auto minmax(12px,1fr) auto;gap:6px;font-size:13px}
- .item-row,.item-row.public{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- .item-row .item-name{grid-column:1/-1}
- .item-row.public .item-name{grid-column:auto}
- .item-row .tick{justify-content:center}
- .item-row select{font-size:16px}
- .packing .table-wrap table{min-width:490px}
-}
-@media print{
- @page{margin:12mm}
- .print-list{display:block}
- #plan-switch,.no-print{display:none!important}
- .packing .hero p{max-width:100%;padding:0}
- .packing .hero svg,.packing .bar{display:none}
- .packing .summary-row{display:flex;gap:12px}
- .packing .panel{border:0;padding:0}
- .packing :is(p,li,.note,.warn,.muted){font-size:9pt;line-height:1.45}
- #print-checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- #print-checks section{break-inside:avoid}
- #print-checks li{margin-top:2px;overflow-wrap:anywhere}
- #print-checks ul{list-style:none;padding:0;margin:0}
- #checklist{break-before:page}
- #rail-weights p{break-after:avoid}
- #rail-weights li{break-inside:avoid}
- .packing #print-bags{break-inside:auto}
-}
-</style>
+<link rel="stylesheet" href="assets/packing.css">
 <script src="assets/planner.js" defer></script>
 <script src="assets/packing.js" defer></script>
 </head>
 <body class="packing">
 <header class="wrap top">
  <a href="index.html">← 新疆冬日路书</a>
- <nav aria-label="相关页面"><a href="flights.html" data-page="flights.html">机票比价</a><a href="rental.html#space" data-page="rental.html#space">租车和包车</a><a href="winter.html#tips">冬季穿搭</a><a href="weather.html">比较景区气温</a></nav>
+ <nav aria-label="相关页面"><a href="supplies.html#checklist" data-peer>采购与打包</a><a href="flights.html" data-page="flights.html">机票比价</a><a href="rental.html#space" data-page="rental.html#space">租车和包车</a><a href="winter.html#tips">冬季穿搭</a><a href="weather.html">比较景区气温</a></nav>
 </header>
 <main class="wrap">
  <section class="hero" aria-labelledby="title">
@@ -145,8 +40,9 @@ progress::-moz-progress-bar{background:var(--teal)}
   </svg>
  </section>
  <div id="plan-switch"></div>
- <noscript><p class="warn">启用 JavaScript 后可以录入箱包和清单。下方保留座位安排、测量方法与购票提示。</p></noscript>
- <nav class="row jump-nav no-print" aria-label="行李页目录"><a href="#bags">逐人量行李</a><a href="#car">装车需求</a><a href="#air">核对托运</a><a href="#checklist">采购与打包</a><a href="#storage-help">本机备份</a><button id="print" type="button">打印全员清单</button></nav>
+ <p id="pack-offline" class="warn no-print" hidden>离线文件可能无法共用浏览器记录。切页前先<a href="#storage-help">下载两页的完整备份</a>，到另一页核对本方案，缺少记录时再恢复。</p>
+ <noscript><p class="warn">启用 JavaScript 后可以录入箱包。下方保留座位安排、测量方法与购票提示。</p></noscript>
+ <nav class="row jump-nav no-print" aria-label="行李页目录"><a href="#bags">逐人量行李</a><a href="#car">装车需求</a><a href="#air">核对托运</a><a href="#rail-bags">铁路限额</a><a href="#storage-help">本机备份</a><button id="print" type="button">打印五人箱包表</button></nav>
  <section class="panel" id="bags" aria-labelledby="bags-title">
   <div class="row topline"><h2 id="bags-title">每个人带几件？</h2><strong id="scope" class="pill"></strong></div>
   <p>量装好后最外侧的长、宽、高，包含轮子、把手和外袋。尺寸用厘米，重量用公斤。多件尺寸或重量不同时分行填，未知留空。</p>
@@ -167,6 +63,7 @@ progress::-moz-progress-bar{background:var(--teal)}
     <label class="confirm-list"><input type="checkbox" id="ready"><span id="ready-text">已列齐本人的行李件数</span></label>
     <p class="muted" id="person-summary"></p>
    </div>
+   <p id="carry-link"><a href="supplies.html#checklist" data-peer id="peer-person">核对本人的采购与打包清单 →</a></p>
    <p class="muted" id="pack-status" role="status"></p>
   </div>
   <div id="print-bags" class="print-list"></div>
@@ -226,31 +123,15 @@ progress::-moz-progress-bar{background:var(--teal)}
    </details>
   </section>
  </section>
- <section class="panel" id="checklist" aria-labelledby="checks-title">
-  <div class="row topline"><h2 id="checks-title">哪些要买，哪些已经装好？</h2><span class="pill" id="progress-badge"></span></div>
-  <p class="muted">按<a href="winter.html#tips">冬季穿搭</a>和路线预置了常用物品，按需删减。公用品指定一人带，放进谁的包就计入谁的行李重量。</p>
-  <div class="no-print">
-   <div id="progress-list" class="table-wrap" tabindex="0" aria-label="五人和公用品采购打包进度，可横向滚动"></div>
-   <div class="chips" id="owners" role="group" aria-label="选择清单归属"></div>
-   <p class="muted after">公用品先选负责人。待买的物品买好后改为「已买」再勾选打包。直接勾选「待核」物品会记为「已有」。</p>
-   <div class="item-head"><h3 id="owner-title"></h3><span class="muted" id="owner-stats"></span></div>
-   <progress id="progress" value="0" max="1" aria-label="当前清单已打包比例"></progress>
-   <div id="items"></div>
-   <form id="add-item">
-    <input id="item-name" type="text" autocomplete="off" maxlength="32" placeholder="补充物品名，最多 32 字" aria-label="新增物品名" required>
-    <button type="submit">＋ 添加到当前清单</button>
-   </form>
-   <p class="muted after">直接填物品名称即可，个人清单和公用品可随时增删。</p>
-  </div>
-  <div id="print-checks" class="print-list"></div>
- </section>
+ <p id="checklist" class="note no-print">冬装、简餐和公用品分工请看<a href="supplies.html#checklist" data-peer id="legacy-link">采购与打包清单 →</a>。装好后回来重称箱包。</p>
  <section class="panel no-print" id="storage-help">
-  <h2>本机保存与离线备份</h2>
-  <p>行李和采购进度按线路、日期保存在当前浏览器，租车页会直接读取这里的箱包尺寸来试装。换设备或分享给同伴前，可打印或下载 JSON 备份。</p>
+  <h2>备份两页的记录</h2>
+  <p>按线路和出发日分开保存。下载的 JSON 包含五人箱包、件数确认和全部采购打包进度。恢复会同时替换这两页的记录。</p>
+  <p class="muted">换设备或离线打开后，若两页不能共享本机记录，切页前下载备份，再在另一页选择同一方案恢复。多人各自填的备份不能自动合并。</p>
   <div class="row after">
    <button id="download" type="button">下载本方案备份</button>
    <label>选择本机备份 <input id="restore-file" type="file" accept=".json,application/json"></label>
-   <button id="restore" type="button" disabled>用备份替换当前清单</button>
+   <button id="restore" type="button" disabled>替换本方案两页记录</button>
   </div>
   <p id="backup-msg" role="status"></p>
  </section>
