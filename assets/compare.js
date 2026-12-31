@@ -113,7 +113,7 @@
     const ready=current.version===1&&(real?current.actualComplete:current.complete)&&consistent&&maybe(amount)&&!warnings.length;
     if(real && check.blocked) warnings.push('原返程已受阻。仅展示实付金额，先处理改签、续住和车辆。');
     const examples=real?0:check.foodSamples||0;
-    if(examples) warnings.push(check.foodPartial?'餐费已部分手改，上次导入时含 '+examples+' 项规划示例。':'预估内还有 '+examples+' 项示例餐费，不能当成店家报价。');
+    if(examples) warnings.push(check.foodPartial?'餐费已部分手改，上次导入时含 '+examples+' 项规划示例。':'预估内含 '+examples+' 项示例餐费，订房订餐后可替换为实际金额。');
     const source=real?null:p.read('flights',line,date);
     let stat='';
     if(!real) {
@@ -155,7 +155,7 @@
   }
   function rank(list){
     if(mode==='actual')return '实付页只列账内金额和分摊，不按价格推荐路线。遇到行程变更，请在账本单列退改。';
-    if(!list.length)return mode==='air'?(cities.every(Boolean)?'这档筛选没有五人都能往返的完整记录，可放宽条件或到机票页重新查票。':'五个出发地都选好后，再比较总价与共同时间。'):'暂无可比较的完整金额。点开账本补漏，单项报价不会自动计入。';
+    if(!list.length)return mode==='air'?(cities.every(Boolean)?'这档筛选没有五人都能往返的完整记录，可放宽条件或到机票页重新查票。':'五个出发地都选好后，再比较总价与共同时间。'):'暂无填齐的完整账本；可点进对应账本导入报价并补齐空项。';
     if(list.some(r=>r.examples))return '部分账本仍含餐费示例。先按酒店含早情况和实际菜单改价，再决定哪组更合适。';
     if(list.length===1)return '只有 '+title(list[0])+' 这一组金额完整。';
     const hasAll=list.every(r=>r.origin.every(Boolean));
@@ -177,9 +177,9 @@
     $('ledger-note').textContent=mode==='actual'?'只看记入实付账的费用。未付项目不要提前填成 0。':
       '车、房、机票和餐费显示各来源页的完整报价。只有存入预算并补齐其他项目才有总额。已失效的导入金额须重新核对。';
     $('copy-link').hidden=!fare;
-    $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人的出发地未定，不代填。';
+    $('sample-invalid').textContent=cities.every(Boolean)?'':'还有 '+cities.filter(c=>!c).length+' 人待选出发地，选齐 5 人后显示总价与排名。';
     $('offer-hint').textContent=fare?'点每组下方的票档核对具体班次和余票。往返耗时包括中转等待。不同城市也可能共用一段航班。换票或调费率后从机票页存入预算。':
-      '已填小计未包含未报价的项目。本机数据不会跟普通网页链接传给其他人。';
+      '已填小计不含留空项；本地账本保存在当前浏览器，发群同步可点上方「复制比较摘要」。';
     document.querySelectorAll('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     showLastCity();
     cards=all().map(fare?airline:ledger);
@@ -247,7 +247,7 @@
     for(const r of cards){
       lines.push(title(r)+' · '+(r.date-7)+' 天假起 · '+(maybe(r.amount)?money(r.amount):'待核')+'　'+r.summary+r.warnings.join(''));
     }
-    lines.push('没有锁价或订票。请按实际日期复核。');
+    lines.push('票价与余位按当时样本试算，出票前请以实时查询为准。');
     copy(lines.join('\n'));
   });
   $('copy-link').addEventListener('click',()=>{
