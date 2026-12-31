@@ -197,7 +197,9 @@ class PageLinks(HTMLParser):
             if not path.is_file():
                 continue
             if src == hotel_docs.DATA:
-                yield from hotel_docs.hotel_sources(hotel_docs.read_hotels(ROOT))
+                # The food planner reuses these room plans. Index the primary evidence once.
+                if self.page == "hotels.html":
+                    yield from hotel_docs.hotel_sources(hotel_docs.read_hotels(ROOT))
                 continue
             text = path.read_text(encoding="utf-8")
             if src == "assets/rail-data.js":
@@ -216,6 +218,16 @@ class PageLinks(HTMLParser):
                     yield dict(url="https://www.xiaohongshu.com/explore/" + post, note=int(num),
                                name=name, page=self.page, anchor="X" + num, shown=clean(shown))
             for match in JS_URL.finditer(text):
+                if src == "assets/food-places.js" and re.fullmatch(r"https://www\.amap\.com/place/[A-Z0-9]+", match[2]):
+                    entry = text[text.rfind("{", 0, match.start()):text.find("}", match.end())+1]
+                    fields = dict(re.findall(r'''\b(zone|name|checked)\b["']?\s*:\s*["']([^"'\n]+)["']''', entry))
+                    zone = fields.get("zone", "")
+                    zones = {"A":"urc turpan tianchi nanshan jiaohe kaner", "C":"altay buerjin hemu",
+                             "B":"yin sayram nalati kurd swan hayinsai huocheng"}
+                    route = next((k for k, v in zones.items() if zone in v.split()), "")
+                    yield dict(url=match[2], name=clean(fields.get("name","")), page=self.page, script=src,
+                               route=route, date=fields.get("checked",""), anchor="areas" if zone=="huocheng" else "meals")
+                    continue
                 before = text[max(0, match.start()-100):match.start()]
                 after = text[match.end():match.end()+100]
                 label = (re.match(r'''^\s*,\s*["']([^'"\n]+)["']''', after) or
@@ -331,6 +343,10 @@ def describe(url, entries, snapshots):
                       "链接按出行日期重查，票价、余位会变。付款前核含税总额、托运行李、跨日和中转。")
 
     if host == "www.amap.com":
+        place = next((e for e in entries if e.get("script")=="assets/food-places.js"),None)
+        if place and p.path.startswith("/place/"):
+            record.update(title=place["name"] or title, date=place.get("date") or stamp)
+            return finish("餐饮", "高德店铺", TODAY, "仅核过地图资料。春节营业、最后点单、排队、停车和当天价格请问店家。")
         if first["page"] == "food.html" and "query" in params:
             record.update(title=clean(params["query"][0]), lines="B" if "霍城" in url else line)
             return finish("餐饮", "高德搜餐饮", TODAY, "名称只用于检索。请先向门店核地址、春节营业时间、停车和实际价格。")

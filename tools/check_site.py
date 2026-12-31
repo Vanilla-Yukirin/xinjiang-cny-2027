@@ -161,6 +161,8 @@ def generated_ids(scripts):
     ids = set()
     if "days.js" in scripts:
         ids.update(f"d{day}" for day in range(1, 8))
+    if "food.js" in scripts and "id=\"menu-'+d.n+'\"" in texts.get("assets/food.js", ""):
+        ids.update(f"menu-{day}" for day in range(1, 8))
     if "maps.js" in scripts:
         roads = texts.get("assets/roads.js", "")
         for m in re.findall(r"^\s*(\d+):\s*\{", roads, re.M):

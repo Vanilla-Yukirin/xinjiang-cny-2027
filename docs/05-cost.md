@@ -40,6 +40,14 @@
 - C 每人预留早餐 20 × 6、午餐 65 × 5、晚餐 85 × 6、补给 30，合计 985 元，五人 4,925 元。
 - 只把共同承担的金额导入预估。房费或套餐已含的餐食只补未含部分，司机餐费记入包车项。路线切换后，原餐费需重新核对。实付单独依据收据填写。
 
+### 哪几顿要提前想好
+
+[逐餐核对](../food.html#meals)会按上晚的入住区、连住日期和房间组合列出早餐参考。每间含两份时，2+3 分房只能覆盖四人，2+2+1 则逐间核对五人。时段与早餐集合完全错开时先问能否打包，再决定要不要加早。早餐补差和包车司机用餐分开填，避免重复。
+
+- [乌市初四组](../food.html?line=A&date=9#menu-2)按默认晚到示例，第二天早餐集合约 11:40–12:25，晚于所查[北京北路亚朵](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=133269753&atime=2027-02-09&days=3&quantity=3&adult=5)的 11:30 和[新天润如家](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=134540576&atime=2027-02-09&days=3&quantity=3&adult=5)、[友好明园全季](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=31578767&atime=2027-02-09&days=3&quantity=3&adult=5)的 11:00 收餐时间。先询留餐或在附近吃。换航班后重新看时间表。
+- [那拉提滑雪日](../food.html?line=B&date=9#menu-5)使用 2/12 入住的丽思铂悦接送套餐时，每间整个入住期只列一次、限一位成人。三间房最多覆盖三人，另外两人、雪具与返程先另询。[三间客房礼赠样本](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=129806913&atime=2027-02-12&days=2&quantity=3&adult=5) · [住店原始记录](09-hotels.md)
+- [霍城消费原帖](https://www.xiaohongshu.com/explore/69982961000000000a03f465)中，两人一荤一素、主食和奶茶实付 112 元，均摊 56 元。只作顺路参考，未加进五人餐费。[正文与评论](../stories.html#X17)
+
 ## 询价和分摊
 
 | 项目 | 先查哪一档 | 记账方式 |

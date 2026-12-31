@@ -28,7 +28,7 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M01 经 G3016、G30 去<a href="https://www.amap.com/place/B0LGACMSB5" target="_blank" rel="noopener noreferrer">东门新游客中心停车场</a>。湖内计划沿北岸转西岸，M02 从<a href="https://www.amap.com/place/B0FFLAZCNW" target="_blank" rel="noopener noreferrer">南门</a>回伊宁。南门只出，能否出要看当天开放情况。</p>
       <ul>
         <li><strong>停车与接驳</strong>　按<a href="https://www.xjboz.gov.cn/xjboz/c125795/202608/80097089e11f4d4db3e3fa1760c3e443.shtml" target="_blank" rel="noopener noreferrer">核载收费口径</a>和<a href="https://m.ly.com/scenery_1/detailIntro/?ch=1000,1000,1013&amp;if=33333333&amp;of=30000000&amp;refid=18024458&amp;sid=1335" target="_blank" rel="noopener noreferrer">景区冬季公告</a>核车票、车牌和预约日。未约上自驾，先问东门停车、区间车和末班返程。只在指定点停车，不上冰、不下水。</li>
-        <li><strong>补给待核</strong>　伊宁出发前加油、带午饭。分方向查<a href="https://www.amap.com/search?query=G30%20%E9%9C%8D%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">霍城沿线服务区</a>，核实加油、洗手间及能否驶入。果子沟桥面和应急车道不作停靠点。</li>
+        <li><strong>补给待核</strong>　伊宁出发前加油、带午饭。分方向查<a href="https://www.amap.com/search?query=G30%20%E9%9C%8D%E5%9F%8E%20%E6%9C%8D%E5%8A%A1%E5%8C%BA" target="_blank" rel="noopener noreferrer">霍城沿线服务区</a>，核实加油、洗手间及能否驶入。果子沟桥面和应急车道不作停靠点。<a href="stories.html#X17">X17</a> 提及观景台公厕与返程收费站附近的服务区，未核方向、入口和本季开放，别靠这一处安排全程休息。</li>
         <li><strong>调整预案</strong>　<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/yxfc/202511/0c53c095c2604f009c6e3a145966ce14.shtml" target="_blank" rel="noopener noreferrer">果子沟路段</a>曾有<a href="https://www.xjhc.gov.cn/xjhc/c113468/202512/17b5bcf513614754828ef071598a0d34.shtml" target="_blank" rel="noopener noreferrer">临时管制</a>。往返都核路况。出发时未放行就留伊宁。入园前致电 0909-7659990 问出口，晚到先删月亮湾，按<a href="trip.html#sayram">环湖图</a>重算。南门关闭就听现场指引换出口。</li>
       </ul>`
   },
@@ -179,7 +179,7 @@ window.XJNotes = [
     html: `<p><strong>高德定位</strong>　M18 从<a href="https://www.amap.com/place/B0L3AOZEDN" target="_blank" rel="noopener noreferrer">布尔津老码头东侧停车场</a>经铁喀段、铁也段到<a href="https://www.amap.com/place/B0LU25PD03" target="_blank" rel="noopener noreferrer">禾木游客中心停车场</a>，M21 返回。地图终点只到游客中心，未包含进村或到住处的接驳。</p>
       <ul>
         <li><strong>停车与接驳</strong>　按<a href="https://i.ifeng.com/c/8x7M2YfpIUR" target="_blank" rel="noopener noreferrer">冬季提示转载</a>核四驱和雪地胎，查“喀纳斯景区”或“原行网”，确认<a href="https://feng.ifeng.com/c/8xncMGJGjZh" target="_blank" rel="noopener noreferrer">票期与预约</a>。村内车位另约，未约到先问游客中心能否停两晚、换乘末班及五人行李怎么带。</li>
-        <li><strong>补给待核</strong>　在布尔津先备足进出山所需，问住宿下车点与取暖休息处。<a href="https://www.amap.com/search?query=%E7%A6%BE%E6%9C%A8%E6%9D%91%20%E4%BE%BF%E5%88%A9%E5%BA%97" target="_blank" rel="noopener noreferrer">查村内便利店</a>仅作备选，未核春节营业。D4 只在开放区域走动。</li>
+        <li><strong>补给待核</strong>　在布尔津先备足进出山所需，问住宿下车点与取暖休息处。<a href="https://www.amap.com/search?query=%E7%A6%BE%E6%9C%A8%E6%9D%91%20%E4%BE%BF%E5%88%A9%E5%BA%97" target="_blank" rel="noopener noreferrer">查村内便利店</a>仅作备选，未核春节营业。D4 只在开放区域走动。<a href="stories.html#X19">X19</a> 提到雪场附近有加油站，缺站名和冬季时段。进山前在布尔津加好油。</li>
         <li><strong>调整预案</strong>　<a href="https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml" target="_blank" rel="noopener noreferrer">上个春节曾封路</a>。D3 不放行就不进山，D4 天气转差且允许出山就提前撤。D5 仍封闭先续住，通知车行和航司。不要把出山推到赶飞机当天。</li>
       </ul>`
   },

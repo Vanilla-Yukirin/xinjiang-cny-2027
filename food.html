@@ -22,6 +22,14 @@
 .where{font-size:15px;line-height:1.66}
 .where small{display:block;margin-top:5px}
 .where a{margin-right:12px;font-weight:550;font-size:14px}
+.food-hotels,.food-spots{margin-top:8px;padding:8px 11px;background:var(--fog);border-radius:9px;font-size:14px;overflow-wrap:anywhere}
+.food-hotels>div,.food-spots>div{border-top:1px solid var(--line);padding:8px 0}
+.food-spots small{display:block}
+.food-spots a{margin-right:10px}
+.food-spots p+p,.food-spots small{margin-top:3px}
+.meal-tips{border-left:2px solid var(--line);padding-left:9px}
+.food-hotels small{margin:3px 0}
+.food-hotels .late,.food-spots .late{color:var(--rust);font-weight:600}
 .timing{font-size:14px;color:var(--pine);font-variant-numeric:tabular-nums}
 .timing b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
 .entry{font-size:13px;display:grid;gap:4px;min-width:0}
@@ -60,6 +68,9 @@
 }
 @media print{
  .menu-day,.area,.slice{break-inside:avoid}
+ .menu-day:has(details[open]),.slice:has(details[open]){break-inside:auto}
+ .where details>div{break-inside:avoid}
+ .where details a,.meal-tips a{display:inline;font-size:9pt;color:inherit;text-decoration:none}
  .menu-day{margin:6px 0;padding:10px}
  .menu-day .slice{padding:6px 0;grid-template-columns:110px 1fr 88px;gap:12px}
  .timing,.timing b,.entry,.where,.where small{font-size:10pt}
@@ -72,6 +83,8 @@
 <script src="assets/sun.js" defer></script>
 <script src="assets/nalati.js" defer></script>
 <script src="assets/days.js" defer></script>
+<script src="assets/hotel-data.js" defer></script>
+<script src="assets/food-places.js" defer></script>
 <script src="assets/food.js" defer></script>
 </head>
 <body>
@@ -96,17 +109,18 @@
  </section>
  <section class="panel" id="areas">
   <h2>到哪一带找吃的</h2>
-  <p class="muted">只列本次经过或过夜的片区，点高德链接可直接查定位与停车；春节出发前打通电话确认营业时间。</p>
+  <p class="muted">先按过夜区域查看吃饭和补给的位置。下方<a href="#meals">逐餐安排</a>把酒店早餐、途中简餐和提前备餐分开列。</p>
   <div class="zone-grid food-section" id="zones"></div>
   <details class="food-section" id="other-food">
    <summary>有些店不该为了吃饭专程绕路</summary>
-   <p><a href="stories.html#X17">X17 的春节经历</a>与<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/8116e001ae164682a4f531e67ce8b460ef4aa43f/trip.html#L924">旧稿摘记</a>提到霍城「88 号老美味」的爆炒羊杂和厚奶皮奶茶。<a href="https://www.amap.com/search?query=霍城88号老美味">按店名搜索</a>后还要核实分店、停车、春节营业与实际人均。</p>
-   <p><a href="maps.html#M20">那拉提至伊宁的返程</a>以回城验车为先，霍城没有排进 D6。赛湖日也不要为专程吃饭挤掉休息和回程时间。</p>
+   <p><a href="stories.html#X17">X17 的春节经历</a>中，作者放弃进湖后才去了霍城。下方保留这顿饭的实际花费，店址和春节营业还要另核。评论另提艾山江水煎包，未给出明确分店，暂不放入行程。</p>
+   <div id="huocheng-food"></div>
+   <p><a href="maps.html?line=B#M20">那拉提至伊宁的返程</a>以回城验车为先，霍城没有排进 D6。赛湖日也不要为专程吃饭挤掉休息和回程时间。</p>
   </details>
  </section>
  <section id="meals" class="food-section" aria-labelledby="menu-title">
   <h2 id="menu-title">每天在哪儿碰头</h2>
-  <p class="muted">按<a href="days.html">每日时间表</a>和北京时间试排。早餐时段含集合，转场日标明可用的休息时间，具体停车点和开门时间待核。路线改动后只复用同一天、同一走法的金额。</p>
+  <p class="muted">按<a href="days.html">每日时间表</a>和北京时间试排。早餐含集合，晚到补餐含入住。展开酒店看上一晚对应房型的早餐份数和供餐时间。春节另核营业与打包，途中简餐先备好。路线改动后只复用同一天、同一走法的金额。</p>
   <p class="muted">每一项填五人共同承担的总额。房费或套餐含餐时只填补差，全含可填 0，未问清留空。各自付的机场餐另记在个人自选。</p>
   <div id="menu"></div>
  </section>
