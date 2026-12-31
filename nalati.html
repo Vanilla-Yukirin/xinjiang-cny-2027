@@ -274,7 +274,7 @@ const nalati = (() => {
     '<b>'+r.label+' · 至'+point(end)+'</b><span>计划停留 '+stop+' 分，行车另计</span><span>缺分段数据，暂不报到站时间</span>';
   const late=start>=900||known&&t>=1050||start<600;
   const margin=1050-t;
-  $('nt-slack').textContent=known?'游览和用餐 '+stop+' 分。'+(margin>0?'预计返回距 17:30 还余 '+margin+' 分。':margin?'比 17:30 晚 '+(-margin)+' 分，缩短行程或取消。':'刚好 17:30，没有额外余量。')+'17:30 是本团预警时间。出发前还要核实实际返程要求。':'暂停该线，不计算余量。';
+  $('nt-slack').textContent=known?'游览和用餐 '+stop+' 分。'+(margin>0?'预计返回距 17:30 还余 '+margin+' 分。':margin?'比 17:30 晚 '+(-margin)+' 分，缩短行程或取消。':'刚好 17:30，没有额外余量。')+'17:30 是我们预留的返程节点，出发前再核当天收车与路况。':'暂停该线，不计算余量。';
   $('nt-slack').classList.toggle('warn',!open||late);
   $('nt-check').classList.toggle('warn',!open||late||route==='air');
   $('nt-check').textContent=!open?'暂停通行时不沿导航绕过管制。不确定能否下山就提前调整行程。':(late?

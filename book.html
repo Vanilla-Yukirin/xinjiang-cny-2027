@@ -1128,7 +1128,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
 
       <div class="tips-grid">
         <div class="info-card">
-          <h3>☀️ 白天怎么安排</h3>
+          <h3>白天怎么安排</h3>
           <ul>
             <li><strong>天鹅泉晨雾</strong>　<a href="stories.html#X16">笔记作者建议 9–11 点</a>。按<a href="days.html?line=B#d4">D4 原排程</a> 10:00 出发，冬季预留 90 分钟，约 11:30 才到。顺路看天鹅，不赶日出。</li>
             <li><strong>赛里木湖</strong>　08:45 出发仍在日出前；按<a href="driving.html?line=B#lake-load">日落倒推</a>，初三组争取 16:30、初四组 16:32 前出南门。迟到或路况转差先缩线，必要时取消。</li>
@@ -1138,7 +1138,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
         </div>
 
         <div class="info-card">
-          <h3>🧥 雪地穿衣与护眼</h3>
+          <h3>雪地穿衣与护眼</h3>
           <ul>
             <li><strong>三层洋葱穿法</strong>　对照<a href="supplies.html#checklist">打包清单</a>备好贴身速干排汗层（忌纯棉汗湿发冷）+ 抓绒或薄羽绒中层 + 防风防水长款羽绒服，进出暖气房按实际室温增减。</li>
             <li><strong>脚部与防雪盲</strong>　高帮防滑雪地靴配厚羊毛袜、触屏手套和护耳帽；晴天雪原反光极强，按<a href="https://i.ifeng.com/c/8x7M2YfpIUR">景区冬季提示</a>务必带上墨镜或雪镜。</li>
@@ -1147,7 +1147,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
         </div>
 
         <div class="info-card">
-          <h3>🍖 春节找店、随车热食与保湿</h3>
+          <h3>春节找店、随车热食与保湿</h3>
           <p><a href="food.html">按每天的行程核对备餐时段、片区和五人餐费 →</a></p>
           <ul>
             <li><strong>随车热食</strong>　赛湖和山路途中无稳定热餐，车上常备大号保温壶热水、热馕、巧克力和牛肉干，在开放停车区随时补能量。</li>
@@ -1375,20 +1375,20 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
 
       <div class="social-grid">
         <div class="info-card">
-          <h3>🚙 5 人选车与雪路实况</h3>
+          <h3>5 人选车与雪路实况</h3>
           <p>X13 是四人带四箱，X14 是六人带四箱。我们五人自驾、包车加司机六人，要按对应坐法试装。X11 遇到雨刮冻结和风吹雪陷车，提醒我们取车前核对四驱、雪地胎、防滑链、除霜和救援条款。</p>
         </div>
         <div class="info-card">
-          <h3>❄️ 赛湖出口和天鹅泉实测</h3>
+          <h3>赛湖出口和天鹅泉实测</h3>
           <p><a href="stories.html#X05">X05 作者</a>当晚住东门附近，跟车从南门出才绕了路。我们环湖后回伊宁，先核准<a href="maps.html?line=B#M02">南门返城 M02</a>。若在东门外取消环湖，确认准出和回城方向放行后查<a href="maps.html?line=B#M37">东门返城 M37</a>。</p>
           <p><a href="stories.html#X16">X16 作者</a>建议 9–11 点看天鹅泉雾凇。门票 ¥35 仍待核，区间车 ¥10 有县发改委批复，先确认套票是否已含车费。</p>
         </div>
         <div class="info-card">
-          <h3>🎿 新手怎么选雪场？</h3>
+          <h3>新手怎么选雪场？</h3>
           <p>X12 实测丝绸之路欢乐谷对新手偏陡，初学优先西区魔毯和教学区；伊犁线不再参考 X01 已暂停的阿勒玛雪场，直接看景区内的哈茵赛。</p>
         </div>
         <div class="info-card">
-          <h3>🏡 禾木停车和住宿</h3>
+          <h3>禾木停车和住宿</h3>
           <p>X07 分享了在禾木连住的体验。X18 作者到游客中心才提交车位申请，评论里对车费的答复有出入。先查「原行网」和住处接送。</p>
         </div>
       </div>
@@ -2154,7 +2154,7 @@ const nalati = (() => {
     '<b>'+r.label+' · 至'+point(end)+'</b><span>计划停留 '+stop+' 分，行车另计</span><span>缺分段数据，暂不报到站时间</span>';
   const late=start>=900||known&&t>=1050||start<600;
   const margin=1050-t;
-  $('nt-slack').textContent=known?'游览和用餐 '+stop+' 分。'+(margin>0?'预计返回距 17:30 还余 '+margin+' 分。':margin?'比 17:30 晚 '+(-margin)+' 分，缩短行程或取消。':'刚好 17:30，没有额外余量。')+'17:30 是本团预警时间。出发前还要核实实际返程要求。':'暂停该线，不计算余量。';
+  $('nt-slack').textContent=known?'游览和用餐 '+stop+' 分。'+(margin>0?'预计返回距 17:30 还余 '+margin+' 分。':margin?'比 17:30 晚 '+(-margin)+' 分，缩短行程或取消。':'刚好 17:30，没有额外余量。')+'17:30 是我们预留的返程节点，出发前再核当天收车与路况。':'暂停该线，不计算余量。';
   $('nt-slack').classList.toggle('warn',!open||late);
   $('nt-check').classList.toggle('warn',!open||late||route==='air');
   $('nt-check').textContent=!open?'暂停通行时不沿导航绕过管制。不确定能否下山就提前调整行程。':(late?

@@ -87,7 +87,7 @@
     const mode = modes[key] || '', count = key.length;
     const unit = cents(o.average);
     const issues = [];
-    if(o.estimate!==true) issues.push('仅供参考，不能按五人折算');
+    if(o.estimate!==true) issues.push('仅单间参考价，未按五人折算');
     if(!key || !clean(o.room)) issues.push('分房或房型待核');
     if(!unit) issues.push('缺少有效的单间夜均价');
     if(supplied(o.remaining)){
@@ -126,7 +126,7 @@
   function rate(h,record,other){
     const {o,length,q,checked,evidence,image} = record, estimate = sample(o);
     const {rows,mode,fees,amount,issues} = q;
-    const total = amount===null ? '仅供参考' : (estimate?'牌价试算 ':'五人 ')+money(amount);
+    const total = amount===null ? '仅单间价' : (estimate?'牌价试算 ':'五人 ')+money(amount);
     let action = '';
     if(amount!==null && !blocked && !other){
       const index = picks.push(choice(h,record))-1;
@@ -450,7 +450,7 @@
     $('ho-caption').textContent = matched ? '共 '+houses.length+' 家候选，其中 '+matched+' 家有符合筛选的同日期记录。查价和退改时间均按北京时间。':
       !houses.length ? '当前地点尚无候选。可先查附近酒店，再按本段日期询价。' :
       houses.some(row=>row.hasDate) ? '当前筛选没有同日期报价。可调整间数、床位或取消期限。' :
-      '当前连住日期还没有报价。其他日期的记录仅供参考。';
+      '当前连住日期暂无报价，可展开其他日期对照。';
     $('ho-overview').innerHTML = overview(houses);
     if($('ho-overview').firstChild)
       $('ho-caption').textContent='每格列本店最低五人试算价和免费取消截止时间（北京时间）。未计另加早餐、押金与接送。点价格看条件。横线表示暂无可试算价。';
