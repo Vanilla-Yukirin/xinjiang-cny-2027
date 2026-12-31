@@ -75,6 +75,8 @@
 
 ## 从今天到出发
 
+阿勒泰线默认走布尔津直达禾木。可在 [D3 进山](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=C#d3) 和 [D5 出山](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=C#d5) 分别试排[冲乎尔镇](docs/04-maps.md#冲乎尔镇怎么走)，对照两程的车程、换乘和包车费用。回程涉及阿禾公路，须先核准入和放行。
+
 在[七天时间表](https://vanilla-yukirin.github.io/xinjiang-cny-2027/days.html?line=B#d3)里切换伊宁往返和 D2 提前住赛湖东门两种方案。若 D3 只有一人能开车，先核实东门外能否住宿，再比较自驾分两天、伊宁往返请司机和取消环湖。另可在 D4 把那拉提两晚整段换成库尔德宁。切换后重核车、房、预约和景点费用。从时间表进入环湖详图会带入当日时刻、常规或少停，以及月亮湾选项。
 
 - [x] 核三条路线的主要交通、景区规则和冬季风险，核对原路书。

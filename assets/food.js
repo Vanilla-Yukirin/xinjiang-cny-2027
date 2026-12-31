@@ -62,6 +62,8 @@
       midday=row(d,'lunch','点将台 · 自带简餐',range(stop.arrive,stop.leave,n),'这是停靠、吃饭和休息共用的 '+stop.stay+' 分钟。只在开放停车区停靠，未核餐厅。点位关闭就由现场人员指引调整。',d.lake.enter<1440?url:dayLink(n),true);
     }else if(road){
       midday=row(d,'lunch',road.title,'途中共留 '+road.pause+' 分钟','路段时间 '+slot(road)+'。休息包含简餐，没有指定停车时刻。请在出发前问清可停的服务区，备好一人一份。',mapLink(d,road.code),true);
+    }else if(lunch&&d.variant==='chong'){
+      midday=row(d,'lunch',lunch.title,slot(lunch),lunch.detail+(n===5?'出村前备好干粮，不等到镇上才找吃的。':''),mapLink(d,n===3?29:31),true,'chong',lunch);
     }else if(lunch&&d.variant==='field'&&d.nt){
       midday=row(d,'lunch',lunch.title,slot(lunch),lunch.detail,d.nt.href,true);
     }else if(lunch){
@@ -230,7 +232,7 @@
     const evening=m.type==='dinner';
     if(evening){
       if(d.n===1)tips.push('前台值夜也要另问夜宵和便利店营业。');
-      if(d.n===2&&next.rows.some(r=>r.code===18))tips.push(map('18','进禾木前',next)+'在县城备好 '+week.slice(0,6).filter(x=>x.place==='hemu').length+' 晚的水和两程简餐。');
+      if(d.n===2&&next.rows.some(r=>r.code===18||r.code===29))tips.push(map(next.variant==='chong'?'29':'18','进禾木前',next)+'在县城备好 '+week.slice(0,6).filter(x=>x.place==='hemu').length+' 晚的水和两程简餐。');
       if(d.place==='hemu')tips.push(link('stories.html#X19','新村美食街')+'和老村分开。先约走得到的晚饭，核对末班接驳。');
       if(d.n===1||d.n===6){
         const morning=mornings[d.n+1];
@@ -253,7 +255,7 @@
     if(!evening){
       if(has(1)||has(2))tips.push(link('stories.html#X17','果子沟补给经历')+'先在出城前解决餐食和如厕，回程单独核可停的服务区。桥面和应急车道不安排停靠。');
       const anchors={swan:['03','天鹅泉北停车场'],tianchi:['10','天池游客中心停车场'],nanshan:['11','丝绸之路停车场'],
-        jiaohe:['12','交河游客中心停车场'],kaner:['14','坎儿井乐园停车场'],buerjin:[has(21)?'21':has(22)?'22':'17','老码头东侧停车场']};
+        jiaohe:['12','交河游客中心停车场'],kaner:['14','坎儿井乐园停车场'],buerjin:[has(32)?'32':has(21)?'21':has(22)?'22':'17','老码头东侧停车场']};
       if(anchors[m.zone])tips.push(map(...anchors[m.zone])+(m.zone==='tianchi'?'午餐排在换乘后，先带好简餐。':'只作定位，停车、供餐和步行时间另核。'));
       if(m.zone==='hayinsai'){
         tips.push(map('07','景区内哈茵赛')+'先问停车、热水和往返接驳，在镇上备好午饭。');
@@ -265,10 +267,13 @@
               '只核到 2/12 入住的接送细则，当前日期另问，别按五人免费接送安排。'));
         }
       }
-      if(has(18)||has(21)){
+      if(m.zone==='chong') tips.push(map(has(31)?'31':'29','进镇')+map(has(31)?'32':'30','离镇')+
+        (has(31)?'须另核阿禾公路车型与时段。未确认放行就不走。':'先在布尔津备齐五人简餐，时间紧就取消进镇。'));
+      const gate=has(31)?31:has(30)?30:has(21)?21:has(18)?18:0;
+      if(gate){
         const ride=d.rows.find(r=>r.title.includes('接驳至游客中心')||r.title.includes('换乘进村'));
         if(ride)tips.push(link(dayLink(d.n),range(ride.start,ride.end,d.n)+' '+ride.title)+
-          map(has(21)?'21':'18',has(21)?'出村到停车场':'停车场到村内')+'另核进出许可、接驳、车费和五人行李。'+link('stories.html#X18','车费讨论'));
+          map(gate,gate===21||gate===31?'出村到停车场':'停车场到村内')+'另核进出许可、接驳、车费和五人行李。'+link('stories.html#X18','车费讨论'));
       }
     }
     return tips.length?'<div class="meal-tips">'+tips.map(s=>'<small>'+s+'</small>').join('')+'</div>':'';

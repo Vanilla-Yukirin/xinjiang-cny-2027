@@ -162,11 +162,13 @@
       r.noVillage=!nights;
       r.longVillage=nights>2;
       if(r.noVillage) notices.push((d2.variant==='stay'?'D2 起留阿勒泰。':'D3 留布尔津。')+'取消进禾木，全域票和进村接驳暂不计。');
+      if(d3.variant==='chong') notices.push('D3 经冲乎尔镇进山，比 M18 多 53.8 公里。重核车辆里程和包车超时费。');
+      if(d5.ahe) notices.push(d5.ahe.missed?'D5 已不满足阿禾公路进入时限，请先调整日程。':'D5 经冲乎尔镇出山，比 M21 多 20.1 公里。先核阿禾公路放行，再确认报价。');
       if(nights===1) notices.push('D4 提前出山，第二晚改住布尔津，核对住宿与接驳退改。');
       if(r.longVillage) notices.push('在禾木连住 '+nights+' 晚，已跨三日票期，确认续住、票期和换乘补差。');
       if(nights!==2) notices.push('若另订了雪票或观光缆车，请按实际停留地点重核个人费用。');
       key=(r.noVillage?(d2.variant==='stay'?'A':'B'):nights===1?'E':r.longVillage?'H'+nights:'')+
-        (d6.variant==='buer'?'U':d6.variant==='recover'?'R':'');
+        (d6.variant==='buer'?'U':d6.variant==='recover'?'R':'')+(d3.variant==='chong'?'I':'')+(d5.ahe?'O':'');
     }else{
       const layout=XJ.read('rental',line,date)?.layout;
       r.layout=typeof layout==='string'&&own(layouts,layout)?layout:'unknown';

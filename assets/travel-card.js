@@ -192,7 +192,7 @@ footer p+p{margin-top:8px}
     const lakeRow=d.rows.find(row=>row.log);
     const routeMaps=d.rows.filter(r=>r.code).map(r=>figure(d,r)).join('');
     const action=d.variant?d.choices[d.variant]:'';
-    const detail=d.points.has('nalati')?link(d.nt?.href||'trip.html#nalati','那拉提开放条件'):'';
+    const detail=d.ahe?link(d.ahe.source,'阿禾公路通告'):d.points.has('nalati')?link(d.nt?.href||'trip.html#nalati','那拉提开放条件'):'';
     return '<section id="d'+d.n+'"><div class="top"><div class="when">D'+d.n+'　'+day(d.n)+' · '+weekday(d.n)+'</div><div class="stay">'+escape(d.overnight)+'</div></div>'+
       '<h2>'+escape(d.title)+'</h2><p>'+(action?escape(action)+' · ':'')+clock(d.n,d.rows[0].start)+' – '+clock(d.n,d.end)+
       (d.drive?'　行车 '+d.km.toFixed(1)+' km · '+fmt(d.drive):'')+(d.taxi?'　接驳 '+fmt(d.taxi):'')+'</p>'+

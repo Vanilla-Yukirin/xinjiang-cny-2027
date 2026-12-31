@@ -42,6 +42,8 @@
     else if(week.some(d=>d.place==='nalati')) ask+='那拉提请确认核载、冬季准入、车辆费用及替代接驳。';
     if(week.some(d=>d.place==='kurd')) ask+='库尔德宁请确认中沟通行和换乘。';
     if(week.some(d=>d.place==='hemu')) ask+='请核对禾木进村条件、停车和换乘。';
+    if(week.some(d=>d.variant==='chong')) ask+='冲乎尔镇停留 45 分钟，途中另休 15 分钟。请按实际方向核里程、等候和超时费，直达另报。';
+    if(week[4].ahe) ask+='返程所查路线含阿禾公路，请核对车辆是否为七座及以下四驱越野车并配雪地胎、合同允许路段、检查点和通行时段。未核实不采用。';
     return {...original,days:items,path,
       km:km?'已量取的参照路段约 '+km.toFixed(1)+' 公里，'+(grass&&!grass.unavailable?'含那拉提草原往返，':'')+'酒店、市内及其他未量路段另算':'没有已量取的城际路段，市内交通和变更费用另核',
       ask,risk:'只列调整后的路段。先核实道路、停车和能否如期还车，再确认报价。遇管制不自行绕行。'};

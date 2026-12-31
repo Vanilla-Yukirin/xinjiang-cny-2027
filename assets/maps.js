@@ -5,7 +5,7 @@
   const short={yin:'伊宁市区',sayram:'赛湖与果子沟',swan:'天鹅泉',nalati:'那拉提镇',hayinsai:'两座雪场',kurd:'库尔德宁',
     urc:'乌市',tianchi:'天池',nanshan:'南山',turpan:'吐鲁番',altay:'阿勒泰市区',buerjin:'布尔津',hemu:'禾木',chong:'冲乎尔镇',jiangjun:'将军山'};
   const order=[null,3,3,4,4,7,4,5,5,5,2,3,4,7,5,4,1,2,3,4,6,5,6,2,3,4,7,5,6,3,3,5,5,6,6,1,1];
-  const suggested={1:'08:45',2:'16:10',3:'09:45',7:'10:30',19:'12:00',20:'10:30',21:'10:30',23:'16:00',24:'16:00',27:'14:45'};
+  const suggested={1:'08:45',2:'16:10',3:'09:45',7:'10:30',19:'12:00',20:'10:30',21:'10:30',23:'16:00',24:'16:00',27:'14:45',29:'10:00',30:'12:15',31:'11:00',32:'15:30'};
   const first={B:1,A:10,C:18};
   let n=0, r, group, q, minimum, maximum;
   const pin=i=>'M'+String(i).padStart(2,'0');
@@ -51,7 +51,7 @@
     activeSlot=slot;
     $('road-date').selectedIndex=(slot?.day||order[n])-1;
     $('road-time').value=slot?.at||suggested[n]||'10:30';
-    $('road-rest').value=String(slot?.pause??(r.winter[1]>=200?30:r.winter[1]>=100?15:0));
+    $('road-rest').value=String(slot?.pause??([30,31].includes(n)?15:r.winter[1]>=200?30:r.winter[1]>=100?15:0));
     $('reset-road').hidden=!fromLink;
     text('road-source',slot?(fromLink?'链接带入':'按本机分时行程')+' D'+slot.sourceDay+
       (slot.shift?'，跨日后实际在 D'+slot.day+' 出发。':' 出发安排。')+
@@ -221,10 +221,13 @@
     else msg.push('按较长车程，到达时距日落约 '+span(slack)+'。'+(slack<30?'余量偏紧，先删减行程。':''));
     if(n===1)msg.push('这里只到赛湖东门，湖内行车和南门回伊宁另算。');
     if([8,9].includes(n))msg.push('这是那拉提国际滑雪场，去哈茵赛应看 M07。');
-    if([30,31].includes(n))msg.push('此为条件备选，务必核公路实际放行。');
-    out.className=slack<30||start<origin.rise?'warn':'note';
+    if(n===30)msg.push('提前核实 S232 放行、禾木停车和进村末班接驳。');
+    const ahe=n===31?XJWeek.ahe(start,late):null;
+    if(ahe)msg.unshift(ahe.rule+ahe.note+'<a href="'+clean(ahe.source)+'" target="_blank" rel="noopener noreferrer">本季通告 ↗</a> ');
+    out.className=slack<30||start<origin.rise||ahe?'warn':'note';
+    const gate=ahe?'仅按车程推算，不能作为放行依据。':'若要在日落前留半小时，最迟约 <strong>'+time(before)+'</strong> 出发。';
     out.innerHTML='2/'+day+' 预计 <strong>'+time(early)+(late!==early?'–'+time(late):'')+
-      ' 抵达</strong>。若要在日落前留半小时，最迟约 <strong>'+time(before)+'</strong> 出发。'+msg.join('');
+      ' 抵达</strong>。'+gate+msg.join('');
   }
   function show(i,swap=true) {
     if(!Object.hasOwn(roads,i))return;

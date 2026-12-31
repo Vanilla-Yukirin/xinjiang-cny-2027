@@ -236,12 +236,14 @@
       ['去布尔津','白天沿 G217 转场并补给',route.nights?'核四驱、雪地胎和明天进山条件。确认指定停车或换乘位置，保留布尔津改住方案。':'核对布尔津连住和车辆停放。后续不进山，先确认原订单退款。',['road','hotel']];
     const third=d3.localOnly?local(d3):!route.nights?
       ['留布尔津','取消进村，核实续住和退改','联系原订住宿、车位与接驳方，确认退款和实际损失。不要改走阿禾公路绕行。',['village','mountain','hotel']]:
+      d3.variant==='chong'?['经冲乎尔镇进禾木','先核 M29、M30 通行和进村末班','布尔津备好简餐和水，另问镇上停车。未核实或时间紧就取消进镇，另核 M18 和换乘。',['village','roadMap','hotel']]:
       ['进禾木','核实 S232 方向通行、车位和接驳','进村停车位须另约。没约到先问指定停车区、换乘点和行李安排。遇管制留在布尔津，不绕阿禾公路。',['village','mountain']];
     const fourth=d4.localOnly?local(d4):d4.variant==='early'?
       ['提前出山','按放行提前走 M21 出山','先核实退房、出村接驳、车辆位置与通行窗口。确认禾木第二晚退改和布尔津今晚入住。',['village','hotel','roadMap']]:
       ['禾木村内','向住宿方确认出山窗口',(d4.variant==='short'?'只安排半天散步。':'只在村内开放区域活动。')+'预报变差就核实能否提前出山，不能走时先问续住和票期。',['village','blocked']];
     const fifth=d5.localOnly?local(d5):d5.variant==='stuck'?
       ['暂留禾木','先续住，重新核对票期和接驳','出山受阻，联系两头住宿、车行与航司。明天出山已跨原三日票期，问清延期和补费。',['village','blocked','hotel']]:
+      d5.ahe?['经冲乎尔镇出山','M31 + M32 须单独核准入和放行',d5.ahe.rule+d5.ahe.note,['mountain','roadMap','village']]:
       ['出山回布尔津','复核接驳、车辆位置和 S232 通行','确认五人行李带齐，白天沿 M21 出山。受阻时听从管制指引，联系两头住宿。',['village','blocked']];
     const sixth=d6.localOnly?local(d6):route.away?
       [d6.variant==='buer'?'只到布尔津':'暂留'+route.last,'先安排续住，联系车行与航司',
@@ -389,9 +391,10 @@
       if(day) {
         const d=route.week[+day[2]-1];
         const variant=route.dayKeys[d.n-2];
-        return [variant,variant?d.origin:'',
+        return [variant,variant?d.origin:'',d.ahe?.missed?'window':'',
           d.n===2&&XJ.line==='C'&&!route.nights?'cancel':'',d.n===6&&route.endDay===5?'d5':''].filter(Boolean).join('/');
       }
+      if(XJ.line==='C'&&t.key==='rooms') return route.key.split('/').filter(k=>!['d3-chong','d5-chong'].includes(k)).join('/');
       if(['permit','snowroom','cancel-hemu'].includes(t.key)) return route.nights===2?'':route.stayKey;
       if(t.key==='pool') return [route.week[1].variant,route.week[5].variant,route.endDay].join('/');
       if(t.key==='lesson-a') return route.dayKeys[1];
@@ -720,7 +723,9 @@
   function refresh(){
     const current=routePlan();
     const rental=XJ.read('rental')?.mode;
-    if(route.key!==current.key||route.grass?.href!==current.grass?.href||follow&&available().includes(rental)&&mode!==rental){ load(true); return; }
+    if(route.key!==current.key||route.grass?.href!==current.grass?.href||
+       route.week[4].ahe?.note!==current.week[4].ahe?.note||
+       follow&&available().includes(rental)&&mode!==rental){ load(true); return; }
     clock();
     quotes();
   }

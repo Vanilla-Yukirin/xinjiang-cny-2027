@@ -3,6 +3,15 @@
   const $ = id => document.getElementById(id);
   const routeKey = d => d.variant==='field' && d.nt ? 'field'+d.nt.key : d.variant;
   const mealId = d => [d.n,d.origin,d.place,routeKey(d)||'airport'].join('-');
+  function ahe(start,end) {
+    // The map records the whole leg, not the position or time at a checkpoint.
+    const late=start>=14*60, early=end<10*60;
+    const rule='M31 涉及阿禾公路。本季通告要求七座及以下四驱越野车、雪地胎，10:00–14:00 进入、20:00 前驶离。';
+    const note=early?'按试排，抵镇仍早于 10:00，不能按这个时刻通行。重排出发并另核放行。':
+      late?'游客中心发车已到或晚于 14:00，取消经镇方案。仅在直达路线另获放行后走 M21，否则留村。':
+      '游客中心发车时刻不代表进入管制路段的时刻。逐项核实检查点、当日放行和驶离时限，未确认就不走。';
+    return {missed:late||early,rule,note,source:'https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015'};
+  }
   // A fresh, read-only calculation for the meal planner and other companions.
   // It uses the same route options and delays without changing the active day.
   if (plan === window.XJ) {
@@ -35,6 +44,7 @@
         const duty=JSON.stringify([service.map(s=>[s.n,s.from,s.to,s.km,s.ski||0]),Number(limits?.hours)||0,Number(limits?.km)||0]);
         return {...result,service,duty};
       },
+      ahe,
       roadParam(day,row) {
         // Travel times can cross midnight. Keep the source day and signed minutes together.
         return row.kind==='road' && row.code ? [row.code,day,row.start,row.pause||0].join('.') : '';
@@ -76,7 +86,7 @@
   const names = {
     urc:'乌鲁木齐', tianchi:'天山天池', nanshan:'水西沟', turpan:'吐鲁番',
     yin:'伊宁', sayram:'赛湖东门附近', kurd:'库尔德宁镇', swan:'天鹅泉', nalati:'那拉提镇',
-    altay:'阿勒泰市', buerjin:'布尔津', hemu:'禾木村'
+    altay:'阿勒泰市', buerjin:'布尔津', chong:'冲乎尔镇', hemu:'禾木村'
   };
   const main = () => roots[plan.line];
   const dayNumber = i => plan.date + i - 1;
@@ -127,6 +137,10 @@
     24:['nanshan','urc',55,75,90,'丝绸之路雪场 → 乌市'],
     26:['altay','altay',13,25,30,'金山广场 → 雪都机场'],
     27:['nalati','nalati',3.2,10,15,'哈茵赛雪场 → 游客中心'],
+    29:['buerjin','chong',71,80,90,'布尔津 → 冲乎尔镇'],
+    30:['chong','hemu',135.9,210,240,'冲乎尔镇 → 禾木游客中心'],
+    31:['hemu','chong',102.2,180,210,'禾木游客中心 → 冲乎尔镇'],
+    32:['chong','buerjin',71,80,90,'冲乎尔镇 → 布尔津'],
     33:['altay','altay',2.5,10,15,'金山广场 → 将军山 A 区'],
     34:['altay','altay',3.6,10,15,'将军山 A 区 → 金山广场'],
     35:['yin','yin',4.1,15,20,'伊宁机场国内到达 → 六星街'],
@@ -314,7 +328,7 @@
           '先删傍晚散步，不赶夜路。','G217 不通或装备未落实就留市区，重新处理布尔津、禾木住宿。'); break;
         case 3:
           if(startPlace!=='buerjin') { city(); break; }
-          pick('进禾木','布尔津至禾木游客中心',{go:'沿 S232 方向直达',stay:'封山，留布尔津'},
+          pick('进禾木','布尔津至禾木游客中心',{go:'沿 S232 方向直达',chong:'经冲乎尔镇 · M29 + M30',stay:'封山，留布尔津'},
             '直达，不进冲乎尔镇。进村已晚就先入住。','山区管制、车位或接驳没落实就先留在布尔津，取消进村与两晚住宿。'); break;
         case 4:
           if(startPlace!=='hemu') { city(); break; }
@@ -322,7 +336,7 @@
             '白桦林与禾木桥选一处，不加跨村雪场。','预报将恶化就先核通行窗口，允许通行时改选提前出山。已封路则留村联系住宿。'); break;
         case 5:
           if(startPlace!=='hemu') { city(); break; }
-          pick('出山','从禾木返回布尔津',{go:'按 M21 直达',stuck:'封路，留禾木'},
+          pick('出山','从禾木返回布尔津',{go:'按 M21 直达',chong:'试排经冲乎尔镇 · 须核阿禾放行',stuck:'封路，留禾木'},
             '起床后直接准备出山，不折回观景台。','若出山受阻，先续住，马上联系车行、航司。经冲乎尔镇的备选含阿禾公路，不作为封路绕行。'); break;
         case 6:
           if(startPlace==='altay') { city(); break; }
@@ -774,9 +788,34 @@
         break;
     }
   }
+  function viaChong(d) {
+    const incoming=d.n===3;
+    d.short=incoming?'经镇进山':'经镇出山';
+    d.title=incoming?'布尔津经冲乎尔镇去禾木':'从禾木经冲乎尔镇回布尔津';
+    d.cut=incoming?'先取消进镇。出发前改选 M18 直达，重新核换乘末班。':'先取消进镇。确认 S232 方向放行后才改选 M21。';
+    d.backup=incoming?'先核两段放行、车位和接驳末班。进山受阻留布尔津，按住宿退改条件处理。':'没有确认阿禾公路通行条件就放弃经镇。直达也受阻时留村续住，联系车行、航司。';
+    d.advice=(incoming?'M29 + M30 共 206.9 公里，比 M18 多 53.8 公里，高德样本多 61 分钟。':
+      'M31 + M32 共 173.2 公里，比 M21 多 20.1 公里，高德样本多 39 分钟。回程与进山走法不同。')+
+      '时间表按冬季车程另加镇上 45 分钟和途中 15 分钟。均为规划预留，没核实可停车点就不进镇。';
+    if(incoming) {
+      drive(d,29,0,'经 331 国道、232 省道和岔冲段。先在布尔津备好水和简餐。');
+    } else {
+      const start=d.clock;
+      drive(d,31,15,'含阿禾公路路段，不能据地图推断放行。午餐较晚，带好干粮。');
+      d.ahe=ahe(start,d.clock);
+      (d.ahe.missed?carConflict:alertDay)(d,d.ahe.rule+d.ahe.note);
+    }
+    meal(d,'冲乎尔镇 · 停车和简餐',45,'先核实停车入口、卫生间和营业。五人自备简餐，不把餐馆营业当作前提。');
+    if(incoming) {
+      drive(d,30,15,'离镇后走 232 省道方向，进山前再次核实末班接驳和行李。');
+      const set=light('hemu',d.n)?.set;
+      if(set!=null&&d.clock+75>set)alertDay(d,'按预留的 75 分钟换乘，进村将晚于当地日落。先删进镇，再核接驳末班和住宿接站。');
+    } else drive(d,32,0,'从岔冲段返回布尔津，回程不再加其他景点。');
+  }
   function leaveHemu(d) {
     add(d,'退房，接驳至游客中心',60,'先核接驳班次、行李、停车位和出山时段。');
-    drive(d,21,45,'走 S232 方向，休息含途中简餐。');
+    if(d.n===5&&d.variant==='chong') viaChong(d);
+    else drive(d,21,45,'走 S232 方向，休息含途中简餐。');
   }
   function routeC(d) {
     const v=d.variant;
@@ -786,7 +825,8 @@
         meal(d,'午餐和休息',60,'先到先补给。');
         add(d,'入住，准备进山用品',90,'补水和干粮，查 S232 放行情况、禾木停车预约和接驳末班。');break;
       case 3:
-        drive(d,18,45,'沿 S232 方向直达，不进冲乎尔镇。休息含途中简餐。');
+        if(v==='chong') viaChong(d);
+        else drive(d,18,45,'沿 S232 方向直达，不进冲乎尔镇。休息含途中简餐。');
         add(d,'游客中心停车、换乘进村',75,'先问接驳、行李和末班，预留不足时按实际改排。');
         add(d,'入住，确认供暖和出村接驳',40,'进村晚就直接休息。冬季票期按 D3–D5 安排，改期要重核。');break;
       case 4:
@@ -993,7 +1033,8 @@
     const warnings = d.alerts.length ? '<div class="issues warn" role="status"><ul>'+d.alerts.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>' : '';
     const advice = d.advice ? '<div><h3>出发前先核对</h3><p>'+d.advice+'</p></div>' : '';
     const condition = d.choices[d.variant] ? ' · '+d.choices[d.variant] : '';
-    const localLink = d.points.has('nalati') ? link(esc(d.nt?.href||'trip.html#nalati'),d.nt?'那拉提分段详图':'那拉提冬季换乘') : d.points.has('kurd') ? link('maps.html#M04','中沟准入和换乘') : '';
+    const localLink = d.ahe ? link(esc(d.ahe.source),'查阿禾公路本季通告')+link('maps.html#M21','对照直达路段') :
+      d.points.has('chong') ? link('maps.html#M18','对照直达路段') : d.points.has('nalati') ? link(esc(d.nt?.href||'trip.html#nalati'),d.nt?'那拉提分段详图':'那拉提冬季换乘') : d.points.has('kurd') ? link('maps.html#M04','中沟准入和换乘') : '';
     return '<article id="d'+d.n+'" class="panel day-card" aria-labelledby="day-title-'+d.n+'"'+(d.n===active ? '' : ' hidden')+'>'+
       '<header class="day-head"><div><div class="eyebrow">D'+d.n+' · '+date(d.n)+' '+weekday(d.n)+condition+'</div><h2 id="day-title-'+d.n+'">'+d.title+'</h2></div><span class="pill">'+endName(d)+'</span></header>'+
       controlHTML(d)+source+summaryHTML(d)+(d.lake ? lakeLimit(d) : '')+warnings+
@@ -1046,6 +1087,8 @@
   function dayText(d,detail) {
     const pieces=['D'+d.n+' · '+date(d.n)+' '+weekday(d.n)+' · '+d.title+' · '+endName(d)];
     if(d.variant) pieces.push(d.choices[d.variant]);
+    if(d.variant==='chong') pieces.push(d.advice);
+    if(d.ahe) pieces.push('阿禾公路本季通告 '+d.ahe.source);
     if(d.nt&&!d.nt.unavailable)pieces.push('游客中心 '+clock(d.nt.start,d.n)+' 出发，预计 '+clock(d.nt.back,d.n)+' 返回。先核当日放行和最晚折返。');
     if(d.lake) pieces.push('团内出园判断 · '+hhmm(d.lake.inBy)+' 前从东门开出，'+hhmm(d.lake.outBy)+' 前出南门。实际按日照、管制和路况调整。');
     if(detail) {

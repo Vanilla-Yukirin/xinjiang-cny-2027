@@ -595,6 +595,7 @@ footer{padding:12px 0 48px;display:flex;justify-content:space-between;align-item
         <button type="button" data-via="5" aria-pressed="false">D5 进镇</button>
       </div>
       <p id="town-note" aria-live="polite"></p>
+      <p>地图只作对照。要把镇上停留、换乘和休息算入行程，在 <a id="town-in" href="days.html?line=C#d3">D3 进山</a> 或 <a id="town-out" href="days.html?line=C#d5">D5 出山</a> 的「当天走法」单独选冲乎尔镇。</p>
     </div>
   </div>
 <div class="lake-tabs" id="lake-tabs" role="group" aria-label="伊宁线地图范围">
@@ -1476,6 +1477,8 @@ const lunar=['初三','初四','初五','初六','初七','初八','初九','初
 function dates(){
   $('nt-date').textContent='D4–5 · 2/'+(Number($('date').value)+3)+'–'+(Number($('date').value)+4);
   $('lake-date').textContent='D3 · 2/'+(Number($('date').value)+2);
+  $('town-in').href='days.html?line=C&date='+$('date').value+'#d3';
+  $('town-out').href='days.html?line=C&date='+$('date').value+'#d5';
   const first=Number($('date').value);
   $('leave').textContent=first===8?'请假 1 天 · 2 月 14 日周日调休班':'请假 2 天 · 2 月 14 日、15 日';
   $('urc-arrivals').textContent=first===8?'初三组所列不经停和经停航班在 21:20–23:00 落地。':'初四组所列航班从 15:25 起陆续到达，温州经停班次日 00:30 才落地。';
