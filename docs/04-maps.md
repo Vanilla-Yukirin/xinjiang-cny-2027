@@ -222,3 +222,38 @@ M31 的高德方案含阿禾公路路段，须核实[本季通行条件](https:/
 - [M21](../maps.html#M21)、[M31](../maps.html#M31)　D5 从禾木出发。东哈拉 050 号有客悦夏列接站服务，另问是否送到游客中心停车场、时刻、行李和费用。计入从住处到车场的接驳时间。　[有客悦夏](https://m.ctrip.com/webapp/hotels/xtaro/detail?hotelid=67679794&atime=2027-02-10&days=2&quantity=3&adult=5)
 
 禾木直达走 [M18](../maps.html#M18) 进、[M21](../maps.html#M21) 出。经冲乎尔的路段仅供备选，回程 [M31](../maps.html#M31) 涉及阿禾公路，先看[冲乎尔镇怎么走](#冲乎尔镇怎么走)并核当天放行。
+
+## 日照与海拔读法
+
+[查看 24 处日照与海拔](../days.html#daylight)。选出发日期后，逐日卡片只显示当天路线包含的地点。晨昏的计算和地形遮挡说明见[计算方法](../days.html#daylight)。车站、雪场和村内以实际位置为准。
+
+来源为[路段数据](../assets/roads.js)与[生成脚本](../tools/prepare_routes.py) 的地形格网取样。[地形瓦片](https://registry.opendata.aws/terrain-tiles/) · [误差与署名](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html#map-method) · [项目取样脚本](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/prepare_routes.py)
+
+地名链接为原路段高德起点或终点。以下按 25 米取整，均是地面参考值。测站、住处、山顶和道路最高点必须分别取证。
+
+| 线 | 地点编号 | 日照简称 | 高德参照 | 取样位置 | 约海拔 m |
+|---|---|---|---|---|---:|
+| B | yin | 伊宁六星街 | [M35 六星街景区游客中心](https://www.amap.com/place/B0KUG5TDTT) | 地标附近 | 650 |
+| B | yinA | 伊宁机场到达 | [M35 伊犁伊宁国际机场(国内到达)](https://www.amap.com/place/B03E700I4W) | 导航端点附近 | 675 |
+| B | yinD | 伊宁机场出发 | [M05 伊犁伊宁国际机场(国内出发)](https://www.amap.com/place/B03E700HGC) | 导航端点附近 | 675 |
+| B | sayram | 赛湖东门 | [M01 赛里木湖国家级风景名胜区东门新游客中心停车场](https://www.amap.com/place/B0LGACMSB5) | 地标附近 | 2100 |
+| B | south | 赛湖南门 | [M02 赛里木湖国家级风景名胜区(南门)](https://www.amap.com/place/B0FFLAZCNW) | 导航端点附近 | 2100 |
+| B | swan | 英塔木天鹅泉 | [M03 天鹅泉湿地公园北停车场](https://www.amap.com/place/B0K0LAWSSI) | 地标附近 | 675 |
+| B | nalati | 那拉提游客中心 | [M06 那拉提旅游风景区游客中心](https://www.amap.com/place/B0JD1C6VQO) | 地标附近 | 1400 |
+| B | ski | 哈茵赛 | [M07 那拉提哈茵赛滑雪度假区](https://www.amap.com/place/B0J3VSW3WJ) | 导航端点附近 | 1425 |
+| B | kurd | 库尔德宁游客中心 | [M04 库尔德宁景区游客中心](https://www.amap.com/place/B0HUMSUA7K) | 地标附近 | 1100 |
+| B | xyn | 新源那拉提机场 | [M09 新源那拉提机场航站楼](https://www.amap.com/place/B0FFGN2XRZ) | 导航端点附近 | 925 |
+| B | xyski | 那拉提国际滑雪场 | [M08 新源县那拉提国际滑雪场](https://www.amap.com/place/B0FFGIMNSO) | 导航端点附近 | 1025 |
+| A | urc | 乌市博物馆 | [M36 新疆维吾尔自治区博物馆](https://www.amap.com/place/B03DF016C6) | 地标附近 | 825 |
+| A | urcA | 乌市机场到达 | [M36 乌鲁木齐天山国际机场北航站楼(国内到达)](https://www.amap.com/place/B0LG0U27FI) | 导航端点附近 | 625 |
+| A | urcD | 乌市机场出发 | [M13 乌鲁木齐天山国际机场北航站楼(国内出发)](https://www.amap.com/place/B0LG0Z2628) | 导航端点附近 | 625 |
+| A | tianchi | 天池游客中心 | [M10 天山天池风景区游客中心停车场](https://www.amap.com/place/B03E20M5A8) | 地标附近 | 725 |
+| A | nanshan | 水西沟雪场 | [M11 丝绸之路山地度假区停车场](https://www.amap.com/place/B0FFKTKOQB) | 地标附近 | 1825 |
+| A | turpan | 交河故城 | [M12 交河故城游客中心停车场](https://www.amap.com/place/B03E30LYIB) | 地标附近 | 50 |
+| A | kaner | 坎儿井乐园 | [M15 坎儿井乐园停车场](https://www.amap.com/place/B0FFJY1499) | 导航端点附近 | 75 |
+| C | altay | 阿勒泰市 | [M16 阿勒泰街心公园-金山广场](https://www.amap.com/place/B038A0LRQZ) | 地标附近 | 850 |
+| C | aat | 雪都机场 | [M16 阿勒泰雪都机场航站楼](https://www.amap.com/place/B0IRYA95C0) | 导航端点附近 | 750 |
+| C | buerjin | 布尔津 | [M17 中俄老码头风情街景区-东侧地上停车场](https://www.amap.com/place/B0L3AOZEDN) | 地标附近 | 475 |
+| C | chong | 冲乎尔镇 | [M29 冲乎尔镇](https://www.amap.com/place/B0H6DS7LDR) | 地标附近 | 675 |
+| C | hemu | 禾木游客中心 | [M18 禾木风景区游客中心停车场](https://www.amap.com/place/B0LU25PD03) | 地标附近 | 1350 |
+| C | general | 将军山停车场 | [M33 将军山国际滑雪度假区A区停车场](https://www.amap.com/place/B0JKT7AZ2D) | 导航端点附近 | 925 |

@@ -953,12 +953,13 @@
     const points = [...d.points].map(code => {
       const sun=light(code,d.n);
       const location=esc(window.XJSun?.places?.[code]?.name || names[code]);
-      if(!sun) return '<div class="sun-row"><b>'+location+'</b> · 待核</div>';
+      const ground='<span>'+XJLight.altitude(code)+'</span>';
+      if(!sun) return '<div class="sun-row"><b>'+location+'</b> · 日照待核'+ground+'</div>';
       return '<div class="sun-row"><b>'+location+'</b><span>日出 '+hhmm(sun.rise)+' · 日落 '+hhmm(sun.set)+'</span>'+
-        (Number.isFinite(sun.dawn)&&Number.isFinite(sun.dusk)?'<span>民用晨光 '+hhmm(sun.dawn)+' · 昏影终 '+hhmm(sun.dusk)+'</span>':'')+'</div>';
+        (Number.isFinite(sun.dawn)&&Number.isFinite(sun.dusk)?'<span>民用晨光 '+hhmm(sun.dawn)+' · 昏影终 '+hhmm(sun.dusk)+'</span>':'')+ground+'</div>';
     }).join('');
-    return '<div><h3>'+date(d.n)+' 的日照估算</h3>'+points+
-      '<p>北京时间，按近似平地天文值估算。山区遮挡和天气会缩短有效光照，不能保证道路安全。</p>'+link('#daylight','查各地日照和算法 ↓')+'</div>';
+    return '<div><h3>'+date(d.n)+' 的日照与地面海拔</h3>'+points+
+      '<p>北京时间，按近似平地天文值估算。山区遮挡和天气会缩短有效光照，不能保证道路安全。</p>'+link('#daylight','日照与海拔来源 ↓')+' · '+link('maps.html#map-method','地形误差')+'</div>'+XJLight.weather(d);
   }
   function summaryHTML(d) {
     const parts=[];

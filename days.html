@@ -57,6 +57,9 @@
 .day-info :is(ul,p){margin-top:5px}
 .day-info .sun-row{padding:8px 0;border-bottom:1px solid #d2e1dc;font-variant-numeric:tabular-nums}
 .sun-row span{display:block;color:#436564;font-size:13px}
+.day-info .day-weather,.day-info .sun-row{overflow-wrap:anywhere}
+.day-weather small,#sun-time .sun-at{display:block;font-size:13px}
+.day-weather .climate-row{border-top:1px solid var(--line);padding:7px 0;margin-top:6px;font-variant-numeric:tabular-nums;break-inside:avoid}
 .itinerary .day-nav,.itinerary .copy-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px 14px;margin-top:14px}
 .itinerary .day-nav{border-top:1px solid var(--line);padding-top:16px;justify-content:space-between}
 .itinerary .day-nav button,.itinerary .copy-tools button{min-height:42px}
@@ -122,6 +125,9 @@
  .itinerary .day-info>div,.itinerary .issues,.itinerary .day-summary{padding:7px 9px;margin:0 0 7px}
  .itinerary .day-info :is(ul,li,p,h3),.itinerary .issues li,.itinerary .event p{margin-block:2px}
  .itinerary .day-info .sun-row{padding:4px 0}
+ .itinerary .day-info .day-weather{break-inside:auto}
+ .day-weather .climate-row{padding:3px 0}
+ .itinerary .day-weather small,#sun-time .sun-at{font-size:9pt}
  .itinerary .day-summary b{font-size:11pt}
  .itinerary .two-cols{grid-template-columns:minmax(0,1.88fr) minmax(0,1fr);gap:14px;margin-top:8px}
  .itinerary .schedule{margin:0}
@@ -155,6 +161,7 @@
 <script src="assets/planner.js" defer></script>
 <script src="assets/sun.js" defer></script>
 <script src="assets/roads.js" defer></script>
+<script src="assets/climate-data.js" defer></script>
 <script src="assets/daylight.js" defer></script>
 <script src="assets/nalati.js" defer></script>
 <script src="assets/days.js" defer></script>
@@ -200,7 +207,7 @@
       <a href="hotels.html">对照住宿</a><a href="rental.html#request">重核用车</a><a href="maps.html#M01">去程地形</a>
     </div>
   </div>
-  <p class="legend">橙点表示有时间或路况提醒。时刻是规划示例，营业、预约和放行以当天核实为准。<a href="#daylight">看各地日照</a> · <a href="trip.html#days">看行程依据</a></p>
+  <p class="legend">橙点表示有时间或路况提醒。时刻是规划示例，营业、预约和放行以当天核实为准。<a href="#daylight">看日照和地面海拔</a> · <a href="trip.html#days">看行程依据</a></p>
   <div id="day-cards"></div>
   <div class="copy-tools">
     <button type="button" data-copy="today" class="primary">复制当天行程</button>
@@ -230,7 +237,7 @@
   </details>
   <section id="daylight" class="panel">
     <div class="solar-heading">
-      <h2>冬季日照与地形</h2>
+      <h2>冬季日照与地面海拔</h2>
       <div><label>查看日期 <select id="sun-day"></select></label><label class="no-print"><input type="checkbox" id="sun-all">显示全部 24 处</label></div>
     </div>
     <p class="muted">北京时间，横条从 08:00 到 21:00。金色为日出至日落，浅蓝为民用晨昏，深蓝为更暗时段。山影和天气会缩短可用光照。</p>
@@ -239,7 +246,7 @@
     <p>出发前和返程前都查<a href="https://www.weather.com.cn/xinjiang/">中国天气网新疆站</a>、<a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml">交通厅出行指南</a>和<a href="trip.html#drive">景区公告</a>。遇预警先确认是否放行，今天能进也要核实回程。</p>
     <details><summary>日照怎么算，海拔指哪里</summary>
       <p>点地名看高德起终点。取参考坐标至 0.01 度，用 <a href="https://docs.astropy.org/en/stable/api/astropy.coordinates.get_sun.html">Astropy 太阳位置</a>计算 2027 年 2 月 8–15 日的平地估值。太阳中心几何高度 −6° 作为民用晨昏界，−0.8333° 作为近似日出日落。采用 Asia/Shanghai 时区和内置地球自转参数，未来极移量用近似值，时间取到分钟。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/tools/sunlight.py">查看离线计算脚本</a></p>
-      <p>海拔取地标或附近导航端点的地面格网，按 25 米取整，方便判断沿途高差。游客中心、山顶、村内和雪场上站海拔不同。<a href="maps.html#map-method">看地形分辨率与误差说明</a></p>
+      <p>地面海拔取地标或附近导航端点的 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrarium 地形格网</a>，按 25 米取整。气象站的站高另看该站资料。游客中心、山顶、村内和雪场上站海拔不同。<a href="maps.html#map-method">看地形分辨率与误差说明</a></p>
     </details>
   </section>
 </main>
