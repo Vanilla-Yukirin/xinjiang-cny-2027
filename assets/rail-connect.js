@@ -156,6 +156,94 @@
   }
   window.addEventListener('hashchange',openRail);
   openRail();
+  // The airport line starts at Hongqiao T2, not the national railway platforms.
+  // Times are on the journey's signed day axis so a 22:00 miss waits for tomorrow.
+  function pvgTrip(p,o,walk) {
+    const out=p.railFirst, begin=out?o.arr:p.anchor;
+    const ready=begin+walk[0], d=dayOf(ready)*DAY;
+    const first=d+(out?345:360),last=d+(out?1320:1335);
+    // A same-minute connection leaves no boarding time. Roll to the next departure.
+    const start=ready>=last?first+DAY:Math.max(first,first+Math.ceil((ready+1-first)/15)*15);
+    const end=start+(out?39:40),done=end+walk[1],need=done-begin;
+    return {ready,start,end,done,need,miss:ready>=last,slack:o.gap-need,wait:start-ready};
+  }
+  function pvgOption(card,choices,sel){
+    const {p,box,ride,source:roadNote}=card;
+    if(!p.localSide||p.airport!=='浦东')return;
+    const details=document.createElement('details');
+    details.className='pvg';
+    details.innerHTML='<summary></summary><div class="pvg-times"></div><p></p><small></small><button type="button" aria-pressed="false">用市域机场线试算</button>';
+    const title=details.querySelector('summary'),body=details.querySelector('p'),source=details.querySelector('small');
+    const toggle=details.querySelector('button');
+    const next=document.createElement('button');
+    next.type='button';
+    next.addEventListener('click',()=>{
+      if(next.hidden)return;
+      sel.selectedIndex=Number(next.dataset.index);
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+      sel.focus({preventScroll:true});
+    });
+    const out=p.railFirst,from=out?'虹桥 2 号航站楼':'浦东 1 号 2 号航站楼',to=out?'浦东 1 号 2 号航站楼':'虹桥 2 号航站楼';
+    const legs=out?['国铁下车至市域线候车','市域线下车至值机区']:['出机场至市域线候车','市域线下车至国铁检票'];
+    const fields=legs.map(label=>{
+      const tag=document.createElement('label');
+      tag.textContent=label+'（分）';
+      const input=document.createElement('input');
+      input.type='number';input.inputMode='numeric';input.min=1;input.max=180;input.value=30;
+      tag.append(input);details.querySelector('.pvg-times').append(tag);
+      input.addEventListener('input',()=>{draw();update();});
+      return input;
+    });
+    source.append('两端各 30 分钟是可改的团内预留，含步行和进出站。与发车同分钟抵达按下一班算。机场手续在上方另算。'+
+      (out?'05:45–22:00':'06:00–22:15')+' 每 15 分钟，车上约 '+(out?39:40)+' 分钟。');
+    cite(source,'https://www.shanghai.gov.cn/nw17239/20260401/5131b375c3d44c22a2222266ede0a326.html','首末班');
+    cite(source,'https://service.shmetro.com/yygg/4735.htm','单程 ¥26');
+    source.append('　春节另核运行图。切换方式会清空额外费用，已选市域线的票款不要重复填。');
+    details.append(next);
+    box.append(details);
+    function draw(){
+      const walk=fields.every(valid)?fields.map(el=>el.valueAsNumber):null;
+      const trip=walk&&pvgTrip(p,card.choice,walk);
+      card.pvgWalk=card.byPvg?walk:null;
+      card.pvgNight=!!(card.byPvg&&trip&&(trip.miss||trip.wait>=180));
+      title.textContent='市域机场线 · '+(card.byPvg?'已计 ¥26':'可选 ¥26')+
+        (!trip?'':trip.slack<0?' · 差 '+(-trip.slack)+' 分钟':trip.slack===0?' · 无余量':' · 余 '+trip.slack+' 分钟');
+      body.className=!trip||trip.slack<30||trip.miss||trip.wait>=180?'risk':'';
+      body.textContent=trip?(trip.miss?'赶不上末班，按次日首班试算。':'')+
+        stamp(trip.ready)+' 预计可候车。'+stamp(trip.start)+' 从'+from+'站出发，'+stamp(trip.end)+' 到'+to+'站，'+
+        stamp(trip.done)+(out?' 才能到值机区。':' 才能到国铁检票口。')+
+        (trip.wait>=180?'等车 '+duration(trip.wait)+'，另找过夜休息地点。':'')+
+        (trip.slack<=0?'改选车次、航班或其他接驳。':trip.slack<30?'余量不足 30 分钟，建议换班。':''):
+        '两端各填 1–180 的整分钟数，进出站和换层时间别漏算。';
+      next.hidden=true;
+      if(card.byPvg&&trip&&trip.slack<30){
+        const fit=choices.map((o,i)=>({o,i,...pvgTrip(p,o,walk)}))
+          .filter(c=>c.slack>=30&&(!c.o.exact||!Number.isInteger(c.o.r.left)||c.o.r.left>=count))
+          .sort((a,b)=>Number(!a.o.exact)-Number(!b.o.exact)||a.o.extraDays-b.o.extraDays||
+            a.o.nights-b.o.nights||a.o.gap-b.o.gap)[0];
+        if(fit){
+          next.hidden=false;
+          next.dataset.index=String(fit.i);
+          next.textContent='改试 '+stamp(fit.o.dep)+' '+fit.o.r.from+'站 '+fit.o.r.no+' · 余 '+fit.slack+' 分钟';
+        }else body.append('当前样本没有余量达到 30 分钟的车次。');
+      }
+      toggle.setAttribute('aria-pressed',String(!!card.byPvg));
+      toggle.textContent=card.byPvg?'改回原接驳时间':'用市域机场线试算';
+      toggle.disabled=!trip&&!card.byPvg;
+      ride.readOnly=!!card.byPvg;
+      roadNote.hidden=!!card.byPvg;
+      ride.title=card.byPvg?'已采用下方市域机场线方案，展开后可改回':'';
+      if(card.byPvg)ride.value=trip?trip.need:'';
+    }
+    toggle.addEventListener('click',()=>{
+      if(card.byPvg)ride.value=card.priorRide;
+      else card.priorRide=ride.value;
+      card.byPvg=!card.byPvg;
+      extra.value='';draw();update();
+    });
+    card.drawPvg=draw;
+    draw();
+  }
   function makeCard(p){
     const box=document.createElement('article'),options=choicesFor(p);
     box.innerHTML='<strong></strong><p></p><p></p><label>按实际上车日选车次<select></select></label>'+
@@ -181,7 +269,7 @@
       sel.add(option);
     }
     sel.selectedIndex=options.findIndex(allowed);
-    const card={p,box,ride,answer,cutoff,options:options.filter(allowed)};
+    const card={p,box,ride,answer,source,cutoff,options:options.filter(allowed)};
     function select(){
       const choice=card.choice=options[sel.selectedIndex],{r,dep,arr,exact,link}=choice;
       const seats=exact?(Number.isInteger(r.left)?'查时余 '+r.left+' 张':'余票待核'):'同星期试排，非目标日车票';
@@ -194,14 +282,17 @@
       source.textContent=link?.note||'请按这座车站和机场的实际接驳方式核时。';
       if(p.airport==='浦东')source.prepend('上海虹桥站与浦东机场之间要单独转场，不能套用虹桥机场的时间。');
       if(link)cite(source,link.url,'核接驳');
+      if(card.byPvg)card.priorRide=ride.value;
+      card.drawPvg?.();
     }
     sel.addEventListener('change',()=>{select();extra.value='';if(p.home)lastRide.value='';update();});
     ride.addEventListener('input',update);
     select();
+    pvgOption(card,options,sel);
     return card;
   }
   // Compare the best same-day train in the sample before suggesting an overnight option.
-  function sameDay({p,choice,options,cutoff,ride}){
+  function sameDay({p,choice,options,cutoff,ride,pvgWalk,byPvg}){
     const stampDay='2/'+(Number(day)+dayOf(p.flight));
     // A night train boarded on D6 can be the closest arrival for an early D7 flight.
     const same=options.filter(o=>dayOf(p.railFirst?o.arr:o.dep)===dayOf(p.flight));
@@ -219,7 +310,7 @@
       return;
     }
     const checks=enough.map(o=>{
-      const need=o===choice?(valid(ride)?ride.valueAsNumber:null):o.link?.minutes;
+      const need=byPvg?(pvgWalk?pvgTrip(p,o,pvgWalk).need:null):o===choice?(valid(ride)?ride.valueAsNumber:null):o.link?.minutes;
       const known=Number.isInteger(need)&&need>0;
       return {o,known,slack:o.gap-(known?need:0)};
     });
@@ -256,7 +347,7 @@
     const hour=m=>((m%DAY)+DAY)%DAY;
     const night=nights>0||hour(start)<360||hour(end)>=1320;
     const waitAtNight=night&&(slack??gap)>=180;
-    card.overnight=waitAtNight&&!missed;
+    card.overnight=(waitAtNight||card.pvgNight)&&!missed;
     let text;
     if(missed)text='这班接不上。'+(slack===null?(gap<0?'未算接驳已差 '+(-gap)+' 分钟。':'没有换乘时间。'):'差 '+(-slack)+' 分钟。')+(first?'改查更早或前一晚。':'改查更晚或次日上午。');
     else if(slack===null)text='最多可用 '+gap+' 分钟换乘。填入 1–1440 分钟后再判断。';
@@ -288,7 +379,8 @@
       if(home!==null&&left>0&&valid($('restMinutes'))&&left<$('restMinutes').valueAsNumber)text+='不足上方设定的休息和通勤预留。';
       if(!lastRide.validity.valid)text+='回家车程请填 0–1440 的整分钟数。';
     }
-    answer.className=missed||full||slack===null||slack<30||card.late?'risk':'';
+    if(card.byPvg)text=card.pvgWalk?'按市域机场线试排。'+text:'请先补齐下方市域机场线两端的预留时间。';
+    answer.className=missed||full||slack===null||slack<30||card.late||card.pvgNight?'risk':'';
     answer.textContent=prefix+text+(full?'余票不够 '+count+' 人。':'');
     return !missed&&!full&&slack!==null;
   }
@@ -319,10 +411,12 @@
     if(branchMismatch){total.textContent='去回选择了不同的江西城市，请先统一住处再比较。';return;}
     const known=cards.filter(c=>Number.isFinite(c.choice?.r.fare)&&c.choice.r.fare>0);
     const rail=known.reduce((sum,c)=>sum+c.choice.r.fare*count,0);
+    const airportRail=26*count*cards.filter(c=>c.byPvg).length;
+    const metro=airportRail?' + 市域机场线 '+yuan(airportRail):'';
     const floor=known.some(c=>c.choice.r.floor),suffix=floor?' 起':'';
     const plane=fare?.other??(current.every(r=>Number.isFinite(r.next))?current.reduce((n,r)=>n+r.next,0):null);
     const partial=(plane!==null?count+' 人备选机票 '+yuan(plane)+'（票档试算）。':'')+
-      (known.length?'已列 '+known.length+' 段火车票 '+yuan(rail)+suffix+'。':'')+
+      (known.length?'已列 '+known.length+' 段火车票 '+yuan(rail)+suffix+metro+'。':'')+
       (valid(extra)?'另填 '+yuan(extra.valueAsNumber)+'。':'');
     if(!ok.every(Boolean)){
       if(cards.every((c,i)=>!c.zero&&(ok[i]||c.pending)))playWindow(true);
@@ -333,9 +427,9 @@
     if(!fare||cards.some(c=>!Number.isFinite(c.choice.r.fare)||c.choice.r.fare<=0)){
       total.textContent=partial+'机票缺档、余位冲突或铁路票价待核，暂不算盈亏。';return;
     }
-    const subtotal=fare.other+rail;
+    const subtotal=fare.other+rail+airportRail;
     const margin=Math.round((fare.current-subtotal)*100)/100;
-    let s=(cards.some(c=>!c.choice.exact)?'含历史示例，仅供试算。':'按票价样本试算。')+count+' 人机票 '+yuan(fare.other)+' + 火车 '+yuan(rail)+suffix+' = '+yuan(subtotal)+suffix+'。';
+    let s=(cards.some(c=>!c.choice.exact)?'含历史示例，仅供试算。':'按票价样本试算。')+count+' 人机票 '+yuan(fare.other)+' + 火车 '+yuan(rail)+suffix+metro+' = '+yuan(subtotal)+suffix+'。';
     const revise=cards.some(c=>c.zero);
     if(revise)s+='仅保留选中票价，需要改班。';
     else if(cards.some(c=>c.tight))s+='有接驳余量不足 30 分钟，先核换班费用。';
@@ -348,7 +442,7 @@
       if(!branch&&!revise)s+=floor?(diff>0?'比原机票最多省 '+yuan(diff)+'。':diff<0?'比原机票至少多 '+yuan(-diff)+'。':'按起价已与原机票持平。'):
         diff===0?'与原机票持平。':'比原机票'+(diff>0?'少 ':'多 ')+yuan(Math.abs(diff))+'。';
     }else{
-      s+='接驳和多住费用待填。';
+      s+=airportRail?'其余接驳和住宿费待填，不重复计市域机场线。':'接驳和多住费用待填。';
       if(!branch&&!revise)s+=margin>0?'额外成本低于 '+yuan(margin)+(floor?' 才可能省钱。':' 才省钱。'):margin<0?'已比原机票多 '+yuan(-margin)+suffix+'。':'已与原机票持平。';
     }
     if(branch)s+='江西段按到昌北的必要交通列支，不把南昌视为住处来算节省。';

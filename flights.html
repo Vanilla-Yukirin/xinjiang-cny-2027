@@ -201,6 +201,13 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
 #rail-legs article{min-width:0;padding:12px 14px;border-radius:10px;background:var(--fog)}
 #rail-legs label,#rail-extra-field,#rail-home-field,#rail-jx-field{display:block;margin-top:8px;font-size:14px}
 #rail-legs select{max-width:100%;text-overflow:ellipsis}
+#rail-legs input:read-only{background:var(--fog);color:var(--teal-d)}
+#rail-legs .pvg{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:white}
+#rail-legs .pvg summary{font-size:15px;padding:4px 0;color:var(--teal-d);cursor:pointer}
+#rail-legs .pvg-times{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr))}
+#rail-legs .pvg small{display:block;line-height:1.6;font-size:13px}
+#rail-legs .pvg button{margin:10px 6px 0 0;font-size:14px;white-space:normal;max-width:100%}
+#rail-legs .pvg button[aria-pressed=true]{background:var(--teal-d);color:white}
 #rail-extra-field input,#rail-home-field input,#rail-jx-field select{max-width:300px}
 #rail-play:not(:empty){border-left:3px solid var(--teal);padding-left:12px;color:var(--ink)}
 #rail-plan{margin:12px 0}
@@ -458,7 +465,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
    <div id="rail-legs"></div>
    <label id="rail-home-field" hidden><span id="rail-home-label">返程到站后回家（分钟）</span><input type="number" id="rail-home" min="0" max="1440" inputmode="numeric" placeholder="仅填下火车后到家的时间"></label>
    <p id="rail-play" role="status"></p>
-   <label id="rail-extra-field" hidden>额外住宿、接驳等合计（元，不含火车票）<input type="number" id="rail-extra" inputmode="decimal" min="0" max="1000000" step=".01" placeholder="本区单独计算，没有填 0"></label>
+   <label id="rail-extra-field" hidden>额外住宿、接驳等合计（元，不含已列火车和已选机场线票款）<input type="number" id="rail-extra" inputmode="decimal" min="0" max="1000000" step=".01" placeholder="本区单独计算，没有填 0"></label>
    <p id="rail-total" role="status"></p>
    <p>按北京时间计算。换乘分钟含车站进出、安检候车和市内交通，机场值机提前量和出机场时间另按<a href="#timing">上方设置</a>计算。按本团自定标准，在当天和相邻一晚优先试排有 30 分钟机动时间的车次，再尽量少过夜。换乘时间留空时，按可用时间初筛，填入分钟后再判断。能否接上要按实际路况、检票和航班情况确认。历史同星期车次仅供试排，购票前到 <a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">12306</a> 核准实际乘车日、站名、余票和停检时间。</p>
   </details>
