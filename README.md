@@ -26,7 +26,7 @@
 
 ## B 线飞伊宁的时间和费用
 
-[六晚住宿安排与询价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html)　首晚和末晚分别问留房和送机。每段可换 2+3 或 2+2+1，三人间须确认三位成人能登记入住。房价按每间每晚含税价填，分房、退订和改住信息按计划分别保存。片区入口只用于查附近位置。
+[六晚住宿安排与询价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html)　首晚和末晚分别问留房和送机。每段可换 2+3 或 2+2+1，三人间须确认三位成人能登记入住。房价按每间每晚含税价填，分房、退订和改住信息按计划分别保存。[酒店房型与冬季点评](docs/09-hotels.md)按实际日期列五人价格，点 [房价试算](https://vanilla-yukirin.github.io/xinjiang-cny-2027/hotels.html?line=B#hotel-options) 可单独筛选一人一床。手填含税价才计入预算。
 
 **[赛湖当天往返要先看白天](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html#driving)**　2/10、2/11 若等伊宁日出才走，按冬季行车上限、东门手续 15 分钟和少停方案，分别比本团的出园上限晚 37、33 分钟。先核实 D2 东门外住宿，再考虑缩线。包车减轻驾驶负担，返程仍要留足白天。[时间计算](docs/02-days.md#一名司机怎么分担赛湖往返)
 
@@ -69,6 +69,7 @@
 6. [筛选 20 条小红书线索](https://vanilla-yukirin.github.io/xinjiang-cny-2027/stories.html)　[19 篇分列正文与可见评论](docs/06-xiaohongshu.md)，另 1 篇商家说明未见可读评论。区分春节实走、元旦体验和待评计划。
 7. [原版审阅与重算](docs/07-review.md)　对应原始 [original.html](original.html)。这是元旦双人方案，按原样保存，不能照抄航班与雪场。
 8. [三个集合机场票价对比](docs/08-airports.md)　按出发地看直飞、经停和换机，点击每程日期重查。
+9. [五人房价与冬季点评](docs/09-hotels.md)　分入住段对照床型、间数、人数、停车供暖和取消时限。
 
 ## 从今天到出发
 
@@ -94,10 +95,11 @@
 
 [下载整站 ZIP](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip)，完整解压后从 `index.html` 进入。地图图形和路书可离线查看。浏览器对本地文件的存储可能按页面隔离，跨页面导入请在同一浏览器的 Pages 站点使用。纸质备份可打印时间表、退改清单和分摊结果。压缩包不含浏览器里填写的资料。
 
-更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改主路书的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动那拉提地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
+更新机票数据后运行 `python tools/fare_preview.py`，核对两个机票页的票档、税费和时间。修改主路书的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动那拉提地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。调整 `assets/hotel-data.js` 后，运行 `python tools/hotel_docs.py` 更新住宿记录。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
 
 ```powershell
 python tools/fare_preview.py --check
+python tools/hotel_docs.py --check
 python tools/collect_sources.py --check
 python tools/lake_card.py --check
 python tools/nalati_card.py --check

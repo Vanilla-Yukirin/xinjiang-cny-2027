@@ -664,7 +664,9 @@
         add(d,'镇上到游客中心，核预约',30,'实际按酒店定位。先问车牌、线路开放、接驳和返程末班。');
         if(v==='ski'||d.config.grass!=='bus')startNalati(d);
         if(v==='ski') {
-          d.advice='M07 和 M27 保留 12/30 普通导航样本。这里按冬季预留试排，接驳时刻和费用另问。自驾、包车均须先确认准入与停车。';
+          d.advice='M07 和 M27 保留 12/30 普通导航样本。自驾、包车先确认准入与停车。'+
+            '丽思铂悦部分房价赠哈茵赛接送。2/12 入住的细则为每间整个入住期 1 次、每份 1 名成人，10:00–19:00，提前 1 小时约前台。'+
+            '三间最多覆盖三人。另核日期、剩余人员、雪板和返程。'+link('hotels.html?line=B&amp;date='+plan.date+'&amp;stay=5#hotel-options','查房价与礼赠细则');
           drive(d,7,0,'只在车辆获准时自驾。改乘接驳要另计排队和车程。');
           add(d,'领雪具，核对教练和集合点',45,'哈茵赛在景区内，别导航至机场旁雪场。头盔和护具单独核实。');
           add(d,'初级双板团体课',120,'有符合水平的四至五人班且预约成功才上课。700 元/人只含初级日票、双板套装、两小时教学。');
@@ -972,7 +974,7 @@
       '<div class="two-cols"><div><h3>当天时间表</h3><ol class="schedule">'+d.rows.map(row=>eventHTML(d,row)).join('')+'</ol></div>'+
       '<aside class="day-info"><div><h3>时间紧，先省哪一项</h3><p>'+d.cut+'</p></div><div><h3>遇雪或临时管制</h3><p>'+d.backup+'</p></div>'+
       sunHTML(d)+advice+'<div><h3>同一辆车，五人同行</h3><p>司机没休息好或车辆装备不合格就不发车。改约有资质的包车，仍须核准入、行李空间和路况。</p>'+
-      '<div class="source-list">'+link('rental.html','核用车')+link('hotels.html','看住宿')+link('trip.html#drive','查预约和路况')+localLink+link('trip.html#days','对照路书')+'</div></div></aside></div>'+
+      '<div class="source-list">'+link('rental.html','核用车')+link('hotels.html?line='+plan.line+'&amp;date='+plan.date+'&amp;stay='+Math.min(d.n,6)+'#hotel-options',d.n===7?'查前一晚住宿':'查当晚房价')+link('trip.html#drive','查预约和路况')+localLink+link('trip.html#days','对照路书')+'</div></div></aside></div>'+
       '<nav class="day-nav" aria-label="前后一天">'+(d.n>1?'<button type="button" data-jump="'+(d.n-1)+'">← 前一天</button>':'')+
       '<a href="#plan-switch">切换路线 ↑</a>'+(d.n<7?'<button type="button" class="primary" data-jump="'+(d.n+1)+'">后一天 →</button>':'')+'</nav></article>';
   }

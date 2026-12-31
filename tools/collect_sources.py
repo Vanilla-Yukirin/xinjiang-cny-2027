@@ -1,6 +1,6 @@
 """Build the public source index offline. Run from anywhere with Python 3.9+.
 
-Scan docs/01–08, public HTML subpages and complete URL literals in their local
+Scan docs/01–09, public HTML subpages and complete URL literals in their local
 scripts. Do not execute templates. For new research links use an ordinary <a>
 and optionally data-route="B", data-date="YYYY-MM-DD" and data-topic="住宿".
 Keep query keys opt-in. Never output rejected URLs to the log.
@@ -13,6 +13,11 @@ from pathlib import Path
 import re
 from urllib.parse import parse_qs, unquote, urlsplit
 
+if __package__:
+    from . import hotel_docs
+else:
+    import hotel_docs
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets/refs.js"
 PAGES = {
@@ -21,7 +26,7 @@ PAGES = {
     "checklist.html": "行前检查", "packing.html": "行李", "stories.html": "冬游笔记",
     "maps.html": "分段地图", "food.html": "七天餐饮", "compare.html": "方案比较",
 }
-DOCS = ("", "机票", "七天路线", "冬季自驾", "高德分段", "费用依据", "小红书", "旧案复核", "三地航班")
+DOCS = ("", "机票", "七天路线", "冬季自驾", "高德分段", "费用依据", "小红书", "旧案复核", "三地航班", "住宿查价")
 AIRPORTS = dict(urc="乌鲁木齐", yin="伊宁", aat="阿勒泰", khn="南昌", sha="上海",
                 hgh="杭州", wnz="温州", can="广州", pvg="上海浦东", xiy="西安")
 DESTS = dict(urc="A", yin="B", aat="C")
@@ -62,6 +67,17 @@ def public_url(url):
             or url.lower().startswith("https://github.com/vanilla-yukirin/xinjiang-cny-2027")
             or re.search(r'[\s{}<>"\\]', url) or PRIVATE.search(unquote(url))):
         return False
+    if host == "m.ctrip.com":
+        # The hotel fields are only valid on these exact HTTPS paths. Never
+        # merge them into the previous charter endpoint's query allowlist.
+        if p.path in (hotel_docs.DETAIL, hotel_docs.REVIEWS):
+            return hotel_docs.hotel_query(url) is not None
+        if p.scheme != "https" or p.fragment:
+            return False
+        if p.path in ("/xtaro/car/home", "/webapp/zhuanche/xtaro-chartered/home"):
+            return not p.query
+        if p.path != "/webapp/zhuanche/xtaro-chartered/prd-detail":
+            return False
     params = parse_qs(p.query, keep_blank_values=True)
     if not params.keys() <= set(PUBLIC_QUERIES.get(host, "").split()):
         return False
@@ -171,6 +187,9 @@ class PageLinks(HTMLParser):
             path = ROOT / src
             if not path.is_file():
                 continue
+            if src == hotel_docs.DATA:
+                yield from hotel_docs.hotel_sources(hotel_docs.read_hotels(ROOT))
+                continue
             text = path.read_text(encoding="utf-8")
             if src == "assets/stories.js":
                 # This particular template has a stable public post ID and page anchor.
@@ -238,6 +257,14 @@ def describe(url, entries, snapshots):
     def finish(subject, kind, action, limit):
         record.update(topic=topic or subject, kind=kind, when=action, limit=limit)
         return record
+
+    hotel = next((e for e in entries if e.get("hotel")), None)
+    if hotel:
+        record.update(title=clean(hotel["name"]), lines=hotel["route"], date=hotel["date"] + " 查阅")
+        if p.path == hotel_docs.REVIEWS:
+            return finish("住宿", hotel["hotel"], READ, "住客体验随季节和房型变化。先看冬季差评，向酒店重核供暖、热水和停车。")
+        return finish("住宿", hotel["hotel"], BOOK,
+                      "按五名成人重查实际日期和房量。核对税费、首单优惠、三人入住与退改，夜均价只作试算。")
 
     if host == "m.ctrip.com" and "/xtaro-chartered/" in p.path:
         day = params.get("dptDate", [""])[0]
@@ -467,7 +494,7 @@ def collect():
                 "vanilla-yukirin.github.io", "github.com/vanilla-yukirin/xinjiang-cny-2027")):
             omitted += 1
 
-    for path in sorted((ROOT / "docs").glob("0[1-8]-*.md")):
+    for path in sorted((ROOT / "docs").glob("0[1-9]-*.md")):
         num = int(path.name[:2])
         pages[f"docs/{path.name}"] = f"{num:02} {DOCS[num]}"
         for source in markdown_sources(path):

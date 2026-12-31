@@ -15,6 +15,13 @@ import shutil
 import subprocess
 from urllib.parse import unquote, urlsplit
 
+if __package__:
+    from . import hotel_docs
+    from .collect_sources import public_url
+else:
+    import hotel_docs
+    from collect_sources import public_url
+
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = "vanilla-yukirin.github.io"
 PREFIX = "/xinjiang-cny-2027/"
@@ -177,6 +184,9 @@ def check_link(file, line, url, source=None):
     if value.scheme not in ("", "http", "https"):
         return
     path = unquote(value.path)
+    if host == "m.ctrip.com" and not public_url(url):
+        report(file, line, "unapproved mobile Ctrip link (URL hidden)")
+        return
     repo = host == "github.com" and path.startswith(REPO)
     if repo:
         target = path[len(REPO):]
@@ -247,6 +257,40 @@ def check_script(file, line, text, module, node):
                     check_link(file, index, url, page)
 
 
+def check_hotels():
+    """Hotel quotes must link to the same property, dates and room count throughout."""
+    data, doc = hotel_docs.DATA, hotel_docs.DOC
+    if data not in files and doc not in files:
+        return
+    try:
+        hotels = hotel_docs.read_hotels(ROOT)
+        if texts.get(doc) != hotel_docs.render(hotels):
+            report(doc, 1, "hotel notes out of date, run python tools/hotel_docs.py")
+        if "hotels.html" not in users.get("hotel-data.js", []) or "hotels.html" not in users.get("hotel-options.js", []):
+            report("hotels.html", 1, "missing hotel data or comparison script")
+        for h in hotels:
+            for offer in h["offers"]:
+                if offer.get("image"):
+                    check_link(data, 1, offer["image"], "hotels.html")
+        rows = json.loads(texts["assets/refs.js"].split("window.XJRefs=", 1)[1].strip().removesuffix(";"))["items"]
+        actual = {r["url"]: r for r in rows if hotel_docs.hotel_query(r["url"])}
+        expected = {r["url"]: r for r in hotel_docs.hotel_sources(hotels)}
+        if set(expected) != set(actual):
+            report("assets/refs.js", 1, "hotel citations out of date, run python tools/collect_sources.py")
+        lines = texts.get(doc, "").splitlines()
+        for url in expected.keys() & actual.keys():
+            row, source = actual[url], expected[url]
+            anchor = re.fullmatch(r"L(\d+)", row["refs"].get(doc, ""))
+            if (row["topic"] != "住宿" or row["kind"] != source["hotel"] or row["title"] != source["name"]
+                    or row["lines"] != source["route"] or row["refs"].get("hotels.html") != "hotel-options"
+                    or not anchor or not 1 <= int(anchor[1]) <= len(lines)
+                    or f"]({url})" not in lines[int(anchor[1])-1]):
+                report("assets/refs.js", 1, "incorrect hotel citation or line target")
+                break
+    except (KeyError, TypeError, ValueError, IndexError, OSError):
+        report(data, 1, "invalid hotel data or index (values hidden), check hotel_docs.py and collect_sources.py")
+
+
 def main():
     opts = argparse.ArgumentParser(description=__doc__)
     opts.add_argument("--no-node", action="store_true", help="skip optional node --check")
@@ -284,6 +328,7 @@ def main():
 
     for file, line, url in links:
         check_link(file, line, url)
+    check_hotels()
     for script in javascript:
         check_script(*script, node)
     for message in sorted(set(errors)):
