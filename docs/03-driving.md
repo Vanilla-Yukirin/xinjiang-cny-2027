@@ -54,6 +54,14 @@
 
 ## C · 禾木条件更严
 
-[冬季提示转载](https://i.ifeng.com/c/8x7M2YfpIUR)与[优惠汇总](https://feng.ifeng.com/c/8xncMGJGjZh)给出 2026/10/16–2027/04/30 全域票 100 元/人，3 天。看“喀纳斯景区”或“原行网”，四驱加雪地胎，进禾木村另约停车位，没约上就在游客中心停车换车，先确认接驳与行李。
+[冬季提示转载](https://i.ifeng.com/c/8x7M2YfpIUR)与[优惠汇总](https://feng.ifeng.com/c/8xncMGJGjZh)给出 2026/10/16–2027/04/30 全域票 100 元/人，3 天。看“喀纳斯景区”或“原行网”，四驱加雪地胎，进禾木村另约停车位，没约上可免费停游客中心。先确认接驳车费、班次与行李限制。[X18 的车位申请和 X19 的二次进村讨论](../stories.html#X18)只作个人经历参考。
 
 主张经布尔津。若另选阿禾公路，[本季通告](https://finance.sina.cn/2026-10-20/detail-inivwpze0911996.d.html?wm=3049_0015)另有限七座及以下四驱越野车、雪地胎、10:00–14:00 进入、20:00 前驶离等要求。不要混用路段规则。[上个春节封路实例](https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml)表明禾木和喀纳斯可能同时受影响。无法进山就留城，考虑[将军山](https://wlt.xinjiang.gov.cn/wlt/5sjhxc/202104/af85431243384a7ca7f245fce718bda4.shtml)。[疆外游客登机牌福利](https://www.btzx.com.cn/web/2026/10/16/ARTI1792123382522713.html)排除春节，雪票另询。
+
+## 一辆车怎么选
+
+2026 年 12 月 31 日用 EgoLite 在[携程租车](https://m.ctrip.com/xtaro/car/home)查询两组实际取还日期，共 [19 份报价与六张结果页截取](../rental.html?line=B&date=8#rental-offers)。价格是查阅时的平台合计，交车时的驱动、座椅布局、冬胎及景区道路保障要再与门店确认。预授权押金不计入租金。不同日期、地点、租期的总价不可直接当作日租比价。
+
+- [伊宁初三组](../rental.html?line=B&date=8#rental-offers)唐 2,475 元、汉兰达 2,762 元。[初四组](../rental.html?line=B&date=9#rental-offers)同两款分别为 2,475、2,395 元。配置页若同时列两驱与四驱，按未锁定四驱处理。六座仅作备选，不能默认把第三排全放平。
+- [乌市](../rental.html?line=A&date=8#rental-offers)和[阿勒泰](../rental.html?line=C&date=8#rental-offers)可在同页切换日期，查看费用、押金与退改。禾木进山另按上文冬季提示核验。
+- [四人和六人实装记录](../stories.html#X13)只能帮助判断要问哪些问题。自驾共五人，优先 2+3+2 七座 SUV，第二排坐三人，第三排全部放倒。包车要按五名乘客加司机试装，先核第三排占座、行李舱尺寸和雪具，再比较全程包车与只包环湖日的实际费用。

@@ -10,7 +10,7 @@
 
 [第五人从哪里出发](docs/08-airports.md#第五人从哪里出发)　四地各一人时，对照第五人五种出发地的含税总额。也可在[试选页](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html)任意留一个人待定，展开两张表切换城市。不同城市可能共用同一段航班，超出当时余位或单笔限购的组合只作试算。
 
-**五人只用一辆车。** 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md)。
+**五人只用一辆车。** 自驾首选七座四驱 SUV，六座备选，按五人坐好后第三排能放倒多少来核行李空间。司机有限，不安排两辆车，也不预设有人轮换。长途先留休息时间，必要时缩短路线，另询[当地包车](docs/03-driving.md)。[对照 19 份机场租车明细](rental.html#rental-offers)，按两组日期核对实际取还、基础保障、送取车、押金与取消时间。
 
 ## 三条线只选一条
 
@@ -66,7 +66,7 @@
 3. [租车询问稿、预约、封路和电话](docs/03-driving.md)　交车前、每天出门前各看一次。
 4. [36 段高德驾车路线](docs/04-maps.md)　看[各段地形、日落余量和沿途停靠](https://vanilla-yukirin.github.io/xinjiang-cny-2027/maps.html)，点击地名查入口、停车场。另有[赛里木湖环湖详图](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html#sayram)，按东门出发时间估算回到伊宁的时刻。主线 9 段和月亮湾往返 2 段均可查[高德白天预测与冬季预留](docs/04-maps.md#sayram-day)。
 5. [五人分摊和已核票项](docs/05-cost.md)　有依据才填金额，押金另记。[按路线核对每天的用餐时间](https://vanilla-yukirin.github.io/xinjiang-cny-2027/food.html)，餐费示例只用于分配预算。
-6. [筛选 19 条小红书线索](https://vanilla-yukirin.github.io/xinjiang-cny-2027/stories.html)　[12 篇分列正文与评论](docs/06-xiaohongshu.md)，另 7 条保留路书综合摘记。区分春节实走、元旦体验和待评计划。
+6. [筛选 20 条小红书线索](https://vanilla-yukirin.github.io/xinjiang-cny-2027/stories.html)　[19 篇分列正文与可见评论](docs/06-xiaohongshu.md)，另 1 篇商家说明未见可读评论。区分春节实走、元旦体验和待评计划。
 7. [原版审阅与重算](docs/07-review.md)　对应原始 [original.html](original.html)。这是元旦双人方案，按原样保存，不能照抄航班与雪场。
 8. [三个集合机场票价对比](docs/08-airports.md)　按出发地看直飞、经停和换机，点击每程日期重查。
 

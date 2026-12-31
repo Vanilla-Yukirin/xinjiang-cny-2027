@@ -93,6 +93,53 @@
  .rental .quote .fields{gap:7px}
  .rental .fields label{font-size:.87rem}
 }
+#rental-offers{font-variant-numeric:tabular-nums}
+.offer-top,.offer-options,.offer-foot,.rate-head,.rate-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+.offer-top,.rate-head,.rate-links{justify-content:space-between}
+.offer-label,.rate-side,.rate-diff{font-size:.87rem;color:#476366}
+.offer-label{color:#14645a;font-weight:bold;letter-spacing:.06em;margin-bottom:5px}
+.offer-top h2{margin:0}
+#offer-area,.offer-foot{margin:15px 0}
+.offer-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.offer-tabs button{border-radius:14px;padding:12px 15px;text-align:left;display:grid;gap:4px}
+.offer-tabs small{font-size:.88rem;color:inherit;font-weight:400}
+.offer-tabs strong{font-size:1.12rem;color:inherit}
+#offer-window,#offer-extra{font-size:.93rem;margin:12px 0}
+.offer-tabs{margin-top:12px}
+#offer-copy:empty{display:none}
+@media(max-width:380px){.offer-tabs button strong{font-size:.88rem}.offer-tabs button b{font-size:.86rem}}
+.offer-options{margin:14px 0 10px}
+.offer-options label{display:flex;align-items:center;gap:7px;cursor:pointer;min-height:38px}
+#offer-count{margin-left:auto;color:#476366;font-size:.9rem}
+#offer-cars{display:grid;gap:12px}
+.rate-card{border:1px solid #cededb;padding:15px 18px;border-radius:15px;overflow-wrap:anywhere}
+.rate-card h3{margin:3px 0;font-size:1.11rem;line-height:1.5}
+.rate-card h3 small{font-size:.82rem;font-weight:500}
+.rate-head>div:first-child{flex:1 1 246px}
+.rate-price{display:flex;align-items:end;flex-direction:column}
+.rate-price strong{color:#075b54;line-height:1.25;font-size:1.55rem}
+.rate-tags{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.rate-tags span{padding:2px 8px;border-radius:6px;font-size:.85rem;background:#edf5f2;color:#185a53}
+.rate-tags span.unclear{background:#fff1db;color:#804410}
+.rate-card p{margin:6px 0;font-size:.93rem}
+.rate-card summary,.offer-method summary{font-size:.94rem;cursor:pointer;color:#07665e;font-weight:bold;padding-block:6px}
+.rate-detail{border-top:1px dashed #b8ccc7;margin-top:4px;padding-top:6px}
+.rate-split{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.92rem;margin:6px 0 11px}
+.rate-split b{color:#174949}
+.rate-links{font-size:.91rem;padding:6px 0}
+#offer-fallback{width:100%;margin:9px 0}
+@media(max-width:580px){
+ .rate-card{padding:13px}.rate-price{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+ .rate-head>div:first-child{flex-basis:100%}.offer-options{gap:5px 14px;font-size:.92rem}
+ .offer-tabs{gap:7px}.offer-tabs button{padding:9px}.offer-tabs strong{font-size:1rem}
+ .offer-tabs small{font-size:.82rem}#offer-count{margin:0}
+}
+@media print{
+ .offer-tabs button[aria-pressed=false]{display:none!important}
+ .offer-tabs{display:block}.rate-card{break-inside:avoid;padding:8px}
+ .rate-card button,.rate-links,#offer-fallback{display:none!important}
+ #offer-cars{display:block}.rate-card{margin:8px 0}
+}
 </style>
 <script src="assets/planner.js" defer></script>
 <script src="assets/roads.js" defer></script>
@@ -102,6 +149,7 @@
 <script src="assets/trunk.js" defer></script>
 <script src="assets/rental.js" defer></script>
 <script src="assets/fuel.js" defer></script>
+<script src="assets/car-offers.js" defer></script>
 </head>
 <body class="rental">
 <header class="wrap top">
@@ -132,7 +180,7 @@
   <div id="plan-switch"></div>
   <noscript><p class="warn">启用 JavaScript 后可切换路线、复制询价稿和试算费用。也可直接查看<a href="trip.html#drive">自驾与预约</a>。</p></noscript>
   <nav class="quick" aria-label="用车页目录">
-    <a href="#space">看座位</a><a href="#luggage">试放行李</a><a href="#request">复制询价稿</a><a href="#rental-offers">查报价</a>
+    <a href="#space">看座位</a><a href="#luggage">试放行李</a><a href="#request">复制询价稿</a><a href="#rental-offers">19 份租车报价</a>
     <a href="#prices">填金额</a><a href="#compare">看合计</a><a href="#check">验车清单</a>
   </nav>
 
@@ -217,8 +265,37 @@
   </section>
 
   <section class="panel" id="rental-offers" aria-labelledby="offers-title">
-    <h2 id="offers-title">春节用车报价</h2>
-    <p>暂未确认这组日期的成交价和库存。拿到书面报价后，在下方分别填整段总价和未含费用。</p>
+    <div class="offer-top">
+      <div><div class="offer-label">携程租车 · 2026/12/31 查询</div>
+      <h2 id="offers-title">机场取还，一辆 SUV 多少钱？</h2></div>
+      <a href="#prices">填门店确认价 ↓</a>
+    </div>
+    <div id="offer-area" class="choices no-print" role="group" aria-label="报价所在路线"></div>
+    <p class="muted">下方和页首共用路线与出发日。初三或初四落地，次日取车，D6 还车。平台显示的是基础套餐，库存和折扣会变，样本不写入预算。</p>
+    <div class="offer-tabs" id="offer-dates" role="group" aria-label="报价出发日期"></div>
+    <p id="offer-window" class="note"></p>
+    <div class="offer-options">
+      <label><input type="checkbox" id="quote-seven"> 只看七座</label>
+      <label><input type="checkbox" id="quote-four"> 只看车型页仅列四驱</label>
+      <span id="offer-count" role="status"></span>
+    </div>
+    <div id="offer-cars"></div>
+    <p id="offer-copy" role="status" class="muted"></p>
+    <textarea id="offer-fallback" rows="6" aria-label="手动复制车型询价稿" readonly hidden></textarea>
+    <p id="offer-extra" class="warn"></p>
+    <div class="offer-foot">
+      <a id="offer-picture" hidden target="_blank" rel="noopener noreferrer">看当时列表截图 ↗</a>
+      <a href="https://m.ctrip.com/xtaro/car/home" id="offer-source" target="_blank" rel="noopener noreferrer" data-date="2026-12-31" data-topic="用车" data-route="ABC">携程国内租车重查 ↗</a>
+      <a href="#luggage">试放五人行李 ↑</a>
+    </div>
+    <details class="offer-method">
+      <summary>查询条件、保障和进景区限制</summary>
+      <p>在<a href="https://m.ctrip.com/xtaro/car/home" target="_blank" rel="noopener noreferrer" data-date="2026-12-31" data-topic="用车">携程国内租车</a>选同一机场取还，填上方时间。在「座位/配置」勾选 6 座、7 座、雪地胎，再选 SUV。点车型看「配置信息」，按车行查「产品详情」和「费用明细」。结果依赖会话，截图仅记录当时部分列表，展开每辆车可看这次抄录的明细。</p>
+      <p>这批基础方案均显示不限里程，车损自付范围为 1,500 元内且不含车轮，三者 50 万，停运费不免。先问轮胎、玻璃、滑雪装备、救援和停运损失怎么赔，升级保障另算。优享不含车轮，三者 100 万，停运费不免。尊享含车轮，三者 150 万，停运保障 1 万。逐单核对除外责任和取消费基数。押金有金额的样本都写无车损无违章还车后约 30 天解冻，另留周转金。</p>
+      <p>条款列有草原、森林、水域及禁行景区等限制。要车行书面确认具体景区内的铺装路及保障范围，别从「不限里程」推断能进景区。未获确认，改停指定区域并先核冬季接驳，接驳也未确认就删点。</p>
+      <p>报价中的雪地胎标签不说明四条轮胎的型号和磨损。车型页的驱动方式、箱数和年款仅供初筛，不保证交车配置。五人自驾先问七座 2+3+2 和第三排全放倒的实测尺寸，六座要保留第三排座位。加驾、车牌、链条、退押和可替换车型都要问清。</p>
+      <p><a href="https://www.1hai.cn/" target="_blank" rel="noopener noreferrer" data-route="B" data-date="2026-12-31" data-topic="用车">一嗨租车</a>能选伊宁机场站内取还和火车站店。机场店 2/9 10:00 至 2/13 18:00 点选车后页面返回 403，未查到可比价或库存。</p>
+    </details>
   </section>
 
   <section class="panel" id="prices" aria-labelledby="prices-title">

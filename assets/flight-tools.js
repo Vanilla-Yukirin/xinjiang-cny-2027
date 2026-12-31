@@ -237,7 +237,7 @@
     if(typeof raw!=='string'||raw.length>2000)return null;
     const p=new URLSearchParams(raw);
     const required=['fc','p','date','filters','rates','times','picks'];
-    if(required.some(k=>p.getAll(k).length!==1)||p.get('fc')!==format||!['08','09'].includes(p.get('date')))return null;
+    if(required.some(k=>p.getAll(k).length!==1)||p.get('fc')!==format||!/^0?[89]$/.test(p.get('date')))return null;
     const origins=p.get('p').split(',');
     if(origins.length!==5||origins.some(c=>c!==''&&!cities.includes(c)))return null;
     function numbers(k,limits){
@@ -260,7 +260,7 @@
       if(typeLevel[r.type]>type||(bag===2&&!hasBag(r))||(bag===1&&noBag(r)))return null;
       pick.push([i,k,r]);
     }
-    return {origins,date:p.get('date'),type,bag,fees,times,pick};
+    return {origins,date:p.get('date').padStart(2,'0'),type,bag,fees,times,pick};
   }
   function applyPlan(raw){
     const data=decodedPlan(raw);

@@ -26,7 +26,7 @@ AIRPORTS = dict(urc="乌鲁木齐", yin="伊宁", aat="阿勒泰", khn="南昌",
                 hgh="杭州", wnz="温州", can="广州", pvg="上海浦东", xiy="西安")
 DESTS = dict(urc="A", yin="B", aat="C")
 NOTES = ("", "B", "B", "B", "B", "B", "B", "C", "A", "AB", "A", "", "A",
-         "", "", "B", "B", "B", "C", "C")
+         "ABC", "ABC", "B", "B", "B", "C", "C", "ABC")
 MD_LINK = re.compile(r"\[([^\]\n]*)\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)")
 JS_URL = re.compile(r'''(["'])(https?://[^"'<>\\\s]+)\1(?!\s*\+)''')
 PUBLIC_QUERIES = {
@@ -292,20 +292,22 @@ def describe(url, entries, snapshots):
         search = p.path.startswith("/search")
         if n and n < len(NOTES):
             record["lines"] = NOTES[n]
-            if n <= 12:
-                record["date"] = "2026-12-30 查阅正文和可见评论"
+            if n <= 19:
+                record["date"] = ("2026-12-30" if n <= 12 else "2026-12-31") + " 查阅正文和可见评论"
+            elif n == 20:
+                record["date"] = "2026-12-31 查阅正文，未见可读评论"
             elif shown := next((e["shown"] for e in entries if e.get("shown")), ""):
                 record["date"] = f"原帖显示 {shown}，年份和查阅日待核"
         if search:
             title = "搜标题 · " + clean(params.get("keyword", [title])[0])
         record["title"] = (f"X{n:02} · " if n else "") + title
-        kind = "标题回查" if search else {6: "待评计划", 9: "网友求助"}.get(n, "旅客笔记")
+        kind = "标题回查" if search else {6: "待评计划", 9: "网友求助", 20: "商家说明"}.get(n, "旅客笔记")
         limit = ("搜索结果可能变化，请对照标题和作者找原笔记。" if search else
                  "个人计划或提问，不能当成实际行程或通行规定。" if n in (6, 9) else
-                 "个人经历与评论只供选点，票价、车位和路况要另核。" if n <= 12 else
-                 "路书仅保留摘记。个人经历不能代替景区公告或春节报价。")
+                 "个人经历与评论只供选点，票价、车位和路况要另核。" if n <= 19 else
+                 "租车从业者提示，仅作询价参考，未见可读评论。")
         if n == 16 and not search:
-            limit = "原摘记中的天鹅泉门票 35 元仅作试算。区间车另有批复，套票与春节票价待核。"
+            limit = "作者提到的天鹅泉门票 35 元仅作试算。区间车另有批复，套票与春节票价待核。"
         return finish("旅客经验", kind, READ, limit)
 
     if host == "gs.ctrip.com" and "阿勒玛" in text:
