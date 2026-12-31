@@ -126,7 +126,8 @@
       .map(o=>({o,match:availability(o,m)})).sort((a,b)=>a.match[0]-b.match[0]);
     if(!options.length)return '';
     const {o,match}=options[0];
-    const title=(options.length>1?options.length+' 家 · ':'')+o.name+(o.price?' · '+o.price:'');
+    const alt=m.zone==='swan'?'进镇另留时间':m.zone==='tianchi'?'先核区间车停靠点':'';
+    const title=alt?alt+' · '+options.length+' 家备选':(options.length>1?options.length+' 家 · ':'')+o.name+(o.price?' · '+o.price:'');
     return '<details class="food-spots"><summary>'+xp(title)+'<small'+(match[0]?' class="late"':'')+'>'+match[1]+'</small></summary>'+
       options.map(({o,match})=>{
         const source=/^https:\/\/[a-z0-9.-]+\/[^\s"<>\\]*$/i.test(o.source||'')?link(o.source,o.byName?'消费原帖':'补充依据'):'';
@@ -268,6 +269,7 @@
     const evening=m.type==='dinner';
     if(evening){
       if(d.n===1)tips.push('前台值夜也要另问夜宵和便利店营业。');
+      if(next?.rows.some(r=>r.code===3))tips.push(map('03','明天去天鹅泉',next)+'今晚备五份简餐。栈道出来只留 45 分钟吃饭和休息。');
       if(next?.variant==='eastback')tips.push(map('37','明天从东门回城',next)+'先问能否准备五人早餐和简餐。若不放行，核实续住和餐食。');
       if(d.n===2&&next.rows.some(r=>r.code===18||r.code===29))tips.push(map(next.variant==='chong'?'29':'18','进禾木前',next)+'在县城备好 '+week.slice(0,6).filter(x=>x.place==='hemu').length+' 晚的水和两程简餐。');
       if(d.place==='hemu')tips.push(link('stories.html#X19','新村美食街')+'和老村分开。先约走得到的晚饭，核对末班接驳。');
