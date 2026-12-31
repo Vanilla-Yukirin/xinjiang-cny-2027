@@ -30,6 +30,7 @@ NOTES = ("", "B", "B", "B", "B", "B", "B", "C", "A", "AB", "A", "", "A",
 MD_LINK = re.compile(r"\[([^\]\n]*)\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)")
 JS_URL = re.compile(r'''(["'])(https?://[^"'<>\\\s]+)\1(?!\s*\+)''')
 PUBLIC_QUERIES = {
+    "service.zuche.com": "deptId",
     "www.amap.com": "fname flat flon fid fpoitype dname dlat dlon did dpoitype policy type query",
     "www.xiaohongshu.com": "keyword", "flights.ctrip.com": "depdate",
     "m.ly.com": "ch if of refid sid", "www.1hai.cn": "isLimitRules menuId",
@@ -334,6 +335,12 @@ def describe(url, entries, snapshots):
     if host.endswith("12306.cn"):
         record["lines"] = ""
         return finish("机票与接驳", "铁路服务", BOOK, "经乌市换乘时重查起售时间、车次、车站和换乘余量。")
+    if host == "service.zuche.com":
+        return finish("租车包车", "神州网点", BOOK,
+                      "常规营业时段和取还地点。另核春节排班、晚到交接和租车库存。")
+    if host == "www.zuche.com":
+        return finish("租车包车", "神州官网", BOOK,
+                      "网页选车引导至 App 或小程序，未据此填入车价。")
     if host == "www.1hai.cn":
         return finish("租车包车", "车行示例", BOOK, "仅说明计费方式。向实际门店索取书面报价、用车时长和退改条款。")
     if any(k in title for k in ("租车", "包车", "计费", "网约车")):

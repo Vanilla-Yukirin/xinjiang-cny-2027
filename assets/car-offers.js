@@ -78,7 +78,23 @@
       '<div class="rate-links"><a href="'+source()+'" target="_blank" rel="noopener noreferrer">携程租车 · '+txt(q.sampled)+' 查 ↗</a>'+
       '<button type="button" data-ask-car="'+q.id+'">复制这辆车的询价内容</button></div></div></details></article>';
   }
+  function sitesByTime(){
+    const pick=$('pickup').value,drop=$('dropoff').value;
+    let count=0;
+    for(const group of document.querySelectorAll('[data-car-sites]')){
+      group.hidden=group.dataset.carSites!==plan.line;
+      for(const row of group.querySelectorAll('[data-open]')){
+        const {open,close}=row.dataset;
+        const outside=t=>t&&(t<open||t>=close);
+        const miss=[outside(pick)?'取车':'',outside(drop)?'还车':''].filter(Boolean);
+        row.querySelector('strong').textContent=miss.length?' 当前'+miss.join('、')+'时间超出营业时段或正逢闭店。':'';
+        if(miss.length&&!group.hidden)count++;
+      }
+    }
+    $('car-site-alert').textContent=!pick||!drop?' · 请补全时刻':count?' · '+count+' 个网点有时间冲突':'';
+  }
   function times(){
+    sitesByTime();
     const q=group(plan.line,plan.date)[0];
     const changes=$('end-day').value!=='6'||$('pickup').value!==q.pickup.slice(-5)||$('dropoff').value!==q.drop.slice(-5);
     const whenText=plan.line==='A'&&plan.date===9?'实际 4 天 5 小时 30 分，平台计 4 天 6 小时。':'实际 4 天 '+q.window+' 小时。';
