@@ -179,6 +179,72 @@
       singles.length ? singles.join('，')+'。订房前核实优惠资格、适用间数和结算价。' : '';
     return concerns.length>0;
   }
+  // Only matching rates are evidence for transfer terms. This preview never writes to the ledger.
+  const transfers=document.createElement('div');
+  transfers.id='ho-transfers';
+  transfers.className='note';
+  transfers.setAttribute('aria-live','polite');
+  $('ho-part').closest('.ho-summary').after(transfers);
+  function transferRule({hotel,offer}){
+    const day=Number(offer.in.slice(-2)), room=clean(offer.room).split(' · ')[0];
+    if(hotel==='135675422' && ((day===8 && /^Miko (标准双床房|乐享亲子间)$/.test(room)) ||
+      ([9,13,14].includes(day) && room==='Miko 豪华三人间'))) return {start:600,end:1260,label:'10:00–21:00 拼车'};
+    if(hotel==='108843906' && [8,12].includes(day) && room==='高级双床房')
+      return {start:600,end:1140,label:'10:00–19:00'};
+    const atour=hotel==='133269753' && /^(行政双床房|尊享家庭房)（(含早|首单)接送）$/.test(room);
+    const home=hotel==='134540576' && room==='高级双床房';
+    if((atour || home) && [8,9,12,13].includes(day)){
+      const checked=atour ? day===8 && ['行政双床房（首单接送）','尊享家庭房（含早接送）'].includes(room) : day!==9;
+      return {hourly:true,label:'00:00–23:59 整点拼车'+(checked?'':'，本档同标题，预约和人数按 2/8 样本另核')};
+    }
+    return null;
+  }
+  function transferWhen(rule,arrival,s) {
+    const raw=$(arrival?'hotel-first-note':'hotel-last-note')?.dataset.transfer;
+    if(!raw || !Number.isInteger(+raw)) return '<a href="#hotel-times">补齐或更新航班和接驳时刻</a>。';
+    const m=+raw, day=arrival?0:6;
+    const dayOf=t=>day+Math.floor(t/1440);
+    const within=t=>(t%1440+1440)%1440;
+    const clock=t=>stamp(dayOf(t))+' '+[Math.floor(within(t)/60),within(t)%60].map(n=>String(n).padStart(2,'0')).join(':');
+    const time=within(m);
+    const wait=Number($('hotel-first-note')?.dataset.wait)||0;
+    let note=(arrival?(wait?'预计到上车点（含另等 '+wait+' 分） ':'预计出机场 '):'最晚离店 ')+clock(m)+'。';
+    if(arrival && m>=1440)note+='已跨日，先核留房和接机日期。';
+    if(!arrival && m<0)note+='早于返程日，先核住宿和送机日期。';
+    if(dayOf(m)<s.start || dayOf(m)>s.end || (arrival && dayOf(m)===s.end))
+      return note+'超出原定入住安排，先另约交通。';
+    if(rule.hourly) {
+      // At an exact hour, leave a full slot for baggage or boarding.
+      const ask=arrival?Math.floor(m/60)*60+60:Math.ceil(m/60)*60-60;
+      if(dayOf(ask)<s.start)return note+'上一整点早于入住日，另约交通。';
+      if(arrival && dayOf(ask)>=s.end)return note+'下一整点已到退房日，先核留房或另约交通。';
+      if(time%60===0)note+=arrival?'正好整点，没有上车余量。':'这个整点已是离店极限，没有余量。';
+      note+=arrival?'若机场也整点发，可问 '+clock(ask)+(wait?'，距到上车点 ':'，距出机场 ')+(ask-m)+' 分钟。整点可能仅指从酒店发车，先核上车点和候车时间。':
+        '若酒店整点发，优先问 '+clock(ask)+'，可留 '+(m-ask)+' 分钟余量。';
+      if(dayOf(ask)!==dayOf(m))note+='候选班次跨日，重核预约日期。';
+      return note;
+    }
+    if(time<rule.start)return note+(arrival?'早于服务时段，问能否等到 '+clock(m-time+rule.start)+' 或另叫车。':'早于服务时段，另约送机。');
+    if(time>rule.end)return note+(arrival?'已过服务时段，另约接机。':'晚于服务时段，可提前约车或另叫车。');
+    return note+([rule.start,rule.end].includes(time)?'卡在服务边界，先问能否赶上。':'时刻在标注范围内，具体班次待问。');
+  }
+  function showTransfers(){
+    const rows=[];
+    if(stays && !blocked)for(const arrival of [true,false]){
+      const index=arrival?0:stays.length-1, pick=selected.get(index), s=stays[index];
+      if(!pick || pick.offer.in!==iso(s.start) || pick.offer.out!==iso(s.end))continue;
+      const rule=transferRule(pick);
+      if(!rule)continue;
+      const seats=pick.key==='23'?'两间最多 4 人，第 5 人另约。':'三间也要确认五人能否同乘。';
+      rows.push('<p><b>'+(arrival?'接机':'送机')+' · '+esc(pick.name)+'</b>　'+link(pick.offer.url,'查套餐')+
+        '<br>'+rule.label+'。'+transferWhen(rule,arrival,s)+seats+'</p>');
+    }
+    transfers.hidden=!rows.length;
+    transfers.innerHTML=rows.length?rows.join('')+
+      '<small>仅核对所选试算价，未约车。每间每次入住限 1 份、2 名成人，提前 1 天约。问清往返次数、上车点、分批和大件行李。</small>':'';
+  }
+  window.addEventListener('hoteltransferchange',showTransfers);
+
   function summary(){
     const chosen = [...selected.values()];
     const nights = sum([...selected.keys()].map(index=>stays[index].length));
@@ -196,6 +262,7 @@
         const pick = selected.get(index);
         return s.days+' '+(pick ? pick.name+'（'+pick.mode+(pick.estimate?'，'+(separate(pick.offer)?'一人一床':'同床')+'，'+pick.offer.room.split(' · ')[0]:'')+'）' : '未选');
       }).join('　·　');
+    showTransfers();
     $('ho-reset').disabled = !nights;
     $('ho-print').innerHTML = printAll();
     root.querySelectorAll('[data-ho-stage]').forEach((b,index)=>{

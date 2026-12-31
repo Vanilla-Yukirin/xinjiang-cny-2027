@@ -366,18 +366,26 @@
       return adopted.length===fields.length?'机票页已存方案':'机票页和手填';
     };
     const [d1,d7] = airportDays;
-    const arrival = arrivalChanged?'落地时刻待核':t.arrival ? stamp(+t.arrivalDay)+' '+t.arrival+' 落地' :
+    const landing = !arrivalChanged && t.arrival ? 1440*Number(t.arrivalDay)+minute(t.arrival) : null;
+    const planned = d1.config?.start && Number.isInteger(d1.start) ? d1.start : null;
+    const latest = landing===null ? null : Math.max(landing,planned??landing);
+    const arrival = arrivalChanged?'落地时刻待核':latest!==null ? at(0,latest)+' 落地' :
       (t.arrivalDay==='1'?stamp(1)+' 落地，时刻待定':'最晚落地时刻待定');
     const exit = duration('exitMinutes'), into = duration('intoMinutes');
+    // The itinerary's sample 15-minute wait only applies to its placeholder flight.
+    const wait=d1.config?.extra??0;
+    const readyAt=latest!==null && exit!==null ? latest+exit+wait : null;
     let first = arrival+'。', arriveAt = '';
+    if(landing!==null && planned!==null && planned!==landing)
+      first += '住宿页填的是 '+at(0,landing)+'，分时行程填的是 '+at(0,planned)+'，接机和询价按较晚落地估算。';
     if(arrivalChanged){
       first += '此前采用的抵达或接机记录已变。表内保留原值，请重新采用航班或手填变动项，再估算留房时间。';
     }else if(t.arrival && exit!==null && into!==null){
-      const city = 1440*Number(t.arrivalDay)+minute(t.arrival)+exit+into;
+      const city = readyAt+into;
       const compare = Number.isInteger(d1.cityArrival) && (d1.config?.start ||
         (saved?.exitMinutes!=null && saved?.intoMinutes!=null));
       const later = compare ? Math.max(city,d1.cityArrival) : city;
-      first += '按'+source(['arrivalDay','arrival','exitMinutes','intoMinutes'])+'，出机场 '+exit+' 分，进城 '+into+' 分，预计 '+at(0,city)+' 到市区。';
+      first += '按'+source(['arrivalDay','arrival','exitMinutes','intoMinutes'])+'，出机场 '+exit+' 分'+(wait?'，另等车和步行 '+wait+' 分':'')+'，进城 '+into+' 分，预计 '+at(0,city)+' 到市区。';
       if(compare && d1.cityArrival!==city){
         first += '分时行程预计 '+at(0,d1.cityArrival)+' 到市区'+(d1.extra?'（含另等 '+d1.extra+' 分）':'')+'，按较晚时刻安排留房。';
       }
@@ -392,31 +400,47 @@
       + (!arrivalChanged && t.arrivalDay==='0' && t.arrival && t.arrival<'06:00'?'凌晨到达请再核对是否应选择次日。':'')
       + (state.east?'跨日到伊宁时，先保证驾驶员休息，再决定是否转场。':'');
     if(state.stale) return {arrival,arriveAt,first,last:'D6 仍在'+city(stays[stays.length-1])+'。暂停原离店和送机安排，请先确认道路放行、延住费用和航班改签。',flight:'',pickup:''};
-    const flight = departureChanged?'起飞时刻待核':t.departure ? stamp(6)+' '+t.departure+' 起飞' : '最早起飞时刻待定';
+    const takeoff = !departureChanged && t.departure ? minute(t.departure) : null;
+    const earliest = takeoff!==null && d7.config?.start && Number.isInteger(d7.start) ? Math.min(takeoff,d7.start) : takeoff;
+    const flight = departureChanged?'起飞时刻待核':earliest!==null ? at(6,earliest)+' 起飞' : '最早起飞时刻待定';
     const out=duration('outMinutes'), early=duration('earlyMinutes');
     const total = parts ? (out!==null && early!==null ? out+early : null) : duration('buffer');
-    let last = flight+'。', pickup = '', lobby = '';
+    let last = flight+'。', pickup = '', lobby = '', leaveAt=null;
     if(departureChanged){
       last += '此前采用的返程或送机记录已变。表内保留原值，请重新采用航班或手填变动项，再倒推离店时间。';
     }else if(t.departure && total!==null){
-      const leave = minute(t.departure)-total;
+      const leave = earliest-total;
+      if(earliest!==takeoff) last+='分时行程比住宿页 '+at(6,takeoff)+' 更早起飞，送机和询价按较早时刻估算。';
       const compare = Number.isInteger(d7.departHotel) && (d7.config?.start || saved?.returnMode);
-      const earlier = compare ? Math.min(leave,d7.departHotel) : leave;
-      pickup = at(6,earlier);
+      // Carry an explicit terminal buffer across a time change. A sample departure
+      // must not override a hand-entered flight when the itinerary has no actual one.
+      const terminal = d7.config?.terminal;
+      const groupRide = Number.isInteger(d7.ride) ? d7.ride : (compare ? d7.start-d7.departHotel-d7.terminal : null);
+      const reserve = terminal==null ? 0 : terminal+Math.max(groupRide??0,parts?out:0);
+      const adjusted = compare ? earliest-(d7.start-d7.departHotel) : leave;
+      const earlier = Math.min(leave,adjusted,earliest-reserve);
+      const reachLobby = d7.config?.extra??(compare?d7.extra:0);
+      const missingRide = !parts && terminal!=null && groupRide==null && total<=terminal;
+      leaveAt=missingRide ? null : earlier;
+      pickup = missingRide ? '' : at(6,earlier);
       last += (parts?'按'+source(['departure','outMinutes','earlyMinutes'])+'，送机 '+out+' 分，提前 '+early+' 分到机场':'按手填总预留 '+total+' 分')+
         '，倒推 '+at(6,leave)+' 离店。';
-      if(compare && d7.departHotel!==leave) last += '分时行程预计 '+at(6,d7.departHotel)+' 离店。按较早的 '+pickup+' 约车，请核对起飞时刻和酒店位置。';
-      if(compare && d7.extra){
-        lobby = at(6,earlier-d7.extra);
-        last += '分时行程另留 '+d7.extra+' 分钟下楼等车，建议 '+lobby+' 到大堂。';
+      if(terminal!=null) last += '分时行程明确预留 '+terminal+' 分钟在航站楼。';
+      if(missingRide) last += '总预留未能留出送机车程，先填分项再约车。';
+      else if(terminal!=null && !parts && groupRide==null) last += '请核对总预留是否还够送机车程，填分项可一起倒推。';
+      if(compare && adjusted!==leave) last += '按同一起飞时刻套用分时行程的接驳预留，预计 '+at(6,adjusted)+' 离店。';
+      if(!missingRide && (earlier!==leave || (compare && adjusted!==leave))) last += '按较早的 '+pickup+' 约车，请核对起飞时刻和酒店位置。';
+      if(reachLobby && !missingRide){
+        lobby = at(6,earlier-reachLobby);
+        last += '分时行程另留 '+reachLobby+' 分钟下楼等车，建议 '+lobby+' 到大堂。';
       }
       if(earlier<0) last += '会在 D7 前离店，请核对末晚退改和前一天的行程。';
       if((parts && (early===0||out===0)) || total===0) last += '有项目按 0 分钟试算。请先核实车程、值机截载和安检时间。';
     }else{
       last += parts?'填入起飞时刻、送机（0–1440 分）和提前量（0–720 分）后倒推离店。':'填入起飞时刻和总预留（0–2160 分）后倒推离店。';
     }
-    last += !departureChanged && t.departure && t.departure<'10:00'?'早班请提前还车、约车，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
-    return {arrival,arriveAt,first,flight,last,pickup,lobby};
+    last += earliest!==null && earliest<600?'早班请提前还车、约车，问好提前退房和打包早餐。':'确认退房、叫车和取行李时间。';
+    return {arrival,arriveAt,first,flight,last,pickup,lobby,readyAt,leaveAt,wait};
   }
 
   function inquiry(s,t){
@@ -555,6 +579,11 @@
     el('hotel-return-total').hidden = state.timing.returnMode!=='total';
     text('hotel-first-note',timing.first);
     text('hotel-last-note',timing.last);
+    // Signed wall minutes relative to D1 and D7. Never reparse formatted times.
+    el('hotel-first-note').dataset.transfer=timing.readyAt??'';
+    el('hotel-first-note').dataset.wait=timing.wait??0;
+    el('hotel-last-note').dataset.transfer=timing.leaveAt??'';
+    window.dispatchEvent(new Event('hoteltransferchange'));
     el('hotel-copy-box').hidden=true;
     text('hotel-copy-message','');
     for(const row of latest.rows){
