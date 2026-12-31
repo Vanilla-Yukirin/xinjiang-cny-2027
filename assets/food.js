@@ -159,7 +159,7 @@
     $('other-food').hidden=p.line!=='B';
     const bounds=p.line==='C'?[4500,6000]:[4000,5500];
     $('allowance').innerHTML=mealDays()+'<a href="trip.html#budget">路书原分项</a>按六天口径预留五人 '+p.money(bounds[0])+'–'+p.money(bounds[1])+
-      '，平均每人每天约 '+p.money(Math.round(bounds[0]/30))+'–'+p.money(Math.round(bounds[1]/30))+'，含干粮。这是本团的预算范围。';
+      '，平均每人每天约 '+p.money(Math.round(bounds[0]/30))+'–'+p.money(Math.round(bounds[1]/30))+'（含随车干粮与饮水）。';
     const amount=sum(menu.map(m=>rates[m.type]*5));
     $('suggestion').textContent='每人每次按早餐 '+rates.breakfast+' 元、午餐 '+rates.lunch+' 元、晚餐或晚到补餐 '+rates.dinner+
       ' 元，另留 '+rates.supplies+' 元作整趟补给。全用示例，五人共 '+p.money(amount)+'。有套餐或早饭已含时记得改金额。';

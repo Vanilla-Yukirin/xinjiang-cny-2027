@@ -130,7 +130,7 @@
     const origin=sun.lookup(here,day),dest=sun.lookup(there,day);
     const [from,to]=points(n);
     const out=$('road-forecast');
-    text('sun-explain','北京时间。'+from+'日出约 '+time(origin.rise)+'，'+to+'日落约 '+time(dest.set)+'。按冬季上限、另填休息和本团额外 30 分钟余量倒推。山影、能见度和道路管制优先。');
+    text('sun-explain','北京时间。'+from+'日出约 '+time(origin.rise)+'，'+to+'日落约 '+time(dest.set)+'。按冬季车程上限、中途休息和额外 30 分钟缓冲倒推。山影、能见度和道路管制优先。');
     if($('copy-map').disabled){
       out.className='warn';
       out.textContent='请补全出发时刻和 0 至 720 分钟的休息时间。';

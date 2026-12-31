@@ -325,7 +325,7 @@
     }
     const last=stage('eve',-1,'出发前一天');
     if(route.ili&&!route.cancel) last('sayram-'+mode,4,'查 '+date(2)+' 赛湖车辆名额',date(-1)+' 是 D3 入园前三天。用“赛里木湖旅游”或同程核实车辆预约、车型、人数和车牌。车辆名额只在预约日有效，没约到先问区间车。若调换行程须先确认改约。',['lake']);
-    last('pack',0,'各自确认随身证件和行李','本人核对证件、行李尺寸和重量、保暖装备、个人用品及保险。把票证和必要联络方式存在自己的设备，别贴到公开路书。');
+    last('pack',0,'各自确认随身证件和行李','本人核对证件、行李尺寸和重量、保暖装备、个人用品及保险。把电子客票、保单和紧急联络方式离线存好在手机里。');
     last('offline',5,'保存离线路书和联络方式','提前下载沿线路线和地图。把车行、保险、酒店、航司联系方式私下存好，带好水、干粮和充电设备。确认全员可查看这份清单。',['pack','plan']);
     const landing=stage('d1',0,'D1 · 各自落地');
     landing('land',1,'核对航班变化和接机点','落地后各自报平安。先到者直接进城，延误可能跨午夜时及时联系酒店留房，不在机场干等。',['flight']);
@@ -470,7 +470,7 @@
   }
   function cutoffs(){
     const rooms=savedRooms();
-    if(!rooms) return [{msg:'本组还没有住宿记录。请在住宿页按每段房型填退改条款和截止时刻。'}];
+    if(!rooms) return [{msg:'暂未录入住宿记录；可在住宿页按每段房型填入退改条款和截止时刻。'}];
     if(rooms.invalid) return [{msg:'住宿段的日期或地点缺失，请先在住宿页重新核对六晚安排。'}];
     const p=Object.fromEntries(beijingTime.formatToParts(new Date()).map(t=>[t.type,t.value]));
     const now=p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;
@@ -546,7 +546,7 @@
     text('check-gaps',gaps.join(''));
     text('mode-note',modeMismatch?'用车页选择“'+modes[sourceMode]+'”，本清单按“'+modes[mode]+'”准备。'+
       (available().includes(sourceMode)?'若已改用车，请在上方切换。':'原用车方式不适用，需重新询价。'):
-      '切换用车方式只显示对应任务。换路线后重新核相关项目，报价不会自动改动。');
+      '切换用车方式会同步筛选对应任务；改路线后记得重新核对相关预约和报价。');
     showCutoffs();
   }
   function memberRow(item){
@@ -787,7 +787,7 @@
     clearNotices();
     render();
     save();
-    text('check-reset-message','已重置本组进度，保留分工。');
+    text('check-reset-message','已重置当前勾选进度，分工保留。');
   });
   window.addEventListener('planchange',load);
   window.addEventListener('storage',e=>{
