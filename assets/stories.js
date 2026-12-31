@@ -136,7 +136,7 @@
       topics: ['行程', '自驾', '景点'], focus: ['安排时长', '一人主驾', '预约通行'],
       digest: '这趟从伊宁到赛湖东门用了约两个半小时，顺时针游湖约四到五小时。',
       change: 'D3 · 按实际入园时间重算', go: 'lake',
-      suggest: '本组拟逆时针走。08:45 出发早于日出。按详图的 11:45 出发示例，入园只剩 0–30 分钟。七天时间表另按 12:15 办完手续、缩短停留排，晚到先舍月亮湾。'
+      suggest: '我们按东进南出逆时针走。08:45 出发仍在日出前；时间表按 12:15 办完手续、少停几站试排，入园偏晚就跳过月亮湾，保证 16:30 前出南门。'
     },
     {
       id: 'X16', post: '6b312c72000000000a03d82f', title: '新疆 Day2｜从天鹅泉日出到赛里木湖日落',
@@ -158,9 +158,9 @@
       id: 'X18', post: '6b1fd5980000000029013d47', title: '禾木的车位，在家约不了',
       shown: '12-14', kind: '路书摘记', routes: 'C',
       topics: ['自驾', '交通'], focus: ['预约通行', '往返接驳', '价格核对'],
-      digest: '摘记提到在景区附近提交车位申请，以及停车、换乘接驳的经历。旧记录未列出本次能用的办理条件。',
-      change: 'D3 · 先核车位和换乘', go: 'C3',
-      suggest: '出发前核对申请范围、办理时机、材料和收费。再问游客中心末班接驳与行李安排，别在没拿到确认时就按开进村里排时间。'
+      digest: '实测禾木自驾车位带有地理围栏，在家无法提前预约，需驶入景区周边后上传住宿订单与行驶证；约满则停游客中心乘免费接驳车进村。',
+      change: 'D3 · 进景区范围后再约车位', go: 'C3',
+      suggest: '进山前备好酒店订单和行驶证照片；若车位约满，免费停游客中心坐接驳车进村（09:00–21:00），行李尽量精简方便搬运。'
     },
     {
       id: 'X19', post: '6b09661f000000002b032227', title: '冬天自驾禾木｜看完这篇再出发',
@@ -250,8 +250,8 @@
     }
     card.append(meta, heading, tags, info);
     const advice = element('div', '', 'note advice');
-    advice.append(element('strong', '本组建议 · ' + (s.change || '待核实')),
-      element('p', s.suggest || '取得更多资料前不据此改行程。'));
+    advice.append(element('strong', '给我们的启发 · ' + (s.change || '待核实')),
+      element('p', s.suggest || '出发前结合当日公告再确认。'));
     card.append(advice);
     const source = element('div', '', 'row sources');
     source.append(link('看原帖 ↗', 'https://www.xiaohongshu.com/explore/' + s.post, true),

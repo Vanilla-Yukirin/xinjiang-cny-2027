@@ -211,7 +211,7 @@
   <p class="check-sub">点队员编号只看这一人的任务。默认按机票、用车、住宿、景区、行李分工，可在每条任务旁换负责人。负责用车联络的人不一定开车。</p>
   <div id="check-team" class="check-team" role="group" aria-label="查看队员任务"></div>
   <div class="check-toolbar">
-   <label class="check-mode">本组用车方式<select id="check-vehicle"></select></label>
+   <label class="check-mode">用车方式<select id="check-vehicle"></select></label>
    <label class="check-show"><input type="checkbox" id="open-only">只看待办</label>
   </div>
   <p class="check-mode" id="mode-note"></p>
@@ -243,9 +243,9 @@
   </div>
   <textarea rows="10" readonly id="check-fallback" aria-label="手动复制清单" hidden></textarea>
   <div class="check-save">
-   <p class="check-sub">勾选和分工只留在本机，按路线和日期分开。未开启本地存储时，刷新之前请先复制或打印。不要在公开仓库放证件、票号、车牌、订单截图或个人联系方式。</p>
+   <p class="check-sub">勾选和分工仅保存在当前浏览器（按路线和日期分开），发群同步前点上方「复制当前清单」或直接打印即可。</p>
    <div class="check-buttons">
-    <button type="button" id="check-reset" class="check-danger">重置本组进度</button>
+    <button type="button" id="check-reset" class="check-danger">重置当前进度</button>
     <button type="button" id="check-confirm" class="check-danger" hidden>确认重置</button>
     <button type="button" id="check-cancel" hidden>保留进度</button>
     <span id="check-reset-message" class="check-fine" role="status"></span>

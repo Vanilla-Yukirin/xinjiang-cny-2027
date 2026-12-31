@@ -292,7 +292,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
     <a href="#alternatives">改机场或接火车 ↓</a>
     <a href="#price-log">记录核价 ↓</a>
    </div>
-   <p class="muted">本机只保留一份配票。保存会覆盖旧记录，恢复会替换当前设置。链接包含出发城市、日期、筛选、所选班次、费率和时间预留，不含姓名、地址或订单。</p>
+   <p class="muted">配票仅存在当前浏览器，重新保存会覆盖旧记录；复制的配置链接只带城市、日期、筛选与选班参数，可直接发群里对照。</p>
    <p id="selectionMsg" role="status"></p>
    <textarea class="manual-copy" id="selectionLink" rows="3" readonly hidden aria-label="匿名配置链接，选中后可手动复制"></textarea>
   </div>
@@ -330,7 +330,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
   <p class="muted">点击「存入预算」会覆盖同线路、同日期的机票报价和机场接驳时间。改选航班、费率或时间后需重存，再到五人账本确认导入。付款前重查余票和价格。</p>
   <p class="muted">套用上次接驳时间时，三地共用出机场时间和提前量，往返市区的车程只改所选目的地。要恢复整套选择，请用「恢复已存配票」。</p>
   <p id="budgetMsg" role="status"></p>
-  <p id="savedTools" hidden><a id="openBudget">导入五人账本 →</a>　<a id="openHotel">安排首晚和送机 →</a>　<a id="openDays">看本组七天时间表 →</a></p>
+  <p id="savedTools" hidden><a id="openBudget">导入五人账本 →</a>　<a id="openHotel">安排首晚和送机 →</a>　<a id="openDays">看七天时间表 →</a></p>
   <textarea class="manual-copy" id="budgetText" rows="3" readonly hidden aria-label="五人含税往返金额，选中后可手动复制"></textarea>
   <details id="homeDetails" open>
    <summary>预计到家和返工余量</summary>
@@ -396,10 +396,10 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
     <label>集合地至起飞（分钟）<input id="with-time-out" type="number" inputmode="numeric" min="0" max="2880" placeholder="含转站、候车和值机"></label>
   </div>
   <div id="with-result" role="status"></div>
-  <p class="muted">输入只用于本次比较，改日期或方案后清空。早到者等待最晚一人，返程按最早航班倒推。铁路和飞机分开买时，误车、误机、行李和改签分别处理。异地还车先问合同和调车费，不用两辆车补缺口。</p>
+  <p class="muted">输入仅用于本次比较，切换日期或方案后会清空。铁路与机票分开出票时，误车、误机和改签各自独立；若考虑异地还车，先和门店问清调车费。</p>
   <details class="option-more">
    <summary>乌市接火车、周边机场与江西其他出发点</summary>
-   <p>本组先核乌鲁木齐到伊宁或阿勒泰的到达日和站名，再对照上方最晚落地、最早起飞。若去程要第二天才到，原 D2 取车和游玩都要顺延。返程不建议从景区直接赶跨城联运。</p>
+   <p>如果飞乌市再转火车去伊宁或阿勒泰，先核到达日和上下车站名，再对照上方最晚落地与最早起飞。去程次日才到时，D2 取车和行程都要顺延；返程不建议从景区直接赶跨城联运。</p>
    <p>按<a href="https://help.12306.cn/cms/answer/h5/001531826595438842083440b580b2e0" target="_blank" rel="noopener noreferrer">12306 含当天 15 天预售期</a>倒推，若临时调整以铁路新公告为准。下表按实际乘车日计算。<a href="https://www.12306.cn/index/view/infos/sale_time.html" target="_blank" rel="noopener noreferrer">查上车站起售时刻 ↗</a>　<a href="https://www.12306.cn/" target="_blank" rel="noopener noreferrer">核车次、票价与余票 ↗</a></p>
    <p id="rail-dates"></p>
    <p>周边出发先比温州改杭州、杭州改上海，或从江西所在地到南昌。按自己的住处分别查去回车票、机场换乘和末班，上海航班要分清虹桥和浦东。以下仅是江西支线查询方向，尚未确认春节实际票价，不能直接加进五人总额。</p>
@@ -411,7 +411,7 @@ footer{flex-wrap:wrap;margin:0 auto 38px!important;padding:10px 0;border-top:1px
   </details>
   <details class="option-more" id="price-log">
     <summary>记录同一组航班的价格变化</summary>
-    <p class="muted">选齐五人后，按同一日期、城市、出发地顺序和十程航班分开保存。复查价应为五人往返含税及 20 公斤托运的总额。这里不改上方 12 月 30 日的历史票档和预算，也不自动查票。</p>
+    <p class="muted">选齐五人后，可在这里记一笔后续复查的含税 20kg 总额（按日期、目的地和十程航班分开保存，不会改写上方 12 月 30 日的原始样本）。</p>
     <div class="choice-grid">
      <label>到达城市<select id="watch-city"></select></label>
      <label>五人复查价（元）<input type="number" id="watch-price" step=".01" min=".01" max="1000000" inputmode="decimal" placeholder="只填已核含税合计"></label>
@@ -925,7 +925,7 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   const d=btn.dataset;
-  if(d.date){day=d.date;paint();}
+  if(d.date){day=d.date;window.XJ?.choose(window.XJ.line,Number(day));paint();}
   if(d.mode!==undefined){mode=Number(d.mode);paint();}
   if(d.bag!==undefined){bagMode=Number(d.bag);paint();}
   if(d.preset){

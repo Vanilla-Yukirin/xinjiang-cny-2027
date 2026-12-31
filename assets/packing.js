@@ -170,11 +170,11 @@
     const layout=typeof rental?.layout==='string'&&own(seats,rental.layout)?rental.layout:'232';
     document.querySelectorAll('[data-layout]').forEach(row=>row.classList.toggle('selected',row.dataset.layout===layout));
     const method=rental?.mode==='charter'?'包车，共六人':rental?.mode==='mixed'&&plan.line==='B'?'自驾，赛湖当天另包车，另核六人和当日随身行李':'自驾，五人含司机';
-    $('plan-note').textContent=(rental?'租车页当前试算为 ':'暂按本团首选 ')+seats[layout]+'，'+method+'。车辆配置和分折方式以实车为准。';
+    $('plan-note').textContent=(rental?'租车页当前试算为 ':'暂按首选 ')+seats[layout]+'，'+method+'。车辆配置和分折方式以实车为准。';
     const flights=plan.read('flights');
     const imported=flights?.complete===true&&Array.isArray(flights.origins)&&flights.origins.length===5&&flights.origins.every(c=>typeof c==='string'&&own(cities,c));
-    $('flight-note').textContent=imported?'机票预算第 1 至第 5 人依次从'+flights.origins.map(c=>cities[c]).join('、')+'出发。请核对编号和实际票档，机票估算未锁价。':
-      '本方案尚未读取到五人完整的机票估算。20 公斤只是比价假设，不能据此认定行李符合承运人要求。';
+    $('flight-note').textContent=imported?'机票预算第 1 至第 5 人依次从'+flights.origins.map(c=>cities[c]).join('、')+'出发，核对好各自票档的托运额度即可。':
+      '尚未读取到五人完整的机票配票。20 公斤是比价参考额度，下单前对照各航司具体票档即可。';
     document.querySelectorAll('[data-page]').forEach(a=>{
       const [base,hash]=a.dataset.page.split('#');
       const args=new URLSearchParams({line:plan.line,date:String(plan.date).padStart(2,'0')});
@@ -327,7 +327,7 @@
     const text=loadText(),box=$('load-copy');
     const ok=await plan.copy(text,box);
     if(text!==loadText()){box.hidden=true;return}
-    $('copy-msg').textContent=ok?'已复制装车需求，请核对后自行发送。':'已选中下方内容，请手动复制。';
+    $('copy-msg').textContent=ok?'已复制装车需求，可直接发给车行核对。':'已选中下方内容，请手动复制。';
   });
   $('owners').addEventListener('click',e=>{
     const b=e.target.closest('[data-owner]');
