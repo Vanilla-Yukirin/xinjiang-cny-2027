@@ -6,7 +6,9 @@
 <title>五人租车与包车比价 · 新疆冬日路书</title>
 <meta name="description" content="按春节七天行程生成租车和包车询价稿，核对五人行李空间、实际租期和冬季装备，比较全程自驾、赛湖单日包车与全程包车。">
 <link rel="stylesheet" href="assets/kit.css">
+<link rel="stylesheet" href="assets/wiki.css">
 <style>
+.rental.wiki nav.quick{display:none}
 .rental [hidden]{display:none!important}
 .rental :is(section,article,fieldset,div,label){min-width:0}
 .rental :is(section,article){scroll-margin-top:1rem}
@@ -103,7 +105,7 @@
 .yin-choice a,.yin-choice p{font-size:.94rem}
 .yin-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 4px}
 .yin-steps>div{padding-top:10px;border-top:2px solid var(--line)}
-.yin-steps strong{display:block;font-size:.96rem;color:var(--pine);margin-bottom:4px}
+.yin-steps>div>strong{display:block;font-size:.96rem;color:var(--pine);margin-bottom:4px}
 .yin-steps p{font-size:.89rem;margin:0;color:var(--muted);line-height:1.6}
 .trunk-quick{margin:12px 0 16px;font-size:.9rem}
 .trunk-quick th,.trunk-quick td{padding:8px 10px;vertical-align:top}
@@ -134,8 +136,9 @@
 <script src="assets/car-data.js" defer></script>
 <script src="assets/rental.js" defer></script>
 <script src="assets/fuel.js" defer></script>
+<script src="assets/wiki.js" defer></script>
 </head>
-<body class="rental">
+<body class="rental wiki" data-wiki="1" data-route-line="B" data-wiki-page="rental.html">
 <header class="wrap top">
   <a href="index.html">← 新疆冬日路书</a>
   <nav aria-label="用车与行程"><a href="car-prices.html">租车实价</a><a href="charter.html">包车试算</a><a href="days.html">七天行程</a><a href="budget.html">五人预算</a></nav>
@@ -202,42 +205,11 @@
     </details>
   </section>
 
-  <section class="grid2 price-links" aria-label="2026 年 12 月 31 日平台参考价">
-    <article class="panel" id="rental-offers">
-      <h2><a href="car-prices.html">机场租车 · 26 份报价 →</a></h2>
-      <strong id="car-base" class="money">七座 SUV 优先，另列六座备选</strong>
-      <p>核对车型、雪地胎、押金和退改。交车位置另核。<a id="car-sites" href="car-prices.html#car-sites">看门店时段与停车场</a></p>
-    </article>
-    <article class="panel" id="charter-offers">
-      <h2><a href="charter.html">五人包车 · 逐日试算 →</a></h2>
-      <strong id="charter-base" class="money">商务七座，五名乘客另加司机</strong>
-      <p>按每天接送时长和已量里程算超额费。另核司机食宿、停车、路桥和跨城费用。</p>
-    </article>
-  </section>
-  <p class="muted">以上为 2026 年 12 月 31 日查到的基础价，未计入预算。下方只填门店或司导按实际行程给的报价。</p>
-
-  <section class="panel" id="b-branches" aria-labelledby="b-title" hidden>
-    <h2 id="b-title">这次从伊宁怎么走？</h2>
-    <div class="row"><strong id="east-state"></strong><a id="east-link" href="days.html?line=B&amp;date=8#d2">去 D2 改住宿地点 →</a></div>
-    <div class="row"><strong id="kurd-state"></strong><a id="kurd-link" href="days.html?line=B&amp;date=8#d4">去 D4 改目的地 →</a></div>
-    <p class="note" id="branch-note"></p>
-    <p class="warn" id="gate-closure" hidden></p>
-    <p class="muted">按七天时间表更新询价路线。入园范围、实际接送地点、临时封路补救和退费请再和车行确认。</p>
-  </section>
-
   <section class="panel" id="space" aria-labelledby="space-title">
-    <h2 id="space-title">五份行李放得下吗？</h2>
+    <h2 id="space-title">五份行李放得下吗？实装速查与车型预设</h2>
     <p id="yin-space-link" hidden><a href="#yin-picks">先看伊宁四款候选车、车行和价格 ↑</a></p>
-    <p>首选七座四驱 SUV，优先试 2+3+2，六座备选。司机有限，不安排两辆车。自驾按一人驾驶留休息时间，车程超出把握就缩短路线或改包车。</p>
-    <div class="choices" id="layout" role="group" aria-label="座椅布局，影响询价稿">
-      <button type="button" data-layout="232" aria-pressed="true">七座 2+3+2</button>
-      <button type="button" data-layout="223" aria-pressed="false">七座 2+2+3</button>
-      <button type="button" data-layout="222" aria-pressed="false">六座 2+2+2</button>
-    </div>
-    <div class="pair" id="seating" aria-live="polite"></div>
-    <p class="muted">橙色为司机，青色为乘客，虚线为空座。五人自驾优先 2+3+2 放平第三排；若用六座车或 7 座包车（含司机共 6 人），第三排至少占 1–2 席，大硬箱必须减量或换软包。</p>
-    <div id="luggage">
-      <h3>五人冬装（5 箱 + 5 软包）各车型实装速查</h3>
+    <p>首选 <strong>2+3+2 七座四驱 SUV</strong>（放平第三排当大五座用），自驾拒绝前驱商务 MPV 和紧凑型 SUV。</p>
+    <div id="luggage" style="margin-top:12px;padding-top:0;border-top:0">
       <div class="table-wrap trunk-quick">
         <table aria-label="五人冬装在主流候选车型中的真实装载表现">
           <thead><tr><th>车型与坐法</th><th>可用尾厢参考（深×宽×高）</th><th>5 个 24 寸硬箱 + 5 软包实装结论</th></tr></thead>
@@ -250,42 +222,61 @@
           </tbody>
         </table>
       </div>
-      <p class="muted"><strong>五人行李配比建议：</strong>全队尽量控制在 <strong>2 个 24–26 寸硬箱 + 3 个 20 寸箱或软包</strong>（或合并为 3–4 个托运箱 + 随身背包），留出放防滑链、饮用水与路餐的余位。点下方参考车型可直接填入实测尾厢尺寸，联动<a href="packing.html#bags">五人行李表</a>生成一层俯视摆法；拿到实车数也可手改。</p>
-      <div class="pair" id="trunk-grid">
-        <div>
-          <div id="trunk-mode" class="choices" role="group" aria-label="试装载客方式">
-            <button type="button" data-trunk="self" aria-pressed="true">自驾 · 5 人</button>
-            <button type="button" data-trunk="charter" aria-pressed="false">全程包车 · 6 人</button>
-            <button type="button" data-trunk="mixed" aria-pressed="false" hidden>赛湖当天 · 6 人</button>
-          </div>
-          <div class="trunk-presets" id="trunk-presets" role="group" aria-label="点选参考车型填入尾厢尺寸">
-            <button type="button" data-dim="110,106,76">汉兰达七座（三排放平）</button>
-            <button type="button" data-dim="110,108,80">坦克 500 七座（三排放平）</button>
-            <button type="button" data-dim="105,100,74">唐七座（三排放平）</button>
-            <button type="button" data-dim="98,52,74">六座车（单侧放倒半厢）</button>
-            <button type="button" data-dim="52,118,88">GL8 / M8 包车（6 人三排不倒）</button>
-          </div>
-          <p id="trunk-hint"></p>
-          <p class="muted" id="preview-note"></p>
-          <details id="day-bags" hidden open>
-            <summary>赛湖当天带哪几件？</summary>
-            <p class="muted">先选中行李表里的机舱随身包，可按实际改件数。餐食、保暖衣物和司机行李另留空间。大件先和酒店确认寄存。</p>
-            <div id="day-load"></div>
-          </details>
-          <div class="dim-fields">
-            <label>纵深 cm<input id="trunk-length" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
-            <label>净宽 cm<input id="trunk-width" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
-            <label>净高 cm<input id="trunk-height" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
-          </div>
-          <p id="trunk-result" class="note" aria-live="polite"></p>
-          <p class="muted">图示按不叠放一层平铺试算；实际装车可将软包叠放在硬箱上方，交车当天五人连箱实装一遍最保险。</p>
+      <p class="muted"><strong>五人行李配比建议：</strong>全队控制在 <strong>2 个 24–26 寸硬箱 + 3 个 20 寸箱/软包</strong>（或合并为 3–4 个托运箱 + 随身背包），留出放防滑链、饮用水与路餐的余位。</p>
+      <details class="wiki-fold">
+        <summary>展开：切换座椅布局、点选参考车型填入尾厢尺寸试装</summary>
+        <div class="choices" id="layout" role="group" aria-label="座椅布局，影响询价稿">
+          <button type="button" data-layout="232" aria-pressed="true">七座 2+3+2</button>
+          <button type="button" data-layout="223" aria-pressed="false">七座 2+2+3</button>
+          <button type="button" data-layout="222" aria-pressed="false">六座 2+2+2</button>
         </div>
-        <div id="trunk-figure"></div>
-      </div>
+        <div class="pair" id="seating" aria-live="polite"></div>
+        <div class="pair" id="trunk-grid">
+          <div>
+            <div id="trunk-mode" class="choices" role="group" aria-label="试装载客方式">
+              <button type="button" data-trunk="self" aria-pressed="true">自驾 · 5 人</button>
+              <button type="button" data-trunk="charter" aria-pressed="false">全程包车 · 6 人</button>
+              <button type="button" data-trunk="mixed" aria-pressed="false" hidden>赛湖当天 · 6 人</button>
+            </div>
+            <div class="trunk-presets" id="trunk-presets" role="group" aria-label="点选参考车型填入尾厢尺寸">
+              <button type="button" data-dim="110,106,76">汉兰达七座（三排放平）</button>
+              <button type="button" data-dim="110,108,80">坦克 500 七座（三排放平）</button>
+              <button type="button" data-dim="105,100,74">唐七座（三排放平）</button>
+              <button type="button" data-dim="98,52,74">六座车（单侧放倒半厢）</button>
+              <button type="button" data-dim="52,118,88">GL8 / M8 包车（6 人三排不倒）</button>
+            </div>
+            <p id="trunk-hint"></p>
+            <p class="muted" id="preview-note"></p>
+            <details id="day-bags" hidden open>
+              <summary>赛湖当天带哪几件？</summary>
+              <p class="muted">先选中行李表里的机舱随身包，可按实际改件数。餐食、保暖衣物和司机行李另留空间。大件先和酒店确认寄存。</p>
+              <div id="day-load"></div>
+            </details>
+            <div class="dim-fields">
+              <label>纵深 cm<input id="trunk-length" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
+              <label>净宽 cm<input id="trunk-width" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
+              <label>净高 cm<input id="trunk-height" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
+            </div>
+            <p id="trunk-result" class="note" aria-live="polite"></p>
+            <p class="muted">图示按不叠放一层平铺试算；实际装车可将软包叠放在硬箱上方，交车当天五人连箱实装一遍最保险。</p>
+          </div>
+          <div id="trunk-figure"></div>
+        </div>
+      </details>
     </div>
   </section>
 
-  <section class="panel" id="request" aria-labelledby="request-title">
+  <details class="wiki-fold">
+    <summary>展开：一键生成车行 / 包车司导询价稿 &amp; 提车验车打勾清单</summary>
+    <section class="panel" id="b-branches" aria-labelledby="b-title" hidden>
+      <h2 id="b-title">这次从伊宁怎么走？</h2>
+      <div class="row"><strong id="east-state"></strong><a id="east-link" href="days.html?line=B&amp;date=8#d2">去 D2 改住宿地点 →</a></div>
+      <div class="row"><strong id="kurd-state"></strong><a id="kurd-link" href="days.html?line=B&amp;date=8#d4">去 D4 改目的地 →</a></div>
+      <p class="note" id="branch-note"></p>
+      <p class="warn" id="gate-closure" hidden></p>
+      <p class="muted">按七天时间表更新询价路线。入园范围、实际接送地点、临时封路补救和退费请再和车行确认。</p>
+    </section>
+    <section class="panel" id="request" aria-labelledby="request-title">
     <h2 id="request-title">按同一段行程询价</h2>
     <p id="route-info"></p>
     <p class="warn" id="branch-review" role="status" hidden>用车条件与原报价不一致。手填费用已保留，<a href="#prices">按当前行程复核报价</a>后才可用于预算。</p>
@@ -315,7 +306,22 @@
       <span id="copy-status" role="status" class="muted">复制后可直接发给车行或包车司导询价。</span>
     </div>
   </section>
+  </details>
 
+  <details class="wiki-fold">
+    <summary>展开：手填门店报价、油费试算、五人分摊与验车清单</summary>
+    <section class="grid2 price-links" aria-label="2026 年 12 月 31 日平台参考价">
+      <article class="panel" id="rental-offers">
+        <h2><a href="car-prices.html">机场租车 · 26 份报价 →</a></h2>
+        <strong id="car-base" class="money">七座 SUV 优先，另列六座备选</strong>
+        <p>核对车型、雪地胎、押金和退改。交车位置另核。<a id="car-sites" href="car-prices.html#car-sites">看门店时段与停车场</a></p>
+      </article>
+      <article class="panel" id="charter-offers">
+        <h2><a href="charter.html">五人包车 · 逐日试算 →</a></h2>
+        <strong id="charter-base" class="money">商务七座，五名乘客另加司机</strong>
+        <p>按每天接送时长和已量里程算超额费。另核司机食宿、停车、路桥和跨城费用。</p>
+      </article>
+    </section>
   <section class="panel" id="prices" aria-labelledby="prices-title">
     <h2 id="prices-title">填车行给的总报价</h2>
     <p id="price-scope"></p>
@@ -361,6 +367,7 @@
     <p class="muted" id="references-A" hidden><a href="https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202602/f1d03abf9af946cf964d520b2fd6e865.shtml" target="_blank" rel="noopener noreferrer">达坂城风区往年提示 ↗</a></p>
     <p class="muted" id="references-C" hidden><a href="https://i.ifeng.com/c/8x7M2YfpIUR" target="_blank" rel="noopener noreferrer">禾木冬季提示转载 ↗</a> · <a href="https://news.cctv.com/2026/02/20/ARTIb8ZERtvFY0d1YN0ATwbf260220.shtml" target="_blank" rel="noopener noreferrer">上个春节的封路案例 ↗</a></p>
   </section>
+  </details>
 </main>
 <footer class="wrap sources">
   <a href="index.html">回路书目录</a>

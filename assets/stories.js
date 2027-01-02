@@ -258,7 +258,8 @@
   const $ = id => document.getElementById(id);
   const args = new URLSearchParams(location.search);
   const origin = /^[ABC]$/.test(args.get('plan')) ? args.get('plan') : window.XJ?.line;
-  let line = routes.find(([code]) => code === args.get('line'))?.[0] || '';
+  const defaultWikiLine = document.body?.dataset.wiki === '1' && !args.has('line') && !/^#X\d+$/.test(location.hash) ? 'B' : '';
+  let line = routes.find(([code]) => code === args.get('line'))?.[0] || defaultWikiLine;
 
   function element(tag, content, cls) {
     const el = document.createElement(tag);

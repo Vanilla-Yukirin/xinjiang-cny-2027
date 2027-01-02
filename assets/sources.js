@@ -26,6 +26,9 @@
       get(key).value = query.get(key);
     }
   }
+  if (document.body?.dataset.wiki === '1' && !query.has('line') && !query.has('q')) {
+    get('line').value = 'B';
+  }
   get('q').value = (query.get('q') || '').slice(0,100);
 
   function element(tag, text, style) {

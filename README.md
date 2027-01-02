@@ -1,8 +1,8 @@
 # 五个人的新疆春节自驾
 
-[路书目录](https://vanilla-yukirin.github.io/xinjiang-cny-2027/) · [春节七日路书](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html) · [独立机票对比](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html)
+[伊犁冬日路书 Wiki（首页即总览）](https://vanilla-yukirin.github.io/xinjiang-cny-2027/) · [五城机票比价](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html) · [伊宁选车与装车](https://vanilla-yukirin.github.io/xinjiang-cny-2027/rental.html) · [住宿与吃喝](https://vanilla-yukirin.github.io/xinjiang-cny-2027/stay.html) · [行前明白账](https://vanilla-yukirin.github.io/xinjiang-cny-2027/ready.html)
 
-**首推 B 线，飞伊宁看赛里木湖和那拉提雪原。** 主力节奏为 **2027 年 2 月 7 日（初二）晚飞 → 2 月 8 日 01:05 落地伊宁补觉 → 2 月 14 日（初九）回**（含初二过渡晚住 7 晚；初三白天飞则住 6 晚），按调休仅请 2 月 14 日一天假；初四出发、15 日回要请两天。详情直看 [B 线伊宁拍板总攻略](https://vanilla-yukirin.github.io/xinjiang-cny-2027/ili.html)。[国办假期安排](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html) · [农历对照](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1)
+**已锁定伊宁主线，全站重构为 7 章「伊犁冬日路书 Wiki」（左侧常驻目录树 + 顶栏全文检索）。** 主力节奏为 **2027 年 2 月 7 日（初二）晚飞 → 2 月 8 日 01:05 落地伊宁补觉 → 2 月 14 日（初九）回**（含初二过渡晚住 7 晚；初三白天飞则住 6 晚），按调休仅请 2 月 14 日一天假；乌鲁木齐线、阿勒泰线与旧版手填表收纳在侧栏底部折叠的「归档备查」中。[国办假期安排](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html) · [农历对照](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1)
 
 **[对照三条线与两个日期](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html)**　先逐人选出发地和允许的中转方式。再把选中的[个人机票](flight-group.html)、[车辆](rental.html)和[客房](hotels.html)报价逐项导入[五人账本](https://vanilla-yukirin.github.io/xinjiang-cny-2027/budget.html)。六组方案各自保存，缺项不排总价。共享试选链接只含城市和筛选，不含个人账目。
 
