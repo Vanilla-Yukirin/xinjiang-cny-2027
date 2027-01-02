@@ -21,7 +21,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "assets/refs.js"
 PAGES = {
-    "book.html": "合订版", "ili.html": "伊宁攻略", "urumqi.html": "乌市攻略", "altay.html": "阿勒泰攻略",
+    "book.html": "合订版", "ili.html": "伊宁攻略", "stay.html": "住宿与吃喝", "ready.html": "行前与预算", "urumqi.html": "乌市攻略", "altay.html": "阿勒泰攻略",
     "sayram.html": "赛里木湖", "nalati.html": "那拉提", "entry.html": "入园预约",
     "winter.html": "冬季穿搭", "review.html": "原案复核",
     "trip.html": "路线总览", "flights.html": "个人机票", "flight-group.html": "旧版配票", "arrival.html": "集合与返工", "rail.html": "机铁接驳", "days.html": "分时行程",
