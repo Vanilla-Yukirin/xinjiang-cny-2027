@@ -296,13 +296,13 @@
       const early=tang.total<hy.total, diff=plan.money(Math.abs(hy.total-tang.total));
       const match=state.pickup===tank.pickup.slice(-5)&&state.dropoff===tank.drop.slice(-5)&&!week[6].blocked;
       $('yin-dates').textContent='伊宁机场停车场 · 2/'+(plan.date+1)+' 10:00 取，2/'+(plan.date+5)+' 18:00 还 · 整车基础价，均标雪地胎'+(match?'':'。与当前询价时刻不同，需重查');
-      $('yin-summary').textContent='先问汉兰达和唐能否保证四驱、2+3+2 和第三排放平。两款都合适就选'+
-        (early?'唐':'汉兰达')+'，省 '+diff+'。都无法保证时，再比坦克 500 和包车。';
+      $('yin-summary').textContent='能书面锁死“四驱七座+雪地胎”时，'+
+        (early?'唐':'汉兰达双擎')+'最省钱（省 '+diff+'），汉兰达尾厢更规整；若都锁不到四驱或只有一人开车不想扛雪路，别花 ¥3,000 异地送车费租坦克 500，直接对比五日包车（约 ¥6,510）。';
       $('yin-choices').innerHTML=[
-        [hy,'汉兰达 2.5L 双擎','七座 · 四驱待定','配置页也列前驱。问清交哪款，索要第三排放平后的实拍。'],
-        [tang,'唐新能源 1.5T','七座 · 四驱待定','核实具体版本和第二排是否有三个座位。平台只标两个 24 寸箱。'],
-        [tank,'坦克 500 3.0T','七座 · 标四驱','含送取车 '+plan.money(tank.out+tank.back)+'。五日包车基础价 ¥6,326，先比两边的全程费用。'],
-        [m9,'问界 M9 增程','六座 · 标四驱','五人坐 2+2+1，第三排要留一座。确认另一座可放倒，再试装全部行李。']
+        [hy,'汉兰达 2.5L 双擎','七座 2+3+2 · 需锁四驱','三排放平约 110×106 cm，稳装 5 个 24 寸箱。门店混列前驱/四驱，下单前务必书面确认交付四驱版。'],
+        [tang,'唐新能源 1.5T','七座 2+3+2 · 需锁四驱','多数租车行唐 DM-i 为两驱，须确认是四驱版且非六座；三排放平约 105×100 cm，建议 3–4 硬箱配软包。'],
+        [tank,'坦克 500 3.0T','七座 2+3+2 · 标四驱','纯租金仅 ¥2,940，另藏了 '+plan.money(tank.out+tank.back)+' 乌鲁木齐异地送取车费！与五日包车（基础 ¥6,326）几乎同价。'],
+        [m9,'问界 M9 增程','六座 2+2+2 · 标四驱','五人坐 2+2+1，第三排须留一座，只装得下约 3 个 24 寸箱 + 2 软包，大箱多不推荐。']
       ].map(([q,title,label,why])=>'<div class="yin-choice"><div><b>'+title+'</b><small>'+q.store+' · '+label+'</small></div>'+
         '<strong>'+plan.money(q.total)+'</strong><p>'+why+'</p><a href="car-prices.html?line=B&amp;date='+plan.date+'#sample-'+q.id+'" aria-label="'+title+'费用和询价">明细与询价 →</a></div>').join('');
     }

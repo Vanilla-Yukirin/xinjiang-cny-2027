@@ -106,11 +106,11 @@ window.XJTrunk = (() => {
       output.className='warn';
       output.textContent='请按厘米填 1 至 600 之间的数，最多一位小数。';
     } else if(!loadBags.valid) {
-      output.textContent='五人的件数和尺寸尚未全部确认，请先补全行李表。'+(!missing?'测得的可用长方体约 '+Math.floor(D*W*H/1e6)+' L。':'');
+      output.textContent=(!missing?'已载入参考尾厢空间（约 '+Math.floor(D*W*H/1e6)+' L），直接看上方实装速查表即可；如需按每人具体箱子画俯视图，去行李表勾选确认即可。':'可先看上方 5 箱实装结论，或点选一台参考车型自动填入尺寸。');
     } else if(!loadBags.count) {
       output.textContent=mode==='mixed'?'还没选赛湖当天要带的行李。请核对随身包和当日补给。':'五人均确认未带行李，请核对随身包。';
     } else if(missing) {
-      output.textContent=known+'等车行回复后补齐三个尺寸。';
+      output.textContent=known+'点上方任意参考车型，即可自动代入尾厢尺寸生成摆法图。';
     } else if(loadBags.count>40) {
       output.textContent=known+'超过 40 件，请门店按清单实测。';
     } else {
@@ -149,11 +149,31 @@ window.XJTrunk = (() => {
     dayInputs();
     get('trunk-mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trunk===mode)));
     fields.forEach((f,i)=>f.value=dims[layout+mode][i]);
+    syncPresets();
     draw();
   }
+  function syncPresets() {
+    const bar=get('trunk-presets');
+    if(!bar)return;
+    const cur=fields.map(f=>f.value).join(',');
+    bar.querySelectorAll('button[data-dim]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dim===cur)));
+  }
+  const presetBox=get('trunk-presets');
+  if(presetBox) presetBox.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-dim]');
+    if(!b)return;
+    const vals=b.dataset.dim.split(',');
+    fields.forEach((f,i)=>{ f.value=vals[i]||''; });
+    dims[layout+mode]=fields.map(el=>el.validity.valid?el.value:'');
+    XJ.write('trunk',dims);
+    syncPresets();
+    draw();
+    window.dispatchEvent(new Event('trunkchange'));
+  });
   fields.forEach(f=>f.addEventListener('input',()=>{
     dims[layout+mode]=fields.map(el=>el.validity.valid?el.value:'');
     XJ.write('trunk',dims);
+    syncPresets();
     draw();
     window.dispatchEvent(new Event('trunkchange'));
   }));

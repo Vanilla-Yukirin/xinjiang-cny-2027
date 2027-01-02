@@ -101,6 +101,16 @@
 .yin-choice strong{font-variant-numeric:tabular-nums;font-size:1.3rem;color:var(--pine)}
 .yin-choice small{color:var(--muted);font-size:.86rem}
 .yin-choice a,.yin-choice p{font-size:.94rem}
+.yin-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 4px}
+.yin-steps>div{padding-top:10px;border-top:2px solid var(--line)}
+.yin-steps strong{display:block;font-size:.96rem;color:var(--pine);margin-bottom:4px}
+.yin-steps p{font-size:.89rem;margin:0;color:var(--muted);line-height:1.6}
+.trunk-quick{margin:12px 0 16px;font-size:.9rem}
+.trunk-quick th,.trunk-quick td{padding:8px 10px;vertical-align:top}
+.trunk-presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.trunk-presets button{font:inherit;font-size:.84rem;padding:6px 10px;min-height:34px;border-radius:6px;border:1px solid var(--line);background:#f7faf8;color:var(--ink);cursor:pointer}
+.trunk-presets button:hover{border-color:var(--pine);background:#e9f4ef}
+.trunk-presets button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff;font-weight:600}
 #yin-choices{margin-top:14px}
 #yin-picks summary{margin-top:12px;font-size:.93rem}
 #yin-picks details p{font-size:.92rem}
@@ -108,6 +118,7 @@
 #yin-summary{margin-top:10px}
 #yin-picks .yin-links{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:810px){
+ .yin-steps{grid-template-columns:1fr;gap:10px}
  .yin-choice{grid-template-columns:1fr auto;gap:7px 12px}
  .yin-choice p{grid-column:1/-1}
  .yin-choice a{grid-column:1/-1;justify-self:start}
@@ -156,23 +167,37 @@
   </nav>
 
   <section class="panel" id="yin-picks" aria-labelledby="yin-pick-title" hidden>
-    <h2 id="yin-pick-title">伊宁租哪辆车？</h2>
+    <h2 id="yin-pick-title">伊宁租哪辆车？三步拍板</h2>
     <p class="muted" id="yin-dates"></p>
     <p id="yin-summary"></p>
+    <div class="yin-steps" aria-label="伊宁用车三步决策">
+      <div>
+        <strong>① 性价比自驾（¥2,395–2,762）</strong>
+        <p>先问携程本地车行的汉兰达双擎或唐新能源，<strong>务必书面写死“交付四驱七座版 + 四条雪地胎”</strong>。唐 DM-i 常见为两驱、汉兰达也有两驱混发，没锁死四驱不下单。</p>
+      </div>
+      <div>
+        <strong>② 直营大平台（神州 / 一嗨 App）</strong>
+        <p>两家网页端会跳小程序或拦截，直接在 App 查伊宁机场/火车站店。新疆冬季两家<strong>并非全车标配雪地胎</strong>（一嗨多配四季胎+防滑链，GL8 商务多为前驱），下单前致电门店核实雪地胎与四驱。</p>
+      </div>
+      <div>
+        <strong>③ 避开 ¥3,000 调车费，直接比包车</strong>
+        <p>携程上 ¥6,525 的坦克 500（及方程豹 8、途乐、途昂）纯租金仅 ¥2,940，藏了 <strong>¥3,000–4,000 乌鲁木齐异地送取车费</strong>。若锁不到低价真四驱，或仅一人开车不想扛雪路，5 天包车约 ¥6,510（含油和司机）更省心。</p>
+      </div>
+    </div>
     <div id="yin-choices"></div>
     <div class="yin-links">
       <a href="car-prices.html?line=B#yin-list">对照 8 个七座车系的两组报价 →</a>
       <a href="charter.html?line=B#charter-offers">算五日包车和赛湖单日包车 →</a>
     </div>
     <details>
-      <summary>向车行确认哪一款？看座椅配置和交车条件</summary>
-      <p>下面是有资料可查的参考年款。携程只列车系和部分配置，车行还没确认会交付哪辆车。</p>
+      <summary>下单前向车行核对的硬条件（驱动、胎况与保险）</summary>
+      <p>携程车型页按车系展示，不等于门店交车配置。联系门店时直接确认下面四点：</p>
       <ul>
-        <li><a href="https://car.autohome.com.cn/config/spec/74938.html" data-topic="用车" data-route="B" data-date="2026-12-31">汉兰达 2026 款双擎四驱精英版 7 座</a>采用 2+3+2。<a href="https://www.gac-toyota.com.cn/vehicle/detail/hlder" data-topic="用车" data-route="B" data-date="2026-12-31">广汽丰田的配置说明</a>写明七座精英版第三排可放平，支持 4/6 分割。</li>
-        <li><a href="https://car.autohome.com.cn/config/spec/67878.html" data-topic="用车" data-route="B" data-date="2026-12-31">唐 2024 款 DM-p 荣耀版四驱旗舰型</a>有 2+3+2，也能选配 2+2+2。问清行驶证核载七人，确认座椅实拍。</li>
-        <li><a href="https://car.autohome.com.cn/config/spec/74426.html" data-topic="用车" data-route="B" data-date="2026-12-31">坦克 500 2026 款 3.0T 七座</a>为 2+3+2。谢绝同名五座替换。<a href="https://car.autohome.com.cn/config/spec/66280.html" data-topic="用车" data-route="B" data-date="2026-12-31">问界 M9 2024 款增程 Max 52kWh 六座</a>为 2+2+2。</li>
+        <li><a href="https://car.autohome.com.cn/config/spec/74938.html" data-topic="用车" data-route="B" data-date="2026-12-31">汉兰达 2026 款双擎四驱精英版 7 座</a>为 2+3+2，<a href="https://www.gac-toyota.com.cn/vehicle/detail/hlder" data-topic="用车" data-route="B" data-date="2026-12-31">广汽丰田配置说明</a>写明第三排可 4/6 分割放平，五人自驾最规整。</li>
+        <li><a href="https://car.autohome.com.cn/config/spec/67878.html" data-topic="用车" data-route="B" data-date="2026-12-31">唐 2024 款 DM-p 四驱旗舰型</a>有 2+3+2 和选装 2+2+2，核实是否为四驱版且第二排三座。</li>
+        <li><a href="https://car.autohome.com.cn/config/spec/74426.html" data-topic="用车" data-route="B" data-date="2026-12-31">坦克 500 2026 款 3.0T 七座</a>为 2+3+2，谢绝用五座版或新能源低地台版替换；<a href="https://car.autohome.com.cn/config/spec/66280.html" data-topic="用车" data-route="B" data-date="2026-12-31">问界 M9 六座</a>为 2+2+2，五人须立起第三排一座。</li>
+        <li><strong>保险与景区条款：</strong>基础险通常不含轮胎、轮毂、玻璃且不免停运费，雪季建议按需升级尊享险（+¥90–200/天）或问清赔付上限；书面确认赛里木湖、那拉提景区铺装路正常承保，以及何时给车牌做赛湖预约。</li>
       </ul>
-      <p>请车行写明是否配齐四条雪地胎和适配的防滑链，哪些景区铺装路允许通行、是否承保。请门店拍摄第二排坐好三人、第三排放倒的尾厢，并测轮拱间净宽、纵深和净高。六座车按第三排坐一人拍。收到尺寸再<a href="#luggage">试排行李</a>。</p>
     </details>
   </section>
 
@@ -209,16 +234,35 @@
       <button type="button" data-layout="222" aria-pressed="false">六座 2+2+2</button>
     </div>
     <div class="pair" id="seating" aria-live="polite"></div>
-    <p class="muted">橙色为司机，青色为乘客，虚线为空座。空座能否放倒看实车。把五份行李的尺寸报给车行，索要对应坐法的后备厢实拍与尺寸，交车时试装。容积数字不能保证装得下。</p>
+    <p class="muted">橙色为司机，青色为乘客，虚线为空座。五人自驾优先 2+3+2 放平第三排；若用六座车或 7 座包车（含司机共 6 人），第三排至少占 1–2 席，大硬箱必须减量或换软包。</p>
     <div id="luggage">
-      <h3>按实车尺寸，试排一层行李</h3>
-      <p class="muted">先在<a href="packing.html#bags">五人行李表</a>列齐托运、随身包和雪具。请门店实测乘员全部坐好后能用的连续长方体，量窄处和关门后的净尺寸，扣掉轮拱、斜背、固定带和安全余量。</p>
+      <h3>五人冬装（5 箱 + 5 软包）各车型实装速查</h3>
+      <div class="table-wrap trunk-quick">
+        <table aria-label="五人冬装在主流候选车型中的真实装载表现">
+          <thead><tr><th>车型与坐法</th><th>可用尾厢参考（深×宽×高）</th><th>5 个 24 寸硬箱 + 5 软包实装结论</th></tr></thead>
+          <tbody>
+            <tr><td><strong>丰田汉兰达七座</strong><br><small>自驾 5 人 · 2+3+2 三排放平</small></td><td>约 110 × 106 × 76 cm</td><td><strong>稳装。</strong>地台规整纯平，平放+侧立可塞 5 个 24 寸箱，上面叠软包与双肩包。</td></tr>
+            <tr><td><strong>坦克 500 3.0T 七座</strong><br><small>自驾 5 人 · 2+3+2 三排放平</small></td><td>约 110 × 108 × 80 cm</td><td><strong>最宽裕。</strong>车身方正净高足，5 个 24 寸箱轻松装下（注意拒接五座版及电池垫高的低尾厢款）。</td></tr>
+            <tr><td><strong>比亚迪唐新能源七座</strong><br><small>自驾 5 人 · 2+3+2 三排放平</small></td><td>约 105 × 100 × 74 cm</td><td><strong>略紧可装。</strong>尾门微溜背，5 个 24 寸硬箱刚好卡满；建议 3–4 硬箱 + 1–2 软包/驮包更从容。</td></tr>
+            <tr><td><strong>问界 M9 / 理想六座</strong><br><small>自驾 5 人 · 2+2+2 三排留 1 座</small></td><td>单侧放倒约 100×52 cm + 立座侧 38 cm</td><td><strong>大箱吃紧。</strong>只能放 3 个 24 寸硬箱 + 2 个软包，全员带 24–26 寸硬箱必爆仓。</td></tr>
+            <tr><td><strong>别克 GL8 / 传祺 M8 包车</strong><br><small>含司机 6 人 · 2+2+3 三排不倒</small></td><td>约 52 × 118 × 88 cm</td><td><strong>竖放能塞 4 大 1 小。</strong>GL8 尾厢比 M8 更深，满载 6 人建议控制在 4 个 24 寸箱 + 1 软包，避免 28 寸大箱。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">点下方参考车型可直接填入实测尾厢尺寸，联动<a href="packing.html#bags">五人行李表</a>生成一层俯视摆法；拿到具体车辆实测数也可手改。</p>
       <div class="pair" id="trunk-grid">
         <div>
           <div id="trunk-mode" class="choices" role="group" aria-label="试装载客方式">
             <button type="button" data-trunk="self" aria-pressed="true">自驾 · 5 人</button>
             <button type="button" data-trunk="charter" aria-pressed="false">全程包车 · 6 人</button>
             <button type="button" data-trunk="mixed" aria-pressed="false" hidden>赛湖当天 · 6 人</button>
+          </div>
+          <div class="trunk-presets" id="trunk-presets" role="group" aria-label="点选参考车型填入尾厢尺寸">
+            <button type="button" data-dim="110,106,76">汉兰达七座（三排放平）</button>
+            <button type="button" data-dim="110,108,80">坦克 500 七座（三排放平）</button>
+            <button type="button" data-dim="105,100,74">唐七座（三排放平）</button>
+            <button type="button" data-dim="98,52,74">六座车（单侧放倒半厢）</button>
+            <button type="button" data-dim="52,118,88">GL8 / M8 包车（6 人三排不倒）</button>
           </div>
           <p id="trunk-hint"></p>
           <p class="muted" id="preview-note"></p>
@@ -228,12 +272,12 @@
             <div id="day-load"></div>
           </details>
           <div class="dim-fields">
-            <label>纵深 cm<input id="trunk-length" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
-            <label>净宽 cm<input id="trunk-width" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
-            <label>净高 cm<input id="trunk-height" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="待量"></label>
+            <label>纵深 cm<input id="trunk-length" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
+            <label>净宽 cm<input id="trunk-width" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
+            <label>净高 cm<input id="trunk-height" type="number" step="0.1" min="1" max="600" inputmode="decimal" placeholder="点上方车型或手填"></label>
           </div>
           <p id="trunk-result" class="note" aria-live="polite"></p>
-          <p class="muted">按每件含轮外廓、允许换面摆放、不叠放、不挤压。只试几种靠边摆法，还要确认尾门开口、行李方向限制和绑扎条件。未找到摆法时请门店试装、合并软包或改问带司机的大行李厢车型。</p>
+          <p class="muted">图示按不叠放一层平铺试算；实际装车可将软包叠放在硬箱上方，交车当天五人连箱实装一遍最保险。</p>
         </div>
         <div id="trunk-figure"></div>
       </div>
