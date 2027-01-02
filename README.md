@@ -2,7 +2,7 @@
 
 [路书目录](https://vanilla-yukirin.github.io/xinjiang-cny-2027/) · [春节七日路书](https://vanilla-yukirin.github.io/xinjiang-cny-2027/trip.html) · [独立机票对比](https://vanilla-yukirin.github.io/xinjiang-cny-2027/flights.html)
 
-**首推 B 线，飞伊宁看赛里木湖和那拉提雪原。** 先比 2027 年 2 月 8–14 日，七天六晚。初三出发按调休请 2 月 14 日一天假，初四出发、15 日回要请两天。两组都遇到 14 日周日上班，跨日到家另核到岗时间。[国办假期安排](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html) · [农历对照](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1)
+**首推 B 线，飞伊宁看赛里木湖和那拉提雪原。** 主力节奏为 **2027 年 2 月 7 日（初二）晚飞 → 2 月 8 日 01:05 落地伊宁补觉 → 2 月 14 日（初九）回**（含初二过渡晚住 7 晚；初三白天飞则住 6 晚），按调休仅请 2 月 14 日一天假；初四出发、15 日回要请两天。详情直看 [B 线伊宁拍板总攻略](https://vanilla-yukirin.github.io/xinjiang-cny-2027/ili.html)。[国办假期安排](https://www.forestry.gov.cn/lyj/1/szxx/20261105/695102.html) · [农历对照](https://www.hko.gov.hk/tc/gts/time/calendar/pdf/files/2027.pdf#page=1)
 
 **[对照三条线与两个日期](https://vanilla-yukirin.github.io/xinjiang-cny-2027/compare.html)**　先逐人选出发地和允许的中转方式。再把选中的[个人机票](flight-group.html)、[车辆](rental.html)和[客房](hotels.html)报价逐项导入[五人账本](https://vanilla-yukirin.github.io/xinjiang-cny-2027/budget.html)。六组方案各自保存，缺项不排总价。共享试选链接只含城市和筛选，不含个人账目。
 
@@ -103,7 +103,7 @@
 
 - [x] 分开查江西、杭州、温州、上海两场的候选航班，保留广州为备选。
 - [ ] **锁定日期前**　确认江西机场、各地人数和驾驶员能承担的雪路车程，比较一辆 SUV 自驾与当地包车。若无人有把握开雪路，选有资质的包车或删去相应路段。
-- [x] 对照两组日期，整理携程 63 组单程、239 档票。可按已核 20 公斤托运筛选，未显示额度的另查。
+- [x] 对照两组日期及初二晚飞、2/13 返程，整理携程 70 组单程票档。可按已核 20 公斤托运筛选，未显示额度的另查。
 - [ ] **订票时**　同时看五人往返含税价和到家时间。订可取消住宿，向车行核实四驱雪地胎、行李容量和保险，先不付不可退雪课。
 - [ ] **出发前一周**　看场馆节日公告、景区预约和车牌要求。B 线在 2/7 或 2/8 查赛湖自驾名额。[预约依据](docs/03-driving.md)
 - [ ] **出发前一晚与每天早上**　逐段看天气、交警和景区公告。余下白天不够往返就果断删点，不赶夜路。
