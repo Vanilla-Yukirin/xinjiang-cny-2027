@@ -3,6 +3,17 @@
 .personal-fares .intro p{max-width:60%}
 .personal-fares h1{font-size:clamp(27px,3.7vw,41px)}
 .search-air.panel{margin:18px 0 14px;box-shadow:none}
+.air-presets{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.air-presets button{border:1px solid var(--line);background:#f6faf8;color:var(--ink);border-radius:6px;padding:6px 11px;font-size:13px;font-weight:500;cursor:pointer;line-height:1.4}
+.air-presets button:hover{border-color:var(--teal);background:#eaf4f0}
+.air-presets button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.air-tips{margin:16px 0 14px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.air-tips h2{font-size:17px;margin-bottom:10px}
+.air-tips-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.air-tips-grid>div{padding-top:10px;border-top:1px solid var(--line)}
+.air-tips-grid h3{font-size:14.5px;margin-bottom:5px;color:var(--teal-d)}
+.air-tips-grid p{font-size:13.5px;line-height:1.65;color:var(--muted)}
+.air-tips-grid strong{color:var(--ink)}
 .city-path,.options-air{display:grid;gap:16px;align-items:center}
 .city-path{grid-template-columns:1fr auto 1fr auto 1fr}
 .city-path>span{font-size:22px;color:var(--teal);padding-top:21px}
@@ -61,6 +72,7 @@
   .duration{gap:4px}
   .fare-times>span b{font-size:23px}
   .fare-fees{flex-wrap:wrap;gap:4px}
+  .air-tips-grid{grid-template-columns:1fr;gap:12px}
 }
 @media print{
   .personal-fares .search-air,.personal-fares .receipt,.personal-fares .fare-head a,.personal-fares #rules{display:none}

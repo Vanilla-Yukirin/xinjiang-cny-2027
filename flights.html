@@ -36,6 +36,14 @@
 </header>
 <main class="wrap">
  <section class="search-air panel" aria-label="查单人票价">
+  <div class="air-presets" id="airPresets" role="group" aria-label="常用路线快捷切换">
+   <button type="button" data-air="hgh,yin,can,7,14">杭州初二去 → 广州初九回（3人主力）</button>
+   <button type="button" data-air="hgh,yin,hgh,7,14">杭州初二去 → 杭州初九回</button>
+   <button type="button" data-air="hgh,yin,wnz,7,14">杭州初二去 → 温州初九回（高铁接萧山）</button>
+   <button type="button" data-air="wnz,yin,wnz,7,14">温州初二去 → 温州初九回（对比）</button>
+   <button type="button" data-air="sha,yin,can,7,14">上海初二去 → 广州初九回</button>
+   <button type="button" data-air="khn,yin,can,7,14">南昌初二去 → 广州初九回</button>
+  </div>
   <div class="city-path">
    <label>出发城市<select id="flyFrom"></select></label>
    <span aria-hidden="true">→</span>
@@ -61,7 +69,24 @@
   <section aria-label="返程航班" id="inbound"></section>
  </div>
  <div class="receipt"><span>每程点选一档。机票个人自付，不计入共同分摊。<br>单程报价相加，未含额外行李、交通或住宿。</span><a id="keepFare" href="flights.html">所选航班的直达链接</a></div>
- <p class="footnote">携程 2026 年 12 月 30–31 日查询样本，非实时库存。初二仅查杭州飞伊宁，2/13 仅查伊宁回广州、杭州。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/01-flights.md#early-yin">查看票价来源</a></p>
+ <section class="air-tips" id="air-tips" aria-labelledby="air-tips-title">
+  <h2 id="air-tips-title">伊宁买票与中转三个实操要点</h2>
+  <div class="air-tips-grid">
+   <div>
+    <h3>温州 / 宁波初二去萧山汇合</h3>
+    <p>杭州 <strong>2/7 16:50 南航 CZ6920+CZ6972</strong>（含税 20kg 约 ¥1,720）与上海虹桥 15:35 <strong>CZ6996+CZ6972</strong>、广州 10:55 <strong>CZ8707+CZ6972</strong> 都在乌市汇合同一班 CZ6972，<strong>2/8 01:05 同机到伊宁</strong>。温州南坐 09:15 前高铁到杭州东（约 ¥138.5–151），宁波坐上午高铁 45–60 分钟到杭州东（约 ¥60–75），东站出站按“19号线/东广场”路标换地铁 19 号线 21–25 分钟（¥7）直达萧山机场站，走去 T4 值机厅全程留 45 分钟，比温州 2/7 经成都过夜（¥2,020）省钱还早到 12 小时。</p>
+   </div>
+   <div>
+    <h3>春秋 9C 与跨航司非联程避坑</h3>
+    <p>返程 2/14 回广州 <strong>9C7126+CZ3386</strong>（兰州转 3h20m，¥3,030）比经停重庆省 ¥960，但春秋转南航不是联程，兰州落地须提行李重办托运和安检。另外春秋“超惠飞 / 含 20kg 优选飞”客舱手提仍卡死 <strong>20×30×40 cm、7kg 小包</strong>，20 寸登机箱带不进客舱，必须并进 20kg 托运额度。回杭州 <strong>CA9596+HU7377</strong> 在北京首都 T3 换 T2 仅 2 小时非常极限，不想奔跑优先选石家庄中转。</p>
+   </div>
+   <div>
+    <h3>2/8 凌晨 01:05 落地怎么订房</h3>
+    <p>选 2/7 晚班落地伊宁后，机场到六星街仅 4–5 公里（打车约 12 分钟），01:50 左右就能入住。<strong>订房必须选 2/7 入住</strong>，提前致电前台备注凌晨 02:00 到店留房；未飞初二晚班的同行人 2/8 白天再汇合即可，2/7 首晚按先到人数订 1–2 间过渡房。2/8 睡醒下午即可提车验车，把行程节奏完全拉宽。<a href="ili.html#days">看初二晚飞版伊宁七日节奏 →</a></p>
+   </div>
+  </div>
+ </section>
+ <p class="footnote">携程 2026 年 12 月 30 日至 2027 年 1 月 2 日查询样本，非实时库存。五城均已覆盖 2/7 初二去伊宁与 2/13–15 返程。<a href="https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/blob/main/docs/01-flights.md#early-yin">查看票价来源</a></p>
  <details id="rules">
   <summary>税费标准调节与计价说明（点击展开）</summary>
   <p style="margin-top:10px">默认按 2026 年 12 月起执行的普通成人国内机建燃油标准估算，如临近出票燃油费有调整可直接改下方数字，全表自动重算。</p>

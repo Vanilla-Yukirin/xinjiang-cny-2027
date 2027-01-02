@@ -49,9 +49,14 @@
     const fromAirport=j?to[hub.value]:airport(r,start.value);
     const toAirport=j?airport(r,home.value):to[hub.value];
     const warnings=[];
-    if(r.type==='转'&&r.wait<120)warnings.push('仅 '+r.wait+' 分钟转机，核对直挂和误机保障');
+    const carriers=r.num.split('+').map(n=>n.slice(0,2));
+    const crossAirline=r.type==='转'&&carriers.length>1&&carriers[0]!==carriers[1];
+    if(r.num==='CA9596+HU7377')warnings.push('北京首都 T3 换 T2 仅 2 小时且非联程，赶转机极紧');
+    else if(r.type==='转'&&r.wait<120)warnings.push('仅 '+r.wait+' 分钟转机，核对直挂和误机保障');
+    if(crossAirline&&r.num!=='CA9596+HU7377')warnings.push('跨航司非联程，中转站需提行李重办托运安检');
+    if(carriers.includes('9C'))warnings.push('春秋客舱手提限 20×30×40cm，20 寸箱须走托运');
     if(r.sameFare)warnings.push(connectionCheck(r));
-    if(r.plus)warnings.push('跨日到达');
+    if(r.plus)warnings.push(r.end==='01:05'&&k.endsWith('yin07')?'2/8 01:05 到伊宁，需订 2/7 入住留房':'跨日到达');
     if(!hasBag(r))warnings.push('未加另购行李费');
     const stamp=(r.date||raw.date||'2026-12-30').slice(5).replace('-','/')+' '+(r.time||raw.time);
     return '<label class="fare-option">'+
@@ -70,7 +75,9 @@
     const idx=initial&&id!==null&&/^\d+$/.test(id)?+id:chosen[j]?.i;
     chosen[j]=items.find(x=>x.i===idx)||items[0]||null;
     const route=j?to[hub.value]+' → '+from[home.value]:from[start.value]+' → '+to[hub.value];
-    const hint=k==='hgh-yin07'&&+type.value===2&&sort.value==='day'?'晚班 2/8 凌晨到。':'';
+    const hint=k==='hgh-yin07'&&+type.value===2&&sort.value==='day'?'16:50 晚班与上海 CZ6996、广州 CZ8707 同乘 CZ6972，2/8 01:05 落地伊宁。':
+      k==='sha-yin07'&&+type.value===2?'15:35 虹桥 T2 与杭州晚班同接 CZ6972，2/8 01:05 同机到伊宁。':
+      k==='wnz-yin07'?'初二直飞中转须成都过夜；高铁到杭州东换 19 号线直达萧山 T4 可跟大部队同飞。':'';
     boxes[j].innerHTML='<div class="fare-head"><h2>'+(j?'返程':'去程')+' · '+route+'</h2>'+
       external(ticketUrl(k),'携程查票 ↗')+'</div><p class="fare-count">'+labels[+k.slice(-2)]+' · '+items.length+' 个票档　'+hint+'</p>'+
       (items.length?items.map(row=>card(j,row)).join(''):'<p class="empty-air">没有符合筛选的已查票档。可放宽条件或点「携程查票」查当天余票。</p>');
@@ -88,6 +95,11 @@
     for(const name of Object.keys(rates))if($(name).value!==$(name).defaultValue)params.set(name,rates[name]);
     const href='flights.html?'+params;
     $('keepFare').href=href;
+    const presetBar=$('airPresets');
+    if(presetBar){
+      const cur=[start.value,hub.value,home.value,String(+out.value),String(+back.value)].join(',');
+      presetBar.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.air===cur)));
+    }
     try{history.replaceState(null,'',href+location.hash)}catch{}
   }
   function prices(initial=false){
@@ -118,6 +130,21 @@
     }
     total();
   };
+  const presetBar=$('airPresets');
+  if(presetBar){
+    presetBar.addEventListener('click',e=>{
+      const btn=e.target.closest('button[data-air]');
+      if(!btn)return;
+      const [f,t,h,dOut,dBack]=btn.dataset.air.split(',');
+      start.value=f;hub.value=t;home.value=h;
+      dates(false);
+      if([...out.options].some(o=>o.value===dOut))out.value=dOut;
+      if([...back.options].some(o=>o.value===dBack))back.value=dBack;
+      $('availability').textContent='';
+      chosen[0]=chosen[1]=null;
+      render(0);render(1);total();
+    });
+  }
   function showRules(){
     if(location.hash==='#rules')$('rules').open=true;
   }

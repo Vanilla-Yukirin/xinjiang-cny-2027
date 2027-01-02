@@ -68,8 +68,9 @@
       const url=new URL(href,location.href);
       if(href==='index.html'&&directory)url.hash=directory;
       const library=/^(?:sources|stories)\.html/.test(href);
-      url.searchParams.set(library&&!fixed?'plan':'line',fixed||route);
-      url.searchParams.set('date',href.startsWith('flights.html')?String(+day).padStart(2,'0'):+day);
+      const targetLine=fixed||route;
+      url.searchParams.set(library&&!fixed?'plan':'line',targetLine);
+      url.searchParams.set('date',href.startsWith('flights.html')?(targetLine==='B'&&+day===8?'07':String(+day).padStart(2,'0')):+day);
       item.previous=href.split(/[?#]/)[0]+url.search+url.hash;
       a.setAttribute('href',item.previous);
     }
