@@ -118,9 +118,10 @@
 
 [下载整站 ZIP](https://github.com/Vanilla-Yukirin/xinjiang-cny-2027/archive/refs/heads/main.zip)，完整解压后从 `index.html` 进入。地图图形和路书可离线查看。浏览器对本地文件的存储可能按页面隔离，跨页面导入请在同一浏览器的 Pages 站点使用。纸质备份可打印时间表、退改清单和分摊结果。压缩包不含浏览器里填写的资料。
 
-修改 `assets/flight-fares.js` 票档或 `assets/flight-core.js` 税费、余位判断后，运行 `python tools/fare_preview.py` 更新比较页。原始行序影响已保存的选票，换表需同步配票版本。修改 `sayram.html` 的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动 `nalati.html` 的地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。调整 `assets/hotel-data.js` 后，运行 `python tools/hotel_docs.py` 更新住宿记录。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
+修改 `assets/flight-fares.js` 票档或 `assets/flight-core.js` 税费、余位判断后，运行 `python tools/fare_preview.py` 更新比较页。原始行序影响已保存的选票，换表需同步配票版本。修改 `sayram.html` 的环湖图后，用 `python tools/lake_card.py` 更新随车卡。改动 `nalati.html` 的地图、停留和冬季车程后，用 `python tools/nalati_card.py` 同步时间表与随车卡。调整 `assets/hotel-data.js` 后，运行 `python tools/hotel_docs.py` 更新住宿记录。改动 Wiki 章节正文或数据后运行 `python tools/wiki_search.py` 刷新全文检索索引。改动来源和行号后运行 `python tools/collect_sources.py`。提交前运行以下检查。最后一条在已安装 Node.js 时也检查脚本语法。
 
 ```powershell
+python tools/wiki_search.py --check
 python tools/fare_preview.py --check
 python tools/hotel_docs.py --check
 python tools/collect_sources.py --check

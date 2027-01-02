@@ -89,6 +89,8 @@ body.wiki .map-index{
   padding:1px 6px;border-radius:4px;flex:none;
 }
 .wiki-hit p{margin:3px 0 0;font-size:12.5px;color:var(--w-soft);line-height:1.45}
+.wiki-search-count{padding:5px 11px 6px;font-size:12px;color:var(--w-soft);border-bottom:1px solid var(--w-line);margin-bottom:4px}
+mark.wiki-hl{background:#ffe8a3;color:#12343b;padding:0 2px;border-radius:3px;font-weight:650}
 .wiki-hit-empty{padding:12px;font-size:13.5px;color:var(--w-soft);text-align:center}
 
 /* 3-Column Wiki Shell */
