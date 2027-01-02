@@ -3,7 +3,7 @@
   const menu=document.getElementById('date'), plan=window.XJ;
   const fixed=document.body.dataset.routeLine;
   const daylabel=document.getElementById('leave');
-  const lunar=['初三','初四','初五','初六','初七','初八','初九','初十'];
+  const lunar=['初二','初三','初四','初五','初六','初七','初八','初九','初十'];
   function refresh(){
     const first=+menu.value;
     daylabel.textContent=first===8?'请假 1 天 · 2 月 14 日补班':'请假 2 天 · 2 月 14、15 日';
@@ -14,10 +14,10 @@
     }
     document.querySelectorAll('.sail-book').forEach(el=>el.textContent='2 月 '+(first-1)+' 日');
     document.querySelectorAll('.route-block tbody tr').forEach(tr=>{
-      const c=tr.cells[0],m=c.textContent.match(/^D([1-7])\b/);
+      const c=tr.cells[0],m=c.textContent.match(/^D([0-7])\b/);
       if(m){
         const d=+m[1],n=first+d-1;
-        c.textContent='D'+d+' · 2/'+n+' 周'+'一二三四五六日'[(n-8)%7]+'（'+lunar[n-8]+'）';
+        c.textContent='D'+d+' · 2/'+n+' 周'+'日一二三四五六'[(n-7)%7]+'（'+lunar[n-7]+'）'+(d===0?'晚':'');
       }
     });
     document.querySelectorAll('[data-group-day]').forEach(el=>el.hidden=+el.dataset.groupDay!==first);

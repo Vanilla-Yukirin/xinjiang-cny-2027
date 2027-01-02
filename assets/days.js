@@ -498,7 +498,7 @@
     alertDay(d,'仅驾驶约 '+span(d.drive)+'，另有途中休息和湖内停留。'+(booked ?
       '按用车页所选包车方案，先向司机核行驶、休息和返程时限。包车仍受日照与管制影响。' :
       '单人驾驶负担大，优先比较赛湖单日包车，或取消环湖。'));
-    d.backup += ' 17:00 是团内参考时间，现场要求优先。';
+    d.backup += ' 17:00 为保守参考时间，现场要求优先。';
     d.advice += '单人驾驶可回 D2 改选住东门附近，把去程分到前一天。 仅主线往返行车留 7 小时 35 分至 8 小时 30 分。原试算 08:45 出发，纯行车 2.5–3 小时，到东门后距 11:45 只剩 0–30 分钟办手续。若 11:45 开上环湖路，常规 16:35 出南门，未另停时约 18:50–19:15 回伊宁。下表另列往返途中各 15 分钟休息。';
   }
   function airport(d,prev) {
@@ -506,7 +506,7 @@
     if (d.n===1) {
       d.clock = d.start;
       add(d,'最后一组落地',0,'先到的直接去酒店，分批用餐、买水和次日早餐。晚到者提前留房。在机场不等齐、不取车。','flight');
-      add(d,'下机、提行李',flights.exit??45,(flights.exit!=null?'按机票页预留。':'这是团内估时。')+'提前确认行李转运和上车点。');
+      add(d,'下机、提行李',flights.exit??45,(flights.exit!=null?'按机票页预留。':'这是默认估时。')+'提前确认行李转运和上车点。');
       if(d.extra) add(d,'等车和走到上车点',d.extra,'提前约好接送，分批到酒店。');
       drive(d,{A:36,B:35,C:16}[line],0,'实际按各自酒店重算。',true);
       d.cityArrival=d.clock;
@@ -536,7 +536,7 @@
     if(d.extra) add(d,'下楼、等车',d.extra,'前一晚核实上车点，按实际行李量安排。');
     d.departHotel = d.clock;
     drive(d,code,0,'按酒店实际地址和路况重算。',true);
-    add(d,'到航站楼，办理托运和安检',d.terminal,(d.config.terminal!=null?'按本页手填提前量。':flights.early!=null?'按机票页提前量。':'这里是团内预留。')+'按航司值机截载和登机要求核实。');
+    add(d,'到航站楼，办理托运和安检',d.terminal,(d.config.terminal!=null?'按本页手填提前量。':flights.early!=null?'按机票页提前量。':'这里是默认预留。')+'按航司值机截载和登机要求核实。');
     add(d,'最早一组起飞',0,'转机另核换楼和行李直挂。途中安排午晚餐，跨日落地提前安排回家交通。','flight');
     d.advice = '若需要凌晨离店，先问送机和酒店退房手续，D6 留足调整时间。';
     if(Number.isInteger(flights.home) && d.start===flights.depart) {
@@ -1174,7 +1174,7 @@
     if(['chong','mount'].includes(d.variant)||d.rows.some(row=>row.code===23)) pieces.push(d.advice);
     if(d.ahe) pieces.push('阿禾公路本季通告 '+d.ahe.source);
     if(d.nt&&!d.nt.unavailable)pieces.push('游客中心 '+clock(d.nt.start,d.n)+' 出发，预计 '+clock(d.nt.back,d.n)+' 返回。先核当日放行和最晚折返。');
-    if(d.lake) pieces.push('团内出园判断 · '+hhmm(d.lake.inBy)+' 前从东门开出，'+hhmm(d.lake.outBy)+' 前出南门。实际按日照、管制和路况调整。');
+    if(d.lake) pieces.push('参考出园时间 · '+hhmm(d.lake.inBy)+' 前从东门开出，'+hhmm(d.lake.outBy)+' 前出南门。实际按日照、管制和路况调整。');
     if(detail) {
       for(const row of d.rows) {
         const source=row.code?' '+byID(row.code):'';
